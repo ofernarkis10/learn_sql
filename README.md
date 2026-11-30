@@ -65,6 +65,10 @@ The pages are in Hebrew (right-to-left); SQL code is left-to-right. Every query 
 | | `analyst-20-opening-exercise.html` | Summary exercise of the opening module: from a vague request to a SMART question, and data-quality issues in a sample table |
 | Data analysis (ניתוח נתונים) | `analysis-01-research-questions.html` | 18 research questions for a project: hypothesis, variables, tables, a query that collects the data, analysis steps; data limitations and a proposal form. No results |
 | | `analysis-02-research-presentation.html` | Presentation (40 slides) with the answers: for each research question the SQL that computes the statistics, the result from the site and the conclusion |
+| Data presentation (הצגת נתונים) | `charts-01-accidents.html`, `data/accidents-2020-2024.csv` | One research question (time of an accident vs number of accidents) shown in 11 different charts on 49,941 real CBS road accidents 2020–2024, plus 7 more analyses in charts 12–18 (severity trend by year, weather, holidays, speed limit, districts, street lighting at night with a control for road type, and accident rates per vehicle and per km travelled using the yearly supporting file data/vehicles-per-year.csv); no exercises are left for pupils: by year, month, season, weekday, hour, a weekday × hour heat map, day/night severity, darkness by month, fatal share by hour and a 3D surface (month × hour). For each chart: what it asks, what it shows and how to build it in Excel. Uses Chart.js and Plotly from a CDN. The CSV is a 16-column Hebrew version of the CBS public-use file |
+| | `charts-02-severity-time.html` | The main file joined to the supporting file on accident type (SQL JOIN): is the type-based severity code (1–4) related to the time of the accident? 13 charts (validation of the scale, by hour, day/night, weekday, month, year with a regression line, weekday × hour heat map, expected vs actual severity regression over 24 hours and over 7 weekdays, the same type at different hours, single-vehicle crashes by day and night, speed limit vs severity at aggregate and individual level); no exercises are left for pupils, the analyses are done in the page and a table of correlations at aggregate and individual level |
+| | `charts-03-weather.html` | The main file joined to the derived weather file on accident number: reliability of police reports (rain vs road surface cross-tab), non-random missing data, rain and wet roads by month and hour, severity in rain with a control for road type and speed limit, accident types in rain, daylight vs darkness, rain and darkness together, street lighting at night with a control for road type, and groups too small to conclude from; summary table of all relationships |
+| | `תיעוד פרויקט עם AI.html`, `data/accident-type-severity.csv` | Work log of the AI session that built this group: data source and processing, the accident-type severity scale (supporting file keyed on accident type) and every step by date and time |
 | Homework (עבודות בית) | `assignments-01-homework.html` | 25 new questions to hand in, parallel to the practice sheet, questions only. Print-ready |
 | | `assignments-02-research-questions.html` | The 18 research questions of `analysis-02` as homework for self-study: hypothesis, variables and the query that computes the statistics, with empty fields for the result, its interpretation, the verdict on the hypothesis and the business meaning. No results or conclusions; a copy button per query. Print-ready |
 | Final project (פרויקט גמר) | `project-01-proposal-guide.html`, `project-02-datasets.html` | Guide for the specialization project: the project as Data Analyst work (running example: road accidents for the Ministry of Transport), client persona and analytic goal, a main and a supporting data file (a single data set each) joined on a shared key, 10 example pairs, 5 research questions with 3–4 charts each and example charts, dashboard structure, common mistakes, a checklist and a proposal form; a list of 14 dataset pairs (main + supporting file from different sources) that meet the guide, with keys, example questions and join pitfalls, plus rejected datasets, university/research-institute data archives and sites for supporting files |
@@ -95,7 +99,7 @@ All the question sets are graded in the same five stages: aggregate functions, `
 | `lead` | Text under the title of the topic view | May be longer than `desc` |
 | `items` | The topic's documents | See below |
 
-Current topic ids: `database`, `formulas`, `lessons`, `practice`, `statistics`, `analyst`, `analysis`, `assignments`, `project`. `q` is reserved.
+Current topic ids: `database`, `formulas`, `lessons`, `practice`, `statistics`, `analyst`, `analysis`, `charts`, `assignments`, `project`. `q` is reserved.
 
 ### The data: documents
 
@@ -126,8 +130,10 @@ learn_sql/
 ├── statistics-NN-<name>.html         statistics in SQL (01 measures, normality and regression)
 ├── analyst-NN-<name>.html           Data Analyst training (01 guide, 02 presentation, 03–06 parts 1–2 in depth and exercises, 07–08 Northwind organization, 09–18 parts 3–7 in depth and exercises, 19 summary exercise)
 ├── analysis-NN-<name>.html           data analysis (01 research questions, 02 presentation with the answers)
+├── charts-NN-<name>.html            data presentation (01 road accidents: one question, many charts; 02 type-based severity vs time, regressions; 03 weather, road surface and lighting); the work log is `תיעוד פרויקט עם AI.html`
 ├── assignments-NN-<name>.html       homework (01 questions, 02 research questions)
 ├── project-NN-<name>.html           final project (01 proposal guide)
+├── data/                            data files for download (accidents-2020-2024.csv; supporting accident-type-severity.csv; derived accident-weather-features.csv keyed on מספר; supporting vehicles-per-year.csv keyed on שנה, CBS vehicle counts and km travelled)
 ├── brand.css                       colours of מגמת מידע ונתונים, shared by every page
 ├── logo.png                        track logo (temporary copy cut from a slide)
 ├── font-size.js                     text-size control shown on every page
