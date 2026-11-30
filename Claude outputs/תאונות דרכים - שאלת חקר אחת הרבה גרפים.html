@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שאלת חקר אחת, הרבה גרפים: תאונות דרכים ומועד התאונה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 44px); display: flex; flex-direction: column; gap: 30px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(28px, 4vw, 42px); }
+h2 { font-size: 26px; color: var(--accent); }
+h3 { font-size: 21px; font-weight: 500; }
+p { margin: 0; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--font-mono); font-size: .86em; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+code { background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--mark); }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 3px double var(--line); padding-bottom: 20px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 75ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+
+.q-box { border: 2px solid var(--accent-deco); border-radius: 10px; padding: 18px 22px; background: var(--accent-soft); display: flex; flex-direction: column; gap: 10px; }
+.q-box .q { font-family: var(--font-display); font-size: 23px; font-weight: 700; }
+.vars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.vars div { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.vars b { display: block; font-size: 14px; color: var(--mark); }
+
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: right; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 700; }
+.tbl-wrap { overflow-x: auto; }
+
+.download { display: inline-flex; align-items: center; gap: 10px; background: var(--brand-navy); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 8px; width: fit-content; }
+.download:hover { filter: brightness(1.15); }
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; }
+.download.alt { background: var(--paper); color: var(--accent); border: 2px solid var(--accent-deco); }
+.note { border-inline-start: 4px solid var(--brand-yellow); background: var(--warm-soft); padding: 10px 14px; border-radius: 6px; }
+
+.angles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.angles li { border: 1px solid var(--line); border-top: 4px solid var(--accent-deco); border-radius: 8px; padding: 12px 14px; }
+.angles b { font-family: var(--font-display); display: block; font-size: 18px; margin-bottom: 4px; }
+.angles span { color: var(--muted); font-size: 15px; }
+
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; text-decoration: none; font-size: 15px; background: var(--paper); }
+.toc a:hover { background: var(--accent-soft); }
+
+.chart-card { border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; break-inside: avoid; scroll-margin-top: 16px; }
+.chart-card header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.num { font-family: var(--font-display); font-weight: 700; font-size: 15px; background: var(--mark-bg); color: var(--mark-fg); border-radius: 99px; padding: 1px 11px; }
+.kind { font-size: 14px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 10px; }
+.asks { font-size: 18px; }
+.canvas-box { position: relative; height: 340px; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.facts > div { background: var(--bg); border-radius: 8px; padding: 12px 14px; }
+.facts .lbl { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--mark); margin-bottom: 4px; }
+.facts ul { margin: 0; padding-inline-start: 18px; }
+.formula { direction: ltr; text-align: left; display: block; background: var(--brand-navy); color: #E8F2F8; padding: 8px 12px; border-radius: 6px; margin-top: 6px; white-space: pre-wrap; font-size: 14px; }
+
+.heat { border-collapse: separate; border-spacing: 2px; font-size: 12px; width: 100%; }
+.heat th, .heat td { border: 0; padding: 0; text-align: center; height: 28px; }
+.heat th { background: none; font-weight: 600; color: var(--muted); }
+.heat td { border-radius: 3px; font-variant-numeric: tabular-nums; }
+.heat .day { text-align: right; padding-inline-end: 6px; white-space: nowrap; }
+.legend-bar { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.legend-bar i { display: block; width: 160px; height: 10px; border-radius: 4px; background: linear-gradient(to left, #0D4062, #25AAE2, #E3F3FB); }
+
+.task { border: 2px dashed var(--brand-yellow); border-radius: 10px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.source { font-size: 14px; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .angles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts, .vars { grid-template-columns: 1fr; }
+  .canvas-box { height: 280px; }
+}
+@media print {
+  body { background: #fff; }
+  .sheet { border: 0; padding: 0; }
+  .toc, .download { display: none; }
+}
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.stat { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg); }
+.stat b { display: block; font-family: var(--font-display); font-size: 22px; color: var(--accent); direction: ltr; text-align: right; }
+.stat span { font-size: 14px; color: var(--muted); }
+@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print{.site-back{display:none}}
+</style>
+<style>
+/* ==================================================================
+   brand.css — the colours of מגמת מידע ונתונים
+   Taken from the track logo (blue bars, yellow bulb, grey lettering)
+   and from the dark petrol slides of the research-proposal deck.
+
+   Load it AFTER a page's own <style>, so these values win:
+     <link rel="stylesheet" href="brand.css">
+
+   Two layers:
+   1. Brand colours (--brand-*): the raw logo colours. Use them for
+      decoration only: borders, bars, chart fills, backgrounds.
+      --brand-blue and --brand-yellow are too light for text on white.
+   2. Role tokens (--bg, --paper, --ink …): the names the site pages
+      already use. Text colours here all pass 4.5:1 on their surface.
+   ================================================================== */
+
+:root {
+  /* 1. Brand colours (same in both themes) */
+  --brand-blue:   #25AAE2;   /* logo bars, slogan          */
+  --brand-yellow: #FFCA08;   /* logo bulb                  */
+  --brand-gray:   #706D6E;   /* logo lettering             */
+  --brand-navy:   #0D4062;   /* dark slides background     */
+  --brand-petrol: #0B617C;   /* dark slides, lighter tone  */
+
+  /* 2. Role tokens, light theme */
+  --bg:          #F3F7FA;    /* page ground                       */
+  --paper:       #FFFFFF;    /* cards and panels                  */
+  --ink:         #0D2A3D;    /* main text, navy (13.8:1)          */
+  --muted:       #5C5A5B;    /* secondary text, logo grey (6.3:1) */
+  --line:        #D3E2EC;    /* borders and rules                 */
+  --accent:      #0B6FA4;    /* links, headings: dark logo blue (5.1:1) */
+  --accent-soft: #E3F3FB;    /* tinted backgrounds, focus rings   */
+  --accent-deco: var(--brand-blue);   /* borders and bars only    */
+  --mark:        #8C6400;    /* small labels and counts: dark gold (5.3:1) */
+  --mark-bg:     var(--brand-yellow); /* badges: navy text on yellow (9.7:1) */
+  --mark-fg:     #0D2A3D;
+  --hl:          #FFE58A;    /* search highlight                  */
+  --grid:        rgba(37, 170, 226, .07);
+
+  /* Older page tokens mapped onto the brand, so pages that use them
+     follow along without edits */
+  --sheet:       var(--paper);
+  --page:        var(--paper);
+  --card:        var(--paper);
+  --soft:        var(--accent-soft);
+  --head:        var(--accent-soft);
+  --acc:         var(--accent);
+  --mute:        var(--muted);
+  --main:        var(--accent);
+  --main-soft:   var(--accent-soft);
+  --deep:        var(--brand-navy);   /* dark title bands in presentations */
+  --deep-ink:    #E8F2F8;
+  --warm:        var(--mark);
+  --warm-soft:   #FFF4CC;
+  --ok:          #1F7A55;
+  --ok-soft:     #E2F3EA;
+}
+
+/* Dark theme: the petrol-navy of the slides */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:          #0A2233;
+    --paper:       #10304A;
+    --ink:         #E8F2F8;
+    --muted:       #A9BCCB;
+    --line:        #1F4560;
+    --accent:      #5CC4F0;
+    --accent-soft: #143A55;
+    --mark:        #FFCA08;
+    --mark-fg:     #0D2A3D;
+    --hl:          #6B5800;
+    --grid:        rgba(92, 196, 240, .05);
+    --warm-soft:   #3A3210;
+    --ok:          #7FD3A0;
+    --ok-soft:     #163A2B;
+    --deep:        #061826;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:          #0A2233;
+  --paper:       #10304A;
+  --ink:         #E8F2F8;
+  --muted:       #A9BCCB;
+  --line:        #1F4560;
+  --accent:      #5CC4F0;
+  --accent-soft: #143A55;
+  --mark:        #FFCA08;
+  --mark-fg:     #0D2A3D;
+  --hl:          #6B5800;
+  --grid:        rgba(92, 196, 240, .05);
+  --warm-soft:   #3A3210;
+  --ok:          #7FD3A0;
+  --ok-soft:     #163A2B;
+  --deep:        #061826;
+  color-scheme: dark;
+}
+
+/* ---------- Optional shared pieces ---------- */
+
+/* Logo block: the logo always sits on white, as on the slides,
+   so its grey lettering stays readable in the dark theme too */
+.brand {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  text-decoration: none; color: inherit;
+}
+.brand img {
+  height: 88px; width: auto; display: block;
+  background: #FFFFFF; border-radius: 10px; padding: 6px 10px;
+  border: 1px solid var(--line);
+}
+.brand .brand-name { font-weight: 700; color: var(--muted); font-size: .95rem; line-height: 1.3; }
+
+/* Yellow badge, e.g. "עבודת בית" */
+.badge {
+  background: var(--mark-bg); color: var(--mark-fg);
+  font-weight: 700; font-size: .78rem; border-radius: 99px; padding: 1px 9px;
+}
+
+/* A thin logo-coloured strip: blue then yellow */
+.brand-strip {
+  height: 4px; border-radius: 4px;
+  background: linear-gradient(to left, var(--brand-blue) 0 70%, var(--brand-yellow) 70% 100%);
+}
+
+/* Chart palette in logo order, for Chart.js or SVG */
+:root {
+  --chart-1: var(--brand-blue);
+  --chart-2: #E0A800;   /* yellow deepened so bars show on white */
+  --chart-3: var(--brand-gray);
+  --chart-4: var(--brand-navy);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --chart-4: #9FD8F2; } }
+:root[data-theme="dark"] { --chart-4: #9FD8F2; }
+
+</style>
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#charts">→ חזרה לנושא: הצגת נתונים</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="brand-strip"></div>
+    <div class="eyebrow">מגמת מידע ונתונים · הצגת נתונים בגרפים</div>
+    <h1>שאלת חקר אחת, הרבה גרפים: תאונות דרכים ומועד התאונה</h1>
+    <p class="lead">בעבודת החקר צריך להציג כל שאלת חקר בשלושה גרפים לפחות, וכל גרף צריך להראות את הקשר בדרך אחרת. בדף הזה לוקחים מאגר אחד של תאונות דרכים אמיתיות ושאלה אחת, ובונים ממנה אחד־עשר גרפים שונים. כל גרף עונה על אותה שאלה מזווית אחרת.</p>
+  </header>
+
+  <section>
+    <div class="q-box">
+      <div class="eyebrow">שאלת החקר</div>
+      <div class="q">האם יש קשר בין המועד שבו קרתה תאונת דרכים לבין מספר התאונות?</div>
+      <div class="vars">
+        <div><b>משתנה מסביר (הסיבה האפשרית)</b>מועד התאונה: שנה, חודש, עונה, יום בשבוע, שעה ביממה, יום או לילה.</div>
+        <div><b>משתנה מוסבר (התוצאה)</b>מספר התאונות. בחלק מהגרפים גם החומרה: איזה אחוז מהתאונות היו קטלניות.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>הנתונים</h2>
+    <p>הקובץ הוא קובץ התאונות של הלשכה המרכזית לסטטיסטיקה (הלמ"ס): <b>תאונות דרכים עם נפגעים, קובץ לשימוש הציבור, 2020 עד 2024</b>, שמתפרסם באתר <code>data.gov.il</code>. כל שורה היא תאונה אחת שדווחה למשטרה והיה בה לפחות נפגע אחד. בקובץ <b>49,941</b> תאונות.</p>
+    <p>לנוחות שלכם הכנו גרסה עם 16 עמודות בעברית, שנפתחת ישר באקסל. עשר העמודות הראשונות משמשות בגרפים בדף הזה, והשש האחרונות מיועדות לשאלות חקר נוספות:</p>
+    <div class="downloads">
+      <a class="download" href="data/accidents-2020-2024.csv" download>⬇ קובץ התאונות (CSV, ‏49,941 שורות, 16 עמודות)</a>
+      <a class="download alt" href="data/accident-type-severity.csv" download>⬇ קובץ תומך: חומרה לפי סוג תאונה (19 שורות)</a>
+      <a class="download alt" href="data/accident-weather-features.csv" download>⬇ קובץ נגזר: מזג אוויר ותנאי דרך (49,941 שורות)</a>
+      <a class="download alt" href="data/vehicles-per-year.csv" download>⬇ קובץ תומך: כלי רכב ונסועה לפי שנה (5 שורות)</a>
+    </div>
+    <p class="source">הקובץ התומך של החומרה מתחבר לקובץ התאונות לפי העמודה "סוג תאונה", והקובץ התומך של כלי הרכב לפי העמודה "שנה". הקובץ הנגזר מתחבר לפי העמודה "מספר". הוא נוצר מתוך הדיווחים של השוטרים בקובץ המקורי, בלי לשנות אותו. ההסבר המלא על שני הקבצים נמצא ב<a href="תיעוד פרויקט עם AI.html">יומן העבודה</a>.</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>עמודה</th><th>מה יש בה</th><th>דוגמה</th></tr>
+        <tr><td>מספר</td><td>מספר שורה רץ</td><td>1</td></tr>
+        <tr><td>שנה</td><td>שנת התאונה</td><td>2022</td></tr>
+        <tr><td>חודש</td><td>חודש התאונה, 1 עד 12</td><td>7</td></tr>
+        <tr><td>שעה</td><td>תחילת רבע השעה שבו קרתה התאונה</td><td>14:45</td></tr>
+        <tr><td>שעה עגולה</td><td>השעה בלבד, 0 עד 23</td><td>14</td></tr>
+        <tr><td>יום בשבוע</td><td>ראשון עד שבת</td><td>שלישי</td></tr>
+        <tr><td>יום או לילה</td><td>יום או לילה לפי שעות האור באותו יום</td><td>לילה</td></tr>
+        <tr><td>חומרה</td><td>קטלנית, קשה או קלה</td><td>קלה</td></tr>
+        <tr><td>מזג אוויר</td><td>בהיר, גשום, מעונן, ערפילי ועוד</td><td>בהיר</td></tr>
+        <tr><td>סוג יום</td><td>יום רגיל, חג, ערב חג, חול המועד</td><td>יום רגיל</td></tr>
+        <tr><td>מחוז</td><td>ירושלים, הצפון, חיפה, המרכז, תל אביב, הדרום, יהודה ושומרון</td><td>הצפון</td></tr>
+        <tr><td>סוג דרך</td><td>עירונית או לא־עירונית, בצומת או לא בצומת</td><td>עירונית בצומת</td></tr>
+        <tr><td>סוג תאונה</td><td>19 סוגים, למשל פגיעה בהולך רגל, התנגשות חזית בחזית, התהפכות</td><td>התנגשות חזית באחור</td></tr>
+        <tr><td>מהירות מותרת (קמ"ש)</td><td>מספר: 50 (עד 50), 60, 70 … 120. תא ריק = לא ידוע</td><td>90</td></tr>
+        <tr><td>כביש</td><td>מספר הכביש הבין־עירוני. ריק בתאונות בתוך יישוב (כשני שלישים מהתאונות)</td><td>4</td></tr>
+        <tr><td>תאורה</td><td>מפורט יותר מיום או לילה, למשל "לילה פעלה תאורה", "לילה לא קיימת תאורה", "דמדומים"</td><td>אור יום רגיל</td></tr>
+      </table>
+    </div>
+    <p class="note">בקובץ הציבורי אין תאריך מדויק (היום בחודש), רק חודש, יום בשבוע ורבע שעה. הלמ"ס משמיטה את התאריך כדי שלא יהיה אפשר לזהות תאונה מסוימת ואת המעורבים בה. לשאלת החקר שלנו זה מספיק.</p>
+  </section>
+
+  <section>
+    <h2>ארבע זוויות על אותו מועד</h2>
+    <p>"מועד" אפשר למדוד בכמה קני מידה. כל קנה מידה נותן גרף אחר, ולפעמים גם תשובה אחרת:</p>
+    <ul class="angles">
+      <li><b>לאורך שנים</b><span>האם יש מגמה? עולה, יורדת, אירועים חריגים</span></li>
+      <li><b>לאורך השנה</b><span>חודשים ועונות. האם החורף מסוכן יותר?</span></li>
+      <li><b>לאורך השבוע</b><span>ימי עבודה לעומת סוף שבוע</span></li>
+      <li><b>לאורך היממה</b><span>שעות, יום ולילה, כמות האור</span></li>
+    </ul>
+    <p>יש גם שתי דרכים למדוד את התוצאה: <b>כמה</b> תאונות היו (ספירה), או <b>איזה אחוז</b> מהן היו קטלניות (שיעור). שני הגרפים האחרונים מראים שהספירה והשיעור יכולים לספר סיפורים הפוכים.</p>
+    <nav class="toc" aria-label="הגרפים בדף">
+      <a href="#g1">1 · לפי שנה</a><a href="#g2">2 · חודש אחר חודש</a><a href="#g3">3 · לפי חודש</a><a href="#g4">4 · לפי עונה</a><a href="#g5">5 · לפי יום בשבוע</a><a href="#g6">6 · לפי שעה</a><a href="#g7">7 · מפת חום</a><a href="#g8">8 · יום ולילה</a><a href="#g9">9 · חושך לפי חודש</a><a href="#g10">10 · קטלניות לפי שעה</a><a href="#g11">11 · תלת־ממד</a><a href="#more">12–18 · שאלות נוספות</a>
+    </nav>
+  </section>
+
+  <!-- ============ 1 ============ -->
+  <article class="chart-card" id="g1">
+    <header><span class="num">גרף 1</span><h3>תאונות לפי שנה</h3><span class="kind">גרף עמודות</span></header>
+    <p class="asks">האם מספר התאונות משתנה מעבר לשנים?</p>
+    <div class="canvas-box"><canvas id="c1" aria-label="גרף עמודות: מספר התאונות בכל שנה, 2020 עד 2024"></canvas></div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div>
+        <ul>
+          <li>מ־2021 ועד 2024 מספר התאונות יורד בכל שנה: מ־11,554 ל־8,315, ירידה של כ־28%.</li>
+          <li>2020 נמוכה מ־2021. זו שנת הקורונה והסגרים, ונסעו פחות.</li>
+          <li>שאלה לדיון: האם הכבישים נעשו בטוחים יותר? התשובה בגרף 10 ובגרף 12.</li>
+        </ul></div>
+      <div><div class="lbl">איך בונים באקסל</div>
+        כותבים את השנים בעמודה (למשל <code>K2:K6</code>) וסופרים לידן כמה שורות יש בכל שנה:
+        <code class="formula">=COUNTIF(B:B, K2)</code>
+        מסמנים את שתי העמודות ← הוספה ← תרשים עמודות.</div>
+    </div>
+  </article>
+
+  <!-- ============ 2 ============ -->
+  <article class="chart-card" id="g2">
+    <header><span class="num">גרף 2</span><h3>חודש אחר חודש, לאורך חמש שנים</h3><span class="kind">גרף קו</span></header>
+    <p class="asks">אותה מגמה של גרף 1, אבל ברזולוציה של חודשים: 60 נקודות במקום 5.</p>
+    <div class="canvas-box"><canvas id="c2" aria-label="גרף קו: מספר התאונות בכל חודש מינואר 2020 עד דצמבר 2024"></canvas></div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div>
+        <ul>
+          <li>הקו מראה דברים שהעמודות של גרף 1 "מחביאות": נפילה חדה באפריל 2020 (456 תאונות, הסגר הראשון) ובאוקטובר 2023 (470 תאונות, פרוץ המלחמה).</li>
+          <li>לכן גרף קו מתאים לזמן רציף: רואים בו גם את המגמה וגם את האירועים החריגים.</li>
+        </ul></div>
+      <div><div class="lbl">איך בונים באקסל</div>
+        טבלה של שנה וחודש (60 שורות), וסופרים לפי שני תנאים:
+        <code class="formula">=COUNTIFS(B:B, K2, C:C, L2)</code>
+        הוספה ← תרשים קו. אפשר גם טבלת ציר: שנה וחודש בשורות, ספירה בערכים.</div>
+    </div>
+  </article>
+
+  <!-- ============ 3 ============ -->
+  <article class="chart-card" id="g3">
+    <header><span class="num">גרף 3</span><h3>תאונות לפי חודש בשנה (חמש השנים יחד)</h3><span class="kind">גרף עמודות</span></header>
+    <p class="asks">האם יש חודשים מסוכנים יותר? כאן מחברים את כל השנים, כדי לראות את הדפוס של "שנה טיפוסית".</p>
+    <div class="canvas-box"><canvas id="c3" aria-label="גרף עמודות: מספר התאונות בכל חודש, סכום של 2020 עד 2024"></canvas></div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div>
+        <ul>
+          <li>ההבדלים בין החודשים קטנים: בין 3,795 (אוקטובר) ל־4,423 (יוני), פער של כ־16%.</li>
+          <li>שימו לב לציר האנכי: הוא מתחיל באפס. אם מתחילים אותו ב־3,500, אותם נתונים נראים כמו הבדל עצום. זה טריק נפוץ להטעיה בגרפים.</li>
+        </ul></div>
+      <div><div class="lbl">איך בונים באקסל</div>
+        <code class="formula">=COUNTIF(C:C, K2)</code>
+        כאשר <code>K2:K13</code> הם המספרים 1 עד 12. כדי לבדוק את ההטעיה: לחיצה כפולה על הציר האנכי ← שינוי "מינימום".</div>
+    </div>
+  </article>
+
+  <!-- ============ 4 ============ -->
+  <article class="chart-card" id="g4">
+    <header><span class="num">גרף 4</span><h3>תאונות לפי עונה</h3><span class="kind">גרף עמודות</span></header>
+    <p class="asks">האם בחורף, עם הגשם והחושך המוקדם, יש יותר תאונות?</p>
+    <div class="canvas-box"><canvas id="c4" aria-label="גרף עמודות: מספר התאונות בכל עונה"></canvas></div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div>
+        <ul>
+          <li>ההשערה לא מתאששת: הקיץ מוביל (13,161) והסתיו אחרון (11,655). החורף באמצע.</li>
+          <li>גם תוצאה כזו היא ממצא. "אין קשר חזק בין העונה למספר התאונות" היא מסקנה לגיטימית בעבודת חקר.</li>
+          <li>בקובץ אין עמודת עונה. יוצרים אותה בעצמכם מעמודת החודש.</li>
+        </ul></div>
+      <div><div class="lbl">איך בונים באקסל</div>
+        עמודת עזר חדשה "עונה" (חורף = דצמבר עד פברואר, אביב = מרץ עד מאי, קיץ = יוני עד אוגוסט, סתיו = ספטמבר עד נובמבר):
+        <code class="formula">=IF(OR(C2=12, C2&lt;=2), "<bdi>חורף</bdi>", IF(C2&lt;=5, "<bdi>אביב</bdi>", IF(C2&lt;=8, "<bdi>קיץ</bdi>", "<bdi>סתיו</bdi>")))</code>
+        ואז <code>COUNTIF</code> על העמודה החדשה.</div>
+    </div>
+  </article>
+
+  <!-- ============ 5 ============ -->
+  <article class="chart-card" id="g5">
+    <header><span class="num">גרף 5</span><h3>תאונות לפי יום בשבוע</h3><span class="kind">גרף עמודות</span></header>
+    <p class="asks">האם ימי העבודה שונים מסוף השבוע?</p>
+    <div class="canvas-box"><canvas id="c5" aria-label="גרף עמודות: מספר התאונות בכל יום בשבוע"></canvas></div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div>
+        <ul>
+          <li>ראשון עד חמישי דומים (בערך 7,500 עד 8,000). בשישי פחות, ובשבת הכי מעט: 4,508, כמעט חצי מיום חמישי.</li>
+          <li>ההסבר הסביר: בשבת נוסעים פחות. מספר התאונות תלוי בכמות הנסיעה, ולא רק ב"סכנה" של היום.</li>
+        </ul></div>
+      <div><div class="lbl">איך בונים באקסל</div>
+        <code class="formula">=COUNTIF(F:F, "<bdi>ראשון</bdi>")</code>
+        וכך לכל יום. סדרו את הימים לפי סדר השבוע, לא לפי הגודל, כי לימים יש סדר טבעי.</div>
+    </div>
+  </article>
+
+  <!-- ============ 6 ============ -->
+  <article class="chart-card" id="g6">
+    <header><span class="num">גרף 6</span><h3>תאונות לפי שעה ביממה</h3><span class="kind">גרף עמודות (היסטוגרמה)</span></header>
+    <p class="asks">באילו שעות קורות הכי הרבה תאונות?</p>
+    <div class="canvas-box"><canvas id="c6" aria-label="גרף עמודות: מספר התאונות בכל שעה ביממה, 0 עד 23"></canvas></div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div>
+        <ul>
+          <li>זה הגרף עם הקשר החזק ביותר: בשעה 4 לפנות בוקר 336 תאונות, ובשעות 15 ו־16 יותר מ־3,400, פי עשרה.</li>
+          <li>יש קפיצה בבוקר (7 עד 8, יציאה לעבודה ולבית הספר) ושיא אחר הצהריים (14 עד 17, החזרה הביתה).</li>
+        </ul></div>
+      <div><div class="lbl">איך בונים באקסל</div>
+        <code class="formula">=COUNTIF(E:E, K2)</code>
+        כאשר <code>K2:K25</code> הן השעות 0 עד 23. בעיצוב הסדרה מקטינים את "רוחב הרווח" כדי שהעמודות ייראו רציפות.</div>
+    </div>
+  </article>
+
+  <!-- ============ 7 ============ -->
+  <article class="chart-card" id="g7">
+    <header><span class="num">גרף 7</span><h3>מפת חום: יום בשבוע ושעה ביחד</h3><span class="kind">מפת חום</span></header>
+    <p class="asks">משלבים את גרף 5 ואת גרף 6 לגרף אחד: כל משבצת היא צירוף של יום ושעה, וככל שהצבע כהה יותר היו יותר תאונות.</p>
+    <div class="tbl-wrap"><table class="heat" id="heat" aria-label="מפת חום של מספר התאונות לפי יום בשבוע ושעה"></table></div>
+    <div class="legend-bar"><span>מעט</span><i></i><span>הרבה</span></div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div>
+        <ul>
+          <li>ראשון עד חמישי נראים אותו דבר: שיא אחר הצהריים.</li>
+          <li>שישי ושבת שונים: בשישי אחרי חצות (הלילה שבין חמישי לשישי) ובמוצאי שבת יש יותר תאונות מבלילות אחרים, ובשבת בבוקר כמעט אין.</li>
+          <li>דפוס כזה לא רואים באף אחד משני הגרפים הנפרדים.</li>
+        </ul></div>
+      <div><div class="lbl">איך בונים באקסל</div>
+        טבלה עם הימים בשורות והשעות בעמודות, ובכל תא ספירה לפי שני תנאים:
+        <code class="formula">=COUNTIFS($F:$F, $J2, $E:$E, K$1)</code>
+        מסמנים את התוצאות ← בית ← עיצוב מותנה ← סולמות צבע.</div>
+    </div>
+  </article>
+
+  <!-- ============ 8 ============ -->
+  <article class="chart-card" id="g8">
+    <header><span class="num">גרף 8</span><h3>יום ולילה: כמה תאונות, וכמה מהן קטלניות</h3><span class="kind">עמודות מוערמות 100%</span></header>
+    <p class="asks">בלילה יש פחות תאונות. האם הן גם פחות חמורות?</p>
+    <div class="canvas-box"><canvas id="c8" aria-label="גרף עמודות מוערמות: אחוז התאונות הקטלניות, הקשות והקלות ביום ובלילה"></canvas></div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div>
+        <ul>
+          <li>ביום 32,750 תאונות ובלילה 17,191, כלומר כשליש מהתאונות בלילה.</li>
+          <li>אבל בלילה <b>4.6%</b> מהתאונות קטלניות, וביום <b>2.7%</b>. תאונה בלילה מסוכנת כמעט פי שניים.</li>
+          <li>גרף מוערם של 100% משווה אחוזים בין קבוצות בגדלים שונים. גרף ספירה רגיל היה מסתיר את זה.</li>
+        </ul></div>
+      <div><div class="lbl">איך בונים באקסל</div>
+        טבלה: יום ולילה בשורות, החומרות בעמודות:
+        <code class="formula">=COUNTIFS($G:$G, $J2, $H:$H, K$1)</code>
+        הוספה ← תרשים עמודות ← "עמודות מוערמות 100%".</div>
+    </div>
+  </article>
+
+  <!-- ============ 9 ============ -->
+  <article class="chart-card" id="g9">
+    <header><span class="num">גרף 9</span><h3>כמות האור: אחוז התאונות שקרו בחושך, לפי חודש</h3><span class="kind">גרף קו</span></header>
+    <p class="asks">בחורף מחשיך מוקדם. האם בחורף יותר תאונות קורות בחושך?</p>
+    <div class="canvas-box"><canvas id="c9" aria-label="גרף קו: אחוז התאונות שקרו בלילה בכל חודש"></canvas></div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div>
+        <ul>
+          <li>ביוני רק 25% מהתאונות קרו בחושך, ובדצמבר 46%. הקו יורד עד הקיץ ועולה שוב, בדיוק כמו אורך הלילה.</li>
+          <li>הסיבה: שעת החזרה הביתה (17 עד 18) היא שעת אור בקיץ ושעת חושך בחורף.</li>
+          <li>כאן המועד מודד בעצם את <b>כמות האור</b>. אותם נתונים, משתנה מסביר חדש.</li>
+        </ul></div>
+      <div><div class="lbl">איך בונים באקסל</div>
+        לכל חודש מחלקים את מספר תאונות הלילה במספר כל התאונות:
+        <code class="formula">=COUNTIFS(C:C, K2, G:G, "<bdi>לילה</bdi>") / COUNTIF(C:C, K2)</code>
+        מעצבים את התא כאחוזים ← תרשים קו.</div>
+    </div>
+  </article>
+
+  <!-- ============ 10 ============ -->
+  <article class="chart-card" id="g10">
+    <header><span class="num">גרף 10</span><h3>אחוז התאונות הקטלניות לפי שעה</h3><span class="kind">שילוב: עמודות וקו</span></header>
+    <p class="asks">גרף 6 שאל "מתי יש הכי הרבה תאונות". הגרף הזה שואל "מתי תאונה היא הכי מסוכנת".</p>
+    <div class="canvas-box"><canvas id="c10" aria-label="גרף משולב: מספר התאונות בכל שעה (עמודות) ואחוז התאונות הקטלניות (קו)"></canvas></div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div>
+        <ul>
+          <li>העמודות (ציר ימני) והקו (ציר שמאלי) כמעט הפוכים: בשעה 4 לפנות בוקר יש הכי מעט תאונות, אבל 12.5% מהן קטלניות. בשעה 15 יש הכי הרבה, ורק 2.4% קטלניות.</li>
+          <li>זו התשובה לשאלה מגרף 1: ירידה במספר התאונות לא אומרת בהכרח שהכבישים בטוחים יותר. צריך לבדוק גם את החומרה.</li>
+        </ul></div>
+      <div><div class="lbl">איך בונים באקסל</div>
+        <code class="formula">=COUNTIFS(E:E, K2, H:H, "<bdi>קטלנית</bdi>") / COUNTIF(E:E, K2)</code>
+        מסמנים את שתי הסדרות ← תרשים משולב ← הסדרה של האחוז כ"קו" על "ציר משני".</div>
+    </div>
+  </article>
+
+
+  <!-- ============ 11 ============ -->
+  <article class="chart-card" id="g11">
+    <header><span class="num">גרף 11</span><h3>גרף תלת־ממדי: חודש, שעה ומספר תאונות</h3><span class="kind">גרף משטח (תלת־ממד)</span></header>
+    <p class="asks">שני משתנים מסבירים ומשתנה מוסבר אחד בגרף אחד: ציר X הוא החודש בשנה, ציר Y הוא השעה ביממה, והגובה (ציר Z) הוא מספר התאונות. גוררים בעכבר כדי לסובב את הגרף, וגלגלת מגדילה ומקטינה.</p>
+    <div id="surf" style="height:480px" aria-label="גרף משטח תלת־ממדי של מספר התאונות לפי חודש ושעה"></div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div>
+        <ul>
+          <li>המשטח נראה כמו "רכס הרים" שנמשך לאורך כל החודשים: עמק עמוק בשעות 3 עד 5 לפנות בוקר, ופסגה בשעות 15 עד 17. השעה משפיעה הרבה, והחודש מעט.</li>
+          <li>סובבו את הגרף כך שמסתכלים מלמעלה: מקבלים בדיוק מפת חום, כמו גרף 7. גרף תלת־ממדי מרשים, אבל קשה לקרוא בו ערך מדויק, ולכן בעבודה כדאי להציג לידו גם מפת חום.</li>
+          <li>למה חודש ולא תאריך? בקובץ הציבורי של הלמ"ס אין את היום בחודש, ולכן הרזולוציה הכי קטנה של "מועד בשנה" היא חודש.</li>
+        </ul></div>
+      <div><div class="lbl">איך בונים באקסל</div>
+        טבלה עם החודשים 1 עד 12 בעמודות (<code>K1:V1</code>) והשעות 0 עד 23 בשורות (<code>J2:J25</code>). בכל תא:
+        <code class="formula">=COUNTIFS($C:$C, K$1, $E:$E, $J2)</code>
+        מסמנים את כל הטבלה ← הוספה ← תרשימים ← כל התרשימים ← "משטח" ← משטח תלת־ממדי. לחיצה ימנית ← "סיבוב תלת־ממדי" משנה את זווית ההסתכלות.</div>
+    </div>
+  </article>
+
+  <section>
+    <h2>סיכום: אחד־עשר גרפים לשאלה אחת</h2>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>#</th><th>הזווית</th><th>סוג גרף</th><th>למה דווקא הוא</th><th>הממצא בקצרה</th></tr>
+        <tr><td>1</td><td>שנה</td><td>עמודות</td><td>מעט קטגוריות, השוואה פשוטה</td><td>ירידה מ־2021</td></tr>
+        <tr><td>2</td><td>חודש לאורך שנים</td><td>קו</td><td>זמן רציף עם הרבה נקודות</td><td>חריגים: סגר, מלחמה</td></tr>
+        <tr><td>3</td><td>חודש בשנה</td><td>עמודות</td><td>12 קטגוריות עם סדר</td><td>הבדלים קטנים</td></tr>
+        <tr><td>4</td><td>עונה</td><td>עמודות</td><td>4 קבוצות שבנינו בעצמנו</td><td>אין קשר חזק</td></tr>
+        <tr><td>5</td><td>יום בשבוע</td><td>עמודות</td><td>7 קטגוריות עם סדר</td><td>שבת הכי נמוכה</td></tr>
+        <tr><td>6</td><td>שעה</td><td>היסטוגרמה</td><td>משתנה רציף שחולק לשעות</td><td>הקשר החזק ביותר</td></tr>
+        <tr><td>7</td><td>יום ושעה</td><td>מפת חום</td><td>שני משתנים מסבירים ביחד</td><td>הלילות של סוף השבוע</td></tr>
+        <tr><td>8</td><td>יום או לילה</td><td>מוערם 100%</td><td>השוואת אחוזים בין קבוצות</td><td>הלילה קטלני יותר</td></tr>
+        <tr><td>9</td><td>כמות אור</td><td>קו</td><td>אחוז שמשתנה לאורך השנה</td><td>בחורף יותר תאונות בחושך</td></tr>
+        <tr><td>10</td><td>שעה וחומרה</td><td>משולב, שני צירים</td><td>שני מדדים עם סקאלות שונות</td><td>מעט תאונות, אבל קשות</td></tr>
+        <tr><td>11</td><td>חודש ושעה</td><td>משטח תלת־ממדי</td><td>שני משתנים מסבירים ומוסבר אחד</td><td>השעה קובעת, החודש פחות</td></tr>
+      </table>
+    </div>
+    <p>מה למדנו על בחירת גרף:</p>
+    <ul>
+      <li><b>קטגוריות</b> (ימים, עונות) מציגים בעמודות. <b>זמן רציף</b> עם הרבה נקודות מציגים בקו.</li>
+      <li>כשרוצים לראות <b>שני משתנים מסבירים</b> ביחד, מפת חום או גרף משטח תלת־ממדי עושים את זה בגרף אחד. מפת החום קלה יותר לקריאה.</li>
+      <li>כשהקבוצות בגדלים שונים, משווים <b>אחוזים</b> ולא ספירות.</li>
+      <li>גרף שלא מראה קשר (כמו העונות) הוא גם תשובה, ושווה להציג אותו.</li>
+    </ul>
+  </section>
+
+  <section id="more">
+    <h2>תשובות לשאלות חקר נוספות על אותו קובץ</h2>
+    <p>אותו קובץ מאפשר לשאול עוד שאלות, בעזרת שש העמודות הנוספות (מחוז, סוג דרך, סוג תאונה, מהירות מותרת, כביש, תאורה) ובעזרת עמודות החומרה ומזג האוויר. כאן ששת הניתוחים כבר בוצעו. בכל אחד משווים <b>אחוזים</b> ולא ספירות, כי הקבוצות בגדלים שונים. "% חמורות" = קטלניות וקשות. המספר בסוגריים הוא טווח הטעות ברמת ביטחון של 95%.</p>
+    <nav class="toc" aria-label="ניתוחים נוספים">
+      <a href="#g12">12 · חומרה לאורך השנים</a><a href="#g13">13 · מזג אוויר</a><a href="#g14">14 · חגים</a><a href="#g15">15 · מהירות מותרת</a><a href="#g16">16 · מחוזות</a><a href="#g17">17 · תאורה בלילה</a><a href="#g18">18 · ביחס לרכבים ולנסועה</a>
+    </nav>
+  </section>
+
+  <article class="chart-card" id="g12">
+    <header><span class="num">גרף 12</span><h3>האם השתנה אחוז התאונות הקטלניות בין 2020 ל־2024?</h3><span class="kind">שילוב: עמודות וקווים</span></header>
+    <div class="canvas-box" style="height:360px"><canvas id="c12" aria-label="מספר התאונות בכל שנה (עמודות), ואחוז התאונות החמורות והקטלניות (קווים)"></canvas></div>
+    <div class="stats">
+      <div class="stat"><b>2.6% → 4.9%</b><span>אחוז הקטלניות, 2020 עד 2024</span></div>
+      <div class="stat"><b>+0.55</b><span>שיפוע: נקודות אחוז קטלניות בכל שנה</span></div>
+      <div class="stat"><b>r = 0.95</b><span>שנה מול % קטלניות</span></div>
+      <div class="stat"><b>r = 0.99</b><span>שנה מול % חמורות (שיפוע 3.7+)</span></div>
+    </div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div><ul>
+        <li>כן, ובחדות. מספר התאונות ירד (מ־11,554 ב־2021 ל־8,315 ב־2024), אבל אחוז התאונות הקטלניות כמעט הוכפל: מ־2.6% ל־4.9%. גם המספר עצמו עלה: 286 תאונות קטלניות ב־2020, 405 ב־2024.</li>
+        <li>זו התשובה לשאלה מגרף 1: הכבישים <b>לא</b> נעשו בטוחים יותר. יש פחות תאונות, אבל הן חמורות יותר.</li>
+        <li>בגרף 18 אותה שאלה נבדקת ביחס לקילומטרים שנסעו, והתמונה שם מתונה יותר.</li>
+        <li>הסתייגות: אחוז החמורות עלה מ־20.2% ל־34.4%. ייתכן שחלק מהעלייה נובע משינוי בדיווח, כלומר פחות תאונות קלות מדווחות. מספר התאונות הקטלניות, שתמיד מדווחות, עלה גם הוא, ולכן העלייה אמיתית לפחות בחלקה.</li>
+      </ul></div>
+      <div><div class="lbl">איך מחשבים באקסל</div>
+        <code class="formula">=COUNTIFS(B:B, K2, H:H, "<bdi>קטלנית</bdi>") / COUNTIF(B:B, K2)</code>
+        ואז <code>SLOPE</code> ו־<code>CORREL</code> על חמש השנים. תרשים משולב: הספירה כעמודות, האחוזים כקווים על ציר משני.</div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="g13">
+    <header><span class="num">גרף 13</span><h3>האם יש קשר בין מזג האוויר לתאונות?</h3><span class="kind">עמודות מקובצות</span></header>
+    <div class="canvas-box"><canvas id="c13" aria-label="אחוז התאונות החמורות והקטלניות במזג אוויר בהיר, גשום ושרבי, ומספר תאונות הגשם בכל חודש"></canvas></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>מזג אוויר</th><th>תאונות</th><th>% חמורות</th><th>% קטלניות</th></tr>
+      <tr><td>בהיר</td><td>40,939</td><td>21.1% (±0.4)</td><td>3.7% (±0.2)</td></tr>
+      <tr><td>גשום</td><td>1,828</td><td>18.4% (±1.8)</td><td>4.0% (±0.9)</td></tr>
+      <tr><td>שרבי</td><td>164</td><td>20.7% (±6.2)</td><td>3.0% (±2.6)</td></tr>
+      <tr><td>לא ידוע</td><td>6,854</td><td>56.6% (±1.2)</td><td>1.0% (±0.2)</td></tr>
+    </table></div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div><ul>
+        <li>תאונות בגשם <b>פחות</b> חמורות: 18.4% חמורות מול 21.1% בבהיר, הבדל גדול מטווח הטעות. הסבר אפשרי: בגשם נוהגים לאט יותר, ויש יותר תאונות קלות (החלקות קטנות, פגיעות מאחור).</li>
+        <li>באחוז הקטלניות אין הבדל (4.0% מול 3.7%, בתוך טווח הטעות).</li>
+        <li>תאונות הגשם מרוכזות בחורף: 601 בינואר, ופחות מ־20 בכל חודש בקיץ. מה שאי אפשר לדעת מהקובץ: האם בגשם יש <b>יותר</b> תאונות, כי אין בו כמה שעות ירד גשם. לשם כך צריך קובץ תומך של השירות המטאורולוגי.</li>
+        <li>"לא ידוע" חריג מאוד (56.6% חמורות, 1% קטלניות), ולכן לא נכלל בגרף. זו דוגמה לנתונים חסרים שאינם אקראיים.</li>
+      </ul></div>
+      <div><div class="lbl">איך מחשבים באקסל</div>
+        <code class="formula">=(COUNTIFS(I:I, "<bdi>גשום</bdi>", H:H, "<bdi>קטלנית</bdi>") + COUNTIFS(I:I, "<bdi>גשום</bdi>", H:H, "<bdi>קשה</bdi>")) / COUNTIF(I:I, "<bdi>גשום</bdi>")</code>
+        טווח הטעות של אחוז p מתוך n תאונות: <code>=1.96*SQRT(p*(1-p)/n)</code></div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="g14">
+    <header><span class="num">גרף 14</span><h3>האם בחגים ובערבי חג יש יותר תאונות קשות?</h3><span class="kind">עמודות מקובצות</span></header>
+    <div class="canvas-box"><canvas id="c14" aria-label="אחוז התאונות החמורות והקטלניות לפי סוג יום"></canvas></div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div><ul>
+        <li>כן, באחוז התאונות החמורות: חג 30.3% (±3.2), ערב חג 30.2% (±2.8), חול המועד 27.0% (±2.6), יום רגיל 25.7% (±0.4). בחג ובערב חג ההבדל גדול מטווח הטעות.</li>
+        <li>באחוז הקטלניות ההבדלים קטנים (3.3% עד 4.0%) ובתוך טווח הטעות.</li>
+        <li>מה אי אפשר לדעת: האם בחגים יש <b>יותר</b> תאונות ביום. לשם כך צריך לדעת כמה ימי חג היו בכל שנה, ואת זה אין בקובץ.</li>
+      </ul></div>
+      <div><div class="lbl">איך מחשבים באקסל</div>
+        <code class="formula">=(COUNTIFS(J:J, K2, H:H, "<bdi>קטלנית</bdi>") + COUNTIFS(J:J, K2, H:H, "<bdi>קשה</bdi>")) / COUNTIF(J:J, K2)</code></div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="g15">
+    <header><span class="num">גרף 15</span><h3>האם יש קשר בין המהירות המותרת לאחוז התאונות הקטלניות?</h3><span class="kind">גרף קו</span></header>
+    <div class="canvas-box"><canvas id="c15" aria-label="אחוז התאונות החמורות והקטלניות לפי מהירות מותרת"></canvas></div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div><ul>
+        <li>קשר חזק מאוד: מ־50 קמ"ש (2.3% קטלניות) ל־120 קמ"ש (14.6%), פי 6. על ממוצעים לפי 8 מהירויות r = 0.98, וכל 10 קמ"ש מוסיפים כ־1.8 נקודות אחוז קטלניות.</li>
+        <li>על תאונות בודדות אותו קשר נותן r = 0.12 בלבד. ההסבר המלא, והשוואה לסוג התאונה, בגרף 13 ב<a href="charts-02-severity-time.html#g13">דף חומרה מול זמנים</a>.</li>
+        <li>5,520 תאונות שבהן המהירות לא ידועה לא נכללו.</li>
+      </ul></div>
+      <div><div class="lbl">איך מחשבים באקסל</div>
+        <code class="formula">=COUNTIFS(N:N, K2, H:H, "<bdi>קטלנית</bdi>") / COUNTIF(N:N, K2)</code>
+        כאשר <code>K2:K9</code> הן המהירויות 50 עד 120.</div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="g16">
+    <header><span class="num">גרף 16</span><h3>באיזה מחוז אחוז התאונות הקטלניות הכי גבוה?</h3><span class="kind">עמודות אופקיות</span></header>
+    <div class="canvas-box" style="height:360px"><canvas id="c16" aria-label="אחוז התאונות הקטלניות והחמורות בכל מחוז"></canvas></div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div><ul>
+        <li>ביהודה ושומרון 7.0% מהתאונות קטלניות (±1.1), ובדרום 5.7%. בתל אביב רק 1.8%: פי ארבעה פחות.</li>
+        <li>בתל אביב יש הכי הרבה תאונות (11,515), אבל רובן עירוניות ובמהירות נמוכה. במחוזות עם הרבה כבישים בין־עירוניים יש פחות תאונות, אבל קטלניות יותר. ההבדל בין המחוזות כנראה נובע בעיקר מסוג הדרך והמהירות, ולא מהמחוז עצמו.</li>
+        <li>104 תאונות במחוז "לא ידוע" לא נכללו.</li>
+      </ul></div>
+      <div><div class="lbl">איך מחשבים באקסל</div>
+        <code class="formula">=COUNTIFS(K:K, X2, H:H, "<bdi>קטלנית</bdi>") / COUNTIF(K:K, X2)</code>
+        ומיינים מהגבוה לנמוך, כי למחוזות אין סדר טבעי.</div>
+    </div>
+  </article>
+
+  <article class="chart-card" id="g17">
+    <header><span class="num">גרף 17</span><h3>האם תאונות בכבישים לא מוארים בלילה חמורות יותר?</h3><span class="kind">עמודות מקובצות</span></header>
+    <div class="canvas-box"><canvas id="c17" aria-label="אחוז התאונות הקטלניות בלילה עם תאורה ובלי תאורה, בכל הכבישים ובכבישים בין־עירוניים מחוץ לצומת"></canvas></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>בלילה</th><th>תאונות</th><th>% חמורות</th><th>% קטלניות</th></tr>
+      <tr><td>תאורה פעלה</td><td>11,049</td><td>22.5% (±0.8)</td><td>4.7% (±0.4)</td></tr>
+      <tr><td>תאורה לא תקינה או לא פועלת</td><td>377</td><td>38.2% (±4.9)</td><td>13.0% (±3.4)</td></tr>
+      <tr><td>אין תאורה</td><td>747</td><td>46.9% (±3.6)</td><td>14.9% (±2.6)</td></tr>
+      <tr><td colspan="4"><b>רק בכבישים בין־עירוניים מחוץ לצומת:</b></td></tr>
+      <tr><td>תאורה פעלה</td><td>2,001</td><td>35.9% (±2.1)</td><td>11.2% (±1.4)</td></tr>
+      <tr><td>אין תאורה</td><td>609</td><td>48.9% (±4.0)</td><td>16.7% (±3.0)</td></tr>
+    </table></div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div><ul>
+        <li>כן. בלילה בלי תאורה 14.9% מהתאונות קטלניות, לעומת 4.7% כשהתאורה פועלת: פי שלושה.</li>
+        <li>אבל ההשוואה הזו לא הוגנת: כבישים לא מוארים הם בעיקר בין־עירוניים ומהירים, וזה בפני עצמו מסוכן יותר. לכן משווים גם בתוך <b>אותו סוג דרך</b> (בין־עירונית, מחוץ לצומת): עדיין 16.7% מול 11.2%. הפער קטן, אבל נשאר.</li>
+        <li>הלקח: כשמשתנה נוסף (סוג הדרך) קשור גם לגורם וגם לתוצאה, הוא "מנפח" את הקשר. בודקים את הקשר בתוך קבוצות שבהן המשתנה הנוסף קבוע.</li>
+      </ul></div>
+      <div><div class="lbl">איך מחשבים באקסל</div>
+        <code class="formula">=COUNTIFS(P:P, "<bdi>לילה לא קיימת תאורה</bdi>", L:L, "<bdi>לא-עירונית לא בצומת</bdi>", H:H, "<bdi>קטלנית</bdi>") / COUNTIFS(P:P, "<bdi>לילה לא קיימת תאורה</bdi>", L:L, "<bdi>לא-עירונית לא בצומת</bdi>")</code></div>
+    </div>
+  </article>
+  <article class="chart-card" id="g18">
+    <header><span class="num">גרף 18</span><h3>תאונות ביחס למספר כלי הרכב ולקילומטרים שנסעו</h3><span class="kind">שני גרפי קו</span></header>
+    <p class="asks">בכל שנה יש יותר רכבים ונוסעים יותר. לכן ספירה של תאונות לא מספיקה, וצריך <b>שיעור</b>: תאונות ביחס לכמות הנסיעה. הנתונים על כלי הרכב והנסועה באים מ<a href="data/vehicles-per-year.csv" download>קובץ תומך שנתי</a> (מקור: הלמ"ס), שמתחבר לקובץ התאונות לפי העמודה "שנה".</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>שנה</th><th>כלי רכב בסוף השנה</th><th>נסועה (מיליארד ק"מ)</th><th>תאונות</th><th>חמורות</th><th>קטלניות</th></tr>
+      <tr><td>2020</td><td>3,689,300</td><td>55.1</td><td>10,836</td><td>2,185</td><td>286</td></tr>
+      <tr><td>2021</td><td>3,840,104</td><td>64.0</td><td>11,554</td><td>2,544</td><td>336</td></tr>
+      <tr><td>2022</td><td>3,973,311</td><td>65.9</td><td>10,404</td><td>2,639</td><td>319</td></tr>
+      <tr><td>2023</td><td>4,101,377</td><td>65.9</td><td>8,832</td><td>2,712</td><td>338</td></tr>
+      <tr><td>2024</td><td>4,220,410</td><td>67.5</td><td>8,315</td><td>2,857</td><td>405</td></tr>
+    </table></div>
+    <div class="facts">
+      <div><div class="lbl">כל התאונות</div><div class="canvas-box" style="height:280px"><canvas id="c18a" aria-label="תאונות לכל 1,000 כלי רכב ולכל 100 מיליון ק&quot;מ, לפי שנה"></canvas></div></div>
+      <div><div class="lbl">תאונות חמורות וקטלניות</div><div class="canvas-box" style="height:280px"><canvas id="c18b" aria-label="תאונות חמורות וקטלניות לכל מיליארד ק&quot;מ, לפי שנה"></canvas></div></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>−37%</b><span>כל התאונות לכל 100 מיליון ק"מ, 2020 עד 2024</span></div>
+      <div class="stat"><b>+6.5%</b><span>תאונות חמורות לכל מיליארד ק"מ</span></div>
+      <div class="stat"><b>+16%</b><span>תאונות קטלניות לכל מיליארד ק"מ</span></div>
+      <div class="stat"><b>5.2 → 6.0</b><span>קטלניות לכל מיליארד ק"מ, 2020 עד 2024</span></div>
+    </div>
+    <div class="facts">
+      <div><div class="lbl">מה רואים</div><ul>
+        <li>ביחס לנסועה, מספר התאונות ירד בחדות: מ־19.7 ל־12.3 תאונות לכל 100 מיליון ק"מ. גם ביחס למספר כלי הרכב: מ־2.9 ל־2.0 תאונות לכל 1,000 רכבים.</li>
+        <li>התאונות <b>החמורות</b> כמעט לא השתנו ביחס לנסועה: בין 39.7 ל־42.3 לכל מיליארד ק"מ. הירידה הייתה כמעט כולה בתאונות הקלות.</li>
+        <li>התאונות <b>הקטלניות</b> נעו סביב 5 לכל מיליארד ק"מ בשנים 2020 עד 2023, וקפצו ל־6.0 ב־2024.</li>
+        <li>זה מדייק את גרף 12: אחוז הקטלניות כמעט הוכפל בעיקר כי <b>המכנה</b> (התאונות הקלות) קטן. ביחס לכמות הנסיעה, העלייה בתאונות הקטלניות היא כ־16%, ורובה ב־2024.</li>
+        <li>זה מתאים להשערה שהתאונות הקלות "נעלמות" מהקובץ, בגלל מיגון טוב יותר או שינוי בדיווח, בזמן שהתאונות החמורות נשארות.</li>
+      </ul></div>
+      <div><div class="lbl">איך מחשבים</div>
+        מחברים את הקובץ התומך לפי השנה. ב־SQL:
+        <code class="formula">SELECT a."<bdi>שנה</bdi>", COUNT(*) AS accidents, v."<bdi>נסועה (מיליארד קילומטר)</bdi>" AS km
+FROM accidents AS a JOIN vehicles AS v ON a."<bdi>שנה</bdi>" = v."<bdi>שנה</bdi>"
+GROUP BY a."<bdi>שנה</bdi>";</code>
+        ובאקסל, תאונות לכל 100 מיליון ק"מ:
+        <code class="formula">=COUNTIF(B:B, K2) / (L2 * 10)</code>
+        כאשר L2 היא הנסועה במיליארדי ק"מ.</div>
+    </div>
+    <p class="source">מקורות: הלמ"ס, "כלי רכב מנועיים" (מספר כלי הרכב בסוף כל שנה) ופרסומי הנסועה השנתיים, כפי שדווחו בהודעות הלמ"ס ובעיתונות. מספר כלי הרכב ב־2022 חושב מהמספר בסוף 2023 פחות הגידול במהלך 2023. ב־2020 המספר מעוגל. החישוב משתמש במספר כלי הרכב בסוף השנה ולא בממוצע השנתי.</p>
+  </article>
+
+  <p class="source">מקור הנתונים: הלשכה המרכזית לסטטיסטיקה, "תאונות דרכים עם נפגעים, קובץ לשימוש הציבור 2020 עד 2024", <a href="https://data.gov.il/datasets/lamas/2023-puf">data.gov.il</a>. התאונות נספרו מהקובץ המלא, 49,941 שורות. הגרסה בעברית להורדה כוללת 16 עמודות מתוך 46.</p>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<script>
+const D = {
+  year: [10836, 11554, 10404, 8832, 8315],
+  ym: [[986,974,694,456,916,1018,1006,1063,851,957,936,979],[862,916,1093,1046,935,1077,978,982,848,993,930,894],[881,826,957,927,985,892,915,845,824,771,769,812],[812,709,770,751,815,776,783,798,720,470,685,743],[783,772,765,708,752,660,740,628,696,604,601,606]],
+  month: [4324,4197,4279,3888,4403,4423,4422,4316,3939,3795,3921,4034],
+  season: [12555,12570,13161,11655],
+  hour: [1013,707,508,396,336,608,1190,2346,2538,2315,2507,2575,2914,3166,3229,3418,3423,3356,3134,2540,2384,2023,1735,1580],
+  hourFatalPct: [5.53,5.8,6.1,7.32,12.5,7.73,5.04,3.03,2.21,2.94,2.87,2.49,2.51,2.46,2.66,2.37,2.69,3.4,3.29,3.74,3.86,4.05,4.44,4.68],
+  dnSev: [[889,7188,24673],[795,4065,12331]],
+  wd: [7980,7443,7700,7556,8024,6730,4508],
+  heat: [[162,103,65,53,45,109,205,425,452,392,448,399,460,502,530,562,539,559,491,418,337,313,219,192],[113,85,42,27,43,83,185,406,424,352,411,399,440,501,489,453,542,542,481,353,348,290,237,197],[142,67,61,43,29,70,200,373,419,390,378,402,447,474,501,528,569,538,498,431,367,279,276,218],[119,72,47,37,36,84,193,367,426,376,384,376,434,471,510,537,542,571,489,375,400,287,203,220],[118,87,46,49,31,96,177,394,445,376,398,423,477,546,513,588,542,533,488,423,357,355,286,276],[231,170,136,121,89,110,164,299,288,309,335,416,453,460,441,475,405,357,366,246,203,188,222,246],[128,123,111,66,63,56,66,82,84,120,153,160,203,212,245,275,284,256,321,294,372,311,292,231]],
+  nightShareMonth: [43.5,38.6,33.7,29.6,27.8,25.1,27.2,31.4,31.4,38.3,42.4,46.0]
+};
+const MONTHS = ['ינו׳','פבר׳','מרץ','אפר׳','מאי','יוני','יולי','אוג׳','ספט׳','אוק׳','נוב׳','דצמ׳'];
+const DAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const HOURS = Array.from({length:24}, (_, h) => String(h).padStart(2,'0') + ':00');
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const nf = new Intl.NumberFormat('he-IL');
+
+function buildHeat() {
+  const t = document.getElementById('heat');
+  const all = D.heat.flat(), mx = Math.max(...all), mn = Math.min(...all);
+  const stops = [[227,243,251],[37,170,226],[13,64,98]];
+  const mix = v => { const x = (v - mn) / (mx - mn), i = x < .5 ? 0 : 1, f = x < .5 ? x * 2 : (x - .5) * 2;
+    return stops[i].map((c, k) => Math.round(c + (stops[i+1][k] - c) * f)); };
+  let h = '<tr><th></th>' + HOURS.map((_, i) => `<th>${i}</th>`).join('') + '</tr>';
+  D.heat.forEach((row, d) => {
+    h += `<tr><th class="day">${DAYS[d]}</th>` + row.map((v, i) => { const c = mix(v), lum = .299*c[0] + .587*c[1] + .114*c[2];
+      return `<td style="background:rgb(${c});color:${lum < 140 ? '#fff' : '#0D2A3D'}" title="${DAYS[d]}, ${HOURS[i]}: ${nf.format(v)} תאונות">${v}</td>`; }).join('') + '</tr>';
+  });
+  t.innerHTML = h;
+}
+
+function draw() {
+  if (!window.Chart) return;
+  const ink = css('--muted'), grid = css('--line'), c1 = css('--chart-1'), c2 = css('--chart-2'), c3 = css('--chart-3'), c4 = css('--chart-4');
+  Chart.defaults.color = ink;
+  Chart.defaults.borderColor = grid;
+  Chart.defaults.font.family = '"Assistant","Arial Hebrew",Arial,sans-serif';
+  Chart.defaults.font.size = 14;
+  Chart.defaults.maintainAspectRatio = false;
+  Chart.defaults.plugins.legend.rtl = true;
+  Chart.defaults.plugins.tooltip.rtl = true;
+  const numTip = { callbacks: { label: c => ' ' + nf.format(c.parsed.y) + ' תאונות' } };
+  const bar = (id, labels, data, color, extra = {}) => new Chart(document.getElementById(id), {
+    type: 'bar', data: { labels, datasets: [{ data, backgroundColor: color, borderRadius: 3, ...extra }] },
+    options: { plugins: { legend: { display: false }, tooltip: numTip }, scales: { y: { beginAtZero: true, title: { display: true, text: 'מספר תאונות' } } } }
+  });
+
+  bar('c1', ['2020','2021','2022','2023','2024'], D.year, c1);
+
+  const ymLabels = [], ymData = [];
+  D.ym.forEach((row, y) => row.forEach((v, m) => { ymLabels.push(MONTHS[m] + ' ' + (2020 + y)); ymData.push(v); }));
+  new Chart(document.getElementById('c2'), {
+    type: 'line',
+    data: { labels: ymLabels, datasets: [{ data: ymData, borderColor: c4, backgroundColor: c4, pointRadius: ymData.map(v => v < 500 ? 5 : 2), pointBackgroundColor: ymData.map(v => v < 500 ? c2 : c4), tension: .2, borderWidth: 2 }] },
+    options: { plugins: { legend: { display: false }, tooltip: numTip }, scales: { y: { beginAtZero: true, title: { display: true, text: 'מספר תאונות' } }, x: { ticks: { maxRotation: 0, autoSkip: true, callback(v, i) { return i % 12 === 0 ? (2020 + i / 12) : ''; } } } } }
+  });
+
+  bar('c3', MONTHS, D.month, c1);
+  bar('c4', ['חורף','אביב','קיץ','סתיו'], D.season, [c4, c1, c2, c3]);
+  bar('c5', DAYS, D.wd, D.wd.map((_, i) => i >= 5 ? c2 : c1));
+  bar('c6', HOURS, D.hour, c1, { barPercentage: 1, categoryPercentage: .92 });
+
+  const sevPct = D.dnSev.map(r => { const s = r.reduce((a, b) => a + b, 0); return r.map(v => +(100 * v / s).toFixed(1)); });
+  new Chart(document.getElementById('c8'), {
+    type: 'bar',
+    data: { labels: ['יום (32,750 תאונות)', 'לילה (17,191 תאונות)'],
+      datasets: [
+        { label: 'קטלנית', data: sevPct.map(r => r[0]), backgroundColor: c4 },
+        { label: 'קשה', data: sevPct.map(r => r[1]), backgroundColor: c2 },
+        { label: 'קלה', data: sevPct.map(r => r[2]), backgroundColor: c1 }
+      ] },
+    options: { indexAxis: 'y', plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.x}%` } } },
+      scales: { x: { stacked: true, max: 100, ticks: { callback: v => v + '%' } }, y: { stacked: true } } }
+  });
+
+  new Chart(document.getElementById('c9'), {
+    type: 'line',
+    data: { labels: MONTHS, datasets: [{ data: D.nightShareMonth, borderColor: c4, backgroundColor: c4, pointRadius: 4, tension: .3, borderWidth: 3 }] },
+    options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + c.parsed.y + '% מהתאונות בחושך' } } },
+      scales: { y: { min: 0, max: 50, ticks: { callback: v => v + '%' }, title: { display: true, text: 'אחוז התאונות בלילה' } } } }
+  });
+
+  new Chart(document.getElementById('c10'), {
+    data: { labels: HOURS, datasets: [
+      { type: 'line', label: 'אחוז קטלניות', data: D.hourFatalPct, borderColor: c4, backgroundColor: c4, yAxisID: 'pct', tension: .3, borderWidth: 3, pointRadius: 3 },
+      { type: 'bar', label: 'מספר תאונות', data: D.hour, backgroundColor: c1 + '88', yAxisID: 'cnt', barPercentage: 1, categoryPercentage: .92 }
+    ] },
+    options: { plugins: { tooltip: { callbacks: { label: c => c.dataset.yAxisID === 'pct' ? ` ${c.parsed.y}% קטלניות` : ` ${nf.format(c.parsed.y)} תאונות` } } },
+      scales: {
+        cnt: { position: 'right', beginAtZero: true, title: { display: true, text: 'מספר תאונות' }, grid: { drawOnChartArea: false } },
+        pct: { position: 'left', beginAtZero: true, ticks: { callback: v => v + '%' }, title: { display: true, text: 'אחוז קטלניות' } }
+      } }
+  });
+}
+
+const MH = [[69, 57, 38, 21, 30, 59, 115, 236, 234, 212, 191, 221, 237, 271, 279, 291, 318, 280, 299, 249, 210, 166, 126, 115], [78, 52, 34, 22, 19, 54, 87, 219, 220, 188, 221, 209, 242, 274, 281, 318, 293, 239, 283, 232, 193, 172, 121, 146], [87, 57, 37, 44, 31, 42, 99, 219, 217, 175, 237, 247, 288, 265, 295, 296, 300, 261, 257, 199, 182, 163, 136, 145], [86, 50, 47, 43, 23, 53, 79, 141, 193, 188, 192, 208, 246, 265, 265, 293, 270, 246, 226, 154, 170, 158, 171, 121], [85, 68, 57, 36, 31, 46, 108, 189, 211, 201, 190, 211, 249, 297, 293, 305, 300, 328, 282, 202, 211, 208, 169, 126], [90, 65, 50, 35, 34, 44, 100, 199, 205, 205, 223, 239, 257, 256, 269, 312, 304, 316, 304, 216, 217, 177, 162, 144], [118, 69, 52, 44, 29, 54, 107, 181, 227, 200, 223, 200, 247, 260, 260, 307, 301, 302, 286, 240, 206, 190, 163, 156], [98, 81, 45, 32, 31, 58, 99, 169, 192, 185, 215, 213, 235, 252, 260, 287, 289, 310, 285, 204, 237, 211, 163, 165], [84, 60, 49, 32, 26, 55, 89, 188, 219, 199, 207, 217, 234, 264, 244, 243, 277, 288, 188, 214, 186, 143, 113, 120], [76, 58, 40, 32, 30, 56, 85, 195, 200, 176, 184, 204, 214, 258, 239, 236, 264, 235, 201, 225, 188, 137, 150, 112], [80, 37, 32, 25, 29, 42, 113, 216, 209, 197, 208, 203, 232, 250, 272, 277, 229, 255, 247, 199, 190, 152, 118, 109], [62, 53, 27, 30, 23, 45, 109, 194, 211, 189, 216, 203, 233, 254, 272, 253, 278, 296, 276, 206, 194, 146, 143, 121]];
+function drawSurface() {
+  if (!window.Plotly) return;
+  const ink = css('--ink'), muted = css('--muted'), grid = css('--line');
+  const z = Array.from({length: 24}, (_, h) => MH.map(row => row[h]));
+  const axis = (title, extra) => Object.assign({ title: { text: title, font: { size: 14, color: ink } }, color: muted, gridcolor: grid, zerolinecolor: grid, backgroundcolor: 'rgba(0,0,0,0)' }, extra);
+  Plotly.newPlot('surf', [{
+    type: 'surface', x: MONTHS, y: HOURS, z,
+    colorscale: [[0, '#E3F3FB'], [0.5, '#25AAE2'], [1, '#0D4062']],
+    colorbar: { title: { text: 'תאונות', font: { color: ink } }, tickfont: { color: muted }, len: .7 },
+        hovertemplate: '%{x}, %{y}<br>%{z} תאונות<extra></extra>'
+  }], {
+    margin: { l: 0, r: 0, t: 10, b: 0 }, paper_bgcolor: 'rgba(0,0,0,0)',
+    font: { family: '"Assistant","Arial Hebrew",Arial,sans-serif', color: ink },
+    scene: {
+      xaxis: axis('X: חודש'), yaxis: axis('Y: שעה', { dtick: 3, autorange: 'reversed' }), zaxis: axis('Z: מספר תאונות'),
+      camera: { eye: { x: 1.75, y: 0.55, z: 0.75 }, center: { x: 0, y: 0, z: -0.12 } }, aspectratio: { x: 1, y: 1.8, z: 0.75 }
+    }
+  }, { responsive: true, displaylogo: false, locale: 'he' });
+}
+function drawMore() {
+  if (!window.Chart) return;
+  const c1 = css('--chart-1'), c2 = css('--chart-2'), c4 = css('--chart-4');
+  const pctAx = (extra = {}) => Object.assign({ beginAtZero: true, ticks: { callback: v => v + '%' } }, extra);
+  const tip = { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed[c.chart.options.indexAxis === 'y' ? 'x' : 'y']}%` } };
+  const pair = (id, labels, ksi, fat, extra = {}) => new Chart(document.getElementById(id), { type: 'bar',
+    data: { labels, datasets: [{ label: '% חמורות', data: ksi, backgroundColor: c1, borderRadius: 3 }, { label: '% קטלניות', data: fat, backgroundColor: c4, borderRadius: 3 }] },
+    options: Object.assign({ plugins: { tooltip: tip }, scales: { y: pctAx() } }, extra) });
+
+  new Chart(document.getElementById('c12'), {
+    data: { labels: ['2020','2021','2022','2023','2024'], datasets: [
+      { type: 'line', label: '% חמורות', data: [20.2, 22.0, 25.4, 30.7, 34.4], borderColor: c1, backgroundColor: c1, yAxisID: 'pct', borderWidth: 3, pointRadius: 5 },
+      { type: 'line', label: '% קטלניות', data: [2.6, 2.9, 3.1, 3.8, 4.9], borderColor: c4, backgroundColor: c4, yAxisID: 'pct', borderWidth: 3, pointRadius: 5 },
+      { type: 'bar', label: 'מספר תאונות', data: D.year, backgroundColor: c2 + '55', yAxisID: 'cnt' } ] },
+    options: { plugins: { tooltip: { callbacks: { label: c => c.dataset.yAxisID === 'cnt' ? ` ${nf.format(c.parsed.y)} תאונות` : ` ${c.dataset.label}: ${c.parsed.y}%` } } },
+      scales: { cnt: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, title: { display: true, text: 'מספר תאונות' } },
+        pct: Object.assign(pctAx({ max: 40 }), { position: 'left', title: { display: true, text: 'אחוז' } }) } } });
+
+  pair('c13', ['בהיר', 'גשום', 'שרבי'], [21.1, 18.4, 20.7], [3.7, 4.0, 3.0]);
+  pair('c14', ['יום רגיל', 'חול המועד', 'ערב חג', 'חג'], [25.7, 27.0, 30.2, 30.3], [3.4, 3.3, 3.5, 4.0]);
+
+  new Chart(document.getElementById('c15'), { type: 'line',
+    data: { labels: ['50','60','70','80','90','100','110','120'], datasets: [
+      { label: '% חמורות', data: [18.1, 20.8, 23.4, 26.5, 28.4, 39.9, 43.9, 43.1], borderColor: c1, backgroundColor: c1, borderWidth: 3, pointRadius: 5 },
+      { label: '% קטלניות', data: [2.3, 3.9, 4.9, 6.7, 7.2, 10.3, 14.3, 14.6], borderColor: c4, backgroundColor: c4, borderWidth: 3, pointRadius: 5 } ] },
+    options: { plugins: { tooltip: tip }, scales: { x: { title: { display: true, text: 'מהירות מותרת (קמ"ש)' } }, y: pctAx({ max: 50 }) } } });
+
+  pair('c16', ['יהודה ושומרון', 'הדרום', 'הצפון', 'המרכז', 'חיפה', 'ירושלים', 'תל אביב'],
+    [32.5, 33.6, 25.6, 26.8, 22.2, 27.3, 21.5], [7.0, 5.7, 3.9, 3.5, 2.7, 2.4, 1.8],
+    { indexAxis: 'y', scales: { x: pctAx({ max: 40 }) } });
+
+  pair('c17', ['כל הכבישים: תאורה פעלה', 'כל הכבישים: אין תאורה', 'בין־עירוני מחוץ לצומת: תאורה פעלה', 'בין־עירוני מחוץ לצומת: אין תאורה'],
+    [22.5, 46.9, 35.9, 48.9], [4.7, 14.9, 11.2, 16.7], { scales: { y: pctAx({ max: 55 }) } });
+  const YRS = ['2020','2021','2022','2023','2024'];
+  new Chart(document.getElementById('c18a'), { type: 'line',
+    data: { labels: YRS, datasets: [
+      { label: 'לכל 100 מיליון ק"מ', data: [19.67, 18.05, 15.79, 13.4, 12.32], borderColor: c1, backgroundColor: c1, borderWidth: 3, pointRadius: 5 },
+      { label: 'לכל 1,000 כלי רכב', data: [2.94, 3.01, 2.62, 2.15, 1.97], borderColor: c2, backgroundColor: c2, borderWidth: 3, pointRadius: 5, yAxisID: 'y2' } ] },
+    options: { scales: { y: { beginAtZero: true, title: { display: true, text: 'לכל 100 מיליון ק"מ' } },
+      y2: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, title: { display: true, text: 'לכל 1,000 כלי רכב' } } } } });
+  new Chart(document.getElementById('c18b'), { type: 'line',
+    data: { labels: YRS, datasets: [
+      { label: 'חמורות לכל מיליארד ק"מ', data: [39.7, 39.8, 40.0, 41.2, 42.3], borderColor: c1, backgroundColor: c1, borderWidth: 3, pointRadius: 5 },
+      { label: 'קטלניות לכל מיליארד ק"מ', data: [5.19, 5.25, 4.84, 5.13, 6.0], borderColor: c4, backgroundColor: c4, borderWidth: 3, pointRadius: 5, yAxisID: 'y2' } ] },
+    options: { scales: { y: { beginAtZero: true, max: 50, title: { display: true, text: 'חמורות' } },
+      y2: { position: 'right', beginAtZero: true, max: 7, grid: { drawOnChartArea: false }, title: { display: true, text: 'קטלניות' } } } } });
+}
+buildHeat();
+draw();
+drawSurface();
+drawMore();
+</script>
+</body>
+</html>
