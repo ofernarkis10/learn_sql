@@ -448,6 +448,21 @@ th { background: var(--accent-soft); }
       <p><span class="lbl">מה קרה:</span> סביבת העבודה של Claude לא יכולה לבצע <code>git push</code> מהתיקייה במחשב. גם בקשה לחבר את המאגר עם הרשאת כתיבה נדחתה. לכן הפרסום לא בוצע, והמורה יעלה את השינויים מהמחשב שלו. בבדיקה נשאר קובץ נעילה של Git, והוא הועבר לשם <code>.git/stale-maintenance-lock</code> כדי שלא יפריע.</p>
     </li>
 
+    <li class="entry">
+      <header><span class="time">30.11.2026 · 12:44</span><h3>שמירת השינויים ב־Git (commit)</h3></header>
+      <p class="ask">"commit the changes"</p>
+      <p><span class="lbl">מה נעשה:</span> אחרי שהמורה אישר מחיקת קבצים בתיקייה (Git צריך למחוק את קובצי הנעילה שלו), נוצר commit בענף <code>main</code> עם 10 קבצים: שלושת דפי הגרפים, ארבעת קובצי הנתונים, היומן, <code>index.html</code> ו־<code>README.md</code>. קובץ הנעילה הישן שהועבר הצידה נמחק.</p>
+      <p><span class="lbl">מה לא נכלל:</span> שלושה קובצי שיעורים (<code>lessons-02</code>, <code>lessons-03</code>, <code>lessons-04</code>) הופיעו כמשתנים, אבל השינויים בהם לא מהעבודה הזו. הם נשארו מחוץ ל־commit. גם התיקייה <code>Claude outputs</code> לא נכללה.</p>
+      <p><span class="lbl">מה נשאר:</span> העלאה ל־GitHub (<code>git push</code>), שחסומה מסביבת העבודה. היומן הזה עודכן אחרי ה־commit, ולכן הרשומה הזו תיכנס ל־commit הבא.</p>
+    </li>
+
+    <li class="entry">
+      <header><span class="time">30.11.2026 · 12:47</span><h3>commit נוסף: קובצי השיעורים והיומן</h3></header>
+      <p class="ask">"צור commit גם לשאר הקבצים"</p>
+      <p><span class="lbl">מה נבדק:</span> בשלושת קובצי השיעורים (<code>lessons-02</code>, <code>lessons-03</code>, <code>lessons-04</code>) השתנו רק תווי סוף השורה, מ־LF ל־CRLF של Windows. התוכן זהה. התיקייה <code>Claude outputs</code> מכילה עותקי תצוגה מקדימה של הדפים מהשיחה ואת <code>datasets.html</code>.</p>
+      <p><span class="lbl">מה נעשה:</span> commit של שלושת קובצי השיעורים ושל עדכוני היומן. התיקייה <code>Claude outputs</code> לא נכללה עד להחלטת המורה, כי העלאה שלה תפרסם באתר עותקים כפולים של הדפים.</p>
+    </li>
+
     <!-- LOG-END: new entries go above this line -->
   </ol>
 </section>
