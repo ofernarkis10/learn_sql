@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>קבצים להורדה - Power BI ובסיס הנתונים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root { --bg:#EEF1F5; --sheet:#FCFCFD; --ink:#172033; --muted:#556074; --line:#D6DBE3; --soft:#E4E9F1; --accent:#2457C5; --ok:#2E7D4F; --warm:#A34E16; --warm-soft:#F6E8DD; --pbi:#B8860B;
+  --font-display:"Rubik","Arial Hebrew",Arial,sans-serif; --font-body:"Assistant","Arial Hebrew",Arial,sans-serif; --font-mono:"JetBrains Mono",Consolas,"Courier New",monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0E131B; --sheet:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --ok:#7FD3A0; --warm:#F0A46F; --warm-soft:#3A2A1E; --pbi:#F2C94C; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0E131B; --sheet:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --ok:#7FD3A0; --warm:#F0A46F; --warm-soft:#3A2A1E; --pbi:#F2C94C; color-scheme:dark; }
+* { box-sizing:border-box; font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.55; }
+.wrap { max-width:1100px; margin:0 auto; padding-block:28px 64px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:clamp(16px, 3vw, 40px); display:flex; flex-direction:column; gap:26px; }
+h1, h2, h3 { font-family:var(--font-display); margin:0; line-height:1.2; text-wrap:balance; }
+h1 { font-size:clamp(28px, 4vw, 40px); } h2 { font-size:25px; } h3 { font-size:21px; font-weight:500; }
+p { margin:0; }
+bdi, code { font-family:var(--font-mono); font-size:.86em; }
+code { background:var(--soft); padding:1px 6px; border-radius:4px; direction:ltr; unicode-bidi:isolate; }
+.eyebrow { font-size:14px; font-weight:700; letter-spacing:.05em; color:var(--accent); }
+header.top { display:flex; flex-direction:column; gap:10px; border-bottom:3px double var(--line); padding-bottom:18px; }
+.lead { font-size:19px; color:var(--muted); max-width:74ch; }
+.box { border:1px solid var(--line); border-radius:10px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; }
+.box ol, .box ul { margin:0; padding-right:22px; display:flex; flex-direction:column; gap:6px; }
+.lbl { font-size:13px; font-weight:700; letter-spacing:.04em; color:var(--muted); }
+pre.m { margin:0; direction:ltr; text-align:left; background:var(--soft); border-radius:8px; padding:10px 14px; font-family:var(--font-mono); font-size:13.5px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
+.watch { background:var(--warm-soft); border-radius:8px; padding:10px 14px; font-size:16px; }
+.watch b { color:var(--warm); }
+.check { border-inline-start:4px solid var(--ok); padding:4px 12px; font-size:16px; }
+.check b { color:var(--ok); }
+table.t { width:100%; border-collapse:collapse; font-size:15.5px; }
+table.t th { text-align:right; font-size:13px; color:var(--muted); padding:6px 8px; border-bottom:2px solid var(--ink); }
+table.t td { padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+table.t td.c { direction:ltr; text-align:left; font-family:var(--font-mono); font-size:13.5px; white-space:nowrap; }
+.tw { overflow-x:auto; }
+h2.grp { border-bottom:2px solid var(--accent); padding-bottom:6px; margin-top:8px; }
+.step { border:1px solid var(--line); border-radius:10px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; scroll-margin-top:12px; }
+.step header { display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+.sn { font-family:var(--font-display); font-weight:700; font-size:24px; color:var(--accent); min-width:30px; }
+.step h3 { flex:1; min-width:200px; }
+.cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px,100%), 1fr)); gap:12px; }
+.card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; min-width:0; }
+.card b.tt { font-family:var(--font-display); font-weight:500; font-size:16.5px; line-height:1.3; }
+.tag { font-size:13px; font-weight:700; color:var(--muted); }
+.ty { font-size:14px; color:var(--pbi); font-weight:700; }
+.wells { display:flex; flex-direction:column; gap:3px; font-size:15px; }
+.wells div { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+.wells span.w { font-size:13px; font-weight:700; color:var(--muted); min-width:74px; }
+.card ol { margin:0; padding-right:20px; display:flex; flex-direction:column; gap:4px; font-size:15.5px; }
+.idx { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap:6px 18px; }
+.idx a { color:inherit; text-decoration:none; display:flex; gap:10px; align-items:baseline; padding:4px 0; border-bottom:1px solid var(--line); font-size:16px; }
+.idx a b { font-family:var(--font-display); color:var(--accent); min-width:24px; }
+.idx a:hover, .idx a:focus-visible { color:var(--accent); }
+.hyp { color:var(--muted); } .hyp b { color:var(--ink); }
+.prep { background:var(--soft); border-radius:8px; padding:10px 14px; font-size:15.5px; display:flex; flex-direction:column; gap:4px; }
+.model { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px 22px; align-items:start; }
+.tb { border:1.5px solid var(--accent); border-radius:8px; overflow:hidden; font-size:14px; }
+.tb .h { background:var(--accent); color:#fff; font-family:var(--font-mono); font-weight:600; padding:4px 10px; direction:ltr; text-align:left; }
+:root[data-theme="dark"] .tb .h { color:#0E131B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tb .h { color:#0E131B; } }
+.tb .b { padding:6px 10px; direction:ltr; text-align:left; font-family:var(--font-mono); font-size:12.5px; line-height:1.5; color:var(--muted); }
+.tb .b u { color:var(--ink); text-decoration:none; font-weight:600; }
+@media (max-width: 800px) { .model { grid-template-columns:minmax(0,1fr); } }
+table.t td.n { font-family:var(--font-display); font-weight:700; color:var(--accent); width:32px; }
+details.box summary { cursor:pointer; font-size:19px; }
+.step header .tag { white-space:nowrap; }
+@media print { body { background:none; } .sheet { border:0; padding:0; } .step { break-inside:avoid-page; } }
+
+.files { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(300px,100%), 1fr)); gap:12px; }
+.file { border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; text-decoration:none; color:inherit; }
+.file:hover, .file:focus-visible { border-color:var(--accent); }
+.file b { font-family:var(--font-mono); font-size:14.5px; color:var(--accent); direction:ltr; text-align:right; }
+.file span { font-size:15px; color:var(--muted); }
+.file i { font-style:normal; font-size:13px; font-weight:700; color:var(--muted); }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print{.site-back{display:none}}
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#powerbi">→ חזרה לנושא: Power BI לתלמידים</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="eyebrow">ניתוח נתונים · Northwind · Power BI</div>
+    <h1>קבצים להורדה: Power BI ובסיס הנתונים</h1>
+    <p class="lead">כל הקבצים של Northwind שצריך לשיעורי Power BI: קובץ Power BI מוכן עם הנתונים, קובצי שאילתה לבנייה עצמית של הקובץ, וקובצי SQL לבניית בסיס הנתונים ב־SQLite או ב־PostgreSQL.</p>
+  </header>
+
+  <section class="box">
+    <h2>1. קובץ Power BI</h2>
+    <div class="files">
+      <a class="file" href="data/northwind/Northwind.pbix" download><b>Northwind.pbix</b><i>Power BI · כ־300 KB</i><span>כל הטבלאות של Northwind והקשרים ביניהן, בלי דפי דוח. זה הקובץ לשיעורים 1 ו־2.</span></a>
+    </div>
+    <ol>
+      <li>מתקינים את <b>Power BI Desktop</b> (חינם, מ־Microsoft Store או מאתר Microsoft). התוכנה עובדת רק ב־Windows.</li>
+      <li>פותחים את הקובץ. הנתונים שמורים בתוכו, ולכן אין צורך בחיבור לאינטרנט או לבסיס נתונים.</li>
+      <li>לא לוחצים <bdi dir="ltr">Refresh</bdi>: הקובץ נבנה ממקור שנמצא אצל המורה, והרענון ייכשל.</li>
+      <li>שומרים עותק בשם שלכם <bdi dir="ltr">(File ← Save as)</bdi> ועובדים עליו.</li>
+    </ol>
+  </section>
+
+  <section class="box">
+    <h2>2. קובצי השאילתה: בונים את קובץ Power BI בעצמכם</h2>
+    <p>שמונה קובצי Power Query, אחד לכל טבלה. הנתונים כתובים בתוך השאילתה עצמה, ולכן קובץ שנבנה מהם לא תלוי באף קובץ חיצוני, ואפשר להוסיף בו עמודות ב־Power Query ולרענן אותו בכל מחשב (צריך את זה בשיעור 3). התאריכים בהם 2016–2018, כמו ב־sql-practice.com.</p>
+    <p><a href="data/power-query/categories.pq" download><bdi dir="ltr">categories.pq</bdi></a> · <a href="data/power-query/customers.pq" download><bdi dir="ltr">customers.pq</bdi></a> · <a href="data/power-query/employees.pq" download><bdi dir="ltr">employees.pq</bdi></a> · <a href="data/power-query/order_details.pq" download><bdi dir="ltr">order_details.pq</bdi></a> · <a href="data/power-query/orders.pq" download><bdi dir="ltr">orders.pq</bdi></a> · <a href="data/power-query/products.pq" download><bdi dir="ltr">products.pq</bdi></a> · <a href="data/power-query/shippers.pq" download><bdi dir="ltr">shippers.pq</bdi></a> · <a href="data/power-query/suppliers.pq" download><bdi dir="ltr">suppliers.pq</bdi></a></p>
+    <ol>
+      <li>ב־Power BI Desktop: <bdi dir="ltr">Home ← Transform data</bdi>, ואז <bdi dir="ltr">New Source ← Blank Query</bdi>.</li>
+      <li><bdi dir="ltr">Advanced Editor</bdi>: מוחקים את מה שכתוב ומדביקים את כל התוכן של הקובץ (פותחים אותו ב־Notepad).</li>
+      <li>משנים את שם השאילתה לשם הטבלה, למשל <code>orders</code>, וחוזרים על זה לכל הקבצים.</li>
+      <li><bdi dir="ltr">Close &amp; Apply</bdi>, ובתצוגת המודל בודקים את הקשרים. ההסבר המלא בדף <a href="powerbi-teacher-01-file-setup.html">הכנת קובץ Power BI לתלמידים</a>.</li>
+    </ol>
+  </section>
+
+  <section class="box">
+    <h2>3. בסיס הנתונים: קובצי SQL</h2>
+    <p>Northwind ב־SQL, באותם שמות טבלאות ועמודות כמו ב־sql-practice.com (<code>order_details</code>, <code>unit_price</code>). אפשר להוריד בסיס נתונים מוכן, או לבנות אותו מקובץ SQL.</p>
+    <div class="files">
+      <a class="file" href="data/northwind/northwind-sqlite.sql" download><b>northwind-sqlite.sql</b><i>SQL · SQLite · כ־340 KB</i><span>יוצר את 14 הטבלאות, המפתחות הראשיים והזרים, ומכניס את כל הנתונים.</span></a>
+      <a class="file" href="data/northwind/northwind-postgres.sql" download><b>northwind-postgres.sql</b><i>SQL · PostgreSQL · כ־340 KB</i><span>אותו בסיס נתונים בתחביר של PostgreSQL. זה המקור שממנו נבנה קובץ ה־SQLite.</span></a>
+      <a class="file" href="data/northwind/northwind-1996.db" download><b>northwind-1996.db</b><i>SQLite · כ־300 KB</i><span>בסיס נתונים מוכן, שנבנה מ־northwind-sqlite.sql. פותחים אותו ישר ב־DB Browser for SQLite.</span></a>
+    </div>
+
+    <h3>בנייה ב־SQLite</h3>
+    <ol>
+      <li>מתקינים את <b>DB Browser for SQLite</b> (חינם, <bdi dir="ltr">sqlitebrowser.org</bdi>).</li>
+      <li><bdi dir="ltr">New Database</bdi>, ושומרים קובץ בשם <bdi dir="ltr">northwind.db</bdi>. סוגרים את החלון שמציע ליצור טבלה <bdi dir="ltr">(Cancel)</bdi>.</li>
+      <li>בלשונית <bdi dir="ltr">Execute SQL</bdi> פותחים את <bdi dir="ltr">northwind-sqlite.sql</bdi> (סמל התיקייה), ומריצים את הכול <bdi dir="ltr">(F5 או Ctrl+Return)</bdi>.</li>
+      <li><bdi dir="ltr">Write Changes (Ctrl+S)</bdi> כדי לשמור.</li>
+    </ol>
+    <p>מי שעובד בשורת פקודה: <code>sqlite3 northwind.db &lt; northwind-sqlite.sql</code></p>
+
+    <h3>בנייה ב־PostgreSQL</h3>
+    <ol>
+      <li>ב־pgAdmin יוצרים בסיס נתונים חדש בשם <code>northwind</code>.</li>
+      <li>פותחים עליו את <bdi dir="ltr">Query Tool</bdi>, פותחים את <bdi dir="ltr">northwind-postgres.sql</bdi> ומריצים <bdi dir="ltr">(F5)</bdi>.</li>
+    </ol>
+    <p>בשורת פקודה: <code>psql -d northwind -f northwind-postgres.sql</code></p>
+
+    <h3>בדיקה</h3>
+    <p>אחרי הבנייה מריצים:</p>
+    <pre class="m">SELECT (SELECT COUNT(*) FROM orders)        AS orders,
+       (SELECT COUNT(*) FROM order_details) AS order_lines,
+       (SELECT COUNT(*) FROM customers)     AS customers,
+       (SELECT COUNT(*) FROM products)      AS products;</pre>
+    <p class="check"><b>התוצאה הנכונה:</b> 830 הזמנות, 2,155 שורות הזמנה, 91 לקוחות, 77 מוצרים.</p>
+  </section>
+
+  <section class="box">
+    <h2>מה שונה מהנתונים ב־sql-practice.com</h2>
+    <ul>
+      <li><b>התאריכים:</b> בקובצי ה־SQL התאריכים מקוריים, 1996–1998. ב־sql-practice ובקובצי השאילתה של Power BI הם מוזזים ב־20 שנה (2016–2018). לכן שם הקובץ <bdi dir="ltr">northwind-1996.db</bdi>.</li>
+      <li><b>המחיר בשורת ההזמנה:</b> ב־<code>order_details</code> יש עמודה <code>unit_price</code>, המחיר ששולם ביום ההזמנה. ב־sql-practice אין אותה, ולוקחים את המחיר מ־<code>products</code>.</li>
+      <li><b>טבלאות נוספות:</b> <code>region</code>, <code>territories</code>, <code>employee_territories</code>, <code>us_states</code>, ושתי טבלאות ריקות של דמוגרפיה של לקוחות.</li>
+      <li><b>6 חברות משלוחים</b> בטבלה <code>shippers</code>, אבל רק 3 הראשונות שלחו הזמנות.</li>
+      <li><b>מספרים לא מעוגלים:</b> ערכים כמו <code>0.0500000007</code> בהנחה או <code>41.3400002</code> בדמי המשלוח. משתמשים ב־<code>ROUND(…, 2)</code>.</li>
+    </ul>
+  </section>
+
+  <section class="box">
+    <h2>חיבור Power BI לבסיס הנתונים (רשות)</h2>
+    <p>אפשר גם לטעון את הנתונים ל־Power BI ישירות מקובץ ה־SQLite. צריך להתקין דרייבר <b>SQLite ODBC</b> בגרסת 64 ביט (<bdi dir="ltr">sqliteodbc_w64.exe</bdi>, מהאתר <bdi dir="ltr">ch-werner.de/sqliteodbc</bdi>). ב־Power BI בוחרים <bdi dir="ltr">Get Data ← ODBC</bdi>, ובאפשרויות המתקדמות כותבים את מחרוזת החיבור עם הנתיב לקובץ אצלכם:</p>
+    <pre class="m">Driver={SQLite3 ODBC Driver};Database=C:\Northwind\northwind-1996.db;</pre>
+    <p class="watch"><b>שימו לב:</b> בקובץ שנטען כך התאריכים הם טקסט (צריך להמיר אותם ל־Date ב־Power Query), והקובץ יעבוד רק במחשב שיש בו את הדרייבר ואת קובץ בסיס הנתונים באותו נתיב.</p>
+  </section>
+</div>
+</div>
+</body>
+</html>
