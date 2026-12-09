@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הצעת פרויקט לדוגמה: תאונות דרכים בישראל</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 44px); display: flex; flex-direction: column; gap: 30px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(28px, 4vw, 42px); }
+h2 { font-size: 26px; color: var(--accent); }
+h3 { font-size: 21px; font-weight: 500; }
+p { margin: 0; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--font-mono); font-size: .86em; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+code { background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--mark); }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 3px double var(--line); padding-bottom: 20px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 75ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+
+.q-box { border: 2px solid var(--accent-deco); border-radius: 10px; padding: 18px 22px; background: var(--accent-soft); display: flex; flex-direction: column; gap: 10px; }
+.q-box .q { font-family: var(--font-display); font-size: 23px; font-weight: 700; }
+.vars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.vars div { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.vars b { display: block; font-size: 14px; color: var(--mark); }
+
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: right; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 700; }
+.tbl-wrap { overflow-x: auto; }
+
+.download { display: inline-flex; align-items: center; gap: 10px; background: var(--brand-navy); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 8px; width: fit-content; }
+.download:hover { filter: brightness(1.15); }
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; }
+.download.alt { background: var(--paper); color: var(--accent); border: 2px solid var(--accent-deco); }
+.note { border-inline-start: 4px solid var(--brand-yellow); background: var(--warm-soft); padding: 10px 14px; border-radius: 6px; }
+
+.angles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.angles li { border: 1px solid var(--line); border-top: 4px solid var(--accent-deco); border-radius: 8px; padding: 12px 14px; }
+.angles b { font-family: var(--font-display); display: block; font-size: 18px; margin-bottom: 4px; }
+.angles span { color: var(--muted); font-size: 15px; }
+
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; text-decoration: none; font-size: 15px; background: var(--paper); }
+.toc a:hover { background: var(--accent-soft); }
+
+.chart-card { border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; break-inside: avoid; scroll-margin-top: 16px; }
+.chart-card header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.num { font-family: var(--font-display); font-weight: 700; font-size: 15px; background: var(--mark-bg); color: var(--mark-fg); border-radius: 99px; padding: 1px 11px; }
+.kind { font-size: 14px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 10px; }
+.asks { font-size: 18px; }
+.canvas-box { position: relative; height: 340px; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.facts > div { background: var(--bg); border-radius: 8px; padding: 12px 14px; }
+.facts .lbl { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--mark); margin-bottom: 4px; }
+.facts ul { margin: 0; padding-inline-start: 18px; }
+.formula { direction: ltr; text-align: left; display: block; background: var(--brand-navy); color: #E8F2F8; padding: 8px 12px; border-radius: 6px; margin-top: 6px; white-space: pre-wrap; font-size: 14px; }
+
+.heat { border-collapse: separate; border-spacing: 2px; font-size: 12px; width: 100%; }
+.heat th, .heat td { border: 0; padding: 0; text-align: center; height: 28px; }
+.heat th { background: none; font-weight: 600; color: var(--muted); }
+.heat td { border-radius: 3px; font-variant-numeric: tabular-nums; }
+.heat .day { text-align: right; padding-inline-end: 6px; white-space: nowrap; }
+.legend-bar { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.legend-bar i { display: block; width: 160px; height: 10px; border-radius: 4px; background: linear-gradient(to left, #0D4062, #25AAE2, #E3F3FB); }
+
+.task { border: 2px dashed var(--brand-yellow); border-radius: 10px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.source { font-size: 14px; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .angles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts, .vars { grid-template-columns: 1fr; }
+  .canvas-box { height: 280px; }
+}
+@media print {
+  body { background: #fff; }
+  .sheet { border: 0; padding: 0; }
+  .toc, .download { display: none; }
+}
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print{.site-back{display:none}}
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+<style>
+.form { display: grid; grid-template-columns: 220px 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.form > div { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.form > div:nth-last-child(-n+2) { border-bottom: 0; }
+.form .k { background: var(--accent-soft); font-weight: 700; }
+.form .sec { grid-column: 1 / -1; background: var(--brand-navy); color: #fff; font-family: var(--font-display); font-weight: 700; }
+.chk td:first-child { width: 36px; text-align: center; font-size: 18px; }
+.ok { color: var(--ok); font-weight: 700; } .warn { color: var(--mark); font-weight: 700; }
+.qcard { border: 1px solid var(--line); border-inline-start: 5px solid var(--accent-deco); border-radius: 8px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
+.qcard.both { border-inline-start-color: var(--brand-yellow); }
+.qcard h3 { font-size: 19px; }
+.qcard ol { margin: 0; padding-inline-start: 22px; }
+.star { color: var(--mark); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.stat { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg); }
+.stat b { display: block; font-family: var(--font-display); font-size: 22px; color: var(--accent); direction: ltr; text-align: right; }
+.stat span { font-size: 14px; color: var(--muted); }
+.keys { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; }
+.keys .box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.keys .box b { display: block; font-family: var(--font-display); margin-bottom: 4px; }
+.keys .mid { text-align: center; font-weight: 700; color: var(--accent); }
+@media (max-width: 760px) { .form { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .keys { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#project">→ חזרה לנושא: פרויקט גמר</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="brand-strip"></div>
+    <div class="eyebrow">מגמת מידע ונתונים · פרויקט מקצוע התמחות · הצעה לדוגמה</div>
+    <h1>הצעת פרויקט לדוגמה: תאונות דרכים בישראל</h1>
+    <p class="lead">זו הצעת פרויקט מלאה לפי <a href="project-01-proposal-guide.html">דף ההנחיה</a>: לקוח ומטרה אנליטית, קובץ ראשי וקובץ תומך מהלשכה המרכזית לסטטיסטיקה, מפתח משותף שנבדק בפועל, 5 שאלות חקר עם הגרפים המתוכננים לכל אחת, מבנה הדשבורד והצ׳ק־ליסט. הנתונים אמיתיים, והחיבור בין הקבצים נוסה על כל השורות.</p>
+  </header>
+
+  <section>
+    <h2>טופס הצעת הפרויקט</h2>
+    <div class="form">
+      <div class="sec">פרטים</div>
+      <div class="k">שם התלמיד/ה</div><div>פרויקט לדוגמה של המורה</div>
+      <div class="k">נושא הפרויקט</div><div>תאונות דרכים בישראל 2020 עד 2024: מתי, איפה ובאילו תנאים התאונות חמורות יותר</div>
+
+      <div class="sec">הלקוח והמטרה האנליטית</div>
+      <div class="k">שם הלקוח, תפקיד וארגון</div><div>רונית אברהם, מנהלת תחום הבטיחות בדרכים, משרד התחבורה (דמות לדוגמה, כמו בדף ההנחיה)</div>
+      <div class="k">הפעילות שהלקוח רוצה לנתח</div><div>המאמץ הלאומי להפחתת תאונות הדרכים והחומרה שלהן: אכיפה, תשתיות (כמו תאורת כבישים) וקמפיינים לציבור</div>
+      <div class="k">המטרה האנליטית</div><div>לזהות אילו גורמים קשורים <b>לחומרת</b> תאונות הדרכים: מועד התאונה, תנאי הדרך ומזג האוויר, סוג הדרך והמהירות המותרת, והמאפיינים של היישוב שבו קרתה התאונה. על סמך הממצאים להמליץ לרונית <b>היכן, מתי ובאילו יישובים</b> להשקיע באכיפה, בתאורה ובקמפיינים, ולמסור לה דשבורד שאפשר לרענן כל שנה כדי לבדוק אם המצב משתפר.</div>
+
+      <div class="sec">קובץ נתונים ראשי</div>
+      <div class="k">שם ומקור</div><div>תאונות דרכים עם נפגעים, קובץ לשימוש הציבור, 2020 עד 2024. מפרסם: הלשכה המרכזית לסטטיסטיקה (הלמ"ס), באתר <a href="https://data.gov.il/datasets/lamas/2023-puf">data.gov.il</a>. הנתונים מבוססים על דיווחי משטרת ישראל על תאונות עם נפגעים, והלמ"ס מעבדת אותם ומפרסמת קובץ לכל שנה עם מילון קודים.</div>
+      <div class="k">מספר שורות ועמודות</div><div>49,941 שורות (תאונה בכל שורה), 46 עמודות, בחמישה קבצים שנתיים</div>
+      <div class="k">שדות מרכזיים</div><div>שנה, חודש, רבע שעה, יום בשבוע, יום או לילה, חומרת התאונה, סוג התאונה, סוג הדרך, מהירות מותרת, תאורה, מזג אוויר, מצב פני הכביש, מחוז, <b>סמל יישוב</b>, מספר כביש, קואורדינטות</div>
+      <div class="k">העיבוד הנדרש</div><div>איחוד חמשת הקבצים; תרגום הקודים לטקסט לפי מילון הקודים; המרת רבע השעה (1 עד 96) לשעה; טיפול בערכי "לא ידוע" (קוד 9 ודומיו) כערכים חסרים; טיפול בתאונות מחוץ ליישוב (סמל יישוב 0); מספר כביש ריק בתאונות עירוניות</div>
+
+      <div class="sec">קובץ נתונים תומך</div>
+      <div class="k">שם ומקור</div><div>קובץ היישובים של הלמ"ס לשנת 2021 (<code>bycode2021</code>): שורה לכל יישוב, 1,483 יישובים, 26 עמודות. אליו מצטרפים שני לוחות רשמיים של הלמ"ס ברמת הרשות המקומית: המדד החברתי־כלכלי 2019 (255 רשויות) ומדד הפריפריאליות 2020 (255 רשויות). המקור הוא מרשם האוכלוסין ומדדים שהלמ"ס מחשבת, ולא דיווחי המשטרה.</div>
+      <div class="k">אילו משתנים הוא מוסיף?</div><div>אוכלוסיית היישוב, צורת יישוב (עיר, מועצה מקומית, יישוב כפרי), נפה ואזור טבעי, גובה, שנת ייסוד, <b>אשכול חברתי־כלכלי</b> (1 עד 10) וערך המדד, <b>אשכול פריפריאליות</b> (1 עד 10). אף אחד מהם לא נמצא בקובץ התאונות.</div>
+      <div class="k">שדה המפתח המשותף</div><div><b>סמל יישוב</b>: <code>SEMEL_YISHUV</code> בקובץ התאונות ↔ "סמל יישוב" בקובץ היישובים. בקבצי המדדים: סמל יישוב לעיר או למועצה מקומית, ולמועצה אזורית הסמל של המועצה (חיבור בשני שלבים, דרך העמודה "סמל מעמד מוניציפלי" בקובץ היישובים).</div>
+      <div class="k">בעיות התאמה צפויות</div><div>
+        <ul>
+          <li>16,497 תאונות (33%) קרו מחוץ ליישוב, עם סמל 0. בשאלות שמשתמשות בקובץ התומך הן לא נכללות.</li>
+          <li>23 תאונות עם סמל של יישוב שלא נמצא בקובץ 2021 (כנראה יישובים חדשים).</li>
+          <li>המדד החברתי־כלכלי ומדד הפריפריאליות הם ברמת <b>רשות</b>: כל הכפרים של מועצה אזורית מקבלים את ערך המועצה.</li>
+          <li>לכ־264 יישובים קטנים (בעיקר שבטים) אין נתון אוכלוסייה.</li>
+          <li>הקובץ התומך מתאר שנה אחת (2021, המדדים 2019 ו־2020), והתאונות הן מ־2020 עד 2024. מאפייני יישוב משתנים לאט, ולכן זה סביר, אבל צריך לציין זאת.</li>
+          <li>בכלי ה־BI צריך לוודא שסמל היישוב הוא מספר בשני הקבצים, ולא טקסט באחד ומספר בשני.</li>
+        </ul></div>
+
+      <div class="sec">5 שאלות חקר (★ = משלבת את שני הקבצים)</div>
+      <div class="k">שאלת חקר 1</div><div>באילו שעות וימים מתרחשות התאונות החמורות?</div>
+      <div class="k">שאלת חקר 2</div><div>האם גשם, מצב הכביש ותאורת הרחוב קשורים לחומרת התאונה?</div>
+      <div class="k">שאלת חקר 3</div><div>האם סוג הדרך והמהירות המותרת קשורים לחומרת התאונה?</div>
+      <div class="k">שאלת חקר 4 <span class="star">★</span></div><div>האם יש קשר בין המצב החברתי־כלכלי של היישוב לבין מספר התאונות ביחס לאוכלוסייה ולבין החומרה שלהן?</div>
+      <div class="k">שאלת חקר 5 <span class="star">★</span></div><div>האם תאונות ביישובים פריפריאליים וקטנים חמורות יותר מאשר ביישובים במרכז ובערים הגדולות?</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>החיבור בין הקבצים: בדיקה בפועל</h2>
+    <div class="keys">
+      <div class="box"><b>קובץ ראשי: תאונות</b>מזהה תאונה · שנה · חודש · שעה · חומרה · סוג דרך · …<br>🔑 <code>SEMEL_YISHUV</code></div>
+      <div class="mid">JOIN<br>⟷</div>
+      <div class="box"><b>קובץ תומך: יישובים (DIM)</b>🔑 סמל יישוב · שם · אוכלוסייה · צורת יישוב · אשכול חברתי־כלכלי · אשכול פריפריאליות</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>33,444</b><span>תאונות בתוך יישוב (67%)</span></div>
+      <div class="stat"><b>99.9%</b><span>מהן מתחברות לקובץ היישובים (33,421)</span></div>
+      <div class="stat"><b>99.8%</b><span>מתחברות גם למדד החברתי־כלכלי (33,381)</span></div>
+      <div class="stat"><b>591</b><span>יישובים שונים בקובץ התאונות</span></div>
+    </div>
+    <code class="formula" style="direction:ltr;text-align:left;display:block;background:var(--brand-navy);color:#E8F2F8;padding:12px 14px;border-radius:6px;white-space:pre;overflow-x:auto;font-family:var(--font-mono);font-size:14px">SELECT a.*, l."<bdi>שם יישוב</bdi>", l."<bdi>סך הכל אוכלוסייה 2021</bdi>", l."<bdi>צורת יישוב שוטפת</bdi>"
+FROM accidents AS a
+JOIN localities AS l ON a.SEMEL_YISHUV = l."<bdi>סמל יישוב</bdi>";</code>
+    <p class="note"><b>בדיקה מקדימה:</b> החיבור נוסה על כל 49,941 השורות. כבר עכשיו רואים שיש מה לחקור: באשכולות החברתיים־כלכליים הנמוכים ובאשכולות הפריפריאליות 2 עד 4 אחוז התאונות החמורות גבוה יותר. מצד שני, מספר התאונות ביחס לאוכלוסייה גבוה דווקא ביישובים חזקים כמו תל אביב, כי נוסעים אליהם הרבה אנשים שלא גרים בהם. זה בדיוק סוג הממצא ששאלות 4 ו־5 צריכות לבדוק בזהירות.</p>
+  </section>
+
+  <section>
+    <h2>הגרפים המתוכננים לכל שאלה</h2>
+    <p>3 עד 4 גרפים לכל שאלה, כל אחד מזווית אחרת. רבים מהם כבר נבנו בדפי <a href="index.html#charts">הצגת נתונים</a>.</p>
+
+    <div class="qcard">
+      <h3>שאלה 1: באילו שעות וימים מתרחשות התאונות החמורות?</h3>
+      <ol>
+        <li>גרף קו: אחוז התאונות החמורות לפי שעה. <span class="warn">(כיוון ועוצמה)</span></li>
+        <li>מפת חום: יום בשבוע × שעה, אחוז התאונות החמורות. <span class="warn">(שני משתנים יחד)</span></li>
+        <li>עמודות מוערמות 100%: חומרה ביום ובלילה. <span class="warn">(השוואת התפלגויות)</span></li>
+        <li>גרף משולב: מספר התאונות (עמודות) ואחוז הקטלניות (קו) לפי שעה. <span class="warn">(ספירה מול שיעור)</span></li>
+      </ol>
+    </div>
+    <div class="qcard">
+      <h3>שאלה 2: האם גשם, מצב הכביש ותאורת הרחוב קשורים לחומרה?</h3>
+      <ol>
+        <li>טבלת חום: גשם × מצב הכביש. <span class="warn">(בדיקת אמינות הנתונים)</span></li>
+        <li>עמודות מקובצות: אחוז החמורות עם גשם ובלי גשם, בכל סוג דרך. <span class="warn">(בקרה למשתנה מתערב)</span></li>
+        <li>עמודות וקו: תאונות בגשם ואחוז התאונות בכביש רטוב לפי חודש. <span class="warn">(שינוי לאורך השנה)</span></li>
+        <li>עמודות מקובצות: אחוז הקטלניות בלילה לפי מצב התאורה, כולל בתוך דרך בין־עירונית. <span class="warn">(עוצמה ובקרה)</span></li>
+      </ol>
+    </div>
+    <div class="qcard">
+      <h3>שאלה 3: האם סוג הדרך והמהירות המותרת קשורים לחומרה?</h3>
+      <ol>
+        <li>פיזור עם קו רגרסיה: מהירות מותרת מול אחוז הקטלניות. <span class="warn">(עוצמה, r ו־R²)</span></li>
+        <li>עמודות מוערמות 100%: חומרה לפי סוג דרך. <span class="warn">(השוואת התפלגויות)</span></li>
+        <li>מפת חום: סוג דרך × יום או לילה, אחוז החמורות. <span class="warn">(אינטראקציה)</span></li>
+        <li>עמודות אופקיות: סוגי התאונות בכל סוג דרך. <span class="warn">(הסבר: מה קורה בכל דרך)</span></li>
+      </ol>
+    </div>
+    <div class="qcard both">
+      <h3>שאלה 4 <span class="star">★</span>: מצב חברתי־כלכלי, מספר התאונות וחומרתן</h3>
+      <ol>
+        <li>עמודות: תאונות לכל 1,000 תושבים בשנה, לפי אשכול חברתי־כלכלי. <span class="warn">(שיעור ולא ספירה)</span></li>
+        <li>עמודות: אחוז התאונות החמורות לפי אשכול. <span class="warn">(כיוון)</span></li>
+        <li>פיזור עם קו רגרסיה: ערך המדד של הרשות מול אחוז החמורות, רק לרשויות עם 50 תאונות לפחות. <span class="warn">(עוצמה ופיזור)</span></li>
+        <li>עמודות מוערמות 100%: סוגי תאונות לפי אשכול. <span class="warn">(הסבר אפשרי)</span></li>
+      </ol>
+    </div>
+    <div class="qcard both">
+      <h3>שאלה 5 <span class="star">★</span>: פריפריה וגודל היישוב</h3>
+      <ol>
+        <li>עמודות: אחוז החמורות והקטלניות לפי אשכול פריפריאליות. <span class="warn">(כיוון)</span></li>
+        <li>פיזור (ציר לוגריתמי): אוכלוסיית היישוב מול אחוז החמורות. <span class="warn">(קשר כמותי)</span></li>
+        <li>עמודות: אחוז החמורות לפי צורת יישוב (עיר, מועצה מקומית, כפרי). <span class="warn">(קטגוריות)</span></li>
+        <li>גרף קו: אחוז החמורות לאורך השנים, מרכז מול פריפריה. <span class="warn">(שינוי לאורך זמן)</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>מבנה הדשבורד</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>גיליון</th><th>תוכן</th></tr>
+      <tr><td>1</td><td>נושא הפרויקט ופרטי התלמיד</td></tr>
+      <tr><td>2</td><td>רונית, משרד התחבורה, והמטרה האנליטית</td></tr>
+      <tr><td>3 עד 7</td><td>שאלות החקר 1 עד 5: השאלה, 3 עד 4 גרפים, ומסננים לפי שנה ומחוז</td></tr>
+      <tr><td>8</td><td>סיכום והמלצות: היכן ומתי לאכוף, היכן להוסיף תאורה, באילו יישובים לקמפיין</td></tr>
+    </table></div>
+    <ul>
+      <li><b>מדדים (Measures):</b> מספר תאונות · אחוז תאונות חמורות · אחוז תאונות קטלניות · תאונות לכל 1,000 תושבים.</li>
+      <li><b>טבלת מימד (DIM):</b> קובץ היישובים, מחובר לטבלת התאונות לפי סמל יישוב.</li>
+      <li><b>ממד זמן:</b> שנה וחודש, עם מסנן שנה, כדי להשוות לפני ואחרי שינוי.</li>
+      <li><b>רענון:</b> הלמ"ס מפרסמת קובץ חדש כל שנה, באותו מבנה ועם אותו מילון קודים. מוסיפים את הקובץ של 2025, והמדדים מתעדכנים לבד.</li>
+      <li><b>מדדי מעקב ללקוח:</b> אחוז התאונות החמורות, תאונות קטלניות בלילה בדרכים בין־עירוניות, ותאונות חמורות לכל 1,000 תושבים באשכולות 1 עד 3.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>צ׳ק־ליסט</h2>
+    <div class="tbl-wrap"><table class="chk">
+      <tr><th></th><th>סעיף</th><th>הערה</th></tr>
+      <tr><td class="ok">✓</td><td>לקוח ספציפי: שם, תפקיד, ארגון ופעילות</td><td>רונית, משרד התחבורה</td></tr>
+      <tr><td class="ok">✓</td><td>מטרה ספציפית, ניתנת למענה ומובילה לפעולה</td><td>היכן, מתי ובאילו יישובים להשקיע</td></tr>
+      <tr><td class="ok">✓</td><td>בקובץ הראשי 500 שורות ו־10 עמודות לפחות</td><td>49,941 × 46</td></tr>
+      <tr><td class="ok">✓</td><td>שדות כמותיים וקטגוריאליים</td><td>כמותיים: שעה, מהירות מותרת, קואורדינטות. אחרי החיבור גם אוכלוסייה וערך מדד</td></tr>
+      <tr><td class="ok">✓</td><td>מקורות מהימנים, ואני יודע מי אסף, מתי ואיך</td><td>הלמ"ס: דיווחי משטרה, מרשם האוכלוסין ומדדים רשמיים</td></tr>
+      <tr><td class="ok">✓</td><td>נתונים אמיתיים, לא סינתטיים</td><td>הקבצים המקוריים שמורים ב־<code>data/sources</code></td></tr>
+      <tr><td class="warn">!</td><td>הקובץ התומך ממקור שונה</td><td>אותו גוף (הלמ"ס), אבל מערך נתונים אחר ושיטת איסוף אחרת. הדף אומר שהקובץ התומך "בדרך כלל" מגיע מגוף אחר. אם צריך גוף אחר: נתוני מזג אוויר חודשיים מהשירות המטאורולוגי</td></tr>
+      <tr><td class="ok">✓</td><td>הקובץ התומך מוסיף משתנה שאין בקובץ הראשי</td><td>אוכלוסייה, אשכול חברתי־כלכלי, פריפריאליות, צורת יישוב</td></tr>
+      <tr><td class="ok">✓</td><td>זוהה שדה מפתח בשני הקבצים</td><td>סמל יישוב</td></tr>
+      <tr><td class="ok">✓</td><td>המפתח באותו פורמט</td><td>מספר בשני הקבצים. למדדים: חיבור דרך המועצה האזורית</td></tr>
+      <tr><td class="ok">✓</td><td>טווחי הזמן והמקום חופפים</td><td>99.9% מהתאונות ביישובים מתחברות. מאפייני היישוב משנה אחת</td></tr>
+      <tr><td class="ok">✓</td><td>5 שאלות חקר שנגזרות מהמטרה</td><td></td></tr>
+      <tr><td class="ok">✓</td><td>לפחות שאלה אחת משלבת את שני הקבצים</td><td>שאלות 4 ו־5</td></tr>
+      <tr><td class="ok">✓</td><td>3 עד 4 גרפים שונים לכל שאלה</td><td>ראו "הגרפים המתוכננים"</td></tr>
+      <tr><td class="ok">✓</td><td>שדה זמן בקובץ הראשי</td><td>שנה, חודש, שעה (אין תאריך מלא)</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>הקבצים</h2>
+    <p>הקבצים המקוריים, כפי שהורדו ובלי שינוי:</p>
+    <ul>
+      <li>קובץ התאונות של הלמ"ס, חמישה קבצים שנתיים ומילון הקודים: <a href="data/sources/cbs-accidents-puf-2020-2024/accidents_2020.csv" download>2020</a> · <a href="data/sources/cbs-accidents-puf-2020-2024/accidents_2021.csv" download>2021</a> · <a href="data/sources/cbs-accidents-puf-2020-2024/accidents_2022.csv" download>2022</a> · <a href="data/sources/cbs-accidents-puf-2020-2024/accidents_2023.csv" download>2023</a> · <a href="data/sources/cbs-accidents-puf-2020-2024/accidents_2024.csv" download>2024</a> · <a href="data/sources/cbs-accidents-puf-2020-2024/dictionary_2024.csv" download>מילון קודים</a></li>
+      <li><a href="data/sources/cbs-localities/bycode2021.xlsx" download>קובץ היישובים 2021 של הלמ"ס</a></li>
+      <li><a href="data/sources/cbs-localities/socio-economic-index-2019.xlsx" download>המדד החברתי־כלכלי 2019 של הרשויות המקומיות</a> (הודעה לתקשורת של הלמ"ס 375/2022, לוח א)</li>
+      <li><a href="data/sources/cbs-localities/peripherality-index-2020.xlsx" download>מדד הפריפריאליות 2020 של הרשויות המקומיות</a> (הודעה לתקשורת של הלמ"ס 420/2022, לוח 1)</li>
+    </ul>
+    <p class="note">מאיפה הקבצים הורדו: קובץ התאונות הוא עותק של הקובץ מ־data.gov.il, שנשמר במאגר הציבורי <code>yanaybe/israel-road-safety-analysis</code> ב־GitHub. קובצי היישובים והמדדים הם עותקים של קובצי הלמ"ס שנשמרו בחבילת ה־R הציבורית <code>il.cbs.muni</code> ב־GitHub. האתרים של הלמ"ס ו־data.gov.il לא היו נגישים מסביבת העבודה. מספר התאונות הקטלניות ב־2024 בקובץ (405) תואם לנתון הרשמי של הלמ"ס. בפרויקט של תלמיד עדיף להוריד את הקבצים ישירות מהמקור.</p>
+    <p class="note">הקבצים שבנינו קודם (<code>accidents-2020-2024.csv</code>, סקלת החומרה ותכונות מזג האוויר) הם תוצאה של שלב <b>הכנת הנתונים</b> על הקובץ הראשי. הם לא הקובץ התומך, כי הם נגזרו מאותו קובץ ולא מוסיפים מידע חיצוני.</p>
+  </section>
+
+</div>
+</div>
+</body>
+</html>
