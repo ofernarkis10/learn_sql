@@ -546,6 +546,18 @@ th { background: var(--accent-soft); }
       <p><span class="lbl">תקלה:</span> הסקריפט של Claude פתח את <code>index.html</code> לכתיבה לפני שבדק את התוכן. כשהבדיקה נכשלה, הקובץ נשאר ריק. השורות של המורה על מצגות Power BI 05 עד 07, שעוד לא נשמרו ב־Git, נמחקו מהקובץ ולא היה אפשר לשחזר אותן. הקובץ שוחזר מה־commit האחרון ושם הקבוצה תוקן. הקבצים של המצגות עצמן לא נפגעו, וצריך להוסיף מחדש לדף הראשי את שלוש השורות שמקשרות אליהן.</p>
     </li>
 
+    <li class="entry">
+      <header><span class="time">09.12.2026 · 19:42</span><h3>שחזור שורות ה־Power BI בדף הראשי</h3></header>
+      <p class="ask">"כן"</p>
+      <p><span class="lbl">מה נעשה:</span> שלוש השורות של מצגות Power BI (05 עד 07) ומונה הקבוצה "Power BI למורים" הוחזרו ל־<code>index.html</code>. הכותרות, הקישורים ותחילת התיאורים שוחזרו כפי שנראו קודם. את המשך התיאורים כתב Claude לפי כותרות השקפים במצגות. מספר השקפים במצגת של שיעור 4 נספר מחדש: 18. השינוי לא נשמר ב־Git, כמו שהיה קודם, כי קובצי המצגות עצמם עוד לא נשמרו.</p>
+    </li>
+
+    <li class="entry">
+      <header><span class="time">09.12.2026 · 19:47</span><h3>commit של השינויים שנותרו</h3></header>
+      <p class="ask">"commit changes"</p>
+      <p><span class="lbl">מה נעשה:</span> המצגות של Power BI, <code>index.html</code> ו־<code>README.md</code> כבר נשמרו ב־commit <code>78fa06a</code>, כולל שלוש השורות המשוחזרות. נוצר commit עם רשומות היומן האחרונות ועם שמונת קובצי ה־Power Query (<code>.pq</code>), שבהם השתנו רק תווי סוף השורה. תיקיית <code>Claude outputs</code> (עותקי תצוגה מקדימה) לא נכללה.</p>
+    </li>
+
     <!-- LOG-END: new entries go above this line -->
   </ol>
 </section>
