@@ -99,7 +99,7 @@ details.box summary { cursor:pointer; font-size:19px; }
   <section class="box">
     <h2>1. קובץ Power BI</h2>
     <div class="files">
-      <a class="file" href="data/northwind/Northwind.pbix" download><b>Northwind.pbix</b><i>Power BI · כ־300 KB</i><span>כל הטבלאות של Northwind והקשרים ביניהן, בלי דפי דוח. זה הקובץ לשיעורים 1 ו־2.</span></a>
+      <a class="file" href="https://ofernarkis10.github.io/learn_sql/data/northwind/Northwind.pbix" download><b>Northwind.pbix</b><i>Power BI · כ־300 KB</i><span>כל הטבלאות של Northwind והקשרים ביניהן, בלי דפי דוח. זה הקובץ לשיעורים 1 ו־2.</span></a>
     </div>
     <ol>
       <li>מתקינים את <b>Power BI Desktop</b> (חינם, מ־Microsoft Store או מאתר Microsoft). התוכנה עובדת רק ב־Windows.</li>
@@ -112,12 +112,12 @@ details.box summary { cursor:pointer; font-size:19px; }
   <section class="box">
     <h2>2. קובצי השאילתה: בונים את קובץ Power BI בעצמכם</h2>
     <p>שמונה קובצי Power Query, אחד לכל טבלה. הנתונים כתובים בתוך השאילתה עצמה, ולכן קובץ שנבנה מהם לא תלוי באף קובץ חיצוני, ואפשר להוסיף בו עמודות ב־Power Query ולרענן אותו בכל מחשב (צריך את זה בשיעור 3). התאריכים בהם 2016–2018, כמו ב־sql-practice.com.</p>
-    <p><a href="data/power-query/categories.pq" download><bdi dir="ltr">categories.pq</bdi></a> · <a href="data/power-query/customers.pq" download><bdi dir="ltr">customers.pq</bdi></a> · <a href="data/power-query/employees.pq" download><bdi dir="ltr">employees.pq</bdi></a> · <a href="data/power-query/order_details.pq" download><bdi dir="ltr">order_details.pq</bdi></a> · <a href="data/power-query/orders.pq" download><bdi dir="ltr">orders.pq</bdi></a> · <a href="data/power-query/products.pq" download><bdi dir="ltr">products.pq</bdi></a> · <a href="data/power-query/shippers.pq" download><bdi dir="ltr">shippers.pq</bdi></a> · <a href="data/power-query/suppliers.pq" download><bdi dir="ltr">suppliers.pq</bdi></a></p>
+    <p><a href="https://ofernarkis10.github.io/learn_sql/data/power-query/categories.pq" download><bdi dir="ltr">categories.pq</bdi></a> · <a href="https://ofernarkis10.github.io/learn_sql/data/power-query/customers.pq" download><bdi dir="ltr">customers.pq</bdi></a> · <a href="https://ofernarkis10.github.io/learn_sql/data/power-query/employees.pq" download><bdi dir="ltr">employees.pq</bdi></a> · <a href="https://ofernarkis10.github.io/learn_sql/data/power-query/order_details.pq" download><bdi dir="ltr">order_details.pq</bdi></a> · <a href="https://ofernarkis10.github.io/learn_sql/data/power-query/orders.pq" download><bdi dir="ltr">orders.pq</bdi></a> · <a href="https://ofernarkis10.github.io/learn_sql/data/power-query/products.pq" download><bdi dir="ltr">products.pq</bdi></a> · <a href="https://ofernarkis10.github.io/learn_sql/data/power-query/shippers.pq" download><bdi dir="ltr">shippers.pq</bdi></a> · <a href="https://ofernarkis10.github.io/learn_sql/data/power-query/suppliers.pq" download><bdi dir="ltr">suppliers.pq</bdi></a></p>
     <ol>
       <li>ב־Power BI Desktop: <bdi dir="ltr">Home ← Transform data</bdi>, ואז <bdi dir="ltr">New Source ← Blank Query</bdi>.</li>
       <li><bdi dir="ltr">Advanced Editor</bdi>: מוחקים את מה שכתוב ומדביקים את כל התוכן של הקובץ (פותחים אותו ב־Notepad).</li>
       <li>משנים את שם השאילתה לשם הטבלה, למשל <code>orders</code>, וחוזרים על זה לכל הקבצים.</li>
-      <li><bdi dir="ltr">Close &amp; Apply</bdi>, ובתצוגת המודל בודקים את הקשרים. ההסבר המלא בדף <a href="powerbi-teacher-01-file-setup.html">הכנת קובץ Power BI לתלמידים</a>.</li>
+      <li><bdi dir="ltr">Close &amp; Apply</bdi>, ובתצוגת המודל בודקים את הקשרים. ההסבר המלא בדף <a href="https://ofernarkis10.github.io/learn_sql/powerbi-teacher-01-file-setup.html">הכנת קובץ Power BI לתלמידים</a>.</li>
     </ol>
   </section>
 
@@ -125,9 +125,9 @@ details.box summary { cursor:pointer; font-size:19px; }
     <h2>3. בסיס הנתונים: קובצי SQL</h2>
     <p>Northwind ב־SQL, באותם שמות טבלאות ועמודות כמו ב־sql-practice.com (<code>order_details</code>, <code>unit_price</code>). אפשר להוריד בסיס נתונים מוכן, או לבנות אותו מקובץ SQL.</p>
     <div class="files">
-      <a class="file" href="data/northwind/northwind-sqlite.sql" download><b>northwind-sqlite.sql</b><i>SQL · SQLite · כ־340 KB</i><span>יוצר את 14 הטבלאות, המפתחות הראשיים והזרים, ומכניס את כל הנתונים.</span></a>
-      <a class="file" href="data/northwind/northwind-postgres.sql" download><b>northwind-postgres.sql</b><i>SQL · PostgreSQL · כ־340 KB</i><span>אותו בסיס נתונים בתחביר של PostgreSQL. זה המקור שממנו נבנה קובץ ה־SQLite.</span></a>
-      <a class="file" href="data/northwind/northwind-1996.db" download><b>northwind-1996.db</b><i>SQLite · כ־300 KB</i><span>בסיס נתונים מוכן, שנבנה מ־northwind-sqlite.sql. פותחים אותו ישר ב־DB Browser for SQLite.</span></a>
+      <a class="file" href="https://ofernarkis10.github.io/learn_sql/data/northwind/northwind-sqlite.sql" download><b>northwind-sqlite.sql</b><i>SQL · SQLite · כ־340 KB</i><span>יוצר את 14 הטבלאות, המפתחות הראשיים והזרים, ומכניס את כל הנתונים.</span></a>
+      <a class="file" href="https://ofernarkis10.github.io/learn_sql/data/northwind/northwind-postgres.sql" download><b>northwind-postgres.sql</b><i>SQL · PostgreSQL · כ־340 KB</i><span>אותו בסיס נתונים בתחביר של PostgreSQL. זה המקור שממנו נבנה קובץ ה־SQLite.</span></a>
+      <a class="file" href="https://ofernarkis10.github.io/learn_sql/data/northwind/northwind-1996.db" download><b>northwind-1996.db</b><i>SQLite · כ־300 KB</i><span>בסיס נתונים מוכן, שנבנה מ־northwind-sqlite.sql. פותחים אותו ישר ב־DB Browser for SQLite.</span></a>
     </div>
 
     <h3>בנייה ב־SQLite</h3>
