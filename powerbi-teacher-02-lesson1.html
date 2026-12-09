@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שיעור 1 - צפייה בנתונים ב-Power BI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root { --bg:#EEF1F5; --sheet:#FCFCFD; --ink:#172033; --muted:#556074; --line:#D6DBE3; --soft:#E4E9F1; --accent:#2457C5; --ok:#2E7D4F; --warm:#A34E16; --warm-soft:#F6E8DD; --pbi:#B8860B;
+  --font-display:"Rubik","Arial Hebrew",Arial,sans-serif; --font-body:"Assistant","Arial Hebrew",Arial,sans-serif; --font-mono:"JetBrains Mono",Consolas,"Courier New",monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0E131B; --sheet:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --ok:#7FD3A0; --warm:#F0A46F; --warm-soft:#3A2A1E; --pbi:#F2C94C; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0E131B; --sheet:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --ok:#7FD3A0; --warm:#F0A46F; --warm-soft:#3A2A1E; --pbi:#F2C94C; color-scheme:dark; }
+* { box-sizing:border-box; font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.55; }
+.wrap { max-width:1100px; margin:0 auto; padding-block:28px 64px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:clamp(16px, 3vw, 40px); display:flex; flex-direction:column; gap:26px; }
+h1, h2, h3 { font-family:var(--font-display); margin:0; line-height:1.2; text-wrap:balance; }
+h1 { font-size:clamp(28px, 4vw, 40px); } h2 { font-size:25px; } h3 { font-size:21px; font-weight:500; }
+p { margin:0; }
+bdi, code { font-family:var(--font-mono); font-size:.86em; }
+code { background:var(--soft); padding:1px 6px; border-radius:4px; direction:ltr; unicode-bidi:isolate; }
+.eyebrow { font-size:14px; font-weight:700; letter-spacing:.05em; color:var(--accent); }
+header.top { display:flex; flex-direction:column; gap:10px; border-bottom:3px double var(--line); padding-bottom:18px; }
+.lead { font-size:19px; color:var(--muted); max-width:74ch; }
+.box { border:1px solid var(--line); border-radius:10px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; }
+.box ol, .box ul { margin:0; padding-right:22px; display:flex; flex-direction:column; gap:6px; }
+.lbl { font-size:13px; font-weight:700; letter-spacing:.04em; color:var(--muted); }
+pre.m { margin:0; direction:ltr; text-align:left; background:var(--soft); border-radius:8px; padding:10px 14px; font-family:var(--font-mono); font-size:13.5px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
+.watch { background:var(--warm-soft); border-radius:8px; padding:10px 14px; font-size:16px; }
+.watch b { color:var(--warm); }
+.check { border-inline-start:4px solid var(--ok); padding:4px 12px; font-size:16px; }
+.check b { color:var(--ok); }
+table.t { width:100%; border-collapse:collapse; font-size:15.5px; }
+table.t th { text-align:right; font-size:13px; color:var(--muted); padding:6px 8px; border-bottom:2px solid var(--ink); }
+table.t td { padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+table.t td.c { direction:ltr; text-align:left; font-family:var(--font-mono); font-size:13.5px; white-space:nowrap; }
+.tw { overflow-x:auto; }
+h2.grp { border-bottom:2px solid var(--accent); padding-bottom:6px; margin-top:8px; }
+.step { border:1px solid var(--line); border-radius:10px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; scroll-margin-top:12px; }
+.step header { display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+.sn { font-family:var(--font-display); font-weight:700; font-size:24px; color:var(--accent); min-width:30px; }
+.step h3 { flex:1; min-width:200px; }
+.cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px,100%), 1fr)); gap:12px; }
+.card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; min-width:0; }
+.card b.tt { font-family:var(--font-display); font-weight:500; font-size:16.5px; line-height:1.3; }
+.tag { font-size:13px; font-weight:700; color:var(--muted); }
+.ty { font-size:14px; color:var(--pbi); font-weight:700; }
+.wells { display:flex; flex-direction:column; gap:3px; font-size:15px; }
+.wells div { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+.wells span.w { font-size:13px; font-weight:700; color:var(--muted); min-width:74px; }
+.card ol { margin:0; padding-right:20px; display:flex; flex-direction:column; gap:4px; font-size:15.5px; }
+.idx { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap:6px 18px; }
+.idx a { color:inherit; text-decoration:none; display:flex; gap:10px; align-items:baseline; padding:4px 0; border-bottom:1px solid var(--line); font-size:16px; }
+.idx a b { font-family:var(--font-display); color:var(--accent); min-width:24px; }
+.idx a:hover, .idx a:focus-visible { color:var(--accent); }
+.hyp { color:var(--muted); } .hyp b { color:var(--ink); }
+.prep { background:var(--soft); border-radius:8px; padding:10px 14px; font-size:15.5px; display:flex; flex-direction:column; gap:4px; }
+.model { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px 22px; align-items:start; }
+.tb { border:1.5px solid var(--accent); border-radius:8px; overflow:hidden; font-size:14px; }
+.tb .h { background:var(--accent); color:#fff; font-family:var(--font-mono); font-weight:600; padding:4px 10px; direction:ltr; text-align:left; }
+:root[data-theme="dark"] .tb .h { color:#0E131B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tb .h { color:#0E131B; } }
+.tb .b { padding:6px 10px; direction:ltr; text-align:left; font-family:var(--font-mono); font-size:12.5px; line-height:1.5; color:var(--muted); }
+.tb .b u { color:var(--ink); text-decoration:none; font-weight:600; }
+@media (max-width: 800px) { .model { grid-template-columns:minmax(0,1fr); } }
+table.t td.n { font-family:var(--font-display); font-weight:700; color:var(--accent); width:32px; }
+details.box summary { cursor:pointer; font-size:19px; }
+.step header .tag { white-space:nowrap; }
+@media print { body { background:none; } .sheet { border:0; padding:0; } .step { break-inside:avoid-page; } }
+
+.lay { border:1.5px dashed var(--line); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:10px; background:var(--soft); }
+.lay .row { display:flex; gap:10px; }
+.lay .v { flex:1; background:var(--sheet); border:1.5px solid var(--accent); border-radius:8px; padding:8px 10px; font-size:14px; min-width:0; }
+.lay .v b { display:block; font-family:var(--font-display); font-weight:500; color:var(--accent); font-size:15px; }
+.lay .v span { font-family:var(--font-mono); font-size:12px; color:var(--muted); direction:ltr; display:block; text-align:left; overflow-wrap:anywhere; }
+.lay .v.f { border-color:var(--pbi); flex:0 0 26%; } .lay .v.f b { color:var(--pbi); }
+.show { border-inline-start:4px solid var(--pbi); padding:4px 14px; display:flex; flex-direction:column; gap:6px; }
+.show ol, .show ul { margin:0; padding-right:22px; display:flex; flex-direction:column; gap:5px; }
+.say { background:var(--soft); border-radius:8px; padding:10px 14px; font-size:16px; }
+.say b { color:var(--accent); }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print{.site-back{display:none}}
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#powerbi-teacher">→ חזרה לנושא: Power BI למורים</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="eyebrow">ניתוח נתונים · Northwind · Power BI · שיעור 1</div>
+    <h1>שיעור 1: צפייה בנתונים ב־Power BI</h1>
+    <p class="lead">בשיעור הזה לא עונים על שאלות ולא בונים גרפים. מכירים את הנתונים: בונים דפים של טבלאות שמחוברות זו לזו, ומסננים אותן בלחיצה, במסנן לדף ובפלחים. הנתונים והקשרים כבר נמצאים ב־Power BI, ולכן לא צריך לכתוב SQL: תכנון נכון של הדף עושה את העבודה של ה־JOIN וה־WHERE.</p>
+  </header>
+
+  <section class="box">
+    <h2>מבנה השיעור</h2>
+    <ul>
+      <li><b>שלבים 1–6:</b> המורה בונה ומדגים, והתלמידים בונים איתו באותו זמן בקובץ שלהם.</li>
+      <li><b>שלבים 7–8:</b> התלמידים בונים לבד דפים דומים: משלוחים וארצות, ואחר כך קטגוריות, מוצרים ושורות הזמנה עם פלח של ארצות. שלב 9 לרשות מי שמסיים.</li>
+      <li>בכל שלב: מה בונים, מה מראים ומנסים, מה Power BI עושה כאן במקום SQL, ומשפט אחד לסיכום.</li>
+      <li>אין עמודות מחושבות ואין נוסחאות. רק עמודות שכבר נמצאות בטבלאות.</li>
+    </ul>
+  </section>
+
+  <article class="step"><header><span class="sn">1</span><h3>דף לקוחות והזמנות: שתי טבלאות זו מעל זו</h3></header>
+  <div class="lay"><div class="row"><div class="v"><b>לקוחות</b><span>company_name · contact_name · city · country · phone</span></div></div><div class="row"><div class="v"><b>הזמנות</b><span>order_id · order_date · required_date · shipped_date · freight · ship_city · last_name · shipper</span></div></div></div>
+  <div class="part"><div class="lbl">בונים</div><ol><li>דף חדש בשם <bdi dir="ltr">לקוחות והזמנות</bdi>.</li><li>טבלה עליונה <bdi dir="ltr">(Table)</bdi> עם עמודות מ־<code>customers</code>: <bdi dir="ltr">company_name, contact_name, city, country, phone</bdi>.</li><li>טבלה תחתונה עם עמודות מ־<code>orders</code>: <bdi dir="ltr">order_id, order_date, required_date, shipped_date, freight, ship_city</bdi>, ומטבלאות אחרות: <bdi dir="ltr">employees[last_name]</bdi> ו־<bdi dir="ltr">shippers[company_name]</bdi>.</li><li>בשדות התאריך לוחצים על החץ שליד השדה ובוחרים את שם העמודה במקום <bdi dir="ltr">Date Hierarchy</bdi>, כדי לראות את התאריך עצמו.</li><li>מותחים את שתי הטבלאות לרוחב הדף, ונותנים לכל אחת כותרת: <bdi dir="ltr">Format ← General ← Title</bdi>.</li></ol></div>
+  <div class="show"><div class="lbl">מראים ומנסים</div><ol><li>גוללים בשתי הטבלאות. 91 לקוחות למעלה, 830 הזמנות למטה.</li><li>לוחצים על לקוח בטבלה העליונה. הטבלה התחתונה מציגה רק את ההזמנות שלו. זה <b>סינון אקטיבי</b> <bdi dir="ltr">(Cross-filtering)</bdi>.</li><li>לוחצים על לקוחות נוספים עם <bdi dir="ltr">Ctrl</bdi>: רואים את ההזמנות של כמה לקוחות יחד.</li><li>לוחצים שוב על אותו לקוח, או על מקום ריק בטבלה, כדי לבטל את הסינון.</li><li>בוחרים את <code>FISSA</code> או את <code>PARIS</code>: הטבלה התחתונה ריקה, כי ללקוחות האלה אין הזמנות.</li><li>מראים שבטבלה התחתונה יש שם עובד ושם חברת משלוחים, למרות שהם לא בטבלה <code>orders</code>. Power BI מביא אותם דרך הקשרים.</li></ol></div>
+  <p class="check"><b>בלי SQL:</b> שם העובד ושם חברת המשלוחים מגיעים לטבלת ההזמנות דרך הקשרים במודל, בלי JOIN. הלחיצה על לקוח מחליפה את התנאי על <code>customer_id</code>.</p>
+  <p class="say"><b>לומר לתלמידים:</b> לא כתבנו JOIN ולא WHERE. הקשר בין <code>customers</code> ל־<code>orders</code> במודל הוא מה שמאפשר ללחיצה על לקוח לסנן את ההזמנות.</p>
+</article><article class="step"><header><span class="sn">2</span><h3>לאיזה כיוון עובר הסינון?</h3></header>
+  
+  <div class="part"><div class="lbl">בונים</div><ol><li>עובדים על אותו דף.</li></ol></div>
+  <div class="show"><div class="lbl">מראים ומנסים</div><ol><li>לוחצים על הזמנה בטבלה התחתונה, ומסתכלים על הטבלה העליונה.</li><li>פותחים את תצוגת המודל <bdi dir="ltr">(Model view)</bdi> ומראים את הקו בין <code>customers</code> ל־<code>orders</code>: בצד של <code>customers</code> כתוב 1, ובצד של <code>orders</code> כוכבית <bdi dir="ltr">(*)</bdi>. החץ על הקו מראה לאיזה כיוון עובר הסינון.</li><li>בודקים יחד עם התלמידים מה קרה בטבלה העליונה, ומקשרים את זה לכיוון החץ.</li></ol></div>
+  
+  <p class="say"><b>לומר לתלמידים:</b> הסינון זורם מהצד של "אחד" לצד של "הרבה": לקוח אחד ← הרבה הזמנות. זה כמו בטבלה ראשית וטבלה תומכת.</p>
+</article><article class="step"><header><span class="sn">3</span><h3>שרשרת של שלוש טבלאות: לקוח ← הזמנה ← שורות ההזמנה</h3></header>
+  <div class="lay"><div class="row"><div class="v"><b>לקוחות</b><span>company_name · city · country</span></div></div><div class="row"><div class="v"><b>הזמנות</b><span>order_id · order_date · shipped_date · last_name · shipper</span></div></div><div class="row"><div class="v"><b>שורות ההזמנה</b><span>order_id · product_name · category_name · unit_price · quantity · discount</span></div></div></div>
+  <div class="part"><div class="lbl">בונים</div><ol><li>מקטינים את שתי הטבלאות, ומוסיפים מתחתיהן טבלה שלישית: שורות ההזמנה.</li><li>עמודות: <bdi dir="ltr">order_details[order_id], products[product_name], categories[category_name], order_details[unit_price], order_details[quantity], order_details[discount]</bdi>.</li><li>ב־<bdi dir="ltr">unit_price</bdi>, <bdi dir="ltr">quantity</bdi> ו־<bdi dir="ltr">discount</bdi> בוחרים <bdi dir="ltr">Don't summarize</bdi>, כדי שכל שורה תופיע כמו שהיא.</li></ol></div>
+  <div class="show"><div class="lbl">מראים ומנסים</div><ol><li>לוחצים על לקוח: הטבלה האמצעית מציגה את ההזמנות שלו, והתחתונה את כל המוצרים שהוא קנה בכל ההזמנות.</li><li>עכשיו לוחצים על הזמנה אחת בטבלה האמצעית: הטבלה התחתונה מציגה רק את המוצרים של ההזמנה הזאת.</li><li>מראים הזמנה עם הנחה, ומזכירים שהמחיר בשורה הוא המחיר ששולם ביום ההזמנה.</li><li>מבטלים את הבחירות ומראים שכל טבלה חוזרת להציג הכול.</li></ol></div>
+  <p class="check"><b>בלי SQL:</b> שלוש טבלאות ושתי לחיצות עושות את מה שהיה דורש ארבעה JOIN ושני תנאים.</p>
+  <p class="say"><b>לומר לתלמידים:</b> כל טבלה מסננת את הטבלה שמתחתיה בשרשרת. זו בדיוק השרשרת של הקשרים במודל: <code>customers</code> ← <code>orders</code> ← <code>order_details</code>.</p>
+</article><article class="step"><header><span class="sn">4</span><h3>מסנן לדף: ארצות</h3></header>
+  <div class="lay"><div class="row"><div class="v f"><b>מסנן לדף</b><span>customers[country]</span></div><div class="v"><b>לקוחות</b><span>company_name · city · country</span></div></div><div class="row"><div class="v"><b>הזמנות</b><span>order_id · order_date · …</span></div></div><div class="row"><div class="v"><b>שורות ההזמנה</b><span>product_name · quantity · …</span></div></div></div>
+  <div class="part"><div class="lbl">בונים</div><ol><li>בחלונית <bdi dir="ltr">Filters</bdi> גוררים את <bdi dir="ltr">customers[country]</bdi> לאזור <bdi dir="ltr">Filters on this page</bdi>.</li></ol></div>
+  <div class="show"><div class="lbl">מראים ומנסים</div><ol><li>בוחרים ארץ אחת, למשל <code>Brazil</code>: שלוש הטבלאות מסתננות יחד. הלקוחות מברזיל, ההזמנות שלהם, והמוצרים שהם קנו.</li><li>בוחרים שתי ארצות או יותר.</li><li>עם המסנן פעיל, לוחצים על לקוח בטבלה העליונה: הסינון האקטיבי עובד בתוך מה שהמסנן כבר השאיר.</li><li>מראים את ההבדל בין שלוש הרמות בחלונית: <bdi dir="ltr">Filters on this visual</bdi> (גרף אחד), <bdi dir="ltr">Filters on this page</bdi> (כל הדף) ו־<bdi dir="ltr">Filters on all pages</bdi> (כל הדוח).</li><li>מעבירים את המסנן ל־<bdi dir="ltr">Filters on this visual</bdi> של הטבלה העליונה בלבד: עכשיו רק היא מסתננת. מחזירים אותו לדף.</li></ol></div>
+  <p class="check"><b>בלי SQL:</b> מסנן אחד לדף מסנן את כל הטבלאות בדף בבת אחת, בלי לכתוב תנאי בכל אחת מהן.</p>
+  <p class="say"><b>לומר לתלמידים:</b> מסנן אחד על <code>country</code> שולט בכל השרשרת, כי הסינון עובר מהלקוחות להזמנות ומההזמנות לשורות ההזמנה.</p>
+</article><article class="step"><header><span class="sn">5</span><h3>פלח על הדף: אותו מסנן, גלוי לכולם</h3></header>
+  <div class="lay"><div class="row"><div class="v f"><b>פלח: ארץ</b><span>customers[country]</span></div><div class="v"><b>לקוחות</b><span>company_name · city · country</span></div></div><div class="row"><div class="v f"><b>פלח: עיר</b><span>customers[city]</span></div><div class="v"><b>הזמנות</b><span>order_id · order_date · …</span></div></div><div class="row"><div class="v f"><b></b><span></span></div><div class="v"><b>שורות ההזמנה</b><span>product_name · quantity · …</span></div></div></div>
+  <div class="part"><div class="lbl">בונים</div><ol><li>מוסיפים פלח <bdi dir="ltr">(Slicer)</bdi> עם <bdi dir="ltr">customers[country]</bdi> בצד הדף, ומנקים את המסנן מחלונית <bdi dir="ltr">Filters</bdi>.</li><li>בעיצוב הפלח: <bdi dir="ltr">Format ← Slicer settings ← Style ← Dropdown</bdi> (רשימה נפתחת), ומפעילים חיפוש: <bdi dir="ltr">More options (…) ← Search</bdi>.</li><li>מוסיפים פלח שני עם <bdi dir="ltr">customers[city]</bdi>.</li></ol></div>
+  <div class="show"><div class="lbl">מראים ומנסים</div><ol><li>הפלח עושה מה שעושה המסנן לדף, אבל הוא חלק מהדף ומי שקורא את הדוח רואה מה נבחר.</li><li>בוחרים ארץ בפלח הראשון: בפלח הערים נשארות רק הערים של הארץ הזאת. פלח אחד מסנן גם את הפלח השני.</li><li>בוחרים עיר ומראים שכל שלוש הטבלאות מסתננות.</li><li>מנקים בחירה בפלח בסמל המחק שבפינה העליונה שלו.</li></ol></div>
+  <p class="check"><b>בלי SQL:</b> שני פלחים הם שני תנאים שפועלים יחד. רשימת הערים מתעדכנת לבד לפי הארץ.</p>
+  <p class="say"><b>לומר לתלמידים:</b> מסנן בחלונית מתאים למי שבונה את הדוח. פלח מתאים למי שקורא את הדוח ורוצה לבחור בעצמו.</p>
+</article><article class="step"><header><span class="sn">6</span><h3>פלח של תאריכים</h3></header>
+  
+  <div class="part"><div class="lbl">בונים</div><ol><li>מוסיפים פלח עם <bdi dir="ltr">orders[order_date]</bdi>. Power BI מציג אותו כטווח עם פס גרירה <bdi dir="ltr">(Between)</bdi>.</li></ol></div>
+  <div class="show"><div class="lbl">מראים ומנסים</div><ol><li>גוררים את קצוות הטווח לחודש אחד, למשל ינואר 2017: ההזמנות ושורות ההזמנה מסתננות.</li><li>מראים שגם הטבלה העליונה משתנה, או שלא, ומקשרים לכיוון הסינון משלב 2: הפלח הוא על <code>orders</code>, והלקוחות הם הצד של "אחד".</li><li>כותבים תאריכים ישירות בתיבות של הפלח.</li></ol></div>
+  <p class="check"><b>בלי SQL:</b> טווח תאריכים נבחר בגרירה.</p>
+  
+</article><article class="step"><header><span class="sn">7</span><h3>התלמידים בונים לבד: משלוחים וארצות</h3></header>
+  <div class="lay"><div class="row"><div class="v f"><b>פלח: ארץ יעד</b><span>orders[ship_country]</span></div><div class="v"><b>חברות משלוחים</b><span>shipper_id · company_name · phone</span></div></div><div class="row"><div class="v f"><b></b><span></span></div><div class="v"><b>הזמנות</b><span>order_id · order_date · shipped_date · freight · ship_city · ship_country · customer</span></div></div></div>
+  <div class="part"><div class="lbl">בונים</div><ol><li>דף חדש בשם <bdi dir="ltr">משלוחים</bdi>.</li><li>טבלה עליונה מ־<code>shippers</code>: <bdi dir="ltr">shipper_id, company_name, phone</bdi>.</li><li>טבלה תחתונה של הזמנות: <bdi dir="ltr">order_id, order_date, shipped_date, freight, ship_city, ship_country</bdi> ו־<bdi dir="ltr">customers[company_name]</bdi>.</li><li>בשדות התאריך לוחצים על החץ שליד השדה ובוחרים את שם העמודה במקום <bdi dir="ltr">Date Hierarchy</bdi>, כדי לראות את התאריך עצמו.</li><li>פלח של <bdi dir="ltr">orders[ship_country]</bdi>: הארץ שאליה נשלחה ההזמנה.</li></ol></div>
+  <div class="show"><div class="lbl">מראים ומנסים</div><ol><li>לוחצים על חברת משלוחים ורואים את ההזמנות שהיא שלחה. ללחוץ גם על אחת משלוש החברות שלא שלחו אף הזמנה.</li><li>בוחרים ארץ בפלח: ההזמנות מסתננות לארץ הזאת. האם טבלת חברות המשלוחים השתנתה? למה? (הפלח הוא על <code>orders</code>, ו־<code>shippers</code> הוא הצד של "אחד".)</li><li>עם ארץ בפלח, לוחצים על חברת משלוחים: רואים רק את ההזמנות שהחברה הזאת שלחה לארץ הזאת.</li><li>ממיינים את טבלת ההזמנות לפי <code>shipped_date</code>: הזמנות שלא נשלחו מופיעות עם תאריך ריק.</li></ol></div>
+  <p class="check"><b>בלי SQL:</b> ההזמנות מגיעות עם שם הלקוח ועם חברת המשלוחים בלי לחבר טבלאות.</p>
+  <p class="say"><b>לומר לתלמידים:</b> לחיצה על חברה ופלח של ארץ הם שני מסננים שפועלים יחד: רואים רק מה שעונה על שניהם.</p>
+</article><article class="step"><header><span class="sn">8</span><h3>התלמידים בונים לבד: קטגוריות, מוצרים ושורות הזמנה, לפי ארץ</h3></header>
+  <div class="lay"><div class="row"><div class="v f"><b>פלח: ארץ הלקוח</b><span>customers[country]</span></div><div class="v"><b>קטגוריות</b><span>category_name · description</span></div></div><div class="row"><div class="v f"><b></b><span></span></div><div class="v"><b>מוצרים</b><span>product_name · quantity_per_unit · unit_price · units_in_stock · supplier</span></div></div><div class="row"><div class="v f"><b></b><span></span></div><div class="v"><b>שורות ההזמנה</b><span>order_id · order_date · customer · country · unit_price · quantity · discount</span></div></div></div>
+  <div class="part"><div class="lbl">בונים</div><ol><li>דף חדש בשם <bdi dir="ltr">מוצרים</bdi>.</li><li>טבלה עליונה מ־<code>categories</code>: <bdi dir="ltr">category_name, description</bdi>.</li><li>טבלה אמצעית מ־<code>products</code>: <bdi dir="ltr">product_name, quantity_per_unit, unit_price, units_in_stock, discontinued</bdi> ו־<bdi dir="ltr">suppliers[company_name]</bdi>.</li><li>טבלה תחתונה של שורות הזמנה: <bdi dir="ltr">order_details[order_id], orders[order_date], customers[company_name], customers[country], order_details[unit_price], order_details[quantity], order_details[discount]</bdi>. ב־unit_price, quantity ו־discount בוחרים <bdi dir="ltr">Don't summarize</bdi>.</li><li>פלח של <bdi dir="ltr">customers[country]</bdi>.</li></ol></div>
+  <div class="show"><div class="lbl">מראים ומנסים</div><ol><li>לוחצים על קטגוריה ← המוצרים שלה ← לוחצים על מוצר ← כל הפעמים שהוא נמכר: למי, מתי, באיזה מחיר ובאיזו הנחה.</li><li>משווים את <code>unit_price</code> בטבלת המוצרים ל־<code>unit_price</code> בשורות ההזמנה של אותו מוצר. למה הם לא תמיד שווים?</li><li>בוחרים ארץ בפלח: שורות ההזמנה מסתננות ללקוחות מהארץ הזאת. האם גם טבלת המוצרים וטבלת הקטגוריות השתנו?</li><li>פותחים את תצוגת המודל ועוקבים אחרי הדרך: <code>customers</code> ← <code>orders</code> ← <code>order_details</code>, ומשם <code>products</code> ו־<code>categories</code> נמצאות "מעל" שורות ההזמנה, בצד של "אחד". לכן הפלח לא מגיע אליהן.</li><li>עם ארץ בפלח, לוחצים על מוצר: רואים רק את המכירות של המוצר הזה לארץ הזאת.</li></ol></div>
+  <p class="check"><b>בלי SQL:</b> שורות ההזמנה מקבלות מסננים משני כיוונים: מהקטגוריה והמוצר, ומהלקוח והארץ. כל החיבורים כבר נמצאים במודל.</p>
+  <p class="say"><b>לומר לתלמידים:</b> שורות ההזמנה הן הטבלה שבה כל השרשראות נפגשות: מהלקוח והארץ מצד אחד, ומהקטגוריה והמוצר מהצד השני. לכן כל מסנן, מכל כיוון, מגיע אליהן.</p>
+</article><article class="step"><header><span class="sn">9</span><h3>רשות: עובדים והזמנות</h3></header>
+  
+  <div class="part"><div class="lbl">בונים</div><ol><li>דף חדש בשם <bdi dir="ltr">עובדים</bdi>.</li><li>טבלה עליונה מ־<code>employees</code>: <bdi dir="ltr">first_name, last_name, title, city, country, hire_date</bdi>.</li><li>טבלה תחתונה של הזמנות: <bdi dir="ltr">order_id, order_date, customers[company_name], customers[country], freight</bdi>, ופלח של <bdi dir="ltr">employees[country]</bdi> (המשרד).</li></ol></div>
+  <div class="show"><div class="lbl">מראים ומנסים</div><ol><li>לוחצים על עובד ורואים את ההזמנות שלו ואת הלקוחות שלהן.</li><li>משאירים את כל הדפים בקובץ. בשיעורים הבאים בונים מהם גרפים.</li></ol></div>
+  
+  
+</article>
+
+  <section class="box">
+    <h2>מה התלמידים צריכים לדעת בסוף השיעור</h2>
+    <ul>
+      <li>לבנות טבלה <bdi dir="ltr">(Table)</bdi> עם עמודות מכמה טבלאות.</li>
+      <li>לסנן בלחיצה על שורה, לבחור כמה שורות עם <bdi dir="ltr">Ctrl</bdi>, ולבטל את הבחירה.</li>
+      <li>להסביר למה לחיצה על לקוח מסננת את ההזמנות, בעזרת הקשרים במודל וכיוון הסינון.</li>
+      <li>להסביר למה לא צריך SQL: הקשרים במודל מחליפים את ה־JOIN, והלחיצות, המסננים והפלחים מחליפים את ה־WHERE.</li>
+      <li>להוסיף מסנן לגרף, לדף ולכל הדוח, ולהסביר את ההבדל.</li>
+      <li>להוסיף פלח של רשימה ופלח של תאריכים.</li>
+    </ul>
+  </section>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+// employees — Northwind (9 rows). Data is embedded in this query, no external file needed.
+// Dates are shifted +20 years (2016-2018) to match sql-practice.com.
+let
+    Source = Table.FromRows(
+        Json.Document(Binary.Decompress(Binary.FromText("jdRLb+IwEADgv2Jx2pUaFDt2nBwpZdttSxdBdzm0PXiJBVFdu3IMFf9+ZxwIfaBuL/ihYH+eGfvurkd7J70ztXGmdtC7UXaxhXamjG7IVD973WgbVKg3GqbHTR9+aZkXCWVJWsCApdgTSYoLiVSShLA0rMhgo/tk1L+/t4Pn0CdsgKtqFYLBheY4LAvKGLS/Zzj6xtL8OxFCJGUhJC7Gc2xY7+Hkroff/Vgboz10Brby+gU6f+qFJhMw1hUoT0hk44F865RAYwktOye4Oe6cFmTeJ0P1XAdlyFzhmW/Vwj2pA47HI33A8QItGUejBRHqMpi51hvtTW2X0L9UVof/h7HIUJSlHY+3YZSMkbFrGnKqtuTUbCr8/Kr2j0bZ6gBMs+wIMOM0AjMhuujhmScazrd4xO2VXyr/KdDvhEImadkFMIuJxk05pSn5ZSr4a/XkLLTRuBu9IopjCd7lXVCZd0TEnq4XK2WVRViAcNpOOIbpZcz9eJ9alEDE9jKaJhTLhXJyrjycLpCL2hhMDIicbZMF680pKS6nqLpClKStiRe8aPOadSbUzdZbFatiXANOm8+CdsgqhI29lw0dnCj4Lblw60bDxRjXVvtd5N4iR0NG5BGklDJGnyFVRKOMpRGrbur+ah++AEwxj2yXVKy5VjuqlnqlnsBnjHsB4Ly2i5VuAijbK/JWOT2npJxNPiiFKNHHc9EpcTxUxqhVzO61WnuM6U+LN7e9tmTonK9qq4Lzr+6ILKLvgMUixNUly+GtoXT/1tz0R/2jb0z8/H0JUlrEJTPOu3TjxJmrmhfnwyo+M1Z/4RLnCGRyD6Q0obijxDzbqgnOAfFYlufnkOXr24+lyCOKx7sD8Xv4Bw==", BinaryEncoding.Base64), Compression.Deflate)),
+        type table [#"employee_id" = nullable text, #"last_name" = nullable text, #"first_name" = nullable text, #"title" = nullable text, #"title_of_courtesy" = nullable text, #"birth_date" = nullable text, #"hire_date" = nullable text, #"address" = nullable text, #"city" = nullable text, #"region" = nullable text, #"postal_code" = nullable text, #"country" = nullable text, #"home_phone" = nullable text, #"extension" = nullable text, #"reports_to" = nullable text]
+    ),
+    #"Changed Type" = Table.TransformColumnTypes(Source, {{"employee_id", Int64.Type}, {"last_name", type text}, {"first_name", type text}, {"title", type text}, {"title_of_courtesy", type text}, {"birth_date", type date}, {"hire_date", type date}, {"address", type text}, {"city", type text}, {"region", type text}, {"postal_code", type text}, {"country", type text}, {"home_phone", type text}, {"extension", type text}, {"reports_to", Int64.Type}}, "en-US")
+in
+    #"Changed Type"

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שיעור 1 - צפייה בנתונים - דף עבודה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root { --bg:#EEF1F5; --sheet:#FCFCFD; --ink:#172033; --muted:#556074; --line:#D6DBE3; --soft:#E4E9F1; --accent:#2457C5; --ok:#2E7D4F; --warm:#A34E16; --warm-soft:#F6E8DD; --pbi:#B8860B;
+  --font-display:"Rubik","Arial Hebrew",Arial,sans-serif; --font-body:"Assistant","Arial Hebrew",Arial,sans-serif; --font-mono:"JetBrains Mono",Consolas,"Courier New",monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0E131B; --sheet:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --ok:#7FD3A0; --warm:#F0A46F; --warm-soft:#3A2A1E; --pbi:#F2C94C; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0E131B; --sheet:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --ok:#7FD3A0; --warm:#F0A46F; --warm-soft:#3A2A1E; --pbi:#F2C94C; color-scheme:dark; }
+* { box-sizing:border-box; font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.55; }
+.wrap { max-width:1100px; margin:0 auto; padding-block:28px 64px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:clamp(16px, 3vw, 40px); display:flex; flex-direction:column; gap:26px; }
+h1, h2, h3 { font-family:var(--font-display); margin:0; line-height:1.2; text-wrap:balance; }
+h1 { font-size:clamp(28px, 4vw, 40px); } h2 { font-size:25px; } h3 { font-size:21px; font-weight:500; }
+p { margin:0; }
+bdi, code { font-family:var(--font-mono); font-size:.86em; }
+code { background:var(--soft); padding:1px 6px; border-radius:4px; direction:ltr; unicode-bidi:isolate; }
+.eyebrow { font-size:14px; font-weight:700; letter-spacing:.05em; color:var(--accent); }
+header.top { display:flex; flex-direction:column; gap:10px; border-bottom:3px double var(--line); padding-bottom:18px; }
+.lead { font-size:19px; color:var(--muted); max-width:74ch; }
+.box { border:1px solid var(--line); border-radius:10px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; }
+.box ol, .box ul { margin:0; padding-right:22px; display:flex; flex-direction:column; gap:6px; }
+.lbl { font-size:13px; font-weight:700; letter-spacing:.04em; color:var(--muted); }
+pre.m { margin:0; direction:ltr; text-align:left; background:var(--soft); border-radius:8px; padding:10px 14px; font-family:var(--font-mono); font-size:13.5px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
+.watch { background:var(--warm-soft); border-radius:8px; padding:10px 14px; font-size:16px; }
+.watch b { color:var(--warm); }
+.check { border-inline-start:4px solid var(--ok); padding:4px 12px; font-size:16px; }
+.check b { color:var(--ok); }
+table.t { width:100%; border-collapse:collapse; font-size:15.5px; }
+table.t th { text-align:right; font-size:13px; color:var(--muted); padding:6px 8px; border-bottom:2px solid var(--ink); }
+table.t td { padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+table.t td.c { direction:ltr; text-align:left; font-family:var(--font-mono); font-size:13.5px; white-space:nowrap; }
+.tw { overflow-x:auto; }
+h2.grp { border-bottom:2px solid var(--accent); padding-bottom:6px; margin-top:8px; }
+.step { border:1px solid var(--line); border-radius:10px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; scroll-margin-top:12px; }
+.step header { display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+.sn { font-family:var(--font-display); font-weight:700; font-size:24px; color:var(--accent); min-width:30px; }
+.step h3 { flex:1; min-width:200px; }
+.cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px,100%), 1fr)); gap:12px; }
+.card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; min-width:0; }
+.card b.tt { font-family:var(--font-display); font-weight:500; font-size:16.5px; line-height:1.3; }
+.tag { font-size:13px; font-weight:700; color:var(--muted); }
+.ty { font-size:14px; color:var(--pbi); font-weight:700; }
+.wells { display:flex; flex-direction:column; gap:3px; font-size:15px; }
+.wells div { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+.wells span.w { font-size:13px; font-weight:700; color:var(--muted); min-width:74px; }
+.card ol { margin:0; padding-right:20px; display:flex; flex-direction:column; gap:4px; font-size:15.5px; }
+.idx { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap:6px 18px; }
+.idx a { color:inherit; text-decoration:none; display:flex; gap:10px; align-items:baseline; padding:4px 0; border-bottom:1px solid var(--line); font-size:16px; }
+.idx a b { font-family:var(--font-display); color:var(--accent); min-width:24px; }
+.idx a:hover, .idx a:focus-visible { color:var(--accent); }
+.hyp { color:var(--muted); } .hyp b { color:var(--ink); }
+.prep { background:var(--soft); border-radius:8px; padding:10px 14px; font-size:15.5px; display:flex; flex-direction:column; gap:4px; }
+.model { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px 22px; align-items:start; }
+.tb { border:1.5px solid var(--accent); border-radius:8px; overflow:hidden; font-size:14px; }
+.tb .h { background:var(--accent); color:#fff; font-family:var(--font-mono); font-weight:600; padding:4px 10px; direction:ltr; text-align:left; }
+:root[data-theme="dark"] .tb .h { color:#0E131B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tb .h { color:#0E131B; } }
+.tb .b { padding:6px 10px; direction:ltr; text-align:left; font-family:var(--font-mono); font-size:12.5px; line-height:1.5; color:var(--muted); }
+.tb .b u { color:var(--ink); text-decoration:none; font-weight:600; }
+@media (max-width: 800px) { .model { grid-template-columns:minmax(0,1fr); } }
+table.t td.n { font-family:var(--font-display); font-weight:700; color:var(--accent); width:32px; }
+details.box summary { cursor:pointer; font-size:19px; }
+.step header .tag { white-space:nowrap; }
+@media print { body { background:none; } .sheet { border:0; padding:0; } .step { break-inside:avoid-page; } }
+
+.task { border:1px solid var(--line); border-radius:10px; padding:16px 20px; display:flex; flex-direction:column; gap:8px; break-inside:avoid; }
+.task header { display:flex; gap:12px; align-items:baseline; }
+.task ul { margin:0; padding-right:22px; display:flex; flex-direction:column; gap:4px; }
+.try { color:var(--muted); } .try b { color:var(--pbi); }
+.how { border-inline-start:4px solid var(--accent); padding:2px 12px; display:flex; flex-direction:column; gap:4px; }
+.how ol { margin:0; padding-right:20px; display:flex; flex-direction:column; gap:4px; font-size:16px; }
+.how .lbl { color:var(--accent); }
+.done { margin-inline-start:auto; width:20px; height:20px; border:2px solid var(--line); border-radius:4px; flex:0 0 auto; }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print{.site-back{display:none}}
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#powerbi">→ חזרה לנושא: Power BI לתלמידים</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="eyebrow">ניתוח נתונים · Northwind · Power BI · שיעור 1</div>
+    <h1>צפייה בנתונים: דף עבודה</h1>
+    <p class="lead">בונים דפים של טבלאות ומסננים אותן. אין צורך לכתוב SQL: הטבלאות כבר מחוברות בקובץ. בכל משימה: מה בונים, איך עושים, ומה לנסות. סמנו כל משימה שסיימתם, ושמרו את כל הדפים בקובץ.</p>
+  </header>
+  <section class="task"><header><span class="sn">1</span><h3>לקוחות והזמנות</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>דף חדש: <b>לקוחות והזמנות</b>.</li><li>למעלה: טבלה של הלקוחות (שם החברה, איש קשר, עיר, ארץ, טלפון).</li><li>למטה: טבלה של ההזמנות (מספר, תאריכים, דמי משלוח, עיר משלוח), עם שם העובד ושם חברת המשלוחים.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>מוסיפים דף בסימן + בתחתית המסך. לחיצה כפולה על הלשונית משנה את שמו.</li><li>בחלונית <bdi dir="ltr">Visualizations</bdi> בוחרים <b>טבלה</b> <bdi dir="ltr">(Table)</bdi>, ומסמנים בחלונית <bdi dir="ltr">Data</bdi> את העמודות של <code>customers</code>: <code>company_name</code>, <code>contact_name</code>, <code>city</code>, <code>country</code>, <code>phone</code>.</li><li>לוחצים על מקום ריק בדף ויוצרים טבלה שנייה עם <code>order_id</code>, <code>order_date</code>, <code>required_date</code>, <code>shipped_date</code>, <code>freight</code>, <code>ship_city</code> מ־<code>orders</code>, ועם <code>last_name</code> מ־<code>employees</code> ו־<code>company_name</code> מ־<code>shippers</code>.</li><li>תאריך מופיע כשנה, רבעון, חודש ויום. בתיבה <bdi dir="ltr">Columns</bdi> לוחצים על החץ שליד התאריך ובוחרים את שם העמודה במקום <bdi dir="ltr">Date Hierarchy</bdi>.</li><li>כדי לבחור כמה שורות, לוחצים עליהן עם <bdi dir="ltr">Ctrl</bdi>. לחיצה נוספת על השורה מבטלת את הבחירה.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>לחצו על לקוח. מה קרה בטבלה התחתונה?</li><li>בחרו כמה לקוחות יחד, ואחר כך בטלו את הבחירה.</li><li>מצאו לקוח שאין לו הזמנות.</li></ul></div>
+</section><section class="task"><header><span class="sn">2</span><h3>לאיזה כיוון?</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>באותו דף.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>מעבר לתצוגת המודל: הסמל השלישי בסרגל שבצד שמאל של המסך.</li><li>בקו שבין הטבלאות: 1 בצד של "אחד", כוכבית בצד של "הרבה", והחץ באמצע מראה לאן עובר הסינון.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>לחצו על הזמנה בטבלה התחתונה. האם הטבלה העליונה השתנתה?</li><li>פתחו את תצוגת המודל והסתכלו על הקו בין הלקוחות להזמנות. איך הוא מסביר את מה שראיתם?</li></ul></div>
+</section><section class="task"><header><span class="sn">3</span><h3>שרשרת של שלוש טבלאות</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>הוסיפו מתחת לשתי הטבלאות טבלה שלישית: שורות ההזמנה (מוצר, קטגוריה, מחיר, כמות, הנחה).</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>מקטינים את שתי הטבלאות בגרירת הפינות, כדי לפנות מקום.</li><li>טבלה שלישית עם <code>order_id</code> מ־<code>order_details</code>, <code>product_name</code> מ־<code>products</code>, <code>category_name</code> מ־<code>categories</code>, ו־<code>unit_price</code>, <code>quantity</code>, <code>discount</code> מ־<code>order_details</code>.</li><li>במספרים בוחרים בחץ שליד השדה <bdi dir="ltr">Don't summarize</bdi>, כדי שכל שורה תופיע כמו שהיא.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>לחצו על לקוח, ואחר כך על אחת ההזמנות שלו.</li><li>מצאו הזמנה שיש בה הנחה.</li></ul></div>
+</section><section class="task"><header><span class="sn">4</span><h3>מסנן לדף</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>הוסיפו מסנן לכל הדף לפי ארץ הלקוח (<bdi dir="ltr">customers[country]</bdi>).</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>פותחים את חלונית <bdi dir="ltr">Filters</bdi> (מימין) וגוררים את <code>country</code> מ־<code>customers</code> לאזור <bdi dir="ltr">Filters on this page</bdi>.</li><li>מסמנים ארצות ברשימה שנפתחת.</li><li>כדי שהמסנן יפעל על טבלה אחת: מוחקים אותו מהדף, בוחרים את הטבלה, וגוררים את השדה ל־<bdi dir="ltr">Filters on this visual</bdi>.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>בחרו ארץ אחת, ואחר כך כמה ארצות. אילו טבלאות הסתננו?</li><li>העבירו את המסנן כך שיפעל רק על טבלה אחת. מה ההבדל?</li></ul></div>
+</section><section class="task"><header><span class="sn">5</span><h3>פלחים</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>החליפו את המסנן בפלח של ארץ, והוסיפו פלח של עיר.</li><li>הוסיפו פלח של תאריך ההזמנה.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>מנקים את המסנן בחלונית <bdi dir="ltr">Filters</bdi> (סמל המחק).</li><li>בוחרים <b>פלח</b> <bdi dir="ltr">(Slicer)</bdi> ומסמנים את <code>customers[country]</code>. פלח נוסף עם <code>customers[city]</code>, ופלח שלישי עם <code>orders[order_date]</code>.</li><li>רשימה נפתחת: <bdi dir="ltr">Format ← Slicer settings ← Style ← Dropdown</bdi>. חיפוש בפלח: <bdi dir="ltr">More options (…) ← Search</bdi>.</li><li>בפלח התאריך גוררים את קצוות הפס, או כותבים תאריכים בתיבות.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>בחרו ארץ. מה קרה לרשימת הערים?</li><li>בחרו טווח של חודש אחד. אילו טבלאות השתנו?</li></ul></div>
+</section><section class="task"><header><span class="sn">6</span><h3>משלוחים וארצות</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>דף חדש: <b>משלוחים</b>.</li><li>למעלה: חברות המשלוחים. למטה: ההזמנות, עם שם הלקוח וארץ היעד.</li><li>פלח של ארץ היעד (<bdi dir="ltr">orders[ship_country]</bdi>).</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>טבלה עליונה מ־<code>shippers</code>: <code>shipper_id</code>, <code>company_name</code>, <code>phone</code>.</li><li>טבלה תחתונה מ־<code>orders</code>: <code>order_id</code>, <code>order_date</code>, <code>shipped_date</code>, <code>freight</code>, <code>ship_city</code>, <code>ship_country</code>, ו־<code>company_name</code> מ־<code>customers</code>.</li><li>פלח עם <code>orders[ship_country]</code>.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>לחצו על כל אחת מחברות המשלוחים.</li><li>בחרו ארץ בפלח. האם טבלת חברות המשלוחים השתנתה?</li><li>בחרו ארץ, ואז לחצו על חברה.</li></ul></div>
+</section><section class="task"><header><span class="sn">7</span><h3>קטגוריות, מוצרים ושורות הזמנה</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>דף חדש: <b>מוצרים</b>.</li><li>שלוש טבלאות: קטגוריות, מוצרים (עם שם הספק), ושורות ההזמנה (עם תאריך, לקוח וארץ הלקוח).</li><li>פלח של ארץ הלקוח.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>טבלה מ־<code>categories</code>: <code>category_name</code>, <code>description</code>.</li><li>טבלה מ־<code>products</code>: <code>product_name</code>, <code>quantity_per_unit</code>, <code>unit_price</code>, <code>units_in_stock</code>, <code>discontinued</code>, ו־<code>company_name</code> מ־<code>suppliers</code>.</li><li>טבלה של שורות הזמנה: <code>order_id</code>, <code>unit_price</code>, <code>quantity</code>, <code>discount</code> מ־<code>order_details</code> (עם <bdi dir="ltr">Don't summarize</bdi>), <code>order_date</code> מ־<code>orders</code>, ו־<code>company_name</code>, <code>country</code> מ־<code>customers</code>.</li><li>פלח עם <code>customers[country]</code>.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>לחצו על קטגוריה, ואחר כך על מוצר.</li><li>השוו את המחיר של מוצר בטבלת המוצרים למחירים שלו בשורות ההזמנה.</li><li>בחרו ארץ בפלח. אילו טבלאות הסתננו ואילו לא? בדקו בתצוגת המודל למה.</li></ul></div>
+</section><section class="task"><header><span class="sn">8</span><h3>עובדים (למי שסיים)</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>דף חדש: <b>עובדים</b>. טבלת עובדים, טבלת ההזמנות שלהם, ופלח של המשרד.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>טבלה מ־<code>employees</code>: <code>first_name</code>, <code>last_name</code>, <code>title</code>, <code>city</code>, <code>country</code>, <code>hire_date</code>.</li><li>טבלה של הזמנות: <code>order_id</code>, <code>order_date</code>, <code>freight</code> מ־<code>orders</code>, ו־<code>company_name</code>, <code>country</code> מ־<code>customers</code>.</li><li>פלח עם <code>employees[country]</code>.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>לחצו על עובד. מאילו ארצות הלקוחות שלו?</li></ul></div>
+</section>
+</div>
+</div>
+</body>
+</html>

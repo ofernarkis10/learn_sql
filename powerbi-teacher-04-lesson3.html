@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שיעור 3 - הצגת הנתונים עם עמודות מחושבות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root { --bg:#EEF1F5; --sheet:#FCFCFD; --ink:#172033; --muted:#556074; --line:#D6DBE3; --soft:#E4E9F1; --accent:#2457C5; --ok:#2E7D4F; --warm:#A34E16; --warm-soft:#F6E8DD; --pbi:#B8860B;
+  --font-display:"Rubik","Arial Hebrew",Arial,sans-serif; --font-body:"Assistant","Arial Hebrew",Arial,sans-serif; --font-mono:"JetBrains Mono",Consolas,"Courier New",monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0E131B; --sheet:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --ok:#7FD3A0; --warm:#F0A46F; --warm-soft:#3A2A1E; --pbi:#F2C94C; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0E131B; --sheet:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --ok:#7FD3A0; --warm:#F0A46F; --warm-soft:#3A2A1E; --pbi:#F2C94C; color-scheme:dark; }
+* { box-sizing:border-box; font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.55; }
+.wrap { max-width:1100px; margin:0 auto; padding-block:28px 64px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:clamp(16px, 3vw, 40px); display:flex; flex-direction:column; gap:26px; }
+h1, h2, h3 { font-family:var(--font-display); margin:0; line-height:1.2; text-wrap:balance; }
+h1 { font-size:clamp(28px, 4vw, 40px); } h2 { font-size:25px; } h3 { font-size:21px; font-weight:500; }
+p { margin:0; }
+bdi, code { font-family:var(--font-mono); font-size:.86em; }
+code { background:var(--soft); padding:1px 6px; border-radius:4px; direction:ltr; unicode-bidi:isolate; }
+.eyebrow { font-size:14px; font-weight:700; letter-spacing:.05em; color:var(--accent); }
+header.top { display:flex; flex-direction:column; gap:10px; border-bottom:3px double var(--line); padding-bottom:18px; }
+.lead { font-size:19px; color:var(--muted); max-width:74ch; }
+.box { border:1px solid var(--line); border-radius:10px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; }
+.box ol, .box ul { margin:0; padding-right:22px; display:flex; flex-direction:column; gap:6px; }
+.lbl { font-size:13px; font-weight:700; letter-spacing:.04em; color:var(--muted); }
+pre.m { margin:0; direction:ltr; text-align:left; background:var(--soft); border-radius:8px; padding:10px 14px; font-family:var(--font-mono); font-size:13.5px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
+.watch { background:var(--warm-soft); border-radius:8px; padding:10px 14px; font-size:16px; }
+.watch b { color:var(--warm); }
+.check { border-inline-start:4px solid var(--ok); padding:4px 12px; font-size:16px; }
+.check b { color:var(--ok); }
+table.t { width:100%; border-collapse:collapse; font-size:15.5px; }
+table.t th { text-align:right; font-size:13px; color:var(--muted); padding:6px 8px; border-bottom:2px solid var(--ink); }
+table.t td { padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+table.t td.c { direction:ltr; text-align:left; font-family:var(--font-mono); font-size:13.5px; white-space:nowrap; }
+.tw { overflow-x:auto; }
+h2.grp { border-bottom:2px solid var(--accent); padding-bottom:6px; margin-top:8px; }
+.step { border:1px solid var(--line); border-radius:10px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; scroll-margin-top:12px; }
+.step header { display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+.sn { font-family:var(--font-display); font-weight:700; font-size:24px; color:var(--accent); min-width:30px; }
+.step h3 { flex:1; min-width:200px; }
+.cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px,100%), 1fr)); gap:12px; }
+.card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; min-width:0; }
+.card b.tt { font-family:var(--font-display); font-weight:500; font-size:16.5px; line-height:1.3; }
+.tag { font-size:13px; font-weight:700; color:var(--muted); }
+.ty { font-size:14px; color:var(--pbi); font-weight:700; }
+.wells { display:flex; flex-direction:column; gap:3px; font-size:15px; }
+.wells div { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+.wells span.w { font-size:13px; font-weight:700; color:var(--muted); min-width:74px; }
+.card ol { margin:0; padding-right:20px; display:flex; flex-direction:column; gap:4px; font-size:15.5px; }
+.idx { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap:6px 18px; }
+.idx a { color:inherit; text-decoration:none; display:flex; gap:10px; align-items:baseline; padding:4px 0; border-bottom:1px solid var(--line); font-size:16px; }
+.idx a b { font-family:var(--font-display); color:var(--accent); min-width:24px; }
+.idx a:hover, .idx a:focus-visible { color:var(--accent); }
+.hyp { color:var(--muted); } .hyp b { color:var(--ink); }
+.prep { background:var(--soft); border-radius:8px; padding:10px 14px; font-size:15.5px; display:flex; flex-direction:column; gap:4px; }
+.model { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px 22px; align-items:start; }
+.tb { border:1.5px solid var(--accent); border-radius:8px; overflow:hidden; font-size:14px; }
+.tb .h { background:var(--accent); color:#fff; font-family:var(--font-mono); font-weight:600; padding:4px 10px; direction:ltr; text-align:left; }
+:root[data-theme="dark"] .tb .h { color:#0E131B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tb .h { color:#0E131B; } }
+.tb .b { padding:6px 10px; direction:ltr; text-align:left; font-family:var(--font-mono); font-size:12.5px; line-height:1.5; color:var(--muted); }
+.tb .b u { color:var(--ink); text-decoration:none; font-weight:600; }
+@media (max-width: 800px) { .model { grid-template-columns:minmax(0,1fr); } }
+table.t td.n { font-family:var(--font-display); font-weight:700; color:var(--accent); width:32px; }
+details.box summary { cursor:pointer; font-size:19px; }
+.step header .tag { white-space:nowrap; }
+@media print { body { background:none; } .sheet { border:0; padding:0; } .step { break-inside:avoid-page; } }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print{.site-back{display:none}}
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#powerbi-teacher">→ חזרה לנושא: Power BI למורים</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="eyebrow">ניתוח נתונים · Northwind · Power BI · שיעור 3</div>
+    <h1>שיעור 3: הצגת הנתונים עם עמודות מחושבות</h1>
+    <p class="lead">משימות שמשתמשות בעמודות ובמדדים שהוספתם: מכירות בכסף, זמני משלוח, איחורים וקבוצות של לקוחות ומוצרים. בסוף השיעור בונים לוח מחוונים עם פלחים.</p>
+  </header>
+  <section class="box">
+    <h2>לפני שמתחילים</h2>
+    <ul>
+      <li>השיעור מתחיל אחרי שהוספתם את כל העמודות והמדדים מהדף <b>"הכנת הנתונים: עמודות מחושבות ומדדים"</b>.</li>
+      <li>בשיעור 2 ספרנו יחידות והזמנות. עכשיו אפשר לשאול כמה <b>כסף</b> נכנס, כמה זמן לקח משלוח, ומתי הלקוח הזמין לאחרונה.</li>
+      <li>שם בלי "of", כמו <code>Sales</code> או <code>Avg order value</code>, הוא מדד. גוררים אותו כמו שדה, והוא כבר יודע איך לחשב.</li>
+      <li>בכמה משימות משווים לגרף משיעור 2. השאירו את הדפים משיעור 2 בקובץ.</li>
+    </ul>
+  </section>
+  <article class="step" id="t1"><header><span class="sn">1</span><h3>המספרים הגדולים</h3><span class="tag">מדדים בכרטיסים</span></header>
+  <div class="cols">
+    <div class="card"><span class="ty">כרטיס (Card)</span><div class="wells"><div><span class="w"><bdi dir="ltr">Fields</bdi></span><span><bdi dir="ltr">Sales</bdi>, <bdi dir="ltr">Orders</bdi>, <bdi dir="ltr">Avg order value</bdi>, <bdi dir="ltr">Median order value</bdi></span></div></div><ol><li>ארבעה כרטיסים בשורה. מדד מסומן בחלונית <bdi dir="ltr">Data</bdi> בסמל של מחשבון.</li></ol></div>
+    <div class="card"><span class="lbl">שאלות</span><ol><li>מה סך המכירות, ומה הסכום הממוצע והחציוני של הזמנה?</li><li>הממוצע גבוה הרבה יותר מהחציון. מה זה אומר על ההזמנות?</li></ol></div>
+  </div>
+</article>
+<article class="step" id="t2"><header><span class="sn">2</span><h3>מכירות לפי קטגוריה</h3><span class="tag">סכום של עמודה מחושבת</span></header>
+  <div class="cols">
+    <div class="card"><span class="ty">עמודות (Clustered column chart)</span><div class="wells"><div><span class="w"><bdi dir="ltr">X-axis</bdi></span><span><bdi dir="ltr">categories[category_name]</bdi></span></div><div><span class="w"><bdi dir="ltr">Y-axis</bdi></span><span><bdi dir="ltr">Sales</bdi></span></div></div><ol><li>מוסיפים תוויות נתונים ומיון מהגדול לקטן.</li></ol></div>
+    <div class="card"><span class="lbl">שאלות</span><ol><li>איזו קטגוריה הכניסה הכי הרבה כסף?</li><li>השוו לגרף היחידות משיעור 2. האם הסדר זהה?</li></ol></div>
+  </div>
+</article>
+<article class="step" id="t3"><header><span class="sn">3</span><h3>מכירות לפי שנה</h3><span class="tag">עמודה חדשה כציר</span></header>
+  <div class="cols">
+    <div class="card"><span class="ty">עמודות (Clustered column chart)</span><div class="wells"><div><span class="w"><bdi dir="ltr">X-axis</bdi></span><span><bdi dir="ltr">orders[order_year]</bdi></span></div><div><span class="w"><bdi dir="ltr">Y-axis</bdi></span><span><bdi dir="ltr">Sales</bdi></span></div></div><ol><li>אם <code>order_year</code> מופיע כמספר שמסוכם, מגדירים לו <bdi dir="ltr">Don't summarize</bdi>.</li></ol></div>
+    <div class="card"><span class="lbl">שאלות</span><ol><li>מה המכירות בכל שנה?</li><li>האם אפשר להסיק ש־2018 שנה חלשה יותר מ־2017?</li></ol></div>
+  </div>
+</article>
+<article class="step" id="t4"><header><span class="sn">4</span><h3>מכירות בכל חודש</h3><span class="tag">ציר זמן מטקסט</span></header>
+  <div class="cols">
+    <div class="card"><span class="ty">קו (Line chart)</span><div class="wells"><div><span class="w"><bdi dir="ltr">X-axis</bdi></span><span><bdi dir="ltr">orders[year_month]</bdi></span></div><div><span class="w"><bdi dir="ltr">Y-axis</bdi></span><span><bdi dir="ltr">Sales</bdi></span></div></div><ol><li>ממיינים את הציר לפי <code>year_month</code> בסדר עולה.</li></ol></div>
+    <div class="card"><span class="lbl">שאלות</span><ol><li>באיזה חודש היו המכירות הגבוהות ביותר?</li><li>מה ההבדל בין הגרף הזה לגרף ההזמנות לאורך זמן משיעור 2?</li></ol></div>
+  </div>
+</article>
+<article class="step" id="t5"><header><span class="sn">5</span><h3>10 הלקוחות הגדולים</h3><span class="tag">Top N על עמודה מחושבת</span></header>
+  <div class="cols">
+    <div class="card"><span class="ty">פסים (Clustered bar chart)</span><div class="wells"><div><span class="w"><bdi dir="ltr">Y-axis</bdi></span><span><bdi dir="ltr">customers[company_name]</bdi></span></div><div><span class="w"><bdi dir="ltr">X-axis</bdi></span><span><bdi dir="ltr">Sum of customers[customer_sales]</bdi></span></div></div><ol><li>מסנן <bdi dir="ltr">Top N</bdi>: <bdi dir="ltr">Top 10, By value: customer_sales</bdi>.</li></ol></div>
+    <div class="card"><span class="lbl">שאלות</span><ol><li>מי הלקוח הגדול ביותר, וכמה קנה?</li><li>מאילו מדינות הלקוחות ברשימה?</li></ol></div>
+  </div>
+</article>
+<article class="step" id="t6"><header><span class="sn">6</span><h3>מכירות לפי מדינת הלקוח</h3><span class="tag">מדד דרך קשרים</span></header>
+  <div class="cols">
+    <div class="card"><span class="ty">עמודות (Clustered column chart)</span><div class="wells"><div><span class="w"><bdi dir="ltr">X-axis</bdi></span><span><bdi dir="ltr">customers[country]</bdi></span></div><div><span class="w"><bdi dir="ltr">Y-axis</bdi></span><span><bdi dir="ltr">Sales</bdi></span></div></div></div>
+    <div class="card"><span class="lbl">שאלות</span><ol><li>באיזו מדינה המכירות הגבוהות ביותר?</li><li>בשיעור 2 ראינו תיקו בין USA ל־Germany במספר ההזמנות. מה קורה כאן?</li></ol></div>
+  </div>
+</article>
+<article class="step" id="t7"><header><span class="sn">7</span><h3>מכירות של כל עובד</h3><span class="tag">עמודה מצטברת מטבלה אחרת</span></header>
+  <div class="cols">
+    <div class="card"><span class="ty">פסים (Clustered bar chart)</span><div class="wells"><div><span class="w"><bdi dir="ltr">Y-axis</bdi></span><span><bdi dir="ltr">employees[last_name]</bdi></span></div><div><span class="w"><bdi dir="ltr">X-axis</bdi></span><span><bdi dir="ltr">Sum of employees[employee_sales]</bdi></span></div><div><span class="w"><bdi dir="ltr">Legend</bdi></span><span><bdi dir="ltr">employees[country]</bdi></span></div></div></div>
+    <div class="card"><span class="lbl">שאלות</span><ol><li>מי מכר הכי הרבה ומי הכי מעט?</li><li>האם הסדר זהה לסדר לפי מספר ההזמנות משיעור 2?</li></ol></div>
+  </div>
+</article>
+<article class="step" id="t8"><header><span class="sn">8</span><h3>המוצרים שמכניסים הכי הרבה כסף</h3><span class="tag">השוואה בין כמות לכסף</span></header>
+  <div class="cols">
+    <div class="card"><span class="ty">פסים (Clustered bar chart)</span><div class="wells"><div><span class="w"><bdi dir="ltr">Y-axis</bdi></span><span><bdi dir="ltr">products[product_name]</bdi></span></div><div><span class="w"><bdi dir="ltr">X-axis</bdi></span><span><bdi dir="ltr">Sum of products[product_sales]</bdi></span></div></div><ol><li>מסנן Top 10 לפי <code>product_sales</code>. גרף נוסף עם <bdi dir="ltr">Bottom 10</bdi>.</li></ol></div>
+    <div class="card"><span class="lbl">שאלות</span><ol><li>איזה מוצר הכניס הכי הרבה כסף? הוא לא היה ב־10 הראשונים לפי יחידות. למה?</li><li>איזה מוצר הכניס הכי מעט?</li></ol></div>
+  </div>
+</article>
+<article class="step" id="t9"><header><span class="sn">9</span><h3>מכירות עם הנחה ובלי הנחה</h3><span class="tag">קבוצה מעמודה מותנית</span></header>
+  <div class="cols">
+    <div class="card"><span class="ty">טבעת (Donut chart)</span><div class="wells"><div><span class="w"><bdi dir="ltr">Legend</bdi></span><span><bdi dir="ltr">order_details[discount_group]</bdi></span></div><div><span class="w"><bdi dir="ltr">Values</bdi></span><span><bdi dir="ltr">Sales</bdi></span></div></div><ol><li>מציגים אחוזים בתוויות. מוסיפים כרטיס עם <bdi dir="ltr">Count of order_details[order_id]</bdi> ופלח של <code>discount_group</code>.</li></ol></div>
+    <div class="card"><span class="lbl">שאלות</span><ol><li>איזה חלק מהמכירות נמכר עם הנחה?</li><li>איזה חלק מהשורות היה עם הנחה? האם זה אותו אחוז?</li></ol></div>
+  </div>
+</article>
+<article class="step" id="t10"><header><span class="sn">10</span><h3>כמה זמן לוקח משלוח?</h3><span class="tag">ממוצע שמתעלם מערכים ריקים</span></header>
+  <div class="cols">
+    <div class="card"><span class="ty">כרטיס (Card) ועמודות (Clustered column chart)</span><div class="wells"><div><span class="w"><bdi dir="ltr">Card</bdi></span><span><bdi dir="ltr">Average of orders[days_to_ship]</bdi></span></div><div><span class="w"><bdi dir="ltr">Column</bdi></span><span><bdi dir="ltr">X: orders[order_year], Y: Average of days_to_ship</bdi></span></div></div></div>
+    <div class="card"><span class="lbl">שאלות</span><ol><li>כמה ימים לוקח משלוח בממוצע?</li><li>האם זמן המשלוח השתפר עם השנים?</li><li>21 הזמנות לא נשלחו. האם הן נכנסו לממוצע?</li></ol></div>
+  </div>
+</article>
+<article class="step" id="t11"><header><span class="sn">11</span><h3>הזמנות באיחור</h3><span class="tag">ממוצע של 0 ו־1 הוא אחוז</span></header>
+  <div class="cols">
+    <div class="card"><span class="ty">כרטיס (Card)</span><div class="wells"><div><span class="w"><bdi dir="ltr">Fields</bdi></span><span><bdi dir="ltr">Sum of orders[is_late]</bdi>, <bdi dir="ltr">Average of orders[is_late]</bdi></span></div></div><ol><li>לכרטיס של הממוצע מגדירים תבנית אחוזים: בוחרים את <code>is_late</code> בחלונית <bdi dir="ltr">Data</bdi> ← <bdi dir="ltr">Column tools ← Format ← Percentage</bdi>.</li></ol></div>
+    <div class="card"><span class="lbl">שאלות</span><ol><li>כמה הזמנות נשלחו באיחור, ואיזה אחוז זה?</li><li>למה ממוצע של עמודה עם 0 ו־1 הוא אחוז?</li></ol></div>
+  </div>
+</article>
+<article class="step" id="t12"><header><span class="sn">12</span><h3>מוצרים לפי טווח מחיר</h3><span class="tag">קבוצות מעמודה מותנית</span></header>
+  <div class="cols">
+    <div class="card"><span class="ty">עמודות (Clustered column chart)</span><div class="wells"><div><span class="w"><bdi dir="ltr">X-axis</bdi></span><span><bdi dir="ltr">products[price_band]</bdi></span></div><div><span class="w"><bdi dir="ltr">Y-axis</bdi></span><span><bdi dir="ltr">Count of products[product_id]</bdi></span></div></div></div>
+    <div class="card"><span class="lbl">שאלות</span><ol><li>כמה מוצרים בכל טווח מחיר?</li><li>למה הוספנו מספר בתחילת כל טווח?</li></ol></div>
+  </div>
+</article>
+<article class="step" id="t13"><header><span class="sn">13</span><h3>לקוחות לפי מספר ההזמנות</h3><span class="tag">קבוצות של לקוחות</span></header>
+  <div class="cols">
+    <div class="card"><span class="ty">עמודות (Clustered column chart)</span><div class="wells"><div><span class="w"><bdi dir="ltr">X-axis</bdi></span><span><bdi dir="ltr">customers[order_group]</bdi></span></div><div><span class="w"><bdi dir="ltr">Y-axis</bdi></span><span><bdi dir="ltr">Count of customers[customer_id]</bdi></span></div></div><ol><li>מסננים את <bdi dir="ltr">(Blank)</bdi>.</li></ol></div>
+    <div class="card"><span class="lbl">שאלות</span><ol><li>כמה לקוחות בכל קבוצה?</li><li>מי הם שני הלקוחות בקבוצה הריקה?</li></ol></div>
+  </div>
+</article>
+<article class="step" id="t14"><header><span class="sn">14</span><h3>לקוחות שלא הזמינו הרבה זמן</h3><span class="tag">טבלה עם עמודות תאריך מחושבות</span></header>
+  <div class="cols">
+    <div class="card"><span class="ty">טבלה (Table)</span><div class="wells"><div><span class="w"><bdi dir="ltr">Columns</bdi></span><span><bdi dir="ltr">customers[company_name], customers[country], customers[last_order], customers[days_since_last]</bdi></span></div></div><ol><li>ממיינים לפי <code>days_since_last</code> מהגדול לקטן. ב־<code>last_order</code> מסירים את ההיררכיה: בחץ שליד השדה בוחרים <bdi dir="ltr">order_date</bdi> במקום <bdi dir="ltr">Date Hierarchy</bdi>.</li></ol></div>
+    <div class="card"><span class="lbl">שאלות</span><ol><li>איזה לקוח לא הזמין הכי הרבה זמן?</li><li>האם הייתם פונים ללקוח הזה? מה עוד הייתם רוצים לדעת עליו?</li></ol></div>
+  </div>
+</article>
+<article class="step" id="t15"><header><span class="sn">15</span><h3>מכירות לפי קטגוריה ושנה</h3><span class="tag">מטריצה עם מדד</span></header>
+  <div class="cols">
+    <div class="card"><span class="ty">מטריצה (Matrix)</span><div class="wells"><div><span class="w"><bdi dir="ltr">Rows</bdi></span><span><bdi dir="ltr">categories[category_name]</bdi></span></div><div><span class="w"><bdi dir="ltr">Columns</bdi></span><span><bdi dir="ltr">orders[order_year]</bdi></span></div><div><span class="w"><bdi dir="ltr">Values</bdi></span><span><bdi dir="ltr">Sales</bdi></span></div></div><ol><li>מוסיפים צבע רקע לפי ערך.</li></ol></div>
+    <div class="card"><span class="lbl">שאלות</span><ol><li>כמה הכניסה Beverages בכל שנה?</li><li>השוו למטריצת היחידות משיעור 2: באיזו שנה Beverages מכרה פחות יחידות מ־2017 אבל הכניסה יותר כסף? איך זה ייתכן?</li></ol></div>
+  </div>
+</article>
+<article class="step" id="t16"><header><span class="sn">16</span><h3>לוח מחוונים (Dashboard)</h3><span class="tag">עיצוב דף עם פלחים</span></header>
+  <div class="cols">
+    <div class="card"><span class="ty">דף חדש</span><ol><li>בונים דף בשם <bdi dir="ltr">Sales</bdi>: ארבעת הכרטיסים ממשימה 1 בשורה העליונה, מכירות לפי חודש, מכירות לפי קטגוריה ו־10 הלקוחות הגדולים.</li><li>מוסיפים שני פלחים: <code>order_year</code> ו־<code>categories[category_name]</code>.</li><li>תיבת טקסט עם שלושה ממצאים שלא ראינו בשיעור 2.</li></ol></div>
+    <div class="card"><span class="lbl">שאלות</span><ol><li>בחרו בפלחים את 2017 ואת Seafood. מה הסכום הממוצע של הזמנה, והאם הוא שונה מהממוצע הכללי?</li></ol></div>
+  </div>
+</article>
+
+  <details class="box"><summary><b>תשובות (למורה)</b></summary>
+    <div class="tw"><table class="t"><tr><th>#</th><th>משימה</th><th>תשובה</th></tr><tr><td class="n">1</td><td>המספרים הגדולים</td><td>Sales = 1,265,793.04, Orders = 830, ממוצע 1,525.05, חציון 943.25. יש מעט הזמנות גדולות מאוד שמושכות את הממוצע למעלה (התפלגות עם זנב ימני).</td></tr><tr><td class="n">2</td><td>מכירות לפי קטגוריה</td><td>Beverages: 267,868.18, ואחריה Dairy Products: 234,507.29. בשני המקרים שתי הראשונות זהות, אבל בהמשך הסדר משתנה כי המחירים שונים.</td></tr><tr><td class="n">3</td><td>מכירות לפי שנה</td><td>2016: 208,083.97; 2017: 617,085.20; 2018: 440,623.87. לא: 2016 כוללת רק חצי שנה ו־2018 רק 4 חודשים. ב־2018 הקצב החודשי גבוה יותר.</td></tr><tr><td class="n">4</td><td>מכירות בכל חודש</td><td>אפריל 2018: 123,798.68 (אחריו מרץ 2018: 104,854.16). כאן רואים כסף ולא מספר הזמנות, ואין צורך ב־Drill down.</td></tr><tr><td class="n">5</td><td>10 הלקוחות הגדולים</td><td>QUICK-Stop: 110,277.31. אחריו Ernst Handel (104,874.98) ו־Save-a-lot Markets (104,361.95).</td></tr><tr><td class="n">6</td><td>מכירות לפי מדינת הלקוח</td><td>USA: 245,584.61, Germany: 230,284.63, Austria: 128,003.84. אותו מספר הזמנות, אבל ההזמנות מ־USA גדולות יותר בממוצע.</td></tr><tr><td class="n">7</td><td>מכירות של כל עובד</td><td>Peacock: 232,890.85; Leverling: 202,812.84. הכי מעט: Buchanan: 68,792.28.</td></tr><tr><td class="n">8</td><td>המוצרים שמכניסים הכי הרבה כסף</td><td>Côte de Blaye: 141,396.74. הוא המוצר היקר ביותר (263.50), ולכן מעט יחידות הן הרבה כסף. הכי מעט: Chocolade: 1,368.71.</td></tr><tr><td class="n">9</td><td>מכירות עם הנחה ובלי הנחה</td><td>עם הנחה: 515,094.43, כ־41% מהמכירות. בלי הנחה: 750,698.61. 838 מתוך 2,155 שורות (39%) היו עם הנחה.</td></tr><tr><td class="n">10</td><td>כמה זמן לוקח משלוח?</td><td>8.49 ימים בממוצע. 2016: 8.11, 2017: 8.91, 2018: 8.04. לא שיפור עקבי. ההזמנות שלא נשלחו ריקות ולא נכנסות לממוצע.</td></tr><tr><td class="n">11</td><td>הזמנות באיחור</td><td>37 הזמנות, 4.6% מ־809 ההזמנות שנשלחו. הממוצע הוא סכום ה־1 חלקי מספר השורות.</td></tr><tr><td class="n">12</td><td>מוצרים לפי טווח מחיר</td><td>עד 10: 11; 10 עד 20: 28; 20 עד 40: 25; 40 ומעלה: 13. כדי שהטווחים יופיעו בציר לפי הסדר.</td></tr><tr><td class="n">13</td><td>לקוחות לפי מספר ההזמנות</td><td>עד 5 הזמנות: 26; 6 עד 10: 35; יותר מ־10: 28. FISSA ו־PARIS, שאין להם הזמנות.</td></tr><tr><td class="n">14</td><td>לקוחות שלא הזמינו הרבה זמן</td><td>Centro comercial Moctezuma: 657 ימים. אחריו Lazy K Kountry Store (349) ו־Hungry Coyote Import Store (240).</td></tr><tr><td class="n">15</td><td>מכירות לפי קטגוריה ושנה</td><td>Beverages: 47,919.00 ב־2016, 103,924.31 ב־2017, 116,024.88 ב־2018. ב־2018 נמכרו פחות יחידות (3,694 לעומת 3,996) אבל ההכנסות גבוהות יותר: נמכרו יותר מוצרים יקרים, והמחירים עלו.</td></tr><tr><td class="n">16</td><td>לוח מחוונים (Dashboard)</td><td>תשובה לפי הדוח. לדיון: כשבוחרים קטגוריה, Avg order value מחושב מ־order_value, שהוא הסכום המלא של כל הזמנה שיש בה מוצר מהקטגוריה, ולא רק החלק של הקטגוריה בהזמנה.</td></tr></table></div>
+  </details>
+</div>
+</div>
+</body>
+</html>

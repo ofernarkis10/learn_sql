@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שיעור 2 - הצגת הנתונים - דף עבודה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root { --bg:#EEF1F5; --sheet:#FCFCFD; --ink:#172033; --muted:#556074; --line:#D6DBE3; --soft:#E4E9F1; --accent:#2457C5; --ok:#2E7D4F; --warm:#A34E16; --warm-soft:#F6E8DD; --pbi:#B8860B;
+  --font-display:"Rubik","Arial Hebrew",Arial,sans-serif; --font-body:"Assistant","Arial Hebrew",Arial,sans-serif; --font-mono:"JetBrains Mono",Consolas,"Courier New",monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0E131B; --sheet:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --ok:#7FD3A0; --warm:#F0A46F; --warm-soft:#3A2A1E; --pbi:#F2C94C; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0E131B; --sheet:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --ok:#7FD3A0; --warm:#F0A46F; --warm-soft:#3A2A1E; --pbi:#F2C94C; color-scheme:dark; }
+* { box-sizing:border-box; font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.55; }
+.wrap { max-width:1100px; margin:0 auto; padding-block:28px 64px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:clamp(16px, 3vw, 40px); display:flex; flex-direction:column; gap:26px; }
+h1, h2, h3 { font-family:var(--font-display); margin:0; line-height:1.2; text-wrap:balance; }
+h1 { font-size:clamp(28px, 4vw, 40px); } h2 { font-size:25px; } h3 { font-size:21px; font-weight:500; }
+p { margin:0; }
+bdi, code { font-family:var(--font-mono); font-size:.86em; }
+code { background:var(--soft); padding:1px 6px; border-radius:4px; direction:ltr; unicode-bidi:isolate; }
+.eyebrow { font-size:14px; font-weight:700; letter-spacing:.05em; color:var(--accent); }
+header.top { display:flex; flex-direction:column; gap:10px; border-bottom:3px double var(--line); padding-bottom:18px; }
+.lead { font-size:19px; color:var(--muted); max-width:74ch; }
+.box { border:1px solid var(--line); border-radius:10px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; }
+.box ol, .box ul { margin:0; padding-right:22px; display:flex; flex-direction:column; gap:6px; }
+.lbl { font-size:13px; font-weight:700; letter-spacing:.04em; color:var(--muted); }
+pre.m { margin:0; direction:ltr; text-align:left; background:var(--soft); border-radius:8px; padding:10px 14px; font-family:var(--font-mono); font-size:13.5px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
+.watch { background:var(--warm-soft); border-radius:8px; padding:10px 14px; font-size:16px; }
+.watch b { color:var(--warm); }
+.check { border-inline-start:4px solid var(--ok); padding:4px 12px; font-size:16px; }
+.check b { color:var(--ok); }
+table.t { width:100%; border-collapse:collapse; font-size:15.5px; }
+table.t th { text-align:right; font-size:13px; color:var(--muted); padding:6px 8px; border-bottom:2px solid var(--ink); }
+table.t td { padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+table.t td.c { direction:ltr; text-align:left; font-family:var(--font-mono); font-size:13.5px; white-space:nowrap; }
+.tw { overflow-x:auto; }
+h2.grp { border-bottom:2px solid var(--accent); padding-bottom:6px; margin-top:8px; }
+.step { border:1px solid var(--line); border-radius:10px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; scroll-margin-top:12px; }
+.step header { display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+.sn { font-family:var(--font-display); font-weight:700; font-size:24px; color:var(--accent); min-width:30px; }
+.step h3 { flex:1; min-width:200px; }
+.cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px,100%), 1fr)); gap:12px; }
+.card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; min-width:0; }
+.card b.tt { font-family:var(--font-display); font-weight:500; font-size:16.5px; line-height:1.3; }
+.tag { font-size:13px; font-weight:700; color:var(--muted); }
+.ty { font-size:14px; color:var(--pbi); font-weight:700; }
+.wells { display:flex; flex-direction:column; gap:3px; font-size:15px; }
+.wells div { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+.wells span.w { font-size:13px; font-weight:700; color:var(--muted); min-width:74px; }
+.card ol { margin:0; padding-right:20px; display:flex; flex-direction:column; gap:4px; font-size:15.5px; }
+.idx { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap:6px 18px; }
+.idx a { color:inherit; text-decoration:none; display:flex; gap:10px; align-items:baseline; padding:4px 0; border-bottom:1px solid var(--line); font-size:16px; }
+.idx a b { font-family:var(--font-display); color:var(--accent); min-width:24px; }
+.idx a:hover, .idx a:focus-visible { color:var(--accent); }
+.hyp { color:var(--muted); } .hyp b { color:var(--ink); }
+.prep { background:var(--soft); border-radius:8px; padding:10px 14px; font-size:15.5px; display:flex; flex-direction:column; gap:4px; }
+.model { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px 22px; align-items:start; }
+.tb { border:1.5px solid var(--accent); border-radius:8px; overflow:hidden; font-size:14px; }
+.tb .h { background:var(--accent); color:#fff; font-family:var(--font-mono); font-weight:600; padding:4px 10px; direction:ltr; text-align:left; }
+:root[data-theme="dark"] .tb .h { color:#0E131B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tb .h { color:#0E131B; } }
+.tb .b { padding:6px 10px; direction:ltr; text-align:left; font-family:var(--font-mono); font-size:12.5px; line-height:1.5; color:var(--muted); }
+.tb .b u { color:var(--ink); text-decoration:none; font-weight:600; }
+@media (max-width: 800px) { .model { grid-template-columns:minmax(0,1fr); } }
+table.t td.n { font-family:var(--font-display); font-weight:700; color:var(--accent); width:32px; }
+details.box summary { cursor:pointer; font-size:19px; }
+.step header .tag { white-space:nowrap; }
+@media print { body { background:none; } .sheet { border:0; padding:0; } .step { break-inside:avoid-page; } }
+
+.task { border:1px solid var(--line); border-radius:10px; padding:16px 20px; display:flex; flex-direction:column; gap:8px; break-inside:avoid; }
+.task header { display:flex; gap:12px; align-items:baseline; }
+.task ul { margin:0; padding-right:22px; display:flex; flex-direction:column; gap:4px; }
+.try { color:var(--muted); } .try b { color:var(--pbi); }
+.how { border-inline-start:4px solid var(--accent); padding:2px 12px; display:flex; flex-direction:column; gap:4px; }
+.how ol { margin:0; padding-right:20px; display:flex; flex-direction:column; gap:4px; font-size:16px; }
+.how .lbl { color:var(--accent); }
+.done { margin-inline-start:auto; width:20px; height:20px; border:2px solid var(--line); border-radius:4px; flex:0 0 auto; }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print{.site-back{display:none}}
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#powerbi">→ חזרה לנושא: Power BI לתלמידים</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="eyebrow">ניתוח נתונים · Northwind · Power BI · שיעור 2</div>
+    <h1>הצגת הנתונים: דף עבודה</h1>
+    <p class="lead">בונים כרטיסים, טבלאות וגרפים מהעמודות שכבר נמצאות בטבלאות, בלי לכתוב נוסחאות. בכל משימה: מה בונים, איך עושים, ומה לנסות. סמנו כל משימה שסיימתם.</p>
+  </header>
+  <section class="task"><header><span class="sn">1</span><h3>כמה יש מכל דבר?</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>כרטיסים: מספר ההזמנות, הלקוחות והמוצרים, סך היחידות שנמכרו וסך דמי המשלוח.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>סוג: <b>כרטיס (Card)</b>.</li><li>שדות: <bdi dir="ltr">Count of orders[order_id]</bdi></li><li>בוחרים כרטיס בחלונית <bdi dir="ltr">Visualizations</bdi> וגוררים אליו את <code>order_id</code> מ־<code>orders</code>. Power BI מציע <bdi dir="ltr">Sum</bdi>; לוחצים על החץ שליד השדה ובוחרים <bdi dir="ltr">Count</bdi>.</li><li>מעתיקים את הכרטיס <bdi dir="ltr">(Ctrl+C, Ctrl+V)</bdi> ומחליפים את השדה: <bdi dir="ltr">Count of customers[customer_id]</bdi>, <bdi dir="ltr">Count of products[product_id]</bdi>, <bdi dir="ltr">Sum of order_details[quantity]</bdi>, <bdi dir="ltr">Sum of orders[freight]</bdi>.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>מה מופיע אם משאירים סכום (Sum) של מספרי ההזמנות? למה זה לא הגיוני?</li></ul></div>
+</section><section class="task"><header><span class="sn">2</span><h3>רשימת המוצרים</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>טבלה: מוצר, קטגוריה, מחיר, כמות במלאי.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>סוג: <b>טבלה (Table)</b>.</li><li>עמודות: <bdi dir="ltr">products[product_name], categories[category_name], products[unit_price], products[units_in_stock]</bdi></li><li>ב־<code>unit_price</code> וב־<code>units_in_stock</code> בוחרים <bdi dir="ltr">Don't summarize</bdi>, כדי שכל מוצר יופיע בשורה משלו.</li><li>לוחצים על כותרת העמודה <code>unit_price</code> כדי למיין.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>מיינו לפי מחיר. מה המוצר היקר ביותר?</li><li>איך Power BI יודע לאיזו קטגוריה שייך כל מוצר?</li></ul></div>
+</section><section class="task"><header><span class="sn">3</span><h3>מוצרים בכל קטגוריה</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>גרף עמודות: מספר המוצרים בכל קטגוריה, ממוין.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>סוג: <b>עמודות (Clustered column chart)</b>.</li><li>ציר X: <bdi dir="ltr">categories[category_name]</bdi></li><li>ציר Y: <bdi dir="ltr">Count of products[product_id]</bdi></li><li>ממיינים מהגדול לקטן: <bdi dir="ltr">More options (…) ← Sort axis</bdi>.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>באיזו קטגוריה הכי הרבה מוצרים ובאיזו הכי מעט?</li></ul></div>
+</section><section class="task"><header><span class="sn">4</span><h3>מחיר ממוצע בכל קטגוריה</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>גרף עמודות: המחיר הממוצע של המוצרים בכל קטגוריה, עם תוויות.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>סוג: <b>עמודות (Clustered column chart)</b>.</li><li>ציר X: <bdi dir="ltr">categories[category_name]</bdi></li><li>ציר Y: <bdi dir="ltr">Average of products[unit_price]</bdi></li><li>גוררים את <code>unit_price</code> ומשנים את הסיכום ל־<bdi dir="ltr">Average</bdi>.</li><li>מוסיפים תוויות נתונים: <bdi dir="ltr">Format ← Data labels ← On</bdi>.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>מה היה מוצג אם היינו משאירים סכום ולא ממוצע?</li></ul></div>
+</section><section class="task"><header><span class="sn">5</span><h3>יחידות שנמכרו בכל קטגוריה</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>גרף עמודות: סך היחידות שנמכרו בכל קטגוריה.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>סוג: <b>עמודות (Clustered column chart)</b>.</li><li>ציר X: <bdi dir="ltr">categories[category_name]</bdi></li><li>ציר Y: <bdi dir="ltr">Sum of order_details[quantity]</bdi></li><li>פתחו את תצוגת המודל ומצאו את הדרך מ־<code>categories</code> אל <code>order_details</code>.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>איזו קטגוריה מכרה הכי הרבה יחידות?</li><li>דרך איזו טבלה עובר החיבור בין קטגוריה לשורות ההזמנה?</li></ul></div>
+</section><section class="task"><header><span class="sn">6</span><h3>10 המוצרים הנמכרים ביותר</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>גרף פסים: יחידות שנמכרו לכל מוצר, רק 10 הראשונים.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>סוג: <b>פסים (Clustered bar chart)</b>.</li><li>ציר Y: <bdi dir="ltr">products[product_name]</bdi></li><li>ציר X: <bdi dir="ltr">Sum of order_details[quantity]</bdi></li><li>בחלונית <bdi dir="ltr">Filters ← Filters on this visual</bdi> פותחים את <code>product_name</code> ובוחרים <bdi dir="ltr">Filter type: Top N</bdi>, <bdi dir="ltr">Top 10</bdi>, ובתיבה <bdi dir="ltr">By value</bdi> גוררים את <code>quantity</code>. <bdi dir="ltr">Apply filter</bdi>.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>מה משותף לשלושת המוצרים הראשונים?</li></ul></div>
+</section><section class="task"><header><span class="sn">7</span><h3>הזמנות לפי ארץ הלקוח</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>גרף עמודות: מספר ההזמנות מכל ארץ.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>סוג: <b>עמודות (Clustered column chart)</b>.</li><li>ציר X: <bdi dir="ltr">customers[country]</bdi></li><li>ציר Y: <bdi dir="ltr">Count of orders[order_id]</bdi></li><li>ממיינים מהגדול לקטן.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>מאילו ארצות הכי הרבה הזמנות? מה מיוחד בשתי הראשונות?</li></ul></div>
+</section><section class="task"><header><span class="sn">8</span><h3>לקוחות לפי ארץ</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>מפה, או גרף עמודות: מספר הלקוחות בכל ארץ.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>סוג: <b>מפה (Map) או עמודות</b>.</li><li>מיקום (Location): <bdi dir="ltr">customers[country]</bdi></li><li>גודל (Bubble size): <bdi dir="ltr">Count of customers[customer_id]</bdi></li><li>אם המפה לא מופיעה (היא כבויה בחלק מהמחשבים), בונים גרף עמודות עם אותם שדות.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>מכמה ארצות יש לקוחות?</li></ul></div>
+</section><section class="task"><header><span class="sn">9</span><h3>הזמנות לאורך זמן</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>גרף קו: מספר ההזמנות לפי תאריך ההזמנה.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>סוג: <b>קו (Line chart)</b>.</li><li>ציר X: <bdi dir="ltr">orders[order_date]</bdi></li><li>ציר Y: <bdi dir="ltr">Count of orders[order_id]</bdi></li><li>Power BI מפרק את התאריך ל־<bdi dir="ltr">Year, Quarter, Month, Day</bdi>. בהתחלה רואים שנים.</li><li>החצים בפינת הגרף עוברים לרמה הבאה: החץ הכפול ↓↓ מציג רבעונים ואחר כך חודשים. מסירים את <bdi dir="ltr">Day</bdi> מההיררכיה בתיבה <bdi dir="ltr">X-axis</bdi>.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>רדו משנים לרבעונים ולחודשים.</li><li>איזה חודש היה החזק ביותר? למה החודש האחרון נראה כמו נפילה?</li></ul></div>
+</section><section class="task"><header><span class="sn">10</span><h3>חברות המשלוחים</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>גרף טבעת: איך מתחלקות ההזמנות בין חברות המשלוחים, באחוזים.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>סוג: <b>טבעת (Donut chart)</b>.</li><li>מקרא (Legend): <bdi dir="ltr">shippers[company_name]</bdi></li><li>ערכים (Values): <bdi dir="ltr">Count of orders[order_id]</bdi></li><li>בתוויות הנתונים בוחרים להציג אחוזים: <bdi dir="ltr">Format ← Detail labels ← Label contents ← Percent of total</bdi>.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>כמה חברות מופיעות בגרף, וכמה יש בטבלה? למה?</li></ul></div>
+</section><section class="task"><header><span class="sn">11</span><h3>דמי משלוח לפי חברה</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>שני גרפים: סך דמי המשלוח וממוצע דמי המשלוח לכל חברה.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>סוג: <b>עמודות (Clustered column chart)</b>.</li><li>ציר X: <bdi dir="ltr">shippers[company_name]</bdi></li><li>ציר Y: <bdi dir="ltr">Sum of orders[freight], Average of orders[freight]</bdi></li><li>בונים שני גרפים: אחד עם Sum ואחד עם Average.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>האם אותה חברה ראשונה בשני הגרפים? איזה גרף מתאים יותר להשוואה?</li></ul></div>
+</section><section class="task"><header><span class="sn">12</span><h3>הזמנות לפי עובד</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>גרף פסים: מספר ההזמנות של כל עובד, בצבע לפי המשרד.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>סוג: <b>פסים (Clustered bar chart)</b>.</li><li>ציר Y: <bdi dir="ltr">employees[last_name]</bdi></li><li>ציר X: <bdi dir="ltr">Count of orders[order_id]</bdi></li><li>מקרא (Legend): <bdi dir="ltr">employees[country]</bdi></li><li>המשרד ב־Legend צובע כל עובד לפי המדינה שלו.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>מי טיפל בהכי הרבה הזמנות? באיזה משרד?</li></ul></div>
+</section><section class="task"><header><span class="sn">13</span><h3>יחידות לפי קטגוריה ושנה</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>מטריצה: קטגוריות בשורות, שנים בעמודות, יחידות שנמכרו בתאים, עם צבע לפי ערך.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>סוג: <b>מטריצה (Matrix)</b>.</li><li>שורות (Rows): <bdi dir="ltr">categories[category_name]</bdi></li><li>עמודות: <bdi dir="ltr">orders[order_date] ← Year</bdi></li><li>ערכים (Values): <bdi dir="ltr">Sum of order_details[quantity]</bdi></li><li>בתיבה <bdi dir="ltr">Columns</bdi> משאירים מההיררכיה רק את <bdi dir="ltr">Year</bdi>.</li><li>מוסיפים צבע לפי ערך: <bdi dir="ltr">Format ← Cell elements ← Background color ← On</bdi>.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>ב־2018 יש רק 4 חודשים. האם Beverages מכרה בהם כמעט כמו בכל 2017?</li></ul></div>
+</section><section class="task"><header><span class="sn">14</span><h3>פלח וסינון בין גרפים</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>הוסיפו פלח של קטגוריה לדף של משימות 5 ו־6.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>סוג: <b>פלח (Slicer)</b>.</li><li>שדה: <bdi dir="ltr">categories[category_name]</bdi></li><li>מוסיפים פלח לדף של משימות 5 ו־6.</li><li>בוחרים קטגוריה בפלח ורואים איך כל הגרפים בדף משתנים.</li><li>לוחצים על עמודה באחד הגרפים: גם זה מסנן את שאר הדף.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>בחרו Seafood. אילו מוצרים בראש?</li><li>לחצו על עמודה באחד הגרפים. מה ההבדל מבחירה בפלח?</li></ul></div>
+</section><section class="task"><header><span class="sn">15</span><h3>מלאי ומוצרים שהופסקו</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>טבלה של מוצרים עם המלאי, ומסנן לגרף: רק מוצרים שאזלו. טבלה שנייה: רק מוצרים שהופסקו.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>סוג: <b>טבלה (Table)</b>.</li><li>עמודות: <bdi dir="ltr">products[product_name], products[units_in_stock], products[discontinued]</bdi></li><li>מסנן לגרף: <code>units_in_stock</code> <bdi dir="ltr">is 0</bdi> <bdi dir="ltr">(Advanced filtering)</bdi>.</li><li>מעתיקים את הטבלה ומשנים את המסנן ל־<code>discontinued</code> = 1.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>כמה מוצרים אזלו, וכמה הופסקו?</li></ul></div>
+</section><section class="task"><header><span class="sn">16</span><h3>הספקים</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>גרף עמודות: מספר הספקים בכל ארץ.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>סוג: <b>עמודות (Clustered column chart)</b>.</li><li>ציר X: <bdi dir="ltr">suppliers[country]</bdi></li><li>ציר Y: <bdi dir="ltr">Count of suppliers[supplier_id]</bdi></li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>האם אלה אותן ארצות של הלקוחות?</li></ul></div>
+</section><section class="task"><header><span class="sn">17</span><h3>דף סיכום</h3><span class="done" aria-hidden="true"></span></header>
+  <ul><li>דף חדש: ארבעה כרטיסים, שני גרפים לבחירתכם, ופלח של שנה. כותרות בעברית.</li></ul><div class="how"><span class="lbl">איך עושים</span><ol><li>בונים דף בשם <bdi dir="ltr">Overview</bdi> עם ארבעה כרטיסים בשורה העליונה (משימה 1), שני גרפים לבחירתכם, ופלח של שנה מ־<code>order_date</code>.</li><li>נותנים לכל גרף כותרת ברורה בעברית <bdi dir="ltr">(Format ← General ← Title)</bdi>.</li><li>מוסיפים תיבת טקסט עם שלושה ממצאים מהשיעור.</li></ol></div>
+  <div class="try"><b>נסו:</b><ul><li>כתבו בתיבת טקסט שלושה דברים שהייתם מספרים למנהל של Northwind.</li></ul></div>
+</section>
+</div>
+</div>
+</body>
+</html>

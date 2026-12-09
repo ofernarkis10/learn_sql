@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הכנת הנתונים - עמודות מחושבות ומדדים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root { --bg:#EEF1F5; --sheet:#FCFCFD; --ink:#172033; --muted:#556074; --line:#D6DBE3; --soft:#E4E9F1; --accent:#2457C5; --ok:#2E7D4F; --warm:#A34E16; --warm-soft:#F6E8DD; --pbi:#B8860B;
+  --font-display:"Rubik","Arial Hebrew",Arial,sans-serif; --font-body:"Assistant","Arial Hebrew",Arial,sans-serif; --font-mono:"JetBrains Mono",Consolas,"Courier New",monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0E131B; --sheet:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --ok:#7FD3A0; --warm:#F0A46F; --warm-soft:#3A2A1E; --pbi:#F2C94C; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0E131B; --sheet:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --ok:#7FD3A0; --warm:#F0A46F; --warm-soft:#3A2A1E; --pbi:#F2C94C; color-scheme:dark; }
+* { box-sizing:border-box; font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.55; }
+.wrap { max-width:1100px; margin:0 auto; padding-block:28px 64px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:clamp(16px, 3vw, 40px); display:flex; flex-direction:column; gap:26px; }
+h1, h2, h3 { font-family:var(--font-display); margin:0; line-height:1.2; text-wrap:balance; }
+h1 { font-size:clamp(28px, 4vw, 40px); } h2 { font-size:25px; } h3 { font-size:21px; font-weight:500; }
+p { margin:0; }
+bdi, code { font-family:var(--font-mono); font-size:.86em; }
+code { background:var(--soft); padding:1px 6px; border-radius:4px; direction:ltr; unicode-bidi:isolate; }
+.eyebrow { font-size:14px; font-weight:700; letter-spacing:.05em; color:var(--accent); }
+header.top { display:flex; flex-direction:column; gap:10px; border-bottom:3px double var(--line); padding-bottom:18px; }
+.lead { font-size:19px; color:var(--muted); max-width:74ch; }
+.box { border:1px solid var(--line); border-radius:10px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; }
+.box ol, .box ul { margin:0; padding-right:22px; display:flex; flex-direction:column; gap:6px; }
+.lbl { font-size:13px; font-weight:700; letter-spacing:.04em; color:var(--muted); }
+pre.m { margin:0; direction:ltr; text-align:left; background:var(--soft); border-radius:8px; padding:10px 14px; font-family:var(--font-mono); font-size:13.5px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
+.watch { background:var(--warm-soft); border-radius:8px; padding:10px 14px; font-size:16px; }
+.watch b { color:var(--warm); }
+.check { border-inline-start:4px solid var(--ok); padding:4px 12px; font-size:16px; }
+.check b { color:var(--ok); }
+table.t { width:100%; border-collapse:collapse; font-size:15.5px; }
+table.t th { text-align:right; font-size:13px; color:var(--muted); padding:6px 8px; border-bottom:2px solid var(--ink); }
+table.t td { padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+table.t td.c { direction:ltr; text-align:left; font-family:var(--font-mono); font-size:13.5px; white-space:nowrap; }
+.tw { overflow-x:auto; }
+h2.grp { border-bottom:2px solid var(--accent); padding-bottom:6px; margin-top:8px; }
+.step { border:1px solid var(--line); border-radius:10px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; scroll-margin-top:12px; }
+.step header { display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+.sn { font-family:var(--font-display); font-weight:700; font-size:24px; color:var(--accent); min-width:30px; }
+.step h3 { flex:1; min-width:200px; }
+.cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px,100%), 1fr)); gap:12px; }
+.card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; min-width:0; }
+.card b.tt { font-family:var(--font-display); font-weight:500; font-size:16.5px; line-height:1.3; }
+.tag { font-size:13px; font-weight:700; color:var(--muted); }
+.ty { font-size:14px; color:var(--pbi); font-weight:700; }
+.wells { display:flex; flex-direction:column; gap:3px; font-size:15px; }
+.wells div { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+.wells span.w { font-size:13px; font-weight:700; color:var(--muted); min-width:74px; }
+.card ol { margin:0; padding-right:20px; display:flex; flex-direction:column; gap:4px; font-size:15.5px; }
+.idx { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap:6px 18px; }
+.idx a { color:inherit; text-decoration:none; display:flex; gap:10px; align-items:baseline; padding:4px 0; border-bottom:1px solid var(--line); font-size:16px; }
+.idx a b { font-family:var(--font-display); color:var(--accent); min-width:24px; }
+.idx a:hover, .idx a:focus-visible { color:var(--accent); }
+.hyp { color:var(--muted); } .hyp b { color:var(--ink); }
+.prep { background:var(--soft); border-radius:8px; padding:10px 14px; font-size:15.5px; display:flex; flex-direction:column; gap:4px; }
+.model { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px 22px; align-items:start; }
+.tb { border:1.5px solid var(--accent); border-radius:8px; overflow:hidden; font-size:14px; }
+.tb .h { background:var(--accent); color:#fff; font-family:var(--font-mono); font-weight:600; padding:4px 10px; direction:ltr; text-align:left; }
+:root[data-theme="dark"] .tb .h { color:#0E131B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tb .h { color:#0E131B; } }
+.tb .b { padding:6px 10px; direction:ltr; text-align:left; font-family:var(--font-mono); font-size:12.5px; line-height:1.5; color:var(--muted); }
+.tb .b u { color:var(--ink); text-decoration:none; font-weight:600; }
+@media (max-width: 800px) { .model { grid-template-columns:minmax(0,1fr); } }
+table.t td.n { font-family:var(--font-display); font-weight:700; color:var(--accent); width:32px; }
+details.box summary { cursor:pointer; font-size:19px; }
+.step header .tag { white-space:nowrap; }
+@media print { body { background:none; } .sheet { border:0; padding:0; } .step { break-inside:avoid-page; } }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print{.site-back{display:none}}
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#powerbi">→ חזרה לנושא: Power BI לתלמידים</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="eyebrow">ניתוח נתונים · Northwind · Power BI</div>
+    <h1>הכנת הנתונים: עמודות מחושבות ומדדים</h1>
+    <p class="lead">לפני שבונים גרפים, מוסיפים לטבלאות את העמודות שצריך לשאלות המחקר. רוב העמודות נבנות ב־Power Query: זה השלב שבו מכינים את הנתונים <bdi dir="ltr">(Data Transformation)</bdi>. מה שצריך חישוב על כל הטבלה בבת אחת, כמו רבעונים או דירוג, נבנה ב־DAX. עושים את הדף הזה פעם אחת, לפי הסדר, ואז כל שאלות המחקר משתמשות בעמודות האלה.</p>
+  </header>
+
+  <section class="box">
+    <h2>למה מחשבים כאן ולא בגרף?</h2>
+    <p>ב־SQL כתבתם בכל שאילתה מחדש <code>SUM(p.unit_price * od.quantity * (1 - od.discount))</code>. כאן מחשבים פעם אחת את המחיר של כל שורה, <code>line_total</code>, וכל גרף פשוט סוכם אותה. כך הנוסחה כתובה במקום אחד, וכולם משתמשים באותה הגדרה.</p>
+    <p class="watch"><b>שימו לב:</b> המחיר לשורה מחושב מ־<code>order_details[unit_price]</code>, המחיר ששולם בפועל ביום ההזמנה. ב־sql-practice לא היה מחיר בשורת ההזמנה, ולכן לקחתם את <code>products.unit_price</code>. בשאלה 3 (מחיר מול כמות) עדיין משתמשים ב־<code>products[unit_price]</code>, כי שם שואלים על המחיר של המוצר.</p>
+  </section>
+
+  <section class="box">
+    <h2>שתי פעולות ב־Power Query</h2>
+    <p>פותחים את העורך: <bdi dir="ltr">Home ← Transform data</bdi>. בצד שמאל רשימת השאילתות, אחת לכל טבלה. בוחרים שאילתה ומוסיפים לה עמודות. כל פעולה נרשמת בחלונית <bdi dir="ltr">Applied Steps</bdi> מימין, ואפשר למחוק או לשנות אותה.</p>
+    <div class="cols">
+      <div class="card"><b class="tt">עמודה מותאמת <bdi dir="ltr">(Custom Column)</bdi></b>
+        <ol>
+          <li><bdi dir="ltr">Add Column ← Custom Column</bdi>.</li>
+          <li>כותבים את שם העמודה ואת הנוסחה. שמות עמודות כותבים בסוגריים מרובעים: <code>[quantity]</code>. אפשר ללחוץ פעמיים על עמודה ברשימה כדי להוסיף אותה.</li>
+          <li><bdi dir="ltr">OK</bdi>, ואז לוחצים על הסמל בכותרת העמודה החדשה ובוחרים את הסוג מהטבלה: <bdi dir="ltr">Decimal Number</bdi>, <bdi dir="ltr">Whole Number</bdi>, <bdi dir="ltr">Text</bdi> או <bdi dir="ltr">Date</bdi>.</li>
+        </ol>
+        <p class="lbl">עמודה מותנית <bdi dir="ltr">(Add Column ← Conditional Column)</bdi> בונה את אותו <code>if … then … else</code> בטופס, בלי לכתוב.</p>
+      </div>
+      <div class="card"><b class="tt">מיזוג עם צבירה <bdi dir="ltr">(Merge + Aggregate)</bdi></b>
+        <ol>
+          <li>בוחרים את הטבלה שמקבלת את העמודה, למשל <code>orders</code>, ואז <bdi dir="ltr">Home ← Merge Queries</bdi> (לא <bdi dir="ltr">as New</bdi>).</li>
+          <li>למעלה מסמנים את עמודת המפתח (<code>order_id</code>). למטה בוחרים את הטבלה השנייה (<code>order_details</code>) ומסמנים בה את אותה עמודה. <bdi dir="ltr">Join Kind: Left Outer</bdi> ← <bdi dir="ltr">OK</bdi>.</li>
+          <li>נוספה עמודה שבכל תא שלה יש טבלה. לוחצים על החצים בכותרת שלה ובוחרים <bdi dir="ltr">Aggregate</bdi>.</li>
+          <li>מסמנים את העמודות שרוצים. ליד כל אחת לוחצים על החץ ובוחרים את הצבירה <bdi dir="ltr">(Sum, Count, Minimum, Maximum)</bdi>. מבטלים את <bdi dir="ltr">Use original column name as prefix</bdi> ← <bdi dir="ltr">OK</bdi>.</li>
+          <li>משנים את השמות של העמודות החדשות (לחיצה כפולה על הכותרת) ואת הסוג שלהן.</li>
+        </ol>
+        <p class="lbl">זה בדיוק <bdi dir="ltr">LEFT JOIN</bdi> עם <bdi dir="ltr">GROUP BY</bdi> מ־SQL.</p>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="grp">שלב א: Power Query</h2>
+  <p>עובדים לפי הסדר: <code>order_details</code> קודם, כי <code>orders</code> משתמשת ב־<code>line_total</code>. אחר כך <code>orders</code>, כי <code>customers</code> ו־<code>employees</code> משתמשות ב־<code>order_value</code>.</p>
+
+  <article class="step"><header><span class="sn">1</span><h3>הטבלה <bdi dir="ltr">order_details</bdi>: מחיר לשורה</h3></header>
+    <div class="tw"><table class="t"><tr><th>עמודה חדשה</th><th>איך</th><th>נוסחה / הגדרה</th><th>סוג</th><th>שאלות</th></tr><tr><td class="c">line_total</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">[unit_price] * [quantity] * (1 - [discount])</td><td><bdi dir="ltr">Decimal</bdi></td><td>כמעט כולן</td></tr><tr><td class="c">has_discount</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">if [discount] &gt; 0 then 1 else 0</td><td><bdi dir="ltr">Whole</bdi></td><td>9</td></tr><tr><td class="c">discount_group</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">if [discount] &gt; 0 then "עם הנחה" else "בלי הנחה"</td><td><bdi dir="ltr">Text</bdi></td><td>2</td></tr></table></div>
+    <p class="check"><b>בדיקה:</b> בהזמנה 10248 שלוש שורות: 14 × 12 = 168, 9.8 × 10 = 98, 34.8 × 5 = 174.</p>
+  </article>
+
+  <article class="step"><header><span class="sn">2</span><h3>הטבלה <bdi dir="ltr">orders</bdi>: סכום ההזמנה, זמנים ותאריכים</h3></header>
+    <div class="tw"><table class="t"><tr><th>עמודה חדשה</th><th>איך</th><th>נוסחה / הגדרה</th><th>סוג</th><th>שאלות</th></tr><tr><td class="c">order_value</td><td>מיזוג + צבירה</td><td class="c" style="white-space:pre-wrap">Merge order_details on order_id
+Sum of line_total</td><td><bdi dir="ltr">Decimal</bdi></td><td>1, 4, 5, 7, 8, 11, 14</td></tr><tr><td class="c">days_to_ship</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">if [shipped_date] = null then null
+else Duration.Days([shipped_date] - [order_date])</td><td><bdi dir="ltr">Whole</bdi></td><td>5, 6</td></tr><tr><td class="c">is_late</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">if [shipped_date] = null then null
+else if [shipped_date] &gt; [required_date] then 1 else 0</td><td><bdi dir="ltr">Whole</bdi></td><td>10</td></tr><tr><td class="c">days_late</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">if [is_late] = 1
+then Duration.Days([shipped_date] - [required_date])
+else null</td><td><bdi dir="ltr">Whole</bdi></td><td>10</td></tr><tr><td class="c">shipped_in_week</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">if [days_to_ship] = null then null
+else if [days_to_ship] &lt;= 7 then 1 else 0</td><td><bdi dir="ltr">Whole</bdi></td><td>6</td></tr><tr><td class="c">order_year</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">Date.Year([order_date])</td><td><bdi dir="ltr">Whole</bdi></td><td>12</td></tr><tr><td class="c">order_month</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">Date.Month([order_date])</td><td><bdi dir="ltr">Whole</bdi></td><td>12</td></tr><tr><td class="c">year_month</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">Date.ToText([order_date], "yyyy-MM")</td><td><bdi dir="ltr">Text</bdi></td><td>11</td></tr><tr><td class="c">month_no</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">(Date.Year([order_date]) - 2016) * 12
++ Date.Month([order_date]) - 6</td><td><bdi dir="ltr">Whole</bdi></td><td>11</td></tr><tr><td class="c">log_value</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">Number.Log10([order_value])</td><td><bdi dir="ltr">Decimal</bdi></td><td>14</td></tr></table></div>
+    <p class="check"><b>בדיקה:</b> להזמנה 10248 <code>order_value</code> = 440, ולהזמנה 10249 1,863.40. בהזמנות שלא נשלחו (21) העמודות <code>days_to_ship</code> ו־<code>is_late</code> ריקות <bdi dir="ltr">(null)</bdi>.</p>
+    <p class="watch"><b>שימו לב:</b> <code>null</code> הוא "אין ערך", לא אפס. ממוצע ב־Power BI מתעלם מ־<code>null</code>, ולכן הזמנות שלא נשלחו לא ייכנסו לממוצע של ימי המשלוח. זה מה שעשה <code>WHERE shipped_date IS NOT NULL</code> ב־SQL.</p>
+  </article>
+
+  <article class="step"><header><span class="sn">3</span><h3>הטבלה <bdi dir="ltr">products</bdi>: מכירות לכל מוצר ומלאי</h3></header>
+    <div class="tw"><table class="t"><tr><th>עמודה חדשה</th><th>איך</th><th>נוסחה / הגדרה</th><th>סוג</th><th>שאלות</th></tr><tr><td class="c">units_sold</td><td>מיזוג + צבירה</td><td class="c" style="white-space:pre-wrap">Merge order_details on product_id
+Sum of quantity</td><td><bdi dir="ltr">Whole</bdi></td><td>3, 18</td></tr><tr><td class="c">product_sales</td><td>מיזוג + צבירה</td><td class="c" style="white-space:pre-wrap">(same merge) Sum of line_total</td><td><bdi dir="ltr">Decimal</bdi></td><td>18</td></tr><tr><td class="c">orders_count</td><td>מיזוג + צבירה</td><td class="c" style="white-space:pre-wrap">(same merge) Count of order_id</td><td><bdi dir="ltr">Whole</bdi></td><td>18</td></tr><tr><td class="c">below_reorder</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">if [units_in_stock] &lt; [reorder_level] then 1 else 0</td><td><bdi dir="ltr">Whole</bdi></td><td>16</td></tr><tr><td class="c">status</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">if [discontinued] = 1 then "הופסק" else "נמכר"</td><td><bdi dir="ltr">Text</bdi></td><td>18</td></tr><tr><td class="c">price_band</td><td>עמודה מותנית</td><td class="c" style="white-space:pre-wrap">if [unit_price] &lt; 10 then "1. עד 10"
+else if [unit_price] &lt; 20 then "2. 10 עד 20"
+else if [unit_price] &lt; 40 then "3. 20 עד 40"
+else "4. 40 ומעלה"</td><td><bdi dir="ltr">Text</bdi></td><td>3</td></tr></table></div>
+    <p>שלוש העמודות הראשונות נוצרות ממיזוג אחד עם <code>order_details</code> לפי <code>product_id</code>: בחלון <bdi dir="ltr">Aggregate</bdi> מסמנים את <code>quantity</code> <bdi dir="ltr">(Sum)</bdi>, את <code>line_total</code> <bdi dir="ltr">(Sum)</bdi> ואת <code>order_id</code> <bdi dir="ltr">(Count)</bdi>. בכל הזמנה המוצר מופיע בשורה אחת לכל היותר, ולכן מספר השורות הוא מספר ההזמנות.</p>
+    <p>המספר בתחילת הערכים של <code>price_band</code> (וגם של <code>order_group</code> בשלב הבא) נועד לכך שהטווחים יופיעו בגרף לפי הסדר, כי טקסט ממוין לפי האות הראשונה.</p>
+  </article>
+
+  <article class="step"><header><span class="sn">4</span><h3>הטבלה <bdi dir="ltr">customers</bdi>: הלקוח לאורך זמן</h3></header>
+    <div class="tw"><table class="t"><tr><th>עמודה חדשה</th><th>איך</th><th>נוסחה / הגדרה</th><th>סוג</th><th>שאלות</th></tr><tr><td class="c">orders_count</td><td>מיזוג + צבירה</td><td class="c" style="white-space:pre-wrap">Merge orders on customer_id
+Count of order_id</td><td><bdi dir="ltr">Whole</bdi></td><td>4, 17</td></tr><tr><td class="c">customer_sales</td><td>מיזוג + צבירה</td><td class="c" style="white-space:pre-wrap">(same merge) Sum of order_value</td><td><bdi dir="ltr">Decimal</bdi></td><td>4, 15</td></tr><tr><td class="c">first_order</td><td>מיזוג + צבירה</td><td class="c" style="white-space:pre-wrap">(same merge) Minimum of order_date</td><td><bdi dir="ltr">Date</bdi></td><td>13</td></tr><tr><td class="c">last_order</td><td>מיזוג + צבירה</td><td class="c" style="white-space:pre-wrap">(same merge) Maximum of order_date</td><td><bdi dir="ltr">Date</bdi></td><td>17</td></tr><tr><td class="c">avg_order_value</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">if [orders_count] &gt; 0
+then [customer_sales] / [orders_count]
+else null</td><td><bdi dir="ltr">Decimal</bdi></td><td>4</td></tr><tr><td class="c">order_group</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">if [orders_count] = 0 then null
+else if [orders_count] &lt;= 5 then "1. עד 5"
+else if [orders_count] &lt;= 10 then "2. 6 עד 10"
+else "3. יותר מ-10"</td><td><bdi dir="ltr">Text</bdi></td><td>4</td></tr><tr><td class="c">days_since_last</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">if [last_order] = null then null
+else Duration.Days(#date(2018, 5, 6) - [last_order])</td><td><bdi dir="ltr">Whole</bdi></td><td>17</td></tr><tr><td class="c">first_month</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">if [first_order] = null then null
+else Date.ToText([first_order], "yyyy-MM")</td><td><bdi dir="ltr">Text</bdi></td><td>13</td></tr><tr><td class="c">first_quarter</td><td>עמודה מותאמת</td><td class="c" style="white-space:pre-wrap">if [first_order] = null then null
+else Text.From(Date.Year([first_order])) &amp; " Q"
+&amp; Text.From(Date.QuarterOfYear([first_order]))</td><td><bdi dir="ltr">Text</bdi></td><td>13</td></tr></table></div>
+    <p>ארבע העמודות הראשונות נוצרות ממיזוג אחד עם <code>orders</code> לפי <code>customer_id</code>. 6 במאי 2018 הוא היום האחרון בנתונים.</p>
+    <p class="check"><b>בדיקה:</b> ללקוחות <code>FISSA</code> ו־<code>PARIS</code> אין הזמנות: <code>orders_count</code> = 0 ושאר העמודות ריקות. סכום <code>customer_sales</code> של כל הלקוחות הוא 1,265,793.04.</p>
+  </article>
+
+  <article class="step"><header><span class="sn">5</span><h3>הטבלה <bdi dir="ltr">employees</bdi>: מכירות לכל עובד</h3></header>
+    <div class="tw"><table class="t"><tr><th>עמודה חדשה</th><th>איך</th><th>נוסחה / הגדרה</th><th>סוג</th><th>שאלות</th></tr><tr><td class="c">orders_count</td><td>מיזוג + צבירה</td><td class="c" style="white-space:pre-wrap">Merge orders on employee_id
+Count of order_id</td><td><bdi dir="ltr">Whole</bdi></td><td>7</td></tr><tr><td class="c">employee_sales</td><td>מיזוג + צבירה</td><td class="c" style="white-space:pre-wrap">(same merge) Sum of order_value</td><td><bdi dir="ltr">Decimal</bdi></td><td>7</td></tr></table></div>
+    <p>מיזוג עם <code>orders</code> לפי <code>employee_id</code>. המשרד של העובד הוא העמודה <code>country</code>: <code>USA</code> (סיאטל) או <code>UK</code> (לונדון).</p>
+  </article>
+
+  <p>בסוף: <bdi dir="ltr">Home ← Close &amp; Apply</bdi>. בתצוגת הטבלה מגדירים <bdi dir="ltr">Don't summarize</bdi> לעמודות <code>order_year</code>, <code>order_month</code> ו־<code>month_no</code> <bdi dir="ltr">(Column tools ← Summarization)</bdi>, כדי ש־Power BI לא יסכום אותן.</p>
+
+  <h2 class="grp">שלב ב: עמודות ב־DAX</h2>
+  <p>בתצוגת הטבלה בוחרים את הטבלה ואז <bdi dir="ltr">Table tools ← New column</bdi>, ומדביקים את הנוסחה בשורת הנוסחאות. עמודה ב־DAX מחושבת אחרי שכל הנתונים נטענו, ולכן היא יכולה להשתמש בכל הטבלה, למשל ברבעון או בממוצע של כל המוצרים.</p>
+  <div style="display:flex;flex-direction:column;gap:12px"><div class="card"><span class="tag">טבלה <bdi dir="ltr">orders</bdi> · שאלות 1, 5</span><b class="tt"><bdi dir="ltr">value_quartile</bdi></b><p>הרבע של ההזמנה לפי הסכום. הרבעים מחושבים על כל 830 ההזמנות, ולכן צריך DAX ולא Power Query.</p><pre class="m">value_quartile =
+VAR v  = orders[order_value]
+VAR q1 = PERCENTILE.INC(orders[order_value], 0.25)
+VAR q2 = PERCENTILE.INC(orders[order_value], 0.50)
+VAR q3 = PERCENTILE.INC(orders[order_value], 0.75)
+RETURN SWITCH(TRUE(), v &lt; q1, "Q1", v &lt; q2, "Q2", v &lt; q3, "Q3", "Q4")</pre></div><div class="card"><span class="tag">טבלה <bdi dir="ltr">products</bdi> · שאלות 3</span><b class="tt"><bdi dir="ltr">price_z</bdi></b><p>ציון התקן של מחיר המוצר.</p><pre class="m">price_z =
+DIVIDE(products[unit_price] - AVERAGE(products[unit_price]),
+       STDEV.S(products[unit_price]))</pre></div><div class="card"><span class="tag">טבלה <bdi dir="ltr">customers</bdi> · שאלות 15</span><b class="tt"><bdi dir="ltr">cust_rank</bdi></b><p>הדירוג של הלקוח לפי המכירות: 1 הוא הגדול ביותר. לקוח בלי הזמנות לא מקבל דירוג.</p><pre class="m">cust_rank =
+IF(ISBLANK(customers[customer_sales]), BLANK(),
+   RANKX(FILTER(customers, NOT ISBLANK(customers[customer_sales])),
+         customers[customer_sales]))</pre></div><div class="card"><span class="tag">טבלה <bdi dir="ltr">customers</bdi> · שאלות 15</span><b class="tt"><bdi dir="ltr">cum_sales_pct</bdi></b><p>החלק המצטבר של המכירות: כמה מהמכירות שייכות ללקוח הזה ולכל מי שגדול ממנו.</p><pre class="m">cum_sales_pct =
+VAR r = customers[cust_rank]
+RETURN IF(ISBLANK(r), BLANK(),
+   DIVIDE(SUMX(FILTER(customers, customers[cust_rank] &lt;= r), customers[customer_sales]),
+          SUM(customers[customer_sales])))</pre></div><div class="card"><span class="tag">טבלה <bdi dir="ltr">customers</bdi> · שאלות 15</span><b class="tt"><bdi dir="ltr">cust_pct</bdi></b><p>החלק המצטבר של הלקוחות (הדירוג חלקי 89).</p><pre class="m">cust_pct =
+DIVIDE(customers[cust_rank],
+       COUNTROWS(FILTER(customers, NOT ISBLANK(customers[customer_sales]))))</pre></div></div>
+  <p class="check"><b>בדיקה:</b> <code>cum_sales_pct</code> של הלקוח שמדורג 18 הוא בערך 0.60: 20% מהלקוחות אחראים ל־60% מהמכירות.</p>
+
+  <h2 class="grp">שלב ג: מדדים <bdi dir="ltr">(Measures)</bdi></h2>
+  <p>מדד הוא חישוב שלא שמור בטבלה. הוא מחושב מחדש לכל עמודה בגרף, לפי מה שמסונן בה. בוחרים את הטבלה <code>orders</code> ← <bdi dir="ltr">Home ← New measure</bdi>, וכותבים <code>שם = נוסחה</code>, למשל <code>Sales = SUM(order_details[line_total])</code>.</p>
+  <div class="tw"><table class="t"><tr><th>שם המדד</th><th>נוסחה</th><th>מה הוא מחשב</th><th>שאלות</th></tr><tr><td class="c">Sales</td><td class="c" style="white-space:pre-wrap">SUM(order_details[line_total])</td><td>סך המכירות</td><td>11</td></tr><tr><td class="c">Orders</td><td class="c" style="white-space:pre-wrap">COUNTROWS(orders)</td><td>מספר ההזמנות</td><td>8, 12</td></tr><tr><td class="c">Avg order value</td><td class="c" style="white-space:pre-wrap">DIVIDE(SUM(orders[order_value]), [Orders])</td><td>סכום ממוצע להזמנה</td><td>7, 8</td></tr><tr><td class="c">Median order value</td><td class="c" style="white-space:pre-wrap">MEDIAN(orders[order_value])</td><td>חציון סכום ההזמנה</td><td>8</td></tr><tr><td class="c">Mean to median</td><td class="c" style="white-space:pre-wrap">DIVIDE([Avg order value], [Median order value])</td><td>היחס בין הממוצע לחציון</td><td>8</td></tr><tr><td class="c">Days CV</td><td class="c" style="white-space:pre-wrap">DIVIDE(STDEV.S(orders[days_to_ship]), AVERAGE(orders[days_to_ship]))</td><td>מקדם השונות של ימי המשלוח</td><td>6</td></tr><tr><td class="c">Orders per year</td><td class="c" style="white-space:pre-wrap">DIVIDE([Orders], DISTINCTCOUNT(orders[order_year]))</td><td>הזמנות בממוצע לשנה</td><td>12</td></tr><tr><td class="c">Within 1 SD</td><td class="c" style="white-space:pre-wrap">VAR m = AVERAGE(orders[order_value])
+VAR s = STDEV.S(orders[order_value])
+RETURN DIVIDE(COUNTROWS(FILTER(orders,
+       ABS(orders[order_value] - m) &lt;= 1 * s)), [Orders])</td><td>אחוז ההזמנות במרחק סטיית תקן אחת. באותו אופן Within 2 SD ו־Within 3 SD</td><td>14</td></tr><tr><td class="c">Top 10 share</td><td class="c" style="white-space:pre-wrap">DIVIDE(CALCULATE(SUM(customers[customer_sales]),
+         customers[cust_rank] &lt;= 10),
+       SUM(customers[customer_sales]))</td><td>החלק של 10 הלקוחות הגדולים. באותו אופן Top 18 share ו־Top 30 share</td><td>15</td></tr><tr><td class="c">Inactive 90</td><td class="c" style="white-space:pre-wrap">COUNTROWS(FILTER(customers, customers[days_since_last] &gt; 90))</td><td>לקוחות שלא הזמינו יותר מ־90 יום. באותו אופן 30, 60 ו־180</td><td>17</td></tr></table></div>
+  <p class="check"><b>בדיקה:</b> בכרטיס: <code>Sales</code> = 1,265,793.04, <code>Orders</code> = 830, <code>Avg order value</code> = 1,525.05 ו־<code>Median order value</code> = 943.25.</p>
+  <p>אפשר גם לחשב מקדם מתאם בלי לכתוב נוסחה: <bdi dir="ltr">Home ← Quick measure ← Correlation coefficient</bdi>. משתמשים בזה בשאלות 1–5.</p>
+</div>
+</div>
+</body>
+</html>

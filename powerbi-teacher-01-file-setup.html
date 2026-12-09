@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הכנת קובץ Power BI לתלמידים (למורה)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root { --bg:#EEF1F5; --sheet:#FCFCFD; --ink:#172033; --muted:#556074; --line:#D6DBE3; --soft:#E4E9F1; --accent:#2457C5; --ok:#2E7D4F; --warm:#A34E16; --warm-soft:#F6E8DD; --pbi:#B8860B;
+  --font-display:"Rubik","Arial Hebrew",Arial,sans-serif; --font-body:"Assistant","Arial Hebrew",Arial,sans-serif; --font-mono:"JetBrains Mono",Consolas,"Courier New",monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0E131B; --sheet:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --ok:#7FD3A0; --warm:#F0A46F; --warm-soft:#3A2A1E; --pbi:#F2C94C; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0E131B; --sheet:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --ok:#7FD3A0; --warm:#F0A46F; --warm-soft:#3A2A1E; --pbi:#F2C94C; color-scheme:dark; }
+* { box-sizing:border-box; font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.55; }
+.wrap { max-width:1100px; margin:0 auto; padding-block:28px 64px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:clamp(16px, 3vw, 40px); display:flex; flex-direction:column; gap:26px; }
+h1, h2, h3 { font-family:var(--font-display); margin:0; line-height:1.2; text-wrap:balance; }
+h1 { font-size:clamp(28px, 4vw, 40px); } h2 { font-size:25px; } h3 { font-size:21px; font-weight:500; }
+p { margin:0; }
+bdi, code { font-family:var(--font-mono); font-size:.86em; }
+code { background:var(--soft); padding:1px 6px; border-radius:4px; direction:ltr; unicode-bidi:isolate; }
+.eyebrow { font-size:14px; font-weight:700; letter-spacing:.05em; color:var(--accent); }
+header.top { display:flex; flex-direction:column; gap:10px; border-bottom:3px double var(--line); padding-bottom:18px; }
+.lead { font-size:19px; color:var(--muted); max-width:74ch; }
+.box { border:1px solid var(--line); border-radius:10px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; }
+.box ol, .box ul { margin:0; padding-right:22px; display:flex; flex-direction:column; gap:6px; }
+.lbl { font-size:13px; font-weight:700; letter-spacing:.04em; color:var(--muted); }
+pre.m { margin:0; direction:ltr; text-align:left; background:var(--soft); border-radius:8px; padding:10px 14px; font-family:var(--font-mono); font-size:13.5px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
+.watch { background:var(--warm-soft); border-radius:8px; padding:10px 14px; font-size:16px; }
+.watch b { color:var(--warm); }
+.check { border-inline-start:4px solid var(--ok); padding:4px 12px; font-size:16px; }
+.check b { color:var(--ok); }
+table.t { width:100%; border-collapse:collapse; font-size:15.5px; }
+table.t th { text-align:right; font-size:13px; color:var(--muted); padding:6px 8px; border-bottom:2px solid var(--ink); }
+table.t td { padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+table.t td.c { direction:ltr; text-align:left; font-family:var(--font-mono); font-size:13.5px; white-space:nowrap; }
+.tw { overflow-x:auto; }
+h2.grp { border-bottom:2px solid var(--accent); padding-bottom:6px; margin-top:8px; }
+.step { border:1px solid var(--line); border-radius:10px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; scroll-margin-top:12px; }
+.step header { display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+.sn { font-family:var(--font-display); font-weight:700; font-size:24px; color:var(--accent); min-width:30px; }
+.step h3 { flex:1; min-width:200px; }
+.cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px,100%), 1fr)); gap:12px; }
+.card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; min-width:0; }
+.card b.tt { font-family:var(--font-display); font-weight:500; font-size:16.5px; line-height:1.3; }
+.tag { font-size:13px; font-weight:700; color:var(--muted); }
+.ty { font-size:14px; color:var(--pbi); font-weight:700; }
+.wells { display:flex; flex-direction:column; gap:3px; font-size:15px; }
+.wells div { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+.wells span.w { font-size:13px; font-weight:700; color:var(--muted); min-width:74px; }
+.card ol { margin:0; padding-right:20px; display:flex; flex-direction:column; gap:4px; font-size:15.5px; }
+.idx { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap:6px 18px; }
+.idx a { color:inherit; text-decoration:none; display:flex; gap:10px; align-items:baseline; padding:4px 0; border-bottom:1px solid var(--line); font-size:16px; }
+.idx a b { font-family:var(--font-display); color:var(--accent); min-width:24px; }
+.idx a:hover, .idx a:focus-visible { color:var(--accent); }
+.hyp { color:var(--muted); } .hyp b { color:var(--ink); }
+.prep { background:var(--soft); border-radius:8px; padding:10px 14px; font-size:15.5px; display:flex; flex-direction:column; gap:4px; }
+.model { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px 22px; align-items:start; }
+.tb { border:1.5px solid var(--accent); border-radius:8px; overflow:hidden; font-size:14px; }
+.tb .h { background:var(--accent); color:#fff; font-family:var(--font-mono); font-weight:600; padding:4px 10px; direction:ltr; text-align:left; }
+:root[data-theme="dark"] .tb .h { color:#0E131B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tb .h { color:#0E131B; } }
+.tb .b { padding:6px 10px; direction:ltr; text-align:left; font-family:var(--font-mono); font-size:12.5px; line-height:1.5; color:var(--muted); }
+.tb .b u { color:var(--ink); text-decoration:none; font-weight:600; }
+@media (max-width: 800px) { .model { grid-template-columns:minmax(0,1fr); } }
+table.t td.n { font-family:var(--font-display); font-weight:700; color:var(--accent); width:32px; }
+details.box summary { cursor:pointer; font-size:19px; }
+.step header .tag { white-space:nowrap; }
+@media print { body { background:none; } .sheet { border:0; padding:0; } .step { break-inside:avoid-page; } }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print{.site-back{display:none}}
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#powerbi-teacher">→ חזרה לנושא: Power BI למורים</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="eyebrow">למורה · Power BI · Northwind</div>
+    <h1>הכנת קובץ Power BI לתלמידים</h1>
+    <p class="lead">איך בונים קובץ <bdi dir="ltr">Northwind.pbix</bdi> שכל הנתונים נמצאים בתוכו. התלמידים פותחים אותו בלי קובץ <bdi dir="ltr">northwind.db</bdi> ובלי דרייבר ODBC, ויכולים להוסיף עמודות ב־Power Query ולרענן את הנתונים.</p>
+  </header>
+
+  <section class="box">
+    <h2>למה לא לטעון דרך ODBC?</h2>
+    <p>קובץ שנטען דרך ODBC שומר עותק של הנתונים, ולכן הדוחות עובדים גם אצל התלמידים. אבל כל שינוי ב־Power Query, כמו הוספת עמודה מחושבת, דורש מ־Power BI לקרוא שוב את המקור. אצל התלמיד המקור <bdi dir="ltr">D:\Sites\...\northwind.db</bdi> לא קיים, ותופיע שגיאה.</p>
+    <p>לכן כל טבלה נטענת משאילתת Power Query שהנתונים כתובים בתוכה (דחוסים), בדומה לטבלה שנבנית ב־<bdi dir="ltr">Enter Data</bdi>. המקור הוא חלק מהקובץ, ו־<bdi dir="ltr">Refresh</bdi> עובד בכל מחשב.</p>
+  </section>
+
+  <section class="box">
+    <h2>הקבצים</h2>
+    <p>יש קובץ שאילתה לכל טבלה. מורידים אותם מהטבלה שבהמשך (לחיצה על שם הקובץ), או לוקחים מהתיקייה <bdi dir="ltr">data/power-query</bdi> של האתר. הם נבנו מ־<bdi dir="ltr">northwind.db</bdi> עם שני תיקונים:</p>
+    <ul>
+      <li><b>התאריכים הוזזו ב־20 שנה</b> (2016–2018 במקום 1996–1998), כמו ב־<bdi dir="ltr">sql-practice.com</bdi>. כך השאלות שמדברות על יולי 2016 או על 2017 נשארות נכונות.</li>
+      <li><b>המספרים עוגלו ל־2 ספרות</b>: <code>unit_price</code>, <code>freight</code> ו־<code>discount</code>. במקור היו ערכים כמו <code>0.0500000007</code>.</li>
+    </ul>
+    <p>נטענות רק 8 הטבלאות שהתלמידים צריכים. הטבלאות של אזורים, טריטוריות ודמוגרפיה לא נכללות, וגם התמונות לא.</p>
+    <div class="tw"><table class="t"><tr><th>קובץ</th><th>שם השאילתה</th><th>שורות</th></tr><tr><td class="c"><a href="data/power-query/categories.pq" download>categories.pq</a></td><td class="c">categories</td><td>8</td></tr><tr><td class="c"><a href="data/power-query/customers.pq" download>customers.pq</a></td><td class="c">customers</td><td>91</td></tr><tr><td class="c"><a href="data/power-query/employees.pq" download>employees.pq</a></td><td class="c">employees</td><td>9</td></tr><tr><td class="c"><a href="data/power-query/order_details.pq" download>order_details.pq</a></td><td class="c">order_details</td><td>2,155</td></tr><tr><td class="c"><a href="data/power-query/orders.pq" download>orders.pq</a></td><td class="c">orders</td><td>830</td></tr><tr><td class="c"><a href="data/power-query/products.pq" download>products.pq</a></td><td class="c">products</td><td>77</td></tr><tr><td class="c"><a href="data/power-query/shippers.pq" download>shippers.pq</a></td><td class="c">shippers</td><td>6</td></tr><tr><td class="c"><a href="data/power-query/suppliers.pq" download>suppliers.pq</a></td><td class="c">suppliers</td><td>29</td></tr></table></div>
+  </section>
+
+  <section class="box">
+    <h2>בניית הקובץ</h2>
+    <ol>
+      <li>פותחים קובץ חדש ב־Power BI Desktop ובוחרים <bdi dir="ltr">Home ← Transform data</bdi>. נפתח עורך Power Query.</li>
+      <li>בוחרים <bdi dir="ltr">Home ← New Source ← Blank Query</bdi>.</li>
+      <li>בוחרים <bdi dir="ltr">Home ← Advanced Editor</bdi>, מוחקים את מה שכתוב, ומדביקים את כל התוכן של <bdi dir="ltr">orders.pq</bdi> (פותחים אותו ב־Notepad ומעתיקים עם <bdi dir="ltr">Ctrl+A, Ctrl+C</bdi>). לוחצים <bdi dir="ltr">Done</bdi>.</li>
+      <li>משנים את שם השאילתה ל־<code>orders</code> (בחלונית <bdi dir="ltr">Query Settings ← Name</bdi>). השם חייב להיות בדיוק כמו בטבלה.</li>
+      <li>חוזרים על שלבים 2–4 לכל שמונת הקבצים.</li>
+      <li>בודקים בכל שאילתה שמספר השורות בתחתית המסך מתאים לטבלה למעלה, ושסוגי העמודות נכונים: תאריכים עם סמל לוח שנה, מחירים כמספר עשרוני.</li>
+      <li><bdi dir="ltr">Home ← Close &amp; Apply</bdi>.</li>
+    </ol>
+  </section>
+
+  <section class="box">
+    <h2>הקשרים בין הטבלאות</h2>
+    <p>עוברים לתצוגת המודל <bdi dir="ltr">(Model view)</bdi>. Power BI מזהה לבד רוב הקשרים לפי שמות העמודות. בודקים שיש בדיוק שבעה קשרים, ומוסיפים את מה שחסר: גוררים את העמודה בטבלה הראשונה אל העמודה בטבלה השנייה. בדרך כלל יחסר <code>ship_via</code>, כי השם שלו שונה מ־<code>shipper_id</code>.</p>
+    <div class="tw"><table class="t"><tr><th>מ (צד הרבה)</th><th>אל (צד אחד)</th><th>סוג</th></tr><tr><td class="c">order_details[order_id]</td><td class="c">orders[order_id]</td><td>הרבה ← אחד <bdi dir="ltr">(*:1)</bdi>, כיוון סינון יחיד</td></tr><tr><td class="c">order_details[product_id]</td><td class="c">products[product_id]</td><td>הרבה ← אחד <bdi dir="ltr">(*:1)</bdi>, כיוון סינון יחיד</td></tr><tr><td class="c">orders[customer_id]</td><td class="c">customers[customer_id]</td><td>הרבה ← אחד <bdi dir="ltr">(*:1)</bdi>, כיוון סינון יחיד</td></tr><tr><td class="c">orders[employee_id]</td><td class="c">employees[employee_id]</td><td>הרבה ← אחד <bdi dir="ltr">(*:1)</bdi>, כיוון סינון יחיד</td></tr><tr><td class="c">orders[ship_via]</td><td class="c">shippers[shipper_id]</td><td>הרבה ← אחד <bdi dir="ltr">(*:1)</bdi>, כיוון סינון יחיד</td></tr><tr><td class="c">products[category_id]</td><td class="c">categories[category_id]</td><td>הרבה ← אחד <bdi dir="ltr">(*:1)</bdi>, כיוון סינון יחיד</td></tr><tr><td class="c">products[supplier_id]</td><td class="c">suppliers[supplier_id]</td><td>הרבה ← אחד <bdi dir="ltr">(*:1)</bdi>, כיוון סינון יחיד</td></tr></table></div>
+    <p class="watch"><b>שימו לב:</b> אם Power BI יצר קשר נוסף שלא ברשימה, מוחקים אותו <bdi dir="ltr">(Manage relationships ← Delete)</bdi>.</p>
+  </section>
+
+  <section class="box">
+    <h2>סיכום ברירת המחדל של עמודות מזהה</h2>
+    <p>Power BI סוכם כל עמודה מספרית. בעמודות מזהה זה לא הגיוני: סכום של <code>order_id</code> הוא מספר חסר משמעות. בתצוגת הטבלה <bdi dir="ltr">(Table view)</bdi> בוחרים כל עמודת מזהה, ובסרגל <bdi dir="ltr">Column tools ← Summarization</bdi> בוחרים <bdi dir="ltr">Don't summarize</bdi>.</p>
+    <p>העמודות: כל העמודות שנגמרות ב־<code>_id</code>, וגם <code>ship_via</code> ו־<code>reports_to</code>.</p>
+  </section>
+
+  <section class="box">
+    <h2>שמירה וחלוקה</h2>
+    <ol>
+      <li>משאירים דף דוח אחד ריק (<bdi dir="ltr">Page 1</bdi>). התלמידים בונים את הדפים.</li>
+      <li>שומרים בשם <bdi dir="ltr">Northwind.pbix</bdi>. גודל הקובץ קטן מ־1 MB.</li>
+      <li>בודקים במחשב אחר, או אחרי ששינו את שם התיקייה <bdi dir="ltr">northwind sql</bdi>: פותחים את הקובץ ולוחצים <bdi dir="ltr">Refresh</bdi>. אם אין שגיאה, הקובץ לא תלוי בשום קובץ חיצוני.</li>
+    </ol>
+    <p class="check"><b>בדיקה:</b> בכרטיס <bdi dir="ltr">(Card)</bdi> עם <bdi dir="ltr">Count of order_id</bdi> צריך להופיע 830, ועם <bdi dir="ltr">Count of order_id</bdi> מ־<code>order_details</code> צריך להופיע 2,155.</p>
+  </section>
+</div>
+</div>
+</body>
+</html>
