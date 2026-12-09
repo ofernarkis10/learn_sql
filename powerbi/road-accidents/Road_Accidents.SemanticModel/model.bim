@@ -1,0 +1,790 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "he-IL",
+    "tables": [
+      {
+        "name": "accidents",
+        "columns": [
+          {
+            "name": "accident_id",
+            "dataType": "int64",
+            "sourceColumn": "accident_id",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "month",
+            "dataType": "int64",
+            "sourceColumn": "month",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "time_slot",
+            "dataType": "int64",
+            "sourceColumn": "time_slot",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "weekday_no",
+            "dataType": "int64",
+            "sourceColumn": "weekday_no",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "speed_code",
+            "dataType": "int64",
+            "sourceColumn": "speed_code",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "lighting_code",
+            "dataType": "int64",
+            "sourceColumn": "lighting_code",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "severity",
+            "dataType": "string",
+            "sourceColumn": "severity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "accident_type",
+            "dataType": "string",
+            "sourceColumn": "accident_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "road_type",
+            "dataType": "string",
+            "sourceColumn": "road_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lighting",
+            "dataType": "string",
+            "sourceColumn": "lighting",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weather",
+            "dataType": "string",
+            "sourceColumn": "weather",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "road_surface",
+            "dataType": "string",
+            "sourceColumn": "road_surface",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_night",
+            "dataType": "string",
+            "sourceColumn": "day_night",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weekday",
+            "dataType": "string",
+            "sourceColumn": "weekday",
+            "summarizeBy": "none",
+            "sortByColumn": "weekday_no"
+          },
+          {
+            "name": "district",
+            "dataType": "string",
+            "sourceColumn": "district",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "hour",
+            "dataType": "int64",
+            "sourceColumn": "hour",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "hour_band",
+            "dataType": "string",
+            "sourceColumn": "hour_band",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_severe",
+            "dataType": "int64",
+            "sourceColumn": "is_severe",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "is_fatal",
+            "dataType": "int64",
+            "sourceColumn": "is_fatal",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "speed_limit",
+            "dataType": "int64",
+            "sourceColumn": "speed_limit",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "locality_code",
+            "dataType": "int64",
+            "sourceColumn": "locality_code",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "rain",
+            "dataType": "string",
+            "sourceColumn": "rain",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "surface_group",
+            "dataType": "string",
+            "sourceColumn": "surface_group",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "street_light",
+            "dataType": "string",
+            "sourceColumn": "street_light",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "accidents",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Folder.Files(DataFolder & \"\\sources\\cbs-accidents-puf-2020-2024\"),",
+                "    #\"Filtered Rows\" = Table.SelectRows(Source, each Text.StartsWith([Name], \"accidents\") and [Extension] = \".csv\"),",
+                "    #\"Parsed Files\" = Table.AddColumn(#\"Filtered Rows\", \"Data\", each Table.PromoteHeaders(Csv.Document([Content], [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true])),",
+                "    #\"Combined Files\" = Table.Combine(#\"Parsed Files\"[Data]),",
+                "    #\"Removed Other Columns\" = Table.SelectColumns(#\"Combined Files\", {\"pk_teuna_fikt\", \"SHNAT_TEUNA\", \"HODESH_TEUNA\", \"SHAA\", \"YOM_BASHAVUA\", \"YOM_LAYLA\", \"HUMRAT_TEUNA\", \"SUG_TEUNA\", \"SUG_DEREH\", \"MEHIRUT_MUTERET\", \"TEURA\", \"MEZEG_AVIR\", \"PNE_KVISH\", \"MAHOZ\", \"SEMEL_YISHUV\"}),",
+                "    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Other Columns\", {{\"pk_teuna_fikt\", \"accident_id\"}, {\"SHNAT_TEUNA\", \"year\"}, {\"HODESH_TEUNA\", \"month\"}, {\"SHAA\", \"time_slot\"}, {\"YOM_BASHAVUA\", \"weekday_no\"}, {\"YOM_LAYLA\", \"day_night_code\"}, {\"HUMRAT_TEUNA\", \"severity_code\"}, {\"SUG_TEUNA\", \"type_code\"}, {\"SUG_DEREH\", \"road_code\"}, {\"MEHIRUT_MUTERET\", \"speed_code\"}, {\"TEURA\", \"lighting_code\"}, {\"MEZEG_AVIR\", \"weather_code\"}, {\"PNE_KVISH\", \"surface_code\"}, {\"MAHOZ\", \"district_code\"}, {\"SEMEL_YISHUV\", \"yishuv\"}}),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Renamed Columns\", {{\"accident_id\", Int64.Type}, {\"year\", Int64.Type}, {\"month\", Int64.Type}, {\"time_slot\", Int64.Type}, {\"weekday_no\", Int64.Type}, {\"day_night_code\", Int64.Type}, {\"severity_code\", Int64.Type}, {\"type_code\", Int64.Type}, {\"road_code\", Int64.Type}, {\"speed_code\", Int64.Type}, {\"lighting_code\", Int64.Type}, {\"weather_code\", Int64.Type}, {\"surface_code\", Int64.Type}, {\"district_code\", Int64.Type}, {\"yishuv\", Int64.Type}}),",
+                "    #\"Merged c_severity\" = Table.NestedJoin(#\"Changed Type\", {\"severity_code\"}, c_severity, {\"KOD\"}, \"c_severity\", JoinKind.LeftOuter),",
+                "    #\"Expanded c_severity\" = Table.ExpandTableColumn(#\"Merged c_severity\", \"c_severity\", {\"TEUR\"}, {\"severity\"}),",
+                "    #\"Merged c_type\" = Table.NestedJoin(#\"Expanded c_severity\", {\"type_code\"}, c_type, {\"KOD\"}, \"c_type\", JoinKind.LeftOuter),",
+                "    #\"Expanded c_type\" = Table.ExpandTableColumn(#\"Merged c_type\", \"c_type\", {\"TEUR\"}, {\"accident_type\"}),",
+                "    #\"Merged c_road\" = Table.NestedJoin(#\"Expanded c_type\", {\"road_code\"}, c_road, {\"KOD\"}, \"c_road\", JoinKind.LeftOuter),",
+                "    #\"Expanded c_road\" = Table.ExpandTableColumn(#\"Merged c_road\", \"c_road\", {\"TEUR\"}, {\"road_type\"}),",
+                "    #\"Merged c_lighting\" = Table.NestedJoin(#\"Expanded c_road\", {\"lighting_code\"}, c_lighting, {\"KOD\"}, \"c_lighting\", JoinKind.LeftOuter),",
+                "    #\"Expanded c_lighting\" = Table.ExpandTableColumn(#\"Merged c_lighting\", \"c_lighting\", {\"TEUR\"}, {\"lighting\"}),",
+                "    #\"Merged c_weather\" = Table.NestedJoin(#\"Expanded c_lighting\", {\"weather_code\"}, c_weather, {\"KOD\"}, \"c_weather\", JoinKind.LeftOuter),",
+                "    #\"Expanded c_weather\" = Table.ExpandTableColumn(#\"Merged c_weather\", \"c_weather\", {\"TEUR\"}, {\"weather\"}),",
+                "    #\"Merged c_surface\" = Table.NestedJoin(#\"Expanded c_weather\", {\"surface_code\"}, c_surface, {\"KOD\"}, \"c_surface\", JoinKind.LeftOuter),",
+                "    #\"Expanded c_surface\" = Table.ExpandTableColumn(#\"Merged c_surface\", \"c_surface\", {\"TEUR\"}, {\"road_surface\"}),",
+                "    #\"Merged c_daynight\" = Table.NestedJoin(#\"Expanded c_surface\", {\"day_night_code\"}, c_daynight, {\"KOD\"}, \"c_daynight\", JoinKind.LeftOuter),",
+                "    #\"Expanded c_daynight\" = Table.ExpandTableColumn(#\"Merged c_daynight\", \"c_daynight\", {\"TEUR\"}, {\"day_night\"}),",
+                "    #\"Merged c_weekday\" = Table.NestedJoin(#\"Expanded c_daynight\", {\"weekday_no\"}, c_weekday, {\"KOD\"}, \"c_weekday\", JoinKind.LeftOuter),",
+                "    #\"Expanded c_weekday\" = Table.ExpandTableColumn(#\"Merged c_weekday\", \"c_weekday\", {\"TEUR\"}, {\"weekday\"}),",
+                "    #\"Merged c_district\" = Table.NestedJoin(#\"Expanded c_weekday\", {\"district_code\"}, c_district, {\"KOD\"}, \"c_district\", JoinKind.LeftOuter),",
+                "    #\"Expanded c_district\" = Table.ExpandTableColumn(#\"Merged c_district\", \"c_district\", {\"TEUR\"}, {\"district\"}),",
+                "    #\"Added hour\" = Table.AddColumn(#\"Expanded c_district\", \"hour\", each Number.IntegerDivide([time_slot] - 1, 4), Int64.Type),",
+                "    #\"Added hour_band\" = Table.AddColumn(#\"Added hour\", \"hour_band\", each Text.PadStart(Text.From(Number.IntegerDivide([hour], 3) * 3), 2, \"0\") & \":00\", type text),",
+                "    #\"Added is_severe\" = Table.AddColumn(#\"Added hour_band\", \"is_severe\", each if [severity] = \"קלה\" then 0 else 1, Int64.Type),",
+                "    #\"Added is_fatal\" = Table.AddColumn(#\"Added is_severe\", \"is_fatal\", each if [severity] = \"קטלנית\" then 1 else 0, Int64.Type),",
+                "    #\"Added speed_limit\" = Table.AddColumn(#\"Added is_fatal\", \"speed_limit\", each if [speed_code] >= 1 and [speed_code] <= 8 then 40 + 10 * [speed_code] else null, Int64.Type),",
+                "    #\"Added locality_code\" = Table.AddColumn(#\"Added speed_limit\", \"locality_code\", each if [yishuv] = 0 then null else [yishuv], Int64.Type),",
+                "    #\"Added rain\" = Table.AddColumn(#\"Added locality_code\", \"rain\", each if [weather] = \"לא ידוע\" then null else if [weather] = \"גשום\" then \"גשם\" else \"בלי גשם\", type text),",
+                "    #\"Added surface_group\" = Table.AddColumn(#\"Added rain\", \"surface_group\", each if [road_surface] = \"לא ידוע\" then null else if [road_surface] = \"יבש\" then \"יבש\" else if [road_surface] = \"רטוב ממים\" then \"רטוב\" else \"חלק מסיבה אחרת\", type text),",
+                "    #\"Added street_light\" = Table.AddColumn(#\"Added surface_group\", \"street_light\", each if [day_night] <> \"לילה\" then null else if [lighting_code] = 3 or [lighting_code] = 7 then \"פעלה\" else if [lighting_code] = 4 or [lighting_code] = 8 then \"לא תקינה\" else if [lighting_code] = 5 or [lighting_code] = 9 then \"אין תאורה\" else null, type text),",
+                "    #\"Removed Columns\" = Table.RemoveColumns(#\"Added street_light\", {\"day_night_code\", \"severity_code\", \"type_code\", \"road_code\", \"weather_code\", \"surface_code\", \"district_code\", \"yishuv\"})",
+                "in",
+                "    #\"Removed Columns\""
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Accidents",
+            "expression": "COUNTROWS(accidents)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Severe accidents",
+            "expression": "SUM(accidents[is_severe])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Fatal accidents",
+            "expression": "SUM(accidents[is_fatal])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "% severe",
+            "expression": "DIVIDE([Severe accidents], [Accidents])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "% fatal",
+            "expression": "DIVIDE([Fatal accidents], [Accidents])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Per 1,000 residents",
+            "expression": "DIVIDE([Accidents], SUM(localities[population])) * 1000 / DISTINCTCOUNT(accidents[year])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Per 100M km",
+            "expression": "DIVIDE([Accidents], SUM(years[km_billion]) * 10)",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Fatal per billion km",
+            "expression": "DIVIDE([Fatal accidents], SUM(years[km_billion]))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Rain accidents",
+            "expression": "CALCULATE([Accidents], accidents[rain] = \"גשם\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "% wet",
+            "expression": "DIVIDE(CALCULATE([Accidents], accidents[surface_group] = \"רטוב\"), CALCULATE([Accidents], NOT ISBLANK(accidents[surface_group])))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "% severe (50+)",
+            "expression": "IF([Accidents] >= 50, [% severe])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "% severe (30+)",
+            "expression": "IF([Accidents] >= 30, [% severe])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Night interurban accidents",
+            "expression": "CALCULATE([Accidents], accidents[day_night] = \"לילה\", accidents[road_type] = \"לא-עירונית לא בצומת\")",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "localities",
+        "columns": [
+          {
+            "name": "locality_code",
+            "dataType": "int64",
+            "sourceColumn": "locality_code",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "locality_name",
+            "dataType": "string",
+            "sourceColumn": "locality_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "population",
+            "dataType": "int64",
+            "sourceColumn": "population",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "authority",
+            "dataType": "string",
+            "sourceColumn": "authority",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ses_value",
+            "dataType": "double",
+            "sourceColumn": "ses_value",
+            "summarizeBy": "none",
+            "formatString": "0.000"
+          },
+          {
+            "name": "ses_cluster",
+            "dataType": "int64",
+            "sourceColumn": "ses_cluster",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "per_cluster",
+            "dataType": "int64",
+            "sourceColumn": "per_cluster",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "pop_group",
+            "dataType": "string",
+            "sourceColumn": "pop_group",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "per_group",
+            "dataType": "string",
+            "sourceColumn": "per_group",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "localities",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(DataFolder & \"\\sources\\cbs-localities\\bycode2021.xlsx\"), null, true),",
+                "    Sheet = Source{[Item=\"קובץ יישובים 2021\",Kind=\"Sheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),",
+                "    #\"Removed Other Columns\" = Table.SelectColumns(#\"Promoted Headers\", {\"סמל יישוב\", \"שם יישוב\", \"סמל מעמד מונציפאלי\", \"סך הכל אוכלוסייה 2021\"}),",
+                "    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Other Columns\", {{\"סמל יישוב\", \"locality_code\"}, {\"שם יישוב\", \"locality_name\"}, {\"סמל מעמד מונציפאלי\", \"muni_code\"}, {\"סך הכל אוכלוסייה 2021\", \"population\"}}),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Renamed Columns\", {{\"locality_code\", Int64.Type}, {\"locality_name\", type text}, {\"muni_code\", Int64.Type}, {\"population\", Int64.Type}}),",
+                "    #\"Replaced Errors\" = Table.ReplaceErrorValues(#\"Changed Type\", {{\"population\", null}, {\"muni_code\", null}}),",
+                "    #\"Merged ses_local\" = Table.NestedJoin(#\"Replaced Errors\", {\"locality_code\"}, ses_local, {\"locality_code\"}, \"ses_local\", JoinKind.LeftOuter),",
+                "    #\"Expanded ses_local\" = Table.ExpandTableColumn(#\"Merged ses_local\", \"ses_local\", {\"authority_name\", \"ses_value\", \"ses_cluster\"}, {\"l.authority_name\", \"l.ses_value\", \"l.ses_cluster\"}),",
+                "    #\"Merged ses_regional\" = Table.NestedJoin(#\"Expanded ses_local\", {\"muni_code\"}, ses_regional, {\"muni_status\"}, \"ses_regional\", JoinKind.LeftOuter),",
+                "    #\"Expanded ses_regional\" = Table.ExpandTableColumn(#\"Merged ses_regional\", \"ses_regional\", {\"authority_name\", \"ses_value\", \"ses_cluster\"}, {\"r.authority_name\", \"r.ses_value\", \"r.ses_cluster\"}),",
+                "    #\"Merged per_local\" = Table.NestedJoin(#\"Expanded ses_regional\", {\"locality_code\"}, per_local, {\"locality_code\"}, \"per_local\", JoinKind.LeftOuter),",
+                "    #\"Expanded per_local\" = Table.ExpandTableColumn(#\"Merged per_local\", \"per_local\", {\"per_cluster\"}, {\"l.per_cluster\"}),",
+                "    #\"Merged per_regional\" = Table.NestedJoin(#\"Expanded per_local\", {\"muni_code\"}, per_regional, {\"muni_status\"}, \"per_regional\", JoinKind.LeftOuter),",
+                "    #\"Expanded per_regional\" = Table.ExpandTableColumn(#\"Merged per_regional\", \"per_regional\", {\"per_cluster\"}, {\"r.per_cluster\"}),",
+                "    #\"Added authority\" = Table.AddColumn(#\"Expanded per_regional\", \"authority\", each if [l.authority_name] <> null then [l.authority_name] else [r.authority_name], type text),",
+                "    #\"Added ses_value\" = Table.AddColumn(#\"Added authority\", \"ses_value\", each if [l.ses_value] <> null then [l.ses_value] else [r.ses_value], type number),",
+                "    #\"Added ses_cluster\" = Table.AddColumn(#\"Added ses_value\", \"ses_cluster\", each if [l.ses_cluster] <> null then [l.ses_cluster] else [r.ses_cluster], Int64.Type),",
+                "    #\"Added per_cluster\" = Table.AddColumn(#\"Added ses_cluster\", \"per_cluster\", each if [l.per_cluster] <> null then [l.per_cluster] else [r.per_cluster], Int64.Type),",
+                "    #\"Added pop_group\" = Table.AddColumn(#\"Added per_cluster\", \"pop_group\", each if [population] = null then null else if [population] < 5000 then \"1. עד 5,000\" else if [population] < 50000 then \"2. 5,000 עד 50,000\" else if [population] < 200000 then \"3. 50,000 עד 200,000\" else \"4. מעל 200,000\", type text),",
+                "    #\"Added per_group\" = Table.AddColumn(#\"Added pop_group\", \"per_group\", each if [per_cluster] = null then null else if [per_cluster] <= 3 then \"1. פריפריה (1-3)\" else if [per_cluster] <= 6 then \"2. ביניים (4-6)\" else \"3. מרכז (7-10)\", type text),",
+                "    #\"Removed Columns\" = Table.RemoveColumns(#\"Added per_group\", {\"l.authority_name\", \"l.ses_value\", \"l.ses_cluster\", \"r.authority_name\", \"r.ses_value\", \"r.ses_cluster\", \"l.per_cluster\", \"r.per_cluster\", \"muni_code\"})",
+                "in",
+                "    #\"Removed Columns\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "years",
+        "columns": [
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "vehicles",
+            "dataType": "int64",
+            "sourceColumn": "vehicles",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "km_billion",
+            "dataType": "double",
+            "sourceColumn": "km_billion",
+            "summarizeBy": "sum",
+            "formatString": "0.0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "years",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\vehicles-per-year.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Removed Other Columns\" = Table.SelectColumns(#\"Promoted Headers\", {\"שנה\", \"כלי רכב מנועיים בסוף השנה\", \"נסועה (מיליארד קילומטר)\"}),",
+                "    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Other Columns\", {{\"שנה\", \"year\"}, {\"כלי רכב מנועיים בסוף השנה\", \"vehicles\"}, {\"נסועה (מיליארד קילומטר)\", \"km_billion\"}}),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Renamed Columns\", {{\"year\", Int64.Type}, {\"vehicles\", Int64.Type}, {\"km_billion\", type number}}, \"en-US\")",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "e8da1e5a-9587-4799-af6a-9f10878f10fd",
+        "fromTable": "accidents",
+        "fromColumn": "locality_code",
+        "toTable": "localities",
+        "toColumn": "locality_code"
+      },
+      {
+        "name": "8a095575-e282-40e1-953e-9fffa783f86c",
+        "fromTable": "accidents",
+        "fromColumn": "year",
+        "toTable": "years",
+        "toColumn": "year"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "expression": "\"D:\\Sites\\learn_sql\\data\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      },
+      {
+        "name": "codes",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = Csv.Document(File.Contents(DataFolder & \"\\sources\\cbs-accidents-puf-2020-2024\\dictionary_2024.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+          "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"MS_TAVLA\", Int64.Type}, {\"KOD\", Int64.Type}, {\"TEUR\", type text}})",
+          "in",
+          "    #\"Changed Type\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "c_severity",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = codes,",
+          "    #\"Filtered Rows\" = Table.SelectRows(Source, each [MS_TAVLA] = 4)",
+          "in",
+          "    #\"Filtered Rows\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "c_type",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = codes,",
+          "    #\"Filtered Rows\" = Table.SelectRows(Source, each [MS_TAVLA] = 5)",
+          "in",
+          "    #\"Filtered Rows\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "c_road",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = codes,",
+          "    #\"Filtered Rows\" = Table.SelectRows(Source, each [MS_TAVLA] = 2)",
+          "in",
+          "    #\"Filtered Rows\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "c_lighting",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = codes,",
+          "    #\"Filtered Rows\" = Table.SelectRows(Source, each [MS_TAVLA] = 16)",
+          "in",
+          "    #\"Filtered Rows\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "c_weather",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = codes,",
+          "    #\"Filtered Rows\" = Table.SelectRows(Source, each [MS_TAVLA] = 18)",
+          "in",
+          "    #\"Filtered Rows\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "c_surface",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = codes,",
+          "    #\"Filtered Rows\" = Table.SelectRows(Source, each [MS_TAVLA] = 19)",
+          "in",
+          "    #\"Filtered Rows\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "c_daynight",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = codes,",
+          "    #\"Filtered Rows\" = Table.SelectRows(Source, each [MS_TAVLA] = 38)",
+          "in",
+          "    #\"Filtered Rows\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "c_weekday",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = codes,",
+          "    #\"Filtered Rows\" = Table.SelectRows(Source, each [MS_TAVLA] = 39)",
+          "in",
+          "    #\"Filtered Rows\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "c_district",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = codes,",
+          "    #\"Filtered Rows\" = Table.SelectRows(Source, each [MS_TAVLA] = 77)",
+          "in",
+          "    #\"Filtered Rows\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "c_daytype",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = codes,",
+          "    #\"Filtered Rows\" = Table.SelectRows(Source, each [MS_TAVLA] = 37)",
+          "in",
+          "    #\"Filtered Rows\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "ses",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = Excel.Workbook(File.Contents(DataFolder & \"\\sources\\cbs-localities\\socio-economic-index-2019.xlsx\"), null, true),",
+          "    Sheet = Source{[Item=\"לוח א\",Kind=\"Sheet\"]}[Data],",
+          "    #\"Removed Top Rows\" = Table.Skip(Sheet, 6),",
+          "    #\"Removed Other Columns\" = Table.SelectColumns(#\"Removed Top Rows\", {\"Column1\", \"Column2\", \"Column3\", \"Column8\", \"Column6\"}),",
+          "    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Other Columns\", {{\"Column1\", \"muni_status\"}, {\"Column2\", \"locality_code\"}, {\"Column3\", \"authority_name\"}, {\"Column8\", \"ses_cluster\"}, {\"Column6\", \"ses_value\"}}),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Renamed Columns\", {{\"muni_status\", Int64.Type}, {\"locality_code\", Int64.Type}, {\"authority_name\", type text}, {\"ses_cluster\", Int64.Type}, {\"ses_value\", type number}}),",
+          "    #\"Removed Errors\" = Table.RemoveRowsWithErrors(#\"Changed Type\", {\"ses_value\"}),",
+          "    #\"Filtered Rows\" = Table.SelectRows(#\"Removed Errors\", each [ses_value] <> null)",
+          "in",
+          "    #\"Filtered Rows\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "per",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = Excel.Workbook(File.Contents(DataFolder & \"\\sources\\cbs-localities\\peripherality-index-2020.xlsx\"), null, true),",
+          "    Sheet = Source{[Item=\"לוח 1\",Kind=\"Sheet\"]}[Data],",
+          "    #\"Removed Top Rows\" = Table.Skip(Sheet, 9),",
+          "    #\"Removed Other Columns\" = Table.SelectColumns(#\"Removed Top Rows\", {\"Column1\", \"Column2\", \"Column3\", \"Column12\"}),",
+          "    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Other Columns\", {{\"Column1\", \"muni_status\"}, {\"Column2\", \"locality_code\"}, {\"Column3\", \"authority_name\"}, {\"Column12\", \"per_cluster\"}}),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Renamed Columns\", {{\"muni_status\", Int64.Type}, {\"locality_code\", Int64.Type}, {\"authority_name\", type text}, {\"per_cluster\", Int64.Type}}),",
+          "    #\"Removed Errors\" = Table.RemoveRowsWithErrors(#\"Changed Type\", {\"per_cluster\"}),",
+          "    #\"Filtered Rows\" = Table.SelectRows(#\"Removed Errors\", each [per_cluster] <> null)",
+          "in",
+          "    #\"Filtered Rows\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "ses_local",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = ses,",
+          "    #\"Filtered Rows\" = Table.SelectRows(Source, each [locality_code] <> null)",
+          "in",
+          "    #\"Filtered Rows\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "ses_regional",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = ses,",
+          "    #\"Filtered Rows\" = Table.SelectRows(Source, each [locality_code] = null)",
+          "in",
+          "    #\"Filtered Rows\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "per_local",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = per,",
+          "    #\"Filtered Rows\" = Table.SelectRows(Source, each [locality_code] <> null)",
+          "in",
+          "    #\"Filtered Rows\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "per_regional",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = per,",
+          "    #\"Filtered Rows\" = Table.SelectRows(Source, each [locality_code] = null)",
+          "in",
+          "    #\"Filtered Rows\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataFolder\", \"codes\", \"c_severity\", \"c_type\", \"c_road\", \"c_lighting\", \"c_weather\", \"c_surface\", \"c_daynight\", \"c_weekday\", \"c_district\", \"c_daytype\", \"ses\", \"ses_local\", \"ses_regional\", \"per\", \"per_local\", \"per_regional\", \"accidents\", \"localities\", \"years\"]"
+      }
+    ]
+  }
+}

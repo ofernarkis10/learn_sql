@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>בניית קובץ ה־Power BI לפרויקט: תאונות דרכים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 44px); display: flex; flex-direction: column; gap: 30px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(28px, 4vw, 42px); }
+h2 { font-size: 26px; color: var(--accent); }
+h3 { font-size: 21px; font-weight: 500; }
+p { margin: 0; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--font-mono); font-size: .86em; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+code { background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--mark); }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 3px double var(--line); padding-bottom: 20px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 75ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+
+.q-box { border: 2px solid var(--accent-deco); border-radius: 10px; padding: 18px 22px; background: var(--accent-soft); display: flex; flex-direction: column; gap: 10px; }
+.q-box .q { font-family: var(--font-display); font-size: 23px; font-weight: 700; }
+.vars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.vars div { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.vars b { display: block; font-size: 14px; color: var(--mark); }
+
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: right; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 700; }
+.tbl-wrap { overflow-x: auto; }
+
+.download { display: inline-flex; align-items: center; gap: 10px; background: var(--brand-navy); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 8px; width: fit-content; }
+.download:hover { filter: brightness(1.15); }
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; }
+.download.alt { background: var(--paper); color: var(--accent); border: 2px solid var(--accent-deco); }
+.note { border-inline-start: 4px solid var(--brand-yellow); background: var(--warm-soft); padding: 10px 14px; border-radius: 6px; }
+
+.angles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.angles li { border: 1px solid var(--line); border-top: 4px solid var(--accent-deco); border-radius: 8px; padding: 12px 14px; }
+.angles b { font-family: var(--font-display); display: block; font-size: 18px; margin-bottom: 4px; }
+.angles span { color: var(--muted); font-size: 15px; }
+
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; text-decoration: none; font-size: 15px; background: var(--paper); }
+.toc a:hover { background: var(--accent-soft); }
+
+.chart-card { border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; break-inside: avoid; scroll-margin-top: 16px; }
+.chart-card header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.num { font-family: var(--font-display); font-weight: 700; font-size: 15px; background: var(--mark-bg); color: var(--mark-fg); border-radius: 99px; padding: 1px 11px; }
+.kind { font-size: 14px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 10px; }
+.asks { font-size: 18px; }
+.canvas-box { position: relative; height: 340px; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.facts > div { background: var(--bg); border-radius: 8px; padding: 12px 14px; }
+.facts .lbl { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--mark); margin-bottom: 4px; }
+.facts ul { margin: 0; padding-inline-start: 18px; }
+.formula { direction: ltr; text-align: left; display: block; background: var(--brand-navy); color: #E8F2F8; padding: 8px 12px; border-radius: 6px; margin-top: 6px; white-space: pre-wrap; font-size: 14px; }
+
+.heat { border-collapse: separate; border-spacing: 2px; font-size: 12px; width: 100%; }
+.heat th, .heat td { border: 0; padding: 0; text-align: center; height: 28px; }
+.heat th { background: none; font-weight: 600; color: var(--muted); }
+.heat td { border-radius: 3px; font-variant-numeric: tabular-nums; }
+.heat .day { text-align: right; padding-inline-end: 6px; white-space: nowrap; }
+.legend-bar { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.legend-bar i { display: block; width: 160px; height: 10px; border-radius: 4px; background: linear-gradient(to left, #0D4062, #25AAE2, #E3F3FB); }
+
+.task { border: 2px dashed var(--brand-yellow); border-radius: 10px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.source { font-size: 14px; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .angles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts, .vars { grid-template-columns: 1fr; }
+  .canvas-box { height: 280px; }
+}
+@media print {
+  body { background: #fff; }
+  .sheet { border: 0; padding: 0; }
+  .toc, .download { display: none; }
+}
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print{.site-back{display:none}}
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+<style>
+.code { direction: ltr; text-align: left; display: block; background: var(--brand-navy); color: #E8F2F8; padding: 10px 14px; border-radius: 6px; white-space: pre-wrap; font-family: var(--font-mono); font-size: 14px; line-height: 1.55; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; margin: 4px 0; }
+td .code { margin: 0; font-size: 13px; padding: 6px 10px; }
+.steps2 { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 6px; }
+.stage { border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; }
+.stage > h2 { display: flex; gap: 12px; align-items: baseline; }
+.stage > h2 .n { font-size: 15px; background: var(--mark-bg); color: var(--mark-fg); border-radius: 99px; padding: 1px 12px; }
+.chk { border-inline-start: 4px solid var(--ok); background: var(--ok-soft); padding: 8px 14px; border-radius: 6px; }
+.tbl-wrap table td:first-child code, .cn { white-space: nowrap; }
+.pg { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
+.pg h3 { font-size: 19px; }
+.vlist { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 8px; }
+.vlist b { color: var(--accent); }
+.fld { font-family: var(--font-mono); font-size: .86em; background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.model { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; align-items: start; }
+.tbx { border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; direction: ltr; text-align: left; }
+.tbx .h { background: var(--brand-navy); color: #fff; font-family: var(--font-mono); font-weight: 600; padding: 6px 10px; }
+.tbx .f { font-family: var(--font-mono); font-size: 13px; padding: 2px 10px; border-bottom: 1px solid var(--line); }
+.tbx .f.k { color: var(--mark); font-weight: 700; }
+@media (max-width: 760px) { .model { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#charts">→ חזרה לנושא: הצגת נתונים - תאונות דרכים</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="brand-strip"></div>
+    <div class="eyebrow">מגמת מידע ונתונים · הצגת נתונים - תאונות דרכים · Power BI</div>
+    <h1>בניית קובץ ה־Power BI לפרויקט: תאונות דרכים</h1>
+    <p class="lead">הוראות לבניית הדשבורד של <a href="charts-04-example-proposal.html">הצעת הפרויקט לדוגמה</a>, צעד אחרי צעד: טעינת הקבצים המקוריים של הלמ"ס, הכנת הנתונים ב־Power Query, המודל והקשרים, המדדים, ושמונת דפי הדשבורד לפי דף ההנחיה. בכל שלב יש מספר לבדיקה, כדי לדעת שהכול נבנה נכון. איך הדפים ייראו בסוף: <a href="charts-07-powerbi-pages.html">המצגת עם הדפים המצוירים</a>.</p>
+  </header>
+
+  <section>
+    <h2>מה בונים</h2>
+    <div class="model">
+      <div class="tbx"><div class="h">accidents (fact)</div><div class="f">accident_id</div><div class="f k">year →</div><div class="f">month · hour · hour_band</div><div class="f">weekday · day_night</div><div class="f">severity · is_severe · is_fatal</div><div class="f">accident_type · road_type</div><div class="f">speed_limit · rain · surface_group</div><div class="f">street_light · district</div><div class="f k">locality_code →</div></div>
+      <div class="tbx"><div class="h">localities (DIM)</div><div class="f k">locality_code</div><div class="f">locality_name · population</div><div class="f">authority</div><div class="f">ses_value · ses_cluster</div><div class="f">per_cluster · per_group</div><div class="f">pop_group</div></div>
+      <div class="tbx"><div class="h">years (DIM)</div><div class="f k">year</div><div class="f">vehicles</div><div class="f">km_billion</div></div>
+    </div>
+    <ul>
+      <li><b>accidents</b>: הקובץ הראשי. שורה לכל תאונה, 49,941 שורות.</li>
+      <li><b>localities</b>: הקובץ התומך. שורה לכל יישוב, 1,483 שורות, עם המדד החברתי־כלכלי ומדד הפריפריאליות. זו טבלת המימד (DIM) שהפרויקט דורש.</li>
+      <li><b>years</b>: טבלת מימד שנתית עם מספר כלי הרכב והנסועה, לשיעורים ביחס לכמות הנסיעה (<a href="charts-05-vehicles-data-decision.html">למה הוספנו אותה</a>).</li>
+    </ul>
+    <h3>הקבצים שצריך (להוריד לתיקייה אחת במחשב)</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>קובץ</th><th>מה יש בו</th></tr>
+      <tr><td>תיקייה <code>cbs-accidents-puf-2020-2024</code>: <a href="data/sources/cbs-accidents-puf-2020-2024/accidents_2020.csv" download>2020</a> · <a href="data/sources/cbs-accidents-puf-2020-2024/accidents_2021.csv" download>2021</a> · <a href="data/sources/cbs-accidents-puf-2020-2024/accidents_2022.csv" download>2022</a> · <a href="data/sources/cbs-accidents-puf-2020-2024/accidents_2023.csv" download>2023</a> · <a href="data/sources/cbs-accidents-puf-2020-2024/accidents_2024.csv" download>2024</a> · <a href="data/sources/cbs-accidents-puf-2020-2024/dictionary_2024.csv" download>מילון</a></td><td>חמשת קובצי התאונות ומילון הקודים. <b>כל השישה באותה תיקייה.</b></td></tr>
+      <tr><td><a href="data/sources/cbs-localities/bycode2021.xlsx" download><code>bycode2021.xlsx</code></a></td><td>קובץ היישובים 2021</td></tr>
+      <tr><td><a href="data/sources/cbs-localities/socio-economic-index-2019.xlsx" download><code>socio-economic-index-2019.xlsx</code></a></td><td>המדד החברתי־כלכלי 2019 של הרשויות</td></tr>
+      <tr><td><a href="data/sources/cbs-localities/peripherality-index-2020.xlsx" download><code>peripherality-index-2020.xlsx</code></a></td><td>מדד הפריפריאליות 2020 של הרשויות</td></tr>
+      <tr><td><a href="data/vehicles-per-year.csv" download><code>vehicles-per-year.csv</code></a></td><td>מספר כלי הרכב והנסועה לפי שנה</td></tr>
+    </table></div>
+  </section>
+
+  <div class="stage">
+    <h2><span class="n">שלב א</span>קובץ התאונות: טעינה ותרגום הקודים</h2>
+    <h3>1. טעינת התיקייה</h3>
+    <ol class="steps2">
+      <li>Home ← Get data ← More ← <b>Folder</b> ← בוחרים את התיקייה <code>cbs-accidents-puf-2020-2024</code> ← <b>Transform Data</b>.</li>
+      <li>בעמודה <code>Name</code>: Text Filters ← Begins With ← <code>accidents</code>. כך המילון לא נכנס.</li>
+      <li>לוחצים על החצים הכפולים בכותרת העמודה <code>Content</code> (Combine Files) ← OK. Power BI מאחד את חמשת הקבצים לטבלה אחת.</li>
+      <li>משנים את שם השאילתה ל־<code>accidents</code>.</li>
+    </ol>
+    <p class="chk">בדיקה: 49,941 שורות. רואים את המספר בשורת המצב למטה, אחרי Column profiling based on entire data set (View).</p>
+    <p><b>למה תיקייה ולא חמישה קבצים?</b> בשנה הבאה מוסיפים לתיקייה את <code>accidents_2025.csv</code>, לוחצים Refresh, והכול מתעדכן. זו הדרישה בדף ההנחיה: דשבורד שעובד גם על נתונים עתידיים.</p>
+
+    <h3>2. בחירת העמודות ושינוי שמות</h3>
+    <p>Home ← Choose Columns, ומשאירים רק את העמודות שבטבלה. אחר כך לחיצה כפולה על כל כותרת ומשנים את השם:</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>עמודה מקורית</th><th>שם חדש</th><th>סוג</th><th>תוכן</th></tr>
+      <tr><td><code>pk_teuna_fikt</code></td><td><code>accident_id</code></td><td>Whole</td><td>מזהה התאונה</td></tr>
+      <tr><td><code>SHNAT_TEUNA</code></td><td><code>year</code></td><td>Whole</td><td>שנה</td></tr>
+      <tr><td><code>HODESH_TEUNA</code></td><td><code>month</code></td><td>Whole</td><td>חודש 1 עד 12</td></tr>
+      <tr><td><code>SHAA</code></td><td><code>time_slot</code></td><td>Whole</td><td>רבע שעה, 1 עד 96</td></tr>
+      <tr><td><code>YOM_BASHAVUA</code></td><td><code>weekday_no</code></td><td>Whole</td><td>קוד, טבלה 39</td></tr>
+      <tr><td><code>YOM_LAYLA</code></td><td><code>day_night_code</code></td><td>Whole</td><td>קוד, טבלה 38</td></tr>
+      <tr><td><code>HUMRAT_TEUNA</code></td><td><code>severity_code</code></td><td>Whole</td><td>קוד, טבלה 4</td></tr>
+      <tr><td><code>SUG_TEUNA</code></td><td><code>type_code</code></td><td>Whole</td><td>קוד, טבלה 5</td></tr>
+      <tr><td><code>SUG_DEREH</code></td><td><code>road_code</code></td><td>Whole</td><td>קוד, טבלה 2</td></tr>
+      <tr><td><code>MEHIRUT_MUTERET</code></td><td><code>speed_code</code></td><td>Whole</td><td>קוד, טבלה 12</td></tr>
+      <tr><td><code>TEURA</code></td><td><code>lighting_code</code></td><td>Whole</td><td>קוד, טבלה 16</td></tr>
+      <tr><td><code>MEZEG_AVIR</code></td><td><code>weather_code</code></td><td>Whole</td><td>קוד, טבלה 18</td></tr>
+      <tr><td><code>PNE_KVISH</code></td><td><code>surface_code</code></td><td>Whole</td><td>קוד, טבלה 19</td></tr>
+      <tr><td><code>MAHOZ</code></td><td><code>district_code</code></td><td>Whole</td><td>קוד, טבלה 77</td></tr>
+      <tr><td><code>SEMEL_YISHUV</code></td><td><code>yishuv</code></td><td>Whole</td><td>סמל יישוב, 0 = מחוץ ליישוב</td></tr>
+    </table></div>
+
+    <h3>3. מילון הקודים</h3>
+    <ol class="steps2">
+      <li>Get data ← Text/CSV ← <code>dictionary_2024.csv</code> ← Transform Data. שם השאילתה: <code>codes</code>. העמודות: <code>MS_TAVLA</code> (מספר הטבלה, Whole), <code>KOD</code> (הקוד, Whole), <code>TEUR</code> (הטקסט, Text).</li>
+      <li>לכל טבלת קודים יוצרים שאילתה קטנה: לחיצה ימנית על <code>codes</code> ← <b>Reference</b>, מסננים את <code>MS_TAVLA</code> למספר הטבלה, ומשנים שם. צריך עשר כאלה:
+        <code>c_severity</code> (4), <code>c_type</code> (5), <code>c_road</code> (2), <code>c_lighting</code> (16), <code>c_weather</code> (18), <code>c_surface</code> (19), <code>c_daynight</code> (38), <code>c_weekday</code> (39), <code>c_district</code> (77), <code>c_daytype</code> (37).</li>
+      <li>על <code>codes</code> ועל כל אחת מהעשר: לחיצה ימנית ← מבטלים את <b>Enable load</b>. הן עוזרות בהכנה, ולא צריכות להיכנס למודל.</li>
+    </ol>
+
+    <h3>4. תרגום הקודים במיזוג</h3>
+    <p>בשאילתה <code>accidents</code>, לכל קוד: Home ← <b>Merge Queries</b> (לא as New). למעלה מסמנים את עמודת הקוד, למטה בוחרים את שאילתת הקודים ומסמנים <code>KOD</code>. Join Kind: Left Outer ← OK. לוחצים על החצים בכותרת העמודה החדשה ← Expand ← מסמנים רק <code>TEUR</code> ומבטלים את Use original column name as prefix. משנים את השם של <code>TEUR</code>:</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>עמודת הקוד</th><th>מוזגת עם</th><th>שם העמודה החדשה</th><th>דוגמה</th></tr>
+      <tr><td><code>severity_code</code></td><td><code>c_severity</code></td><td><code>severity</code></td><td>קטלנית, קשה, קלה</td></tr>
+      <tr><td><code>type_code</code></td><td><code>c_type</code></td><td><code>accident_type</code></td><td>פגיעה בהולך רגל</td></tr>
+      <tr><td><code>road_code</code></td><td><code>c_road</code></td><td><code>road_type</code></td><td>עירונית בצומת</td></tr>
+      <tr><td><code>lighting_code</code></td><td><code>c_lighting</code></td><td><code>lighting</code></td><td>לילה פעלה תאורה</td></tr>
+      <tr><td><code>weather_code</code></td><td><code>c_weather</code></td><td><code>weather</code></td><td>בהיר, גשום, לא ידוע</td></tr>
+      <tr><td><code>surface_code</code></td><td><code>c_surface</code></td><td><code>road_surface</code></td><td>יבש, רטוב ממים</td></tr>
+      <tr><td><code>day_night_code</code></td><td><code>c_daynight</code></td><td><code>day_night</code></td><td>יום, לילה</td></tr>
+      <tr><td><code>weekday_no</code></td><td><code>c_weekday</code></td><td><code>weekday</code></td><td>ראשון … שבת</td></tr>
+      <tr><td><code>district_code</code></td><td><code>c_district</code></td><td><code>district</code></td><td>הצפון</td></tr>
+    </table></div>
+    <p class="note">זה בדיוק <code>LEFT JOIN</code> של ב־SQL: כל קוד בטבלת התאונות מקבל את הטקסט שלו מהמילון.</p>
+
+    <h3>5. עמודות חדשות (Add Column ← Custom Column)</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>עמודה</th><th>נוסחה</th><th>סוג</th><th>שאלה</th></tr>
+      <tr><td><code>hour</code></td><td><code class="code">Number.IntegerDivide([time_slot] - 1, 4)</code></td><td>Whole</td><td>1</td></tr>
+      <tr><td><code>hour_band</code></td><td><code class="code">Text.PadStart(Text.From(Number.IntegerDivide([hour], 3) * 3), 2, "0") &amp; ":00"</code></td><td>Text</td><td>1</td></tr>
+      <tr><td><code>is_severe</code></td><td><code class="code">if [severity] = "<bdi>קלה</bdi>" then 0 else 1</code></td><td>Whole</td><td>כולן</td></tr>
+      <tr><td><code>is_fatal</code></td><td><code class="code">if [severity] = "<bdi>קטלנית</bdi>" then 1 else 0</code></td><td>Whole</td><td>כולן</td></tr>
+      <tr><td><code>speed_limit</code></td><td><code class="code">if [speed_code] &gt;= 1 and [speed_code] &lt;= 8 then 40 + 10 * [speed_code] else null</code></td><td>Whole</td><td>3</td></tr>
+      <tr><td><code>locality_code</code></td><td><code class="code">if [yishuv] = 0 then null else [yishuv]</code></td><td>Whole</td><td>4, 5</td></tr>
+      <tr><td><code>rain</code></td><td><code class="code">if [weather] = "<bdi>לא ידוע</bdi>" then null
+else if [weather] = "<bdi>גשום</bdi>" then "<bdi>גשם</bdi>" else "<bdi>בלי גשם</bdi>"</code></td><td>Text</td><td>2</td></tr>
+      <tr><td><code>surface_group</code></td><td><code class="code">if [road_surface] = "<bdi>לא ידוע</bdi>" then null
+else if [road_surface] = "<bdi>יבש</bdi>" then "<bdi>יבש</bdi>"
+else if [road_surface] = "<bdi>רטוב ממים</bdi>" then "<bdi>רטוב</bdi>"
+else "<bdi>חלק מסיבה אחרת</bdi>"</code></td><td>Text</td><td>2</td></tr>
+      <tr><td><code>street_light</code></td><td><code class="code">if [day_night] &lt;&gt; "<bdi>לילה</bdi>" then null
+else if [lighting_code] = 3 or [lighting_code] = 7 then "<bdi>פעלה</bdi>"
+else if [lighting_code] = 4 or [lighting_code] = 8 then "<bdi>לא תקינה</bdi>"
+else if [lighting_code] = 5 or [lighting_code] = 9 then "<bdi>אין תאורה</bdi>"
+else null</code></td><td>Text</td><td>2</td></tr>
+    </table></div>
+    <ul>
+      <li><code>time_slot</code> הוא רבע שעה: 1 = 00:00 עד 00:14. לכן מחסרים 1 ומחלקים ב־4: <code>hour</code> הוא 0 עד 23.</li>
+      <li><code>hour_band</code> מקבץ את השעות לשלשות (<code>00:00</code>, <code>03:00</code> …) למפת החום. האפס בהתחלה נועד לכך שהערכים יופיעו לפי הסדר.</li>
+      <li>"לא ידוע" הופך ל־<code>null</code> בעמודות <code>rain</code> ו־<code>surface_group</code>, כדי שלא ייכנס להשוואות. "לא ידוע" במזג האוויר <b>אינו אקראי</b> (ראו <a href="charts-03-weather.html#g3">הדף על מזג האוויר</a>).</li>
+      <li>קודי המהירות 1 עד 8 הם 50 עד 120 קמ"ש, ולכן <code>40 + 10 × קוד</code>. קוד 0 ("לא ידוע") הופך ל־<code>null</code>.</li>
+    </ul>
+    <p class="chk">בדיקה: הסכום של <code>is_severe</code> הוא 12,937, והסכום של <code>is_fatal</code> הוא 1,684. ב־<code>locality_code</code> יש 16,497 ערכי null (תאונות מחוץ ליישוב).</p>
+    <p>בסוף: מוחקים את עמודות הקוד שכבר תורגמו (חוץ מ־<code>weekday_no</code> ו־<code>lighting_code</code>) ואת <code>yishuv</code>.</p>
+  </div>
+
+  <div class="stage">
+    <h2><span class="n">שלב ב</span>הקובץ התומך: יישובים, מדד חברתי־כלכלי ופריפריאליות</h2>
+    <h3>1. קובץ היישובים</h3>
+    <ol class="steps2">
+      <li>Get data ← Excel workbook ← <code>bycode2021.xlsx</code> ← הגיליון <b>קובץ יישובים 2021</b> ← Transform Data. שם השאילתה: <code>localities</code>.</li>
+      <li>Choose Columns: <code>סמל יישוב</code>, <code>שם יישוב</code>, <code>סמל מעמד מונציפאלי</code>, <code>סך הכל אוכלוסייה 2021</code>. משנים שמות ל־<code>locality_code</code>, <code>locality_name</code>, <code>muni_code</code>, <code>population</code>.</li>
+      <li>הסוג של <code>population</code>: Whole. ביישובים קטנים התא ריק ומופיע Error. לחיצה ימנית על הכותרת ← Replace Errors ← <code>null</code>.</li>
+    </ol>
+    <p class="chk">בדיקה: 1,483 שורות. ב־264 יישובים <code>population</code> הוא null.</p>
+
+    <h3>2. המדד החברתי־כלכלי</h3>
+    <ol class="steps2">
+      <li>Get data ← Excel ← <code>socio-economic-index-2019.xlsx</code> ← הגיליון <b>לוח א</b>. שם השאילתה: <code>ses</code>.</li>
+      <li>Home ← Remove Rows ← Remove Top Rows ← <code>6</code>. שש השורות הראשונות הן כותרות בעברית ובאנגלית.</li>
+      <li>Choose Columns: <code>Column1</code>, <code>Column2</code>, <code>Column3</code>, <code>Column6</code>, <code>Column8</code>, ושינוי שמות ל־<code>muni_status</code>, <code>locality_code</code>, <code>authority_name</code>, <code>ses_value</code>, <code>ses_cluster</code>.</li>
+      <li>סוגים: <code>ses_value</code> Decimal, השאר Whole חוץ מ־<code>authority_name</code>. מסננים את <code>ses_value</code> כך שיוצאים ה־null וה־Error (שורות ההערות בסוף הלוח).</li>
+      <li>שתי שאילתות Reference של <code>ses</code>: <code>ses_local</code>, מסוננת ל־<code>locality_code</code> שאינו null (ערים ומועצות מקומיות), ו־<code>ses_regional</code>, מסוננת ל־<code>locality_code</code> = null (מועצות אזוריות). מבטלים Enable load לשלושתן.</li>
+    </ol>
+    <p class="chk">בדיקה: 255 רשויות: 201 ב־<code>ses_local</code> ו־54 ב־<code>ses_regional</code>.</p>
+
+    <h3>3. מדד הפריפריאליות</h3>
+    <p>אותו דבר עם <code>peripherality-index-2020.xlsx</code>, הגיליון <b>לוח 1</b>: Remove Top Rows ← <code>9</code>; העמודות <code>Column1</code>, <code>Column2</code>, <code>Column3</code>, <code>Column12</code> בשמות <code>muni_status</code>, <code>locality_code</code>, <code>authority_name</code>, <code>per_cluster</code>; סינון null ו־Error; שתי שאילתות Reference: <code>per_local</code> ו־<code>per_regional</code>.</p>
+
+    <h3>4. חיבור המדדים ליישובים</h3>
+    <p>המדדים מחושבים לכל <b>רשות</b>. עיר או מועצה מקומית היא רשות אחת עם סמל יישוב. כפר במועצה אזורית מקבל את המדד של המועצה, שהסמל שלה נמצא ב־<code>muni_code</code>. לכן ממזגים פעמיים:</p>
+    <ol class="steps2">
+      <li>ב־<code>localities</code>: Merge Queries עם <code>ses_local</code>, <code>locality_code</code> ↔ <code>locality_code</code>, Left Outer. Expand: <code>authority_name</code>, <code>ses_value</code>, <code>ses_cluster</code>, עם prefix <code>l</code>.</li>
+      <li>Merge Queries עם <code>ses_regional</code>, <code>muni_code</code> ↔ <code>muni_status</code>, Left Outer. Expand אותן שלוש עמודות עם prefix <code>r</code>.</li>
+      <li>אותו דבר עם <code>per_local</code> ו־<code>per_regional</code>, ו־Expand של <code>per_cluster</code> בלבד.</li>
+      <li>Custom Column לכל ערך, שלוקח את המקומי ואם אין אז את האזורי:</li>
+    </ol>
+    <div class="tbl-wrap"><table>
+      <tr><th>עמודה</th><th>נוסחה</th><th>סוג</th></tr>
+      <tr><td><code>authority</code></td><td><code class="code">if [l.authority_name] &lt;&gt; null then [l.authority_name] else [r.authority_name]</code></td><td>Text</td></tr>
+      <tr><td><code>ses_value</code></td><td><code class="code">if [l.ses_value] &lt;&gt; null then [l.ses_value] else [r.ses_value]</code></td><td>Decimal</td></tr>
+      <tr><td><code>ses_cluster</code></td><td><code class="code">if [l.ses_cluster] &lt;&gt; null then [l.ses_cluster] else [r.ses_cluster]</code></td><td>Whole</td></tr>
+      <tr><td><code>per_cluster</code></td><td><code class="code">if [l.per_cluster] &lt;&gt; null then [l.per_cluster] else [r.per_cluster]</code></td><td>Whole</td></tr>
+      <tr><td><code>pop_group</code></td><td><code class="code">if [population] = null then null
+else if [population] &lt; 5000 then "1. <bdi>עד</bdi> 5,000"
+else if [population] &lt; 50000 then "2. 5,000 <bdi>עד</bdi> 50,000"
+else if [population] &lt; 200000 then "3. 50,000 <bdi>עד</bdi> 200,000"
+else "4. <bdi>מעל</bdi> 200,000"</code></td><td>Text</td></tr>
+      <tr><td><code>per_group</code></td><td><code class="code">if [per_cluster] = null then null
+else if [per_cluster] &lt;= 3 then "1. <bdi>פריפריה</bdi> (1-3)"
+else if [per_cluster] &lt;= 6 then "2. <bdi>ביניים</bdi> (4-6)"
+else "3. <bdi>מרכז</bdi> (7-10)"</code></td><td>Text</td></tr>
+    </table></div>
+    <p>בסוף מוחקים את עמודות העזר (<code>l.*</code>, <code>r.*</code>, <code>muni_code</code>).</p>
+    <p class="chk">בדיקה: אחרי הקשרים בשלב ג, 33,421 תאונות מתחברות ליישוב, ול־33,381 מהן יש <code>ses_cluster</code>. בודקים בטבלה (Table visual) עם <code>ses_cluster</code> ו־<code>Accidents</code>: השורה הריקה צריכה להכיל 16,560 תאונות (16,497 מחוץ ליישוב, 23 עם סמל שלא נמצא, ו־40 בלי מדד).</p>
+
+    <h3>5. טבלת השנים</h3>
+    <p>Get data ← Text/CSV ← <code>vehicles-per-year.csv</code>. שם השאילתה: <code>years</code>. משאירים <code>שנה</code>, <code>כלי רכב מנועיים בסוף השנה</code>, <code>נסועה (מיליארד קילומטר)</code>, בשמות <code>year</code> (Whole), <code>vehicles</code> (Whole), <code>km_billion</code> (Decimal).</p>
+    <p>ובסוף שלב ב: Home ← <b>Close &amp; Apply</b>.</p>
+  </div>
+
+  <div class="stage">
+    <h2><span class="n">שלב ג</span>המודל: קשרים ועמודות</h2>
+    <ol class="steps2">
+      <li>בתצוגת המודל (Model view) גוררים <code>accidents[locality_code]</code> אל <code>localities[locality_code]</code>: Many to one, Single.</li>
+      <li>גוררים <code>accidents[year]</code> אל <code>years[year]</code>: Many to one, Single.</li>
+      <li>אם Power BI יצר קשרים נוספים לבד (למשל לפי <code>authority_name</code>), מוחקים אותם.</li>
+      <li>בתצוגת הטבלה: <code>weekday</code> ← Column tools ← <b>Sort by column</b> ← <code>weekday_no</code>, כדי שהימים יופיעו מראשון עד שבת.</li>
+      <li>Summarization ← <b>Don't summarize</b> לעמודות: <code>year</code>, <code>month</code>, <code>hour</code>, <code>locality_code</code>, <code>ses_cluster</code>, <code>per_cluster</code>, <code>weekday_no</code>.</li>
+      <li>מסתירים (Hide in report view) את עמודות העזר: <code>weekday_no</code>, <code>lighting_code</code>, <code>time_slot</code>.</li>
+    </ol>
+  </div>
+
+  <div class="stage">
+    <h2><span class="n">שלב ד</span>המדדים (Measures)</h2>
+    <p>בוחרים את הטבלה <code>accidents</code> ← Home ← New measure, ומדביקים כל נוסחה בשורת הנוסחאות. מדדי האחוזים מקבלים פורמט Percentage עם ספרה אחת אחרי הנקודה (Measure tools ← Format).</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>מדד</th><th>נוסחה</th><th>בדיקה (כל הנתונים)</th></tr>
+      <tr><td>Accidents</td><td><code class="code">Accidents = COUNTROWS(accidents)</code></td><td>49,941</td></tr>
+      <tr><td>Severe accidents</td><td><code class="code">Severe accidents = SUM(accidents[is_severe])</code></td><td>12,937</td></tr>
+      <tr><td>Fatal accidents</td><td><code class="code">Fatal accidents = SUM(accidents[is_fatal])</code></td><td>1,684</td></tr>
+      <tr><td>% severe</td><td><code class="code">% severe = DIVIDE([Severe accidents], [Accidents])</code></td><td>25.9%</td></tr>
+      <tr><td>% fatal</td><td><code class="code">% fatal = DIVIDE([Fatal accidents], [Accidents])</code></td><td>3.4%</td></tr>
+      <tr><td>Per 1,000 residents</td><td><code class="code">Per 1,000 residents =
+DIVIDE([Accidents], SUM(localities[population])) * 1000
+    / DISTINCTCOUNT(accidents[year])</code></td><td>לפי אשכול: ראו שאלה 4</td></tr>
+      <tr><td>Per 100M km</td><td><code class="code">Per 100M km = DIVIDE([Accidents], SUM(years[km_billion]) * 10)</code></td><td>2024: 12.3</td></tr>
+      <tr><td>Fatal per billion km</td><td><code class="code">Fatal per billion km = DIVIDE([Fatal accidents], SUM(years[km_billion]))</code></td><td>2020: 5.2 · 2024: 6.0</td></tr>
+    </table></div>
+    <ul>
+      <li>מדד <b>אחוז</b> משווה בין קבוצות בגדלים שונים. זה ההבדל בין "כמה תאונות" לבין "כמה מסוכנת התאונה".</li>
+      <li><b>Per 1,000 residents</b> מחלק במספר השנים, כדי לקבל ממוצע לשנה גם כשבוחרים כמה שנים במסנן. הוא סוכם את האוכלוסייה של כל היישובים בקבוצה, גם של יישובים בלי תאונות.</li>
+      <li>הדרישה בדף ההנחיה היא 3 מדדים לפחות. כאן יש 8.</li>
+    </ul>
+  </div>
+
+  <div class="stage">
+    <h2><span class="n">שלב ה</span>שמונת הדפים</h2>
+    <p>בכל דף של שאלת חקר יש שני פלחים (Slicer) בשורה העליונה: <span class="fld">accidents[year]</span> ו־<span class="fld">accidents[district]</span>, בצורת Dropdown. מגדירים אותם פעם אחת בדף 3, ואז View ← <b>Sync slicers</b> ומסמנים את דפים 3 עד 7, כך שבחירה בדף אחד חלה על כולם. מתחתם ארבעה גרפים ברשת של 2 × 2.</p>
+    <p><b>כותרות בעברית והסבר ליד כל גרף.</b> לכל גרף נותנים כותרת בעברית: Format ← General ← Title ← Text. גם שמות השדות מופיעים בעברית בגרף: בחלונית Visualizations, לחיצה כפולה על שם השדה (למשל <span class="fld">% severe</span>) ← כותבים "% חמורות". השינוי חל רק על הגרף הזה, והמדד במודל לא משתנה. ליד כל גרף מוסיפים Text box (Insert ← Text box) עם ארבע שורות: <b>מה בודקים</b>, <b>למה הגרף הזה</b> (למה נבחר סוג הגרף), <b>מה רואים</b> (המספרים העיקריים), ו<b>מה לומדים</b> (המסקנה, וזהירות כשצריך). כך הדף מספר סיפור, ולא רק מציג נתונים. דוגמאות לכל הטקסטים נמצאות במצגת של הדפים.</p>
+
+    <div class="pg"><h3>דף 1: הפרויקט</h3>
+      <ul class="vlist"><li>Text box: שם הפרויקט, שם התלמיד, מקור הנתונים (הלמ"ס, 2020 עד 2024).</li>
+      <li>שלושה Card: <span class="fld">Accidents</span> (49,941), Count of <span class="fld">localities[locality_code]</span> (1,483), ו־Text box עם "2020–2024".</li></ul></div>
+
+    <div class="pg"><h3>דף 2: הלקוח והמטרה</h3>
+      <ul class="vlist"><li>Text box: רונית אברהם, מנהלת תחום הבטיחות בדרכים, משרד התחבורה, והמטרה האנליטית מההצעה.</li>
+      <li>ארבעה Card: <span class="fld">Accidents</span>, <span class="fld">% severe</span> (25.9%), <span class="fld">% fatal</span> (3.4%), <span class="fld">Fatal per billion km</span>.</li></ul></div>
+
+    <div class="pg"><h3>דף 3: שאלה 1 · באילו שעות וימים מתרחשות התאונות החמורות?</h3>
+      <ol class="vlist">
+        <li><b>Line chart</b>: X-axis <span class="fld">hour</span>, Y-axis <span class="fld">% severe</span>. בדיקה: שעה 4 → 42.0%, שעה 8 → 21.9%.</li>
+        <li><b>Matrix</b> (מפת חום): Rows <span class="fld">weekday</span>, Columns <span class="fld">hour_band</span>, Values <span class="fld">% severe</span>. Format ← Cell elements ← <b>Background color</b> ← fx ← Gradient.</li>
+        <li><b>100% stacked bar chart</b>: Y-axis <span class="fld">day_night</span>, X-axis <span class="fld">Accidents</span>, Legend <span class="fld">severity</span>. בדיקה: בלילה 4.6% קטלניות, ביום 2.7%.</li>
+        <li><b>Line and clustered column chart</b>: X-axis <span class="fld">hour</span>, Column y-axis <span class="fld">Accidents</span>, Line y-axis <span class="fld">% fatal</span>.</li>
+      </ol></div>
+
+    <div class="pg"><h3>דף 4: שאלה 2 · גשם, מצב הכביש ותאורת הרחוב</h3>
+      <ol class="vlist">
+        <li><b>Matrix</b>: Rows <span class="fld">rain</span>, Columns <span class="fld">surface_group</span> (מסנן is not blank), Values <span class="fld">Accidents</span>, עם Background color. בדיקת אמינות: 1,663 תאונות בגשם עם כביש רטוב.</li>
+        <li><b>Clustered column chart</b>: X-axis <span class="fld">road_type</span>, Y-axis <span class="fld">% severe</span>, Legend <span class="fld">rain</span>. ב־Filters on this visual: <span class="fld">rain</span> is not blank. בדיקה: עירונית בצומת: 14.1% בלי גשם, 8.9% בגשם.</li>
+        <li><b>Line and clustered column chart</b>: X-axis <span class="fld">month</span>, Column y-axis: מדד נוסף <code>Rain accidents = CALCULATE([Accidents], accidents[rain] = "<bdi>גשם</bdi>")</code>. Line y-axis: מדד נוסף <code>% wet = DIVIDE(CALCULATE([Accidents], accidents[surface_group] = "רטוב"), CALCULATE([Accidents], NOT ISBLANK(accidents[surface_group])))</code>. בדיקה: ינואר 601 תאונות בגשם, 20.4% בכביש רטוב. לא משתמשים כאן במסנן rain = גשם על הגרף: מסנן חל על כל הגרף, גם על הקו, ואז % wet מחושב רק מתוך תאונות הגשם ויוצא גבוה בהרבה.</li>
+        <li><b>Clustered column chart</b>: X-axis <span class="fld">street_light</span>, Y-axis <span class="fld">% fatal</span>, מסנן <span class="fld">street_light</span> is not blank. בדיקה: אין תאורה 14.7%, פעלה 4.6%. עותק של הגרף עם מסנן <span class="fld">road_type</span> = לא-עירונית לא בצומת: 16.7% מול 11.1%.</li>
+      </ol></div>
+
+    <div class="pg"><h3>דף 5: שאלה 3 · סוג הדרך והמהירות המותרת</h3>
+      <ol class="vlist">
+        <li><b>Scatter chart</b>: Values <span class="fld">speed_limit</span>, X-axis <span class="fld">speed_limit</span> (Average), Y-axis <span class="fld">% fatal</span>. Analytics ← <b>Trend line</b> ← On. בדיקה: 50 קמ"ש 2.3%, 120 קמ"ש 14.6%.</li>
+        <li><b>100% stacked column chart</b>: X-axis <span class="fld">road_type</span>, Y-axis <span class="fld">Accidents</span>, Legend <span class="fld">severity</span>.</li>
+        <li><b>Matrix</b>: Rows <span class="fld">road_type</span>, Columns <span class="fld">day_night</span>, Values <span class="fld">% severe</span>, עם Background color.</li>
+        <li><b>100% stacked bar chart</b>: Y-axis <span class="fld">road_type</span>, X-axis <span class="fld">Accidents</span>, Legend <span class="fld">accident_type</span>. Filters on this visual ← <span class="fld">accident_type</span> ← Top N ← 6 by <span class="fld">Accidents</span>.</li>
+      </ol></div>
+
+    <div class="pg"><h3>דף 6: שאלה 4 ★ · מצב חברתי־כלכלי</h3>
+      <ol class="vlist">
+        <li><b>Clustered column chart</b>: X-axis <span class="fld">localities[ses_cluster]</span>, Y-axis <span class="fld">Per 1,000 residents</span>. מסנן: <span class="fld">ses_cluster</span> is not blank. בדיקה: אשכול 8 → 1.19.</li>
+        <li><b>Clustered column chart</b>: X-axis <span class="fld">ses_cluster</span>, Y-axis <span class="fld">% severe</span>. בדיקה: אשכול 1 → 76.4%, אשכול 6 → 18.4%.</li>
+        <li><b>Scatter chart</b>: Values <span class="fld">localities[authority]</span>, X-axis <span class="fld">ses_value</span> (Average), Y-axis <span class="fld">% severe</span>. Filters on this visual: <span class="fld">Accidents</span> is greater than or equal to 50. Trend line ← On. בדיקה: 78 נקודות, קו יורד (r ≈ −0.54).</li>
+        <li><b>100% stacked column chart</b>: X-axis <span class="fld">ses_cluster</span>, Y-axis <span class="fld">Accidents</span>, Legend <span class="fld">accident_type</span> (Top 6). באשכול 1, 73% מהתאונות בגרף (ששת הסוגים) הן פגיעה בהולך רגל.</li>
+      </ol></div>
+
+    <div class="pg"><h3>דף 7: שאלה 5 ★ · פריפריה וגודל היישוב</h3>
+      <ol class="vlist">
+        <li><b>Clustered column chart</b>: X-axis <span class="fld">per_cluster</span>, Y-axis <span class="fld">% severe</span> ו־<span class="fld">% fatal</span>.</li>
+        <li><b>Scatter chart</b>: Values <span class="fld">locality_name</span>, X-axis <span class="fld">population</span> (Average), Y-axis <span class="fld">% severe</span>. Format ← X axis ← Scale type ← <b>Log</b>. מסנן: <span class="fld">Accidents</span> ≥ 30. בדיקה: 98 נקודות.</li>
+        <li><b>Clustered column chart</b>: X-axis <span class="fld">pop_group</span>, Y-axis <span class="fld">% severe</span>. בדיקה: עד 5,000 תושבים 45.2%, מעל 200,000 22.0%.</li>
+        <li><b>Line chart</b>: X-axis <span class="fld">year</span>, Y-axis <span class="fld">% severe</span>, Legend <span class="fld">per_group</span>.</li>
+      </ol></div>
+
+    <div class="pg"><h3>דף 8: סיכום והמלצות</h3>
+      <ol class="vlist">
+        <li>ארבעה Card: <span class="fld">% severe</span>, <span class="fld">% fatal</span>, <span class="fld">Fatal per billion km</span>, <span class="fld">Per 100M km</span>.</li>
+        <li><b>Line chart</b>: X-axis <span class="fld">years[year]</span>, Y-axis <span class="fld">Fatal per billion km</span>. מדד המעקב העיקרי של הלקוחה.</li>
+        <li><b>Table</b> של מדדי המעקב: <span class="fld">year</span>, <span class="fld">% severe</span>, <span class="fld">Fatal accidents</span>, ו־<span class="fld">Accidents</span> בלילה בדרך בין־עירונית (עותק עם מסננים לדף).</li>
+        <li>Text box: הממצאים העיקריים וההמלצות: אכיפה בלילה ובשעות 1 עד 5, תאורה בדרכים בין־עירוניות, קמפיין להולכי רגל באשכולות 1 עד 3.</li>
+      </ol></div>
+  </div>
+
+  <div class="stage">
+    <h2><span class="n">שלב ו</span>רענון עם נתונים חדשים</h2>
+    <ol class="steps2">
+      <li>כשהלמ"ס מפרסמת את קובץ 2025: שומרים אותו בתיקייה בשם <code>accidents_2025.csv</code>.</li>
+      <li>מוסיפים שורה ל־<code>vehicles-per-year.csv</code> עם מספר כלי הרכב והנסועה של 2025.</li>
+      <li>Home ← <b>Refresh</b>. כל המדדים והגרפים מתעדכנים, ובפלח השנה מופיעה 2025.</li>
+      <li>אם הלמ"ס שינתה את מבנה הקובץ (עמודות או קודים), Power Query יציג שגיאה בשלב שבו העמודה חסרה, ושם מתקנים.</li>
+    </ol>
+  </div>
+
+  <section>
+    <h2>צ׳ק־ליסט מול דף ההנחיה</h2>
+    <ul>
+      <li>8 דפים: פתיחה, לקוח, 5 שאלות חקר, סיכום ✓</li>
+      <li>בכל שאלה 3 עד 4 גרפים, כל אחד מזווית אחרת ✓ (4 לכל שאלה)</li>
+      <li>מסנן רלוונטי בכל דף שאלה ✓ (שנה ומחוז, מסונכרנים)</li>
+      <li>3 מדדים לפחות ✓ (8)</li>
+      <li>טבלת מימד ✓ (<code>localities</code>, ובנוסף <code>years</code>)</li>
+      <li>ממד זמן ומסנן לפיו ✓ (<code>year</code>, <code>month</code>, <code>hour</code>)</li>
+      <li>אין מספרים מוקלדים ידנית בגרפים, הכול ממדדים ✓</li>
+      <li>רענון על נתונים חדשים בלי לשנות את הדוח ✓</li>
+    </ul>
+  </section>
+
+</div>
+</div>
+</body>
+</html>

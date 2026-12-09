@@ -1,0 +1,868 @@
+{
+  "config": "{\"version\": \"5.61\", \"themeCollection\": {\"baseTheme\": {\"name\": \"Fluent2-CY26SU11\", \"version\": \"5.61\", \"type\": 2}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"linguisticSchemaSyncVersion\": 0, \"settings\": {\"useNewFilterPaneExperience\": true, \"allowChangeFilterTypes\": true, \"useStylableVisualContainerHeader\": true, \"exportDataMode\": 1}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "name": "SharedResources",
+        "type": 2,
+        "items": [
+          {
+            "type": 202,
+            "path": "BaseThemes/Fluent2-CY26SU11.json",
+            "name": "Fluent2-CY26SU11"
+          }
+        ],
+        "disabled": false
+      }
+    }
+  ],
+  "sections": [
+    {
+      "name": "ReportSection1",
+      "displayName": "פתיחה",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 40,
+          "y": 40,
+          "z": 0,
+          "width": 1200,
+          "height": 300,
+          "config": "{\"name\": \"ee411b1090754eee93aa\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 40, \"y\": 40, \"z\": 0, \"width\": 1200, \"height\": 300, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"תאונות דרכים בישראל 2020–2024\", \"textStyle\": {\"fontSize\": \"32pt\", \"fontWeight\": \"bold\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מתי, איפה ובאילו תנאים התאונות חמורות יותר\", \"textStyle\": {\"fontSize\": \"18pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"פרויקט מקצוע התמחות · מגמת מידע ונתונים · שם התלמיד:\", \"textStyle\": {\"fontSize\": \"14pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מקור הנתונים: הלשכה המרכזית לסטטיסטיקה. קובץ תאונות הדרכים עם נפגעים (קובץ לשימוש הציבור), וקובץ היישובים עם המדד החברתי־כלכלי ומדד הפריפריאליות.\", \"textStyle\": {\"fontSize\": \"12pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 40,
+          "y": 400,
+          "z": 1000,
+          "width": 370,
+          "height": 180,
+          "config": "{\"name\": \"3efa77466ced4b47847a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 40, \"y\": 400, \"z\": 1000, \"width\": 370, \"height\": 180, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.Accidents\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Accidents\"}, \"Name\": \"accidents.Accidents\", \"NativeReferenceName\": \"Accidents\"}]}, \"drillFilterOtherVisuals\": true, \"columnProperties\": {\"accidents.Accidents\": {\"displayName\": \"תאונות\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 455,
+          "y": 400,
+          "z": 2000,
+          "width": 370,
+          "height": 180,
+          "config": "{\"name\": \"538869b0624f40258eac\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 455, \"y\": 400, \"z\": 2000, \"width\": 370, \"height\": 180, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Count(localities.locality_code)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"l0\", \"Entity\": \"localities\", \"Type\": 0}], \"Select\": [{\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l0\"}}, \"Property\": \"locality_code\"}}, \"Function\": 5}, \"Name\": \"Count(localities.locality_code)\", \"NativeReferenceName\": \"Count of locality_code\"}]}, \"drillFilterOtherVisuals\": true, \"columnProperties\": {\"Count(localities.locality_code)\": {\"displayName\": \"יישובים\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 870,
+          "y": 400,
+          "z": 3000,
+          "width": 370,
+          "height": 180,
+          "config": "{\"name\": \"ed1129a6dfee4a789349\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 870, \"y\": 400, \"z\": 3000, \"width\": 370, \"height\": 180, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"2020–2024\", \"textStyle\": {\"fontSize\": \"36pt\", \"fontWeight\": \"bold\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"שנים\", \"textStyle\": {\"fontSize\": \"14pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection2",
+      "displayName": "הלקוחה",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 40,
+          "y": 30,
+          "z": 0,
+          "width": 1200,
+          "height": 330,
+          "config": "{\"name\": \"ed3a4e4db5d14df9b026\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 40, \"y\": 30, \"z\": 0, \"width\": 1200, \"height\": 330, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"הלקוחה: רונית אברהם, מנהלת תחום הבטיחות בדרכים, משרד התחבורה\", \"textStyle\": {\"fontSize\": \"22pt\", \"fontWeight\": \"bold\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"הפעילות: המאמץ להפחתת תאונות הדרכים וחומרתן: אכיפה, תאורת כבישים וקמפיינים.\", \"textStyle\": {\"fontSize\": \"14pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"המטרה האנליטית: לזהות אילו גורמים קשורים לחומרת התאונות (מועד, מזג אוויר ותאורה, סוג דרך ומהירות, מאפייני היישוב), ולהמליץ היכן, מתי ובאילו יישובים להשקיע.\", \"textStyle\": {\"fontSize\": \"14pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"הכלי: דשבורד שאפשר לרענן כל שנה עם נתוני הלמ\\\"ס החדשים.\", \"textStyle\": {\"fontSize\": \"14pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 40,
+          "y": 420,
+          "z": 1000,
+          "width": 280,
+          "height": 170,
+          "config": "{\"name\": \"2a4f51b4d031455c8b4b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 40, \"y\": 420, \"z\": 1000, \"width\": 280, \"height\": 170, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.Accidents\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Accidents\"}, \"Name\": \"accidents.Accidents\", \"NativeReferenceName\": \"Accidents\"}]}, \"drillFilterOtherVisuals\": true, \"columnProperties\": {\"accidents.Accidents\": {\"displayName\": \"תאונות\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 340,
+          "y": 420,
+          "z": 2000,
+          "width": 280,
+          "height": 170,
+          "config": "{\"name\": \"7dbf95b21bef4c229fd4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 340, \"y\": 420, \"z\": 2000, \"width\": 280, \"height\": 170, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.% severe\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% severe\"}, \"Name\": \"accidents.% severe\", \"NativeReferenceName\": \"% severe\"}]}, \"drillFilterOtherVisuals\": true, \"columnProperties\": {\"accidents.% severe\": {\"displayName\": \"% חמורות\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 420,
+          "z": 3000,
+          "width": 280,
+          "height": 170,
+          "config": "{\"name\": \"5fdac357e3ea4b33a85f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 420, \"z\": 3000, \"width\": 280, \"height\": 170, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.% fatal\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% fatal\"}, \"Name\": \"accidents.% fatal\", \"NativeReferenceName\": \"% fatal\"}]}, \"drillFilterOtherVisuals\": true, \"columnProperties\": {\"accidents.% fatal\": {\"displayName\": \"% קטלניות\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 940,
+          "y": 420,
+          "z": 4000,
+          "width": 280,
+          "height": 170,
+          "config": "{\"name\": \"5f6326ff36d4476682ee\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 940, \"y\": 420, \"z\": 4000, \"width\": 280, \"height\": 170, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.Fatal per billion km\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Fatal per billion km\"}, \"Name\": \"accidents.Fatal per billion km\", \"NativeReferenceName\": \"Fatal per billion km\"}]}, \"drillFilterOtherVisuals\": true, \"columnProperties\": {\"accidents.Fatal per billion km\": {\"displayName\": \"קטלניות למיליארד ק\\\"מ\"}}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection3",
+      "displayName": "1 · שעות וימים",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 460,
+          "y": 10,
+          "z": 0,
+          "width": 800,
+          "height": 60,
+          "config": "{\"name\": \"d0b31ee5a9194d5db004\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 460, \"y\": 10, \"z\": 0, \"width\": 800, \"height\": 60, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"שאלה 1 · באילו שעות וימים מתרחשות התאונות החמורות?\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 240,
+          "y": 10,
+          "z": 1000,
+          "width": 200,
+          "height": 60,
+          "config": "{\"name\": \"256b9732c300430ba28c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 240, \"y\": 10, \"z\": 1000, \"width\": 200, \"height\": 60, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.year\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"year\"}, \"Name\": \"accidents.year\", \"NativeReferenceName\": \"year\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"syncGroup\": {\"groupName\": \"year\", \"fieldChanges\": true, \"filterChanges\": true}, \"columnProperties\": {\"accidents.year\": {\"displayName\": \"שנה\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 10,
+          "z": 2000,
+          "width": 200,
+          "height": 60,
+          "config": "{\"name\": \"2d4e0be44f314754bbf1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 2000, \"width\": 200, \"height\": 60, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.district\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"district\"}, \"Name\": \"accidents.district\", \"NativeReferenceName\": \"district\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"syncGroup\": {\"groupName\": \"district\", \"fieldChanges\": true, \"filterChanges\": true}, \"columnProperties\": {\"accidents.district\": {\"displayName\": \"מחוז\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 85,
+          "z": 3000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"9686a71209ae474091f7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 85, \"z\": 3000, \"width\": 395, \"height\": 300, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"accidents.hour\"}], \"Y\": [{\"queryRef\": \"accidents.% severe\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"hour\"}, \"Name\": \"accidents.hour\", \"NativeReferenceName\": \"hour\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% severe\"}, \"Name\": \"accidents.% severe\", \"NativeReferenceName\": \"% severe\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'אחוז התאונות החמורות לפי שעה'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"accidents.hour\": {\"displayName\": \"שעה\"}, \"accidents.% severe\": {\"displayName\": \"% חמורות\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 420,
+          "y": 85,
+          "z": 4000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"83e57568882e4e6a91eb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 420, \"y\": 85, \"z\": 4000, \"width\": 215, \"height\": 300, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם חומרת התאונה משתנה במהלך היממה.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"גרף קו מתאים לציר מסודר ורציף כמו שעות, ומראה את המגמה.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"שיא ב־04:00 (42% חמורות) ושפל ב־08:00 (21.9%). בין 07:00 ל־21:00 האחוז כמעט קבוע, 24% עד 27%.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"בלילה יש פחות תאונות, אבל כל תאונה מסוכנת יותר.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 85,
+          "z": 5000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"b7a78124f3f140649885\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 85, \"z\": 5000, \"width\": 395, \"height\": 300, \"tabOrder\": 5000}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"accidents.weekday\"}], \"Columns\": [{\"queryRef\": \"accidents.hour_band\"}], \"Values\": [{\"queryRef\": \"accidents.% severe\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"weekday\"}, \"Name\": \"accidents.weekday\", \"NativeReferenceName\": \"weekday\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"hour_band\"}, \"Name\": \"accidents.hour_band\", \"NativeReferenceName\": \"hour_band\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% severe\"}, \"Name\": \"accidents.% severe\", \"NativeReferenceName\": \"% severe\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"values\": [{\"properties\": {\"backColor\": {\"solid\": {\"color\": {\"expr\": {\"FillRule\": {\"Input\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"accidents\"}}, \"Property\": \"% severe\"}}, \"FillRule\": {\"linearGradient2\": {\"min\": {\"color\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}, \"max\": {\"color\": {\"Literal\": {\"Value\": \"'#118DFF'\"}}}, \"nullColoringStrategy\": {\"strategy\": {\"Literal\": {\"Value\": \"'asZero'\"}}}}}}}}}}}, \"selector\": {\"data\": [{\"dataViewWildcard\": {\"matchingOption\": 1}}], \"metadata\": \"accidents.% severe\"}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'אחוז החמורות לפי יום בשבוע ושעה'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"accidents.weekday\": {\"displayName\": \"יום\"}, \"accidents.hour_band\": {\"displayName\": \"שעות\"}, \"accidents.% severe\": {\"displayName\": \"% חמורות\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1050,
+          "y": 85,
+          "z": 6000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"067904c318fc496dac50\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1050, \"y\": 85, \"z\": 6000, \"width\": 215, \"height\": 300, \"tabOrder\": 6000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם השעות המסוכנות זהות בכל ימי השבוע.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"מפת חום מציגה שני משתנים יחד, והצבע מסמן מיד את התאים החריגים.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"העמודה 03:00 כהה בכל הימים (34% עד 48%). בשבת גם הבוקר חמור: 36% ב־06:00.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"הסיכון בלילה קיים בכל ימי השבוע, ובשבת הוא נמשך גם לבוקר.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 405,
+          "z": 7000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"08e213f897564c39b8de\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 405, \"z\": 7000, \"width\": 395, \"height\": 300, \"tabOrder\": 7000}}], \"singleVisual\": {\"visualType\": \"hundredPercentStackedBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"accidents.day_night\"}], \"Series\": [{\"queryRef\": \"accidents.severity\"}], \"Y\": [{\"queryRef\": \"accidents.Accidents\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"day_night\"}, \"Name\": \"accidents.day_night\", \"NativeReferenceName\": \"day_night\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"severity\"}, \"Name\": \"accidents.severity\", \"NativeReferenceName\": \"severity\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Accidents\"}, \"Name\": \"accidents.Accidents\", \"NativeReferenceName\": \"Accidents\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'חומרת התאונות ביום ובלילה'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"accidents.day_night\": {\"displayName\": \"יום או לילה\"}, \"accidents.severity\": {\"displayName\": \"חומרה\"}, \"accidents.Accidents\": {\"displayName\": \"תאונות\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 420,
+          "y": 405,
+          "z": 8000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"56c43e1c986f459fb140\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 420, \"y\": 405, \"z\": 8000, \"width\": 215, \"height\": 300, \"tabOrder\": 8000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם הרכב החומרה שונה בין יום ללילה.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"עמודה מוערמת של 100% משווה הרכב בין קבוצות בגדלים שונים: 32,750 תאונות ביום מול 17,191 בלילה.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"בלילה 4.6% קטלניות ו־23.6% קשות. ביום 2.7% ו־21.9%.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"גם כשמשווים באחוזים ולא במספרים, הלילה מסוכן יותר.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 405,
+          "z": 9000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"74ff3431d0864076be97\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 405, \"z\": 9000, \"width\": 395, \"height\": 300, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"accidents.hour\"}], \"Y\": [{\"queryRef\": \"accidents.Accidents\"}], \"Y2\": [{\"queryRef\": \"accidents.% fatal\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"hour\"}, \"Name\": \"accidents.hour\", \"NativeReferenceName\": \"hour\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Accidents\"}, \"Name\": \"accidents.Accidents\", \"NativeReferenceName\": \"Accidents\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% fatal\"}, \"Name\": \"accidents.% fatal\", \"NativeReferenceName\": \"% fatal\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'מספר התאונות ואחוז הקטלניות לפי שעה'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"accidents.hour\": {\"displayName\": \"שעה\"}, \"accidents.Accidents\": {\"displayName\": \"תאונות\"}, \"accidents.% fatal\": {\"displayName\": \"% קטלניות\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1050,
+          "y": 405,
+          "z": 10000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"f9b5c4b7075e482aba15\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1050, \"y\": 405, \"z\": 10000, \"width\": 215, \"height\": 300, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם השעות עם הכי הרבה תאונות הן גם הקטלניות ביותר.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"גרף משולב מציג כמות (עמודות) ושיעור (קו) על שני צירים, כדי לראות את הניגוד ביניהם.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"הכי הרבה תאונות ב־15:00 עד 16:00, כ־3,400 בכל שעה, ושם 2.4% עד 2.7% קטלניות. ב־04:00 יש 336 תאונות ו־12.5% קטלניות.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"הרבה תאונות אינו אומר תאונות מסוכנות. אכיפה בלילה מכוונת לחומרה, ואכיפה אחר הצהריים לכמות.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection4",
+      "displayName": "2 · מזג אוויר ותאורה",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 460,
+          "y": 10,
+          "z": 0,
+          "width": 800,
+          "height": 60,
+          "config": "{\"name\": \"f251327de5d44a01926c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 460, \"y\": 10, \"z\": 0, \"width\": 800, \"height\": 60, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"שאלה 2 · גשם, מצב הכביש ותאורת הרחוב\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 240,
+          "y": 10,
+          "z": 1000,
+          "width": 200,
+          "height": 60,
+          "config": "{\"name\": \"023ef920a30040908088\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 240, \"y\": 10, \"z\": 1000, \"width\": 200, \"height\": 60, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.year\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"year\"}, \"Name\": \"accidents.year\", \"NativeReferenceName\": \"year\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"syncGroup\": {\"groupName\": \"year\", \"fieldChanges\": true, \"filterChanges\": true}, \"columnProperties\": {\"accidents.year\": {\"displayName\": \"שנה\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 10,
+          "z": 2000,
+          "width": 200,
+          "height": 60,
+          "config": "{\"name\": \"d84cea76848d4142af35\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 2000, \"width\": 200, \"height\": 60, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.district\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"district\"}, \"Name\": \"accidents.district\", \"NativeReferenceName\": \"district\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"syncGroup\": {\"groupName\": \"district\", \"fieldChanges\": true, \"filterChanges\": true}, \"columnProperties\": {\"accidents.district\": {\"displayName\": \"מחוז\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 85,
+          "z": 3000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"54beee9154734806825a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 85, \"z\": 3000, \"width\": 395, \"height\": 300, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"accidents.rain\"}], \"Columns\": [{\"queryRef\": \"accidents.surface_group\"}], \"Values\": [{\"queryRef\": \"accidents.Accidents\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"rain\"}, \"Name\": \"accidents.rain\", \"NativeReferenceName\": \"rain\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"surface_group\"}, \"Name\": \"accidents.surface_group\", \"NativeReferenceName\": \"surface_group\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Accidents\"}, \"Name\": \"accidents.Accidents\", \"NativeReferenceName\": \"Accidents\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"values\": [{\"properties\": {\"backColor\": {\"solid\": {\"color\": {\"expr\": {\"FillRule\": {\"Input\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"accidents\"}}, \"Property\": \"Accidents\"}}, \"FillRule\": {\"linearGradient2\": {\"min\": {\"color\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}, \"max\": {\"color\": {\"Literal\": {\"Value\": \"'#118DFF'\"}}}, \"nullColoringStrategy\": {\"strategy\": {\"Literal\": {\"Value\": \"'asZero'\"}}}}}}}}}}}, \"selector\": {\"data\": [{\"dataViewWildcard\": {\"matchingOption\": 1}}], \"metadata\": \"accidents.Accidents\"}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'מצב הכביש בגשם ובלי גשם'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"accidents.rain\": {\"displayName\": \"גשם\"}, \"accidents.surface_group\": {\"displayName\": \"מצב הכביש\"}, \"accidents.Accidents\": {\"displayName\": \"תאונות\"}}}}",
+          "filters": "[{\"name\": \"ea669e85f88841c88bf0\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"accidents\"}}, \"Property\": \"rain\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"accidents\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Not\": {\"Expression\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"rain\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"null\"}}]]}}}}}]}}, {\"name\": \"7745fdcf80b14f75bb0b\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"accidents\"}}, \"Property\": \"surface_group\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"accidents\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Not\": {\"Expression\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"surface_group\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"null\"}}]]}}}}}]}}]"
+        },
+        {
+          "x": 420,
+          "y": 85,
+          "z": 4000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"995cc0a8cc2b49798b45\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 420, \"y\": 85, \"z\": 4000, \"width\": 215, \"height\": 300, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם הדיווח על הגשם אמין.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"מטריצה עם מספרים מאפשרת לבדוק אם שתי עמודות מתאימות זו לזו.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"בגשם 1,663 מתוך 1,812 התאונות (92%) בכביש רטוב. בלי גשם 98% בכביש יבש.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"השוטרים מדווחים באופן עקבי, ולכן אפשר לסמוך על נתוני מזג האוויר.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 85,
+          "z": 5000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"07d49c4dbee6469d80c9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 85, \"z\": 5000, \"width\": 395, \"height\": 300, \"tabOrder\": 5000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"accidents.road_type\"}], \"Series\": [{\"queryRef\": \"accidents.rain\"}], \"Y\": [{\"queryRef\": \"accidents.% severe\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"road_type\"}, \"Name\": \"accidents.road_type\", \"NativeReferenceName\": \"road_type\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"rain\"}, \"Name\": \"accidents.rain\", \"NativeReferenceName\": \"rain\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% severe\"}, \"Name\": \"accidents.% severe\", \"NativeReferenceName\": \"% severe\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'אחוז החמורות בגשם ובלי גשם, לפי סוג הדרך'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"accidents.road_type\": {\"displayName\": \"סוג הדרך\"}, \"accidents.rain\": {\"displayName\": \"גשם\"}, \"accidents.% severe\": {\"displayName\": \"% חמורות\"}}}}",
+          "filters": "[{\"name\": \"73afa1f780b5439b9a49\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"accidents\"}}, \"Property\": \"rain\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"accidents\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Not\": {\"Expression\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"rain\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"null\"}}]]}}}}}]}}, {\"name\": \"0ca265b40b5f48deb92c\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"accidents\"}}, \"Property\": \"road_type\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"accidents\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"road_type\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"'עירונית בצומת'\"}}], [{\"Literal\": {\"Value\": \"'עירונית לא בצומת'\"}}], [{\"Literal\": {\"Value\": \"'לא-עירונית בצומת'\"}}], [{\"Literal\": {\"Value\": \"'לא-עירונית לא בצומת'\"}}]]}}}]}}]"
+        },
+        {
+          "x": 1050,
+          "y": 85,
+          "z": 6000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"d8654665630a4ce2bce0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1050, \"y\": 85, \"z\": 6000, \"width\": 215, \"height\": 300, \"tabOrder\": 6000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם תאונות בגשם חמורות יותר.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"עמודות מקובצות משוות בין גשם לבלי גשם בתוך כל סוג דרך, כך שסוג הדרך לא מטשטש את ההשוואה.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"בשלושה מארבעת סוגי הדרך האחוז נמוך יותר בגשם, למשל בצומת עירוני 8.9% מול 14.1%.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"גשם לא הופך תאונות לחמורות יותר. הסבר אפשרי: בגשם נוהגים לאט יותר.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 405,
+          "z": 7000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"86c5b53784dc458a81ba\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 405, \"z\": 7000, \"width\": 395, \"height\": 300, \"tabOrder\": 7000}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"accidents.month\"}], \"Y\": [{\"queryRef\": \"accidents.Rain accidents\"}], \"Y2\": [{\"queryRef\": \"accidents.% wet\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"month\"}, \"Name\": \"accidents.month\", \"NativeReferenceName\": \"month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Rain accidents\"}, \"Name\": \"accidents.Rain accidents\", \"NativeReferenceName\": \"Rain accidents\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% wet\"}, \"Name\": \"accidents.% wet\", \"NativeReferenceName\": \"% wet\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'תאונות בגשם ואחוז הכביש הרטוב לפי חודש'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"accidents.month\": {\"displayName\": \"חודש\"}, \"accidents.Rain accidents\": {\"displayName\": \"תאונות בגשם\"}, \"accidents.% wet\": {\"displayName\": \"% כביש רטוב\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 420,
+          "y": 405,
+          "z": 8000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"8524976c7d644f8faab2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 420, \"y\": 405, \"z\": 8000, \"width\": 215, \"height\": 300, \"tabOrder\": 8000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"באילו חודשים הגשם משפיע על התאונות.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"גרף משולב מציג את מספר התאונות ואת האחוז לאורך החודשים.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"בינואר 601 תאונות בגשם, ו־20.4% מהתאונות בכביש רטוב. ממאי עד ספטמבר כמעט אין.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"השפעת הגשם מרוכזת בנובמבר עד מרץ. זו העונה לקמפיין על נהיגה בגשם.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 405,
+          "z": 9000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"c1f863a701b24731aaef\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 405, \"z\": 9000, \"width\": 395, \"height\": 300, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"accidents.street_light\"}], \"Y\": [{\"queryRef\": \"accidents.% fatal\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"street_light\"}, \"Name\": \"accidents.street_light\", \"NativeReferenceName\": \"street_light\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% fatal\"}, \"Name\": \"accidents.% fatal\", \"NativeReferenceName\": \"% fatal\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'אחוז הקטלניות בלילה לפי תאורת רחוב'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"accidents.street_light\": {\"displayName\": \"תאורת רחוב\"}, \"accidents.% fatal\": {\"displayName\": \"% קטלניות\"}}}}",
+          "filters": "[{\"name\": \"4e7d51196c6e4328b1cc\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"accidents\"}}, \"Property\": \"street_light\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"accidents\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Not\": {\"Expression\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"street_light\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"null\"}}]]}}}}}]}}]"
+        },
+        {
+          "x": 1050,
+          "y": 405,
+          "z": 10000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"4a422e30d32d437ba168\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1050, \"y\": 405, \"z\": 10000, \"width\": 215, \"height\": 300, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם תאורת רחוב קשורה לקטלניות בלילה.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"עמודות פשוטות משוות ערך אחד בין שלוש קבוצות.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"4.6% קטלניות כשהתאורה פעלה, 13.5% כשלא הייתה תקינה ו־14.7% כשלא הייתה תאורה.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"בלי תאורה התאונה קטלנית פי שלושה. דרכים בין־עירוניות פחות מוארות, אבל גם בתוכן: 16.7% מול 11.1%.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection5",
+      "displayName": "3 · דרך ומהירות",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 460,
+          "y": 10,
+          "z": 0,
+          "width": 800,
+          "height": 60,
+          "config": "{\"name\": \"adccaa0d14444be79447\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 460, \"y\": 10, \"z\": 0, \"width\": 800, \"height\": 60, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"שאלה 3 · סוג הדרך והמהירות המותרת\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 240,
+          "y": 10,
+          "z": 1000,
+          "width": 200,
+          "height": 60,
+          "config": "{\"name\": \"f6a1900e14ae4dbbb1e0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 240, \"y\": 10, \"z\": 1000, \"width\": 200, \"height\": 60, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.year\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"year\"}, \"Name\": \"accidents.year\", \"NativeReferenceName\": \"year\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"syncGroup\": {\"groupName\": \"year\", \"fieldChanges\": true, \"filterChanges\": true}, \"columnProperties\": {\"accidents.year\": {\"displayName\": \"שנה\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 10,
+          "z": 2000,
+          "width": 200,
+          "height": 60,
+          "config": "{\"name\": \"5a3438f1e56a48f6b7af\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 2000, \"width\": 200, \"height\": 60, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.district\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"district\"}, \"Name\": \"accidents.district\", \"NativeReferenceName\": \"district\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"syncGroup\": {\"groupName\": \"district\", \"fieldChanges\": true, \"filterChanges\": true}, \"columnProperties\": {\"accidents.district\": {\"displayName\": \"מחוז\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 85,
+          "z": 3000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"b31e841a083c46b48f53\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 85, \"z\": 3000, \"width\": 395, \"height\": 300, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"scatterChart\", \"projections\": {\"Category\": [{\"queryRef\": \"accidents.speed_limit\"}], \"X\": [{\"queryRef\": \"Avg(accidents.speed_limit)\"}], \"Y\": [{\"queryRef\": \"accidents.% fatal\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"speed_limit\"}, \"Name\": \"accidents.speed_limit\", \"NativeReferenceName\": \"speed_limit\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"speed_limit\"}}, \"Function\": 1}, \"Name\": \"Avg(accidents.speed_limit)\", \"NativeReferenceName\": \"Average of speed_limit\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% fatal\"}, \"Name\": \"accidents.% fatal\", \"NativeReferenceName\": \"% fatal\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"trend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'אחוז הקטלניות לפי המהירות המותרת'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"accidents.speed_limit\": {\"displayName\": \"מהירות מותרת\"}, \"Avg(accidents.speed_limit)\": {\"displayName\": \"מהירות מותרת\"}, \"accidents.% fatal\": {\"displayName\": \"% קטלניות\"}}}}",
+          "filters": "[{\"name\": \"57e31a91c6e345c097f2\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"accidents\"}}, \"Property\": \"speed_limit\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"accidents\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Not\": {\"Expression\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"speed_limit\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"null\"}}]]}}}}}]}}]"
+        },
+        {
+          "x": 420,
+          "y": 85,
+          "z": 4000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"412549ff4e4a446f8d95\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 420, \"y\": 85, \"z\": 4000, \"width\": 215, \"height\": 300, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם יש קשר בין המהירות המותרת לבין הקטלניות.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"גרף פיזור עם קו מגמה בודק קשר בין שני משתנים מספריים.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"מ־2.3% ב־50 קמ\\\"ש עד 14.6% ב־120 קמ\\\"ש. הנקודות קרובות לקו (r = 0.98): כל 10 קמ\\\"ש מוסיפים כ־1.8 נקודות אחוז.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"קשר חזק מאוד. זהירות: מהירות גבוהה מותרת בעיקר בדרכים בין־עירוניות, כך שגם סוג הדרך משפיע.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 85,
+          "z": 5000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"07724beed72540d09eb8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 85, \"z\": 5000, \"width\": 395, \"height\": 300, \"tabOrder\": 5000}}], \"singleVisual\": {\"visualType\": \"hundredPercentStackedColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"accidents.road_type\"}], \"Series\": [{\"queryRef\": \"accidents.severity\"}], \"Y\": [{\"queryRef\": \"accidents.Accidents\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"road_type\"}, \"Name\": \"accidents.road_type\", \"NativeReferenceName\": \"road_type\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"severity\"}, \"Name\": \"accidents.severity\", \"NativeReferenceName\": \"severity\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Accidents\"}, \"Name\": \"accidents.Accidents\", \"NativeReferenceName\": \"Accidents\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'חומרת התאונות לפי סוג הדרך'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"accidents.road_type\": {\"displayName\": \"סוג הדרך\"}, \"accidents.severity\": {\"displayName\": \"חומרה\"}, \"accidents.Accidents\": {\"displayName\": \"תאונות\"}}}}",
+          "filters": "[{\"name\": \"aeee59edec3f400f8eff\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"accidents\"}}, \"Property\": \"road_type\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"accidents\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"road_type\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"'עירונית בצומת'\"}}], [{\"Literal\": {\"Value\": \"'עירונית לא בצומת'\"}}], [{\"Literal\": {\"Value\": \"'לא-עירונית בצומת'\"}}], [{\"Literal\": {\"Value\": \"'לא-עירונית לא בצומת'\"}}]]}}}]}}]"
+        },
+        {
+          "x": 1050,
+          "y": 85,
+          "z": 6000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"d38c3e4bda1b40979757\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1050, \"y\": 85, \"z\": 6000, \"width\": 215, \"height\": 300, \"tabOrder\": 6000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"באיזה סוג דרך התאונות חמורות יותר.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"עמודה מוערמת של 100% מראה את הרכב החומרה בכל סוג דרך, בלי שגודל הקבוצה ישפיע.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"בדרך בין־עירונית מחוץ לצומת 8.2% קטלניות ו־30% קשות. בצומת עירוני 1.6% ו־13.2%.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"הדרך הבין־עירונית מחוץ לצומת היא המסוכנת ביותר.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 405,
+          "z": 7000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"e282dcece3584ad59733\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 405, \"z\": 7000, \"width\": 395, \"height\": 300, \"tabOrder\": 7000}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"accidents.road_type\"}], \"Columns\": [{\"queryRef\": \"accidents.day_night\"}], \"Values\": [{\"queryRef\": \"accidents.% severe\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"road_type\"}, \"Name\": \"accidents.road_type\", \"NativeReferenceName\": \"road_type\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"day_night\"}, \"Name\": \"accidents.day_night\", \"NativeReferenceName\": \"day_night\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% severe\"}, \"Name\": \"accidents.% severe\", \"NativeReferenceName\": \"% severe\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"values\": [{\"properties\": {\"backColor\": {\"solid\": {\"color\": {\"expr\": {\"FillRule\": {\"Input\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"accidents\"}}, \"Property\": \"% severe\"}}, \"FillRule\": {\"linearGradient2\": {\"min\": {\"color\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}, \"max\": {\"color\": {\"Literal\": {\"Value\": \"'#118DFF'\"}}}, \"nullColoringStrategy\": {\"strategy\": {\"Literal\": {\"Value\": \"'asZero'\"}}}}}}}}}}}, \"selector\": {\"data\": [{\"dataViewWildcard\": {\"matchingOption\": 1}}], \"metadata\": \"accidents.% severe\"}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'אחוז החמורות לפי סוג הדרך, ביום ובלילה'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"accidents.road_type\": {\"displayName\": \"סוג הדרך\"}, \"accidents.day_night\": {\"displayName\": \"יום או לילה\"}, \"accidents.% severe\": {\"displayName\": \"% חמורות\"}}}}",
+          "filters": "[{\"name\": \"d01a05a468c246399f56\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"accidents\"}}, \"Property\": \"road_type\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"accidents\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"road_type\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"'עירונית בצומת'\"}}], [{\"Literal\": {\"Value\": \"'עירונית לא בצומת'\"}}], [{\"Literal\": {\"Value\": \"'לא-עירונית בצומת'\"}}], [{\"Literal\": {\"Value\": \"'לא-עירונית לא בצומת'\"}}]]}}}]}}]"
+        },
+        {
+          "x": 420,
+          "y": 405,
+          "z": 8000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"ef518f12cbfe45c3abf1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 420, \"y\": 405, \"z\": 8000, \"width\": 215, \"height\": 300, \"tabOrder\": 8000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם הלילה מסוכן יותר בכל סוגי הדרך או רק בחלק מהם.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"מטריצה עם צבע מציגה את השילוב של שני משתנים.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"בכל סוגי הדרך הלילה חמור יותר. השילוב המסוכן ביותר: דרך בין־עירונית מחוץ לצומת בלילה, 42.3%.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"השפעת הלילה מתווספת להשפעת סוג הדרך. כך בודקים משתנה מתערב.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 405,
+          "z": 9000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"18c27579bc3440179af6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 405, \"z\": 9000, \"width\": 395, \"height\": 300, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"hundredPercentStackedBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"accidents.road_type\"}], \"Series\": [{\"queryRef\": \"accidents.accident_type\"}], \"Y\": [{\"queryRef\": \"accidents.Accidents\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"road_type\"}, \"Name\": \"accidents.road_type\", \"NativeReferenceName\": \"road_type\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"accident_type\"}, \"Name\": \"accidents.accident_type\", \"NativeReferenceName\": \"accident_type\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Accidents\"}, \"Name\": \"accidents.Accidents\", \"NativeReferenceName\": \"Accidents\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'סוגי התאונות לפי סוג הדרך'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"accidents.road_type\": {\"displayName\": \"סוג הדרך\"}, \"accidents.accident_type\": {\"displayName\": \"סוג התאונה\"}, \"accidents.Accidents\": {\"displayName\": \"תאונות\"}}}}",
+          "filters": "[{\"name\": \"ea29a4b8003644f19668\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"accidents\"}}, \"Property\": \"road_type\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"accidents\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"road_type\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"'עירונית בצומת'\"}}], [{\"Literal\": {\"Value\": \"'עירונית לא בצומת'\"}}], [{\"Literal\": {\"Value\": \"'לא-עירונית בצומת'\"}}], [{\"Literal\": {\"Value\": \"'לא-עירונית לא בצומת'\"}}]]}}}]}}, {\"name\": \"927fa9d95d1e49dab763\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"accidents\"}}, \"Property\": \"accident_type\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"accidents\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"accident_type\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"'התנגשות חזית בצד'\"}}], [{\"Literal\": {\"Value\": \"'פגיעה בהולך רגל'\"}}], [{\"Literal\": {\"Value\": \"'התנגשות חזית באחור'\"}}], [{\"Literal\": {\"Value\": \"'התנגשות צד בצד'\"}}], [{\"Literal\": {\"Value\": \"'התנגשות חזית בחזית'\"}}], [{\"Literal\": {\"Value\": \"'התנגשות עם עצם דומם'\"}}]]}}}]}}]"
+        },
+        {
+          "x": 1050,
+          "y": 405,
+          "z": 10000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"e999465e97f2417f8a56\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1050, \"y\": 405, \"z\": 10000, \"width\": 215, \"height\": 300, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"אילו תאונות קורות בכל סוג דרך.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"עמודה מוערמת של 100% משווה הרכב בין קבוצות. מוצגים רק ששת הסוגים הנפוצים.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"בעיר מחוץ לצומת 43% פגיעה בהולך רגל. בדרך בין־עירונית מחוץ לצומת 20% התנגשות חזית בחזית ו־23% חזית באחור.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"כל סוג דרך דורש טיפול אחר: הולכי רגל בעיר, והפרדה בין נתיבים בדרכים בין־עירוניות.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection6",
+      "displayName": "4 · חברתי־כלכלי",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 460,
+          "y": 10,
+          "z": 0,
+          "width": 800,
+          "height": 60,
+          "config": "{\"name\": \"5bd8fe61d5bc4870ac32\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 460, \"y\": 10, \"z\": 0, \"width\": 800, \"height\": 60, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"שאלה 4 ★ · המצב החברתי־כלכלי של היישוב\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 240,
+          "y": 10,
+          "z": 1000,
+          "width": 200,
+          "height": 60,
+          "config": "{\"name\": \"fff31bdf9625489ca717\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 240, \"y\": 10, \"z\": 1000, \"width\": 200, \"height\": 60, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.year\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"year\"}, \"Name\": \"accidents.year\", \"NativeReferenceName\": \"year\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"syncGroup\": {\"groupName\": \"year\", \"fieldChanges\": true, \"filterChanges\": true}, \"columnProperties\": {\"accidents.year\": {\"displayName\": \"שנה\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 10,
+          "z": 2000,
+          "width": 200,
+          "height": 60,
+          "config": "{\"name\": \"97719ef937c3490093ff\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 2000, \"width\": 200, \"height\": 60, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.district\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"district\"}, \"Name\": \"accidents.district\", \"NativeReferenceName\": \"district\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"syncGroup\": {\"groupName\": \"district\", \"fieldChanges\": true, \"filterChanges\": true}, \"columnProperties\": {\"accidents.district\": {\"displayName\": \"מחוז\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 85,
+          "z": 3000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"d62d8fef7e204dcc944b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 85, \"z\": 3000, \"width\": 395, \"height\": 300, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"localities.ses_cluster\"}], \"Y\": [{\"queryRef\": \"accidents.Per 1,000 residents\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"l0\", \"Entity\": \"localities\", \"Type\": 0}, {\"Name\": \"a1\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l0\"}}, \"Property\": \"ses_cluster\"}, \"Name\": \"localities.ses_cluster\", \"NativeReferenceName\": \"ses_cluster\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"Per 1,000 residents\"}, \"Name\": \"accidents.Per 1,000 residents\", \"NativeReferenceName\": \"Per 1,000 residents\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'תאונות ל־1,000 תושבים לפי אשכול חברתי־כלכלי'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"localities.ses_cluster\": {\"displayName\": \"אשכול חברתי־כלכלי\"}, \"accidents.Per 1,000 residents\": {\"displayName\": \"תאונות ל־1,000 תושבים בשנה\"}}}}",
+          "filters": "[{\"name\": \"c0c799c6f70f4f16a65c\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"localities\"}}, \"Property\": \"ses_cluster\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"localities\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Not\": {\"Expression\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"ses_cluster\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"null\"}}]]}}}}}]}}]"
+        },
+        {
+          "x": 420,
+          "y": 85,
+          "z": 4000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"96faf595048a4c20aa41\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 420, \"y\": 85, \"z\": 4000, \"width\": 215, \"height\": 300, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם ביישובים חלשים יש יותר תאונות ביחס לאוכלוסייה.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"שיעור ל־1,000 תושבים מאפשר להשוות אשכולות בגדלים שונים.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"אין מגמה ברורה. השיא באשכול 8 (1.19 בשנה), והשפל באשכול 1 (0.16).\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"מספר התאונות לא קשור למצב החברתי־כלכלי. הוא קשור כנראה לכמות התנועה, למשל בערים גדולות.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 85,
+          "z": 5000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"c464e7cbcba54437bc46\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 85, \"z\": 5000, \"width\": 395, \"height\": 300, \"tabOrder\": 5000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"localities.ses_cluster\"}], \"Y\": [{\"queryRef\": \"accidents.% severe\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"l0\", \"Entity\": \"localities\", \"Type\": 0}, {\"Name\": \"a1\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l0\"}}, \"Property\": \"ses_cluster\"}, \"Name\": \"localities.ses_cluster\", \"NativeReferenceName\": \"ses_cluster\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"% severe\"}, \"Name\": \"accidents.% severe\", \"NativeReferenceName\": \"% severe\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'אחוז החמורות לפי אשכול חברתי־כלכלי'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"localities.ses_cluster\": {\"displayName\": \"אשכול חברתי־כלכלי\"}, \"accidents.% severe\": {\"displayName\": \"% חמורות\"}}}}",
+          "filters": "[{\"name\": \"d98a1ce2fb6441dd99e4\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"localities\"}}, \"Property\": \"ses_cluster\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"localities\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Not\": {\"Expression\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"ses_cluster\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"null\"}}]]}}}}}]}}]"
+        },
+        {
+          "x": 1050,
+          "y": 85,
+          "z": 6000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"b7112d011fff49b09beb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1050, \"y\": 85, \"z\": 6000, \"width\": 215, \"height\": 300, \"tabOrder\": 6000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם התאונות ביישובים חלשים חמורות יותר.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"עמודות משוות אחוז בין עשרה אשכולות מסודרים.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"באשכול 1, 76.4% חמורות, ובאשכול 3, 39.2%. מאשכול 5 ומעלה בין 18% ל־24%.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"ביישובים חלשים יש פחות תאונות, אבל חמורות בהרבה. באשכול 1 יש רק 297 תאונות, ולכן הערך פחות יציב.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 405,
+          "z": 7000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"5a2dcc3529aa40cb848f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 405, \"z\": 7000, \"width\": 395, \"height\": 300, \"tabOrder\": 7000}}], \"singleVisual\": {\"visualType\": \"scatterChart\", \"projections\": {\"Category\": [{\"queryRef\": \"localities.authority\"}], \"X\": [{\"queryRef\": \"Avg(localities.ses_value)\"}], \"Y\": [{\"queryRef\": \"accidents.% severe (50+)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"l0\", \"Entity\": \"localities\", \"Type\": 0}, {\"Name\": \"a1\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l0\"}}, \"Property\": \"authority\"}, \"Name\": \"localities.authority\", \"NativeReferenceName\": \"authority\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l0\"}}, \"Property\": \"ses_value\"}}, \"Function\": 1}, \"Name\": \"Avg(localities.ses_value)\", \"NativeReferenceName\": \"Average of ses_value\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"% severe (50+)\"}, \"Name\": \"accidents.% severe (50+)\", \"NativeReferenceName\": \"% severe (50+)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"trend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'אחוז החמורות לפי המדד של כל רשות'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"localities.authority\": {\"displayName\": \"רשות\"}, \"Avg(localities.ses_value)\": {\"displayName\": \"מדד חברתי־כלכלי\"}, \"accidents.% severe (50+)\": {\"displayName\": \"% חמורות\"}}}}",
+          "filters": "[{\"name\": \"f636127ff6214aeea11d\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"localities\"}}, \"Property\": \"authority\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"localities\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Not\": {\"Expression\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"authority\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"null\"}}]]}}}}}]}}]"
+        },
+        {
+          "x": 420,
+          "y": 405,
+          "z": 8000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"f7ef93df05384166b006\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 420, \"y\": 405, \"z\": 8000, \"width\": 215, \"height\": 300, \"tabOrder\": 8000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם הקשר מופיע גם ברשויות בודדות, ולא רק בממוצע של אשכול.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"גרף פיזור מציג כל רשות כנקודה, וקו המגמה מראה את הכיוון. מוצגות 78 רשויות עם 50 תאונות ומעלה.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"הקו יורד: ככל שהמדד גבוה יותר, אחוז החמורות נמוך יותר (r = −0.54).\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"קשר בינוני. זהירות: זה קשר בין רשויות, והוא לא מוכיח שכל נהג ביישוב חלש מסוכן יותר.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 405,
+          "z": 9000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"4108295d84a1491a8ade\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 405, \"z\": 9000, \"width\": 395, \"height\": 300, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"hundredPercentStackedColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"localities.ses_cluster\"}], \"Series\": [{\"queryRef\": \"accidents.accident_type\"}], \"Y\": [{\"queryRef\": \"accidents.Accidents\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"l0\", \"Entity\": \"localities\", \"Type\": 0}, {\"Name\": \"a1\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l0\"}}, \"Property\": \"ses_cluster\"}, \"Name\": \"localities.ses_cluster\", \"NativeReferenceName\": \"ses_cluster\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"accident_type\"}, \"Name\": \"accidents.accident_type\", \"NativeReferenceName\": \"accident_type\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"Accidents\"}, \"Name\": \"accidents.Accidents\", \"NativeReferenceName\": \"Accidents\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'סוגי התאונות לפי אשכול חברתי־כלכלי'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"localities.ses_cluster\": {\"displayName\": \"אשכול חברתי־כלכלי\"}, \"accidents.accident_type\": {\"displayName\": \"סוג התאונה\"}, \"accidents.Accidents\": {\"displayName\": \"תאונות\"}}}}",
+          "filters": "[{\"name\": \"3fc37c61021b4f5a8a17\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"localities\"}}, \"Property\": \"ses_cluster\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"localities\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Not\": {\"Expression\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"ses_cluster\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"null\"}}]]}}}}}]}}, {\"name\": \"5fabb0f715e2427ca068\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"accidents\"}}, \"Property\": \"accident_type\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"accidents\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"accident_type\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"'התנגשות חזית בצד'\"}}], [{\"Literal\": {\"Value\": \"'פגיעה בהולך רגל'\"}}], [{\"Literal\": {\"Value\": \"'התנגשות חזית באחור'\"}}], [{\"Literal\": {\"Value\": \"'התנגשות צד בצד'\"}}], [{\"Literal\": {\"Value\": \"'התנגשות חזית בחזית'\"}}], [{\"Literal\": {\"Value\": \"'התנגשות עם עצם דומם'\"}}]]}}}]}}]"
+        },
+        {
+          "x": 1050,
+          "y": 405,
+          "z": 10000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"3e0aa660f5644af3bef9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1050, \"y\": 405, \"z\": 10000, \"width\": 215, \"height\": 300, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"מה מסביר את החומרה באשכולות הנמוכים.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"עמודה מוערמת של 100% משווה את הרכב סוגי התאונות בין האשכולות.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"באשכול 1, 73% מהתאונות (מתוך ששת הסוגים) הן פגיעה בהולך רגל. באשכול 8, 31%.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"פגיעה בהולך רגל היא תאונה חמורה, ולכן היא מסבירה חלק מהחומרה ביישובים החלשים.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection7",
+      "displayName": "5 · פריפריה",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 460,
+          "y": 10,
+          "z": 0,
+          "width": 800,
+          "height": 60,
+          "config": "{\"name\": \"114b5efa8c1d42a6b8d5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 460, \"y\": 10, \"z\": 0, \"width\": 800, \"height\": 60, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"שאלה 5 ★ · פריפריה וגודל היישוב\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 240,
+          "y": 10,
+          "z": 1000,
+          "width": 200,
+          "height": 60,
+          "config": "{\"name\": \"b2201d7ac49244209ae1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 240, \"y\": 10, \"z\": 1000, \"width\": 200, \"height\": 60, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.year\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"year\"}, \"Name\": \"accidents.year\", \"NativeReferenceName\": \"year\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"syncGroup\": {\"groupName\": \"year\", \"fieldChanges\": true, \"filterChanges\": true}, \"columnProperties\": {\"accidents.year\": {\"displayName\": \"שנה\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 10,
+          "z": 2000,
+          "width": 200,
+          "height": 60,
+          "config": "{\"name\": \"6257f7b41b684c00a1e8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 2000, \"width\": 200, \"height\": 60, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.district\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"district\"}, \"Name\": \"accidents.district\", \"NativeReferenceName\": \"district\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"syncGroup\": {\"groupName\": \"district\", \"fieldChanges\": true, \"filterChanges\": true}, \"columnProperties\": {\"accidents.district\": {\"displayName\": \"מחוז\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 85,
+          "z": 3000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"ee86f4ec6c584c188bc7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 85, \"z\": 3000, \"width\": 395, \"height\": 300, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"localities.per_cluster\"}], \"Y\": [{\"queryRef\": \"accidents.% severe\"}, {\"queryRef\": \"accidents.% fatal\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"l0\", \"Entity\": \"localities\", \"Type\": 0}, {\"Name\": \"a1\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l0\"}}, \"Property\": \"per_cluster\"}, \"Name\": \"localities.per_cluster\", \"NativeReferenceName\": \"per_cluster\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"% severe\"}, \"Name\": \"accidents.% severe\", \"NativeReferenceName\": \"% severe\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"% fatal\"}, \"Name\": \"accidents.% fatal\", \"NativeReferenceName\": \"% fatal\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'אחוז החמורות והקטלניות לפי אשכול פריפריאליות'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"localities.per_cluster\": {\"displayName\": \"אשכול פריפריאליות\"}, \"accidents.% severe\": {\"displayName\": \"% חמורות\"}, \"accidents.% fatal\": {\"displayName\": \"% קטלניות\"}}}}",
+          "filters": "[{\"name\": \"b3dd5a1b2cad451b827d\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"localities\"}}, \"Property\": \"per_cluster\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"localities\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Not\": {\"Expression\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"per_cluster\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"null\"}}]]}}}}}]}}]"
+        },
+        {
+          "x": 420,
+          "y": 85,
+          "z": 4000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"73281329a51b47938eeb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 420, \"y\": 85, \"z\": 4000, \"width\": 215, \"height\": 300, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם התאונות בפריפריה חמורות יותר.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"עמודות מקובצות מציגות שני מדדים לכל אשכול.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"באשכולות 2 ו־3, 48.4% ו־40.0% חמורות. במרכז (7 עד 10) כ־22%. אשכול 1 חריג: 23.2%.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"ככל שהיישוב רחוק מהמרכז, התאונות חמורות יותר. באשכול 1 יש מעט רשויות, ובהן אילת, ולכן הוא חריג.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 85,
+          "z": 5000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"43d5a87186f141b494e1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 85, \"z\": 5000, \"width\": 395, \"height\": 300, \"tabOrder\": 5000}}], \"singleVisual\": {\"visualType\": \"scatterChart\", \"projections\": {\"Category\": [{\"queryRef\": \"localities.locality_name\"}], \"X\": [{\"queryRef\": \"Sum(localities.population)\"}], \"Y\": [{\"queryRef\": \"accidents.% severe (30+)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"l0\", \"Entity\": \"localities\", \"Type\": 0}, {\"Name\": \"a1\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l0\"}}, \"Property\": \"locality_name\"}, \"Name\": \"localities.locality_name\", \"NativeReferenceName\": \"locality_name\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l0\"}}, \"Property\": \"population\"}}, \"Function\": 0}, \"Name\": \"Sum(localities.population)\", \"NativeReferenceName\": \"Sum of population\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"% severe (30+)\"}, \"Name\": \"accidents.% severe (30+)\", \"NativeReferenceName\": \"% severe (30+)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryAxis\": [{\"properties\": {\"axisScale\": {\"expr\": {\"Literal\": {\"Value\": \"'log'\"}}}}}], \"trend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'אחוז החמורות לפי גודל היישוב'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"localities.locality_name\": {\"displayName\": \"יישוב\"}, \"Sum(localities.population)\": {\"displayName\": \"אוכלוסייה\"}, \"accidents.% severe (30+)\": {\"displayName\": \"% חמורות\"}}}}",
+          "filters": "[{\"name\": \"64205a87e5c04f8c8af6\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"localities\"}}, \"Property\": \"population\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"localities\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Not\": {\"Expression\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"population\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"null\"}}]]}}}}}]}}]"
+        },
+        {
+          "x": 1050,
+          "y": 85,
+          "z": 6000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"67fe4ffe29f649bba2b0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1050, \"y\": 85, \"z\": 6000, \"width\": 215, \"height\": 300, \"tabOrder\": 6000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם גודל היישוב קשור לחומרה.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"פיזור עם סקאלה לוגריתמית, כי האוכלוסייה נעה בין אלפים למיליון. מוצגים 98 יישובים עם 30 תאונות ומעלה.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"הנקודות מפוזרות והקו כמעט שטוח (r = −0.06).\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"בין יישובים עם הרבה תאונות, הגודל לא מסביר את החומרה. יישובים קטנים כמעט לא מופיעים כאן, ולכן בודקים אותם בגרף הבא.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 405,
+          "z": 7000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"e0355ba734064310a452\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 405, \"z\": 7000, \"width\": 395, \"height\": 300, \"tabOrder\": 7000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"localities.pop_group\"}], \"Y\": [{\"queryRef\": \"accidents.% severe\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"l0\", \"Entity\": \"localities\", \"Type\": 0}, {\"Name\": \"a1\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l0\"}}, \"Property\": \"pop_group\"}, \"Name\": \"localities.pop_group\", \"NativeReferenceName\": \"pop_group\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"% severe\"}, \"Name\": \"accidents.% severe\", \"NativeReferenceName\": \"% severe\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'אחוז החמורות לפי קבוצת גודל'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"localities.pop_group\": {\"displayName\": \"גודל היישוב\"}, \"accidents.% severe\": {\"displayName\": \"% חמורות\"}}}}",
+          "filters": "[{\"name\": \"3ac624834c784943a915\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"localities\"}}, \"Property\": \"pop_group\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"localities\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Not\": {\"Expression\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"pop_group\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"null\"}}]]}}}}}]}}]"
+        },
+        {
+          "x": 420,
+          "y": 405,
+          "z": 8000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"8a54666957d6422381d9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 420, \"y\": 405, \"z\": 8000, \"width\": 215, \"height\": 300, \"tabOrder\": 8000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם ביישובים קטנים התאונות חמורות יותר.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"קיבוץ לקבוצות גודל מאפשר לכלול גם יישובים עם מעט תאונות.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"ביישובים עד 5,000 תושבים 45.2% חמורות, כמעט פי שניים מהערים הגדולות (22%).\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"יישובים קטנים חמורים יותר כקבוצה. הסבר אפשרי: הם ליד דרכים מהירות ורחוקים מבתי חולים.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 405,
+          "z": 9000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"c6fe549aaad048da9d2d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 405, \"z\": 9000, \"width\": 395, \"height\": 300, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"accidents.year\"}], \"Series\": [{\"queryRef\": \"localities.per_group\"}], \"Y\": [{\"queryRef\": \"accidents.% severe\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}, {\"Name\": \"l1\", \"Entity\": \"localities\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"year\"}, \"Name\": \"accidents.year\", \"NativeReferenceName\": \"year\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l1\"}}, \"Property\": \"per_group\"}, \"Name\": \"localities.per_group\", \"NativeReferenceName\": \"per_group\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% severe\"}, \"Name\": \"accidents.% severe\", \"NativeReferenceName\": \"% severe\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'אחוז החמורות לפי שנה ואזור'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"accidents.year\": {\"displayName\": \"שנה\"}, \"localities.per_group\": {\"displayName\": \"אזור\"}, \"accidents.% severe\": {\"displayName\": \"% חמורות\"}}}}",
+          "filters": "[{\"name\": \"629ddf060c304dd99903\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"localities\"}}, \"Property\": \"per_group\"}}, \"type\": \"Categorical\", \"howCreated\": 1, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"localities\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Not\": {\"Expression\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"per_group\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"null\"}}]]}}}}}]}}]"
+        },
+        {
+          "x": 1050,
+          "y": 405,
+          "z": 10000,
+          "width": 215,
+          "height": 300,
+          "config": "{\"name\": \"9127650d476b475cace5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1050, \"y\": 405, \"z\": 10000, \"width\": 215, \"height\": 300, \"tabOrder\": 10000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם הפער בין הפריפריה למרכז משתנה עם הזמן.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"גרף קו עם קו לכל אזור מראה מגמה לאורך זמן.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"בכל האזורים האחוז עולה: בפריפריה מ־29.6% ל־50.4%, ובמרכז מ־15.9% ל־31.6%.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"הפריפריה תמיד גבוהה יותר. חלק מהעלייה בכל האזורים נובע מירידה במספר התאונות הקלות.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection8",
+      "displayName": "סיכום",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 0,
+          "width": 1240,
+          "height": 50,
+          "config": "{\"name\": \"1be24776c9f84285bd70\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 0, \"width\": 1240, \"height\": 50, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"סיכום המענה על המטרה האנליטית\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 70,
+          "z": 1000,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"c81299bdd8ac439988c0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 70, \"z\": 1000, \"width\": 300, \"height\": 110, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.% severe\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% severe\"}, \"Name\": \"accidents.% severe\", \"NativeReferenceName\": \"% severe\"}]}, \"drillFilterOtherVisuals\": true, \"columnProperties\": {\"accidents.% severe\": {\"displayName\": \"% חמורות\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 335,
+          "y": 70,
+          "z": 2000,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"0213c3ea3baf4c078904\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 335, \"y\": 70, \"z\": 2000, \"width\": 300, \"height\": 110, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.% fatal\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% fatal\"}, \"Name\": \"accidents.% fatal\", \"NativeReferenceName\": \"% fatal\"}]}, \"drillFilterOtherVisuals\": true, \"columnProperties\": {\"accidents.% fatal\": {\"displayName\": \"% קטלניות\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 70,
+          "z": 3000,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"fffbd704c51f42689eb5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 70, \"z\": 3000, \"width\": 300, \"height\": 110, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.Fatal per billion km\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Fatal per billion km\"}, \"Name\": \"accidents.Fatal per billion km\", \"NativeReferenceName\": \"Fatal per billion km\"}]}, \"drillFilterOtherVisuals\": true, \"columnProperties\": {\"accidents.Fatal per billion km\": {\"displayName\": \"קטלניות למיליארד ק\\\"מ\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 965,
+          "y": 70,
+          "z": 4000,
+          "width": 300,
+          "height": 110,
+          "config": "{\"name\": \"6455f22313754c7aaf05\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 965, \"y\": 70, \"z\": 4000, \"width\": 300, \"height\": 110, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.Per 100M km\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Per 100M km\"}, \"Name\": \"accidents.Per 100M km\", \"NativeReferenceName\": \"Per 100M km\"}]}, \"drillFilterOtherVisuals\": true, \"columnProperties\": {\"accidents.Per 100M km\": {\"displayName\": \"תאונות ל־100 מיליון ק\\\"מ\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 195,
+          "z": 5000,
+          "width": 395,
+          "height": 250,
+          "config": "{\"name\": \"30ddfa9edddd4b958e93\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 195, \"z\": 5000, \"width\": 395, \"height\": 250, \"tabOrder\": 5000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"years.year\"}], \"Y\": [{\"queryRef\": \"accidents.Fatal per billion km\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"y0\", \"Entity\": \"years\", \"Type\": 0}, {\"Name\": \"a1\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"y0\"}}, \"Property\": \"year\"}, \"Name\": \"years.year\", \"NativeReferenceName\": \"year\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"Fatal per billion km\"}, \"Name\": \"accidents.Fatal per billion km\", \"NativeReferenceName\": \"Fatal per billion km\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'תאונות קטלניות למיליארד ק\\\"מ, לפי שנה'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"years.year\": {\"displayName\": \"שנה\"}, \"accidents.Fatal per billion km\": {\"displayName\": \"קטלניות למיליארד ק\\\"מ\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 420,
+          "y": 195,
+          "z": 6000,
+          "width": 215,
+          "height": 250,
+          "config": "{\"name\": \"7cd275d463dd4b288c40\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 420, \"y\": 195, \"z\": 6000, \"width\": 215, \"height\": 250, \"tabOrder\": 6000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"האם הסיכון בכבישים עולה, כשמנטרלים את כמות הנסיעה.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"שיעור לפי נסועה מנטרל שינויים בכמות התנועה, כמו הקורונה ב־2020.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"יציב סביב 5 בין 2020 ל־2023, וקפיצה ל־6.0 ב־2024.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"זה מדד המעקב המומלץ ללקוחה: הוא משווה שנים בלי שהתנועה תטשטש.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 195,
+          "z": 7000,
+          "width": 395,
+          "height": 250,
+          "config": "{\"name\": \"0f0d1e4d66884480aac9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 195, \"z\": 7000, \"width\": 395, \"height\": 250, \"tabOrder\": 7000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.year\"}, {\"queryRef\": \"accidents.% severe\"}, {\"queryRef\": \"accidents.Fatal accidents\"}, {\"queryRef\": \"accidents.Night interurban accidents\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"year\"}, \"Name\": \"accidents.year\", \"NativeReferenceName\": \"year\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% severe\"}, \"Name\": \"accidents.% severe\", \"NativeReferenceName\": \"% severe\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Fatal accidents\"}, \"Name\": \"accidents.Fatal accidents\", \"NativeReferenceName\": \"Fatal accidents\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Night interurban accidents\"}, \"Name\": \"accidents.Night interurban accidents\", \"NativeReferenceName\": \"Night interurban accidents\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'מדדי מעקב לפי שנה'\"}}}}}], \"subTitle\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"columnProperties\": {\"accidents.year\": {\"displayName\": \"שנה\"}, \"accidents.% severe\": {\"displayName\": \"% חמורות\"}, \"accidents.Fatal accidents\": {\"displayName\": \"תאונות קטלניות\"}, \"accidents.Night interurban accidents\": {\"displayName\": \"תאונות לילה, בין־עירונית\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1050,
+          "y": 195,
+          "z": 8000,
+          "width": 215,
+          "height": 250,
+          "config": "{\"name\": \"5e3548cac3b747daa8ed\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1050, \"y\": 195, \"z\": 8000, \"width\": 215, \"height\": 250, \"tabOrder\": 8000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"מה בודקים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"איך המדדים העיקריים משתנים משנה לשנה.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למה הגרף הזה: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"טבלה מאפשרת לקרוא ערכים מדויקים.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה רואים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"אחוז החמורות עלה מ־20.2% ל־34.4%, ומספר הקטלניות עלה מ־286 ל־405.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מה לומדים: \", \"textStyle\": {\"fontSize\": \"9pt\", \"fontWeight\": \"bold\"}}, {\"value\": \"חלק מעליית האחוז נובע מירידה בתאונות הקלות, אבל ב־2024 יש גם עלייה אמיתית בתאונות הקטלניות.\", \"textStyle\": {\"fontSize\": \"9pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 460,
+          "z": 9000,
+          "width": 1240,
+          "height": 250,
+          "config": "{\"name\": \"82bb933f774a48609840\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 460, \"z\": 9000, \"width\": 1240, \"height\": 250, \"tabOrder\": 9000}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"ממצאים והמלצות לרונית\", \"textStyle\": {\"fontSize\": \"16pt\", \"fontWeight\": \"bold\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מתי: בשעות 1 עד 5 לפנות בוקר ובסופי שבוע התאונות החמורות ביותר. מומלץ להגביר אכיפה בשעות האלה.\", \"textStyle\": {\"fontSize\": \"12pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"איפה: בדרכים בין־עירוניות בלילה, ובמיוחד בלי תאורה (14.7% קטלניות). מומלץ להוסיף תאורה בקטעים האלה.\", \"textStyle\": {\"fontSize\": \"12pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"למי: ביישובים באשכולות חברתיים־כלכליים נמוכים ובפריפריה, רוב התאונות החמורות הן פגיעות בהולכי רגל. מומלץ קמפיין ממוקד להולכי רגל ותשתיות מעבר.\", \"textStyle\": {\"fontSize\": \"12pt\"}}], \"horizontalTextAlignment\": \"right\"}, {\"textRuns\": [{\"value\": \"מעקב: לבדוק כל שנה את Fatal per billion km: הוא קפץ מ־5.1 ב־2023 ל־6.0 ב־2024.\", \"textStyle\": {\"fontSize\": \"12pt\"}}], \"horizontalTextAlignment\": \"right\"}]}}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection9",
+      "displayName": "בדיקת המודל",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 20,
+          "z": 0,
+          "width": 198,
+          "height": 110,
+          "config": "{\"name\": \"c2288b7ed0aa4ca5afd8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 0, \"width\": 198, \"height\": 110, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.Accidents\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Accidents\"}, \"Name\": \"accidents.Accidents\", \"NativeReferenceName\": \"Accidents\"}]}, \"drillFilterOtherVisuals\": true, \"columnProperties\": {\"accidents.Accidents\": {\"displayName\": \"תאונות\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 228,
+          "y": 20,
+          "z": 1000,
+          "width": 198,
+          "height": 110,
+          "config": "{\"name\": \"7b923084db5c448993bd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 228, \"y\": 20, \"z\": 1000, \"width\": 198, \"height\": 110, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.Severe accidents\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Severe accidents\"}, \"Name\": \"accidents.Severe accidents\", \"NativeReferenceName\": \"Severe accidents\"}]}, \"drillFilterOtherVisuals\": true, \"columnProperties\": {\"accidents.Severe accidents\": {\"displayName\": \"תאונות חמורות\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 436,
+          "y": 20,
+          "z": 2000,
+          "width": 198,
+          "height": 110,
+          "config": "{\"name\": \"424c709601fa45cf80ef\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 436, \"y\": 20, \"z\": 2000, \"width\": 198, \"height\": 110, \"tabOrder\": 2000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.Fatal accidents\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Fatal accidents\"}, \"Name\": \"accidents.Fatal accidents\", \"NativeReferenceName\": \"Fatal accidents\"}]}, \"drillFilterOtherVisuals\": true, \"columnProperties\": {\"accidents.Fatal accidents\": {\"displayName\": \"תאונות קטלניות\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 644,
+          "y": 20,
+          "z": 3000,
+          "width": 198,
+          "height": 110,
+          "config": "{\"name\": \"0dae01d9542143efbaf4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 644, \"y\": 20, \"z\": 3000, \"width\": 198, \"height\": 110, \"tabOrder\": 3000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.% severe\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% severe\"}, \"Name\": \"accidents.% severe\", \"NativeReferenceName\": \"% severe\"}]}, \"drillFilterOtherVisuals\": true, \"columnProperties\": {\"accidents.% severe\": {\"displayName\": \"% חמורות\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 852,
+          "y": 20,
+          "z": 4000,
+          "width": 198,
+          "height": 110,
+          "config": "{\"name\": \"34e27be0261b4a8f96f8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 852, \"y\": 20, \"z\": 4000, \"width\": 198, \"height\": 110, \"tabOrder\": 4000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.% fatal\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% fatal\"}, \"Name\": \"accidents.% fatal\", \"NativeReferenceName\": \"% fatal\"}]}, \"drillFilterOtherVisuals\": true, \"columnProperties\": {\"accidents.% fatal\": {\"displayName\": \"% קטלניות\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1060,
+          "y": 20,
+          "z": 5000,
+          "width": 198,
+          "height": 110,
+          "config": "{\"name\": \"1a97d70c048d4c35a34b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1060, \"y\": 20, \"z\": 5000, \"width\": 198, \"height\": 110, \"tabOrder\": 5000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.Fatal per billion km\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Fatal per billion km\"}, \"Name\": \"accidents.Fatal per billion km\", \"NativeReferenceName\": \"Fatal per billion km\"}]}, \"drillFilterOtherVisuals\": true, \"columnProperties\": {\"accidents.Fatal per billion km\": {\"displayName\": \"קטלניות למיליארד ק\\\"מ\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 150,
+          "z": 6000,
+          "width": 610,
+          "height": 230,
+          "config": "{\"name\": \"07f93ea2041540e997a5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 150, \"z\": 6000, \"width\": 610, \"height\": 230, \"tabOrder\": 6000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"years.year\"}, {\"queryRef\": \"accidents.Accidents\"}, {\"queryRef\": \"accidents.% severe\"}, {\"queryRef\": \"accidents.% fatal\"}, {\"queryRef\": \"accidents.Fatal per billion km\"}, {\"queryRef\": \"accidents.Per 100M km\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"y0\", \"Entity\": \"years\", \"Type\": 0}, {\"Name\": \"a1\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"y0\"}}, \"Property\": \"year\"}, \"Name\": \"years.year\", \"NativeReferenceName\": \"year\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"Accidents\"}, \"Name\": \"accidents.Accidents\", \"NativeReferenceName\": \"Accidents\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"% severe\"}, \"Name\": \"accidents.% severe\", \"NativeReferenceName\": \"% severe\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"% fatal\"}, \"Name\": \"accidents.% fatal\", \"NativeReferenceName\": \"% fatal\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"Fatal per billion km\"}, \"Name\": \"accidents.Fatal per billion km\", \"NativeReferenceName\": \"Fatal per billion km\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"Per 100M km\"}, \"Name\": \"accidents.Per 100M km\", \"NativeReferenceName\": \"Per 100M km\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'בדיקה 1: לפי שנה (טבלת years)'\"}}}}}]}, \"columnProperties\": {\"years.year\": {\"displayName\": \"שנה\"}, \"accidents.Accidents\": {\"displayName\": \"תאונות\"}, \"accidents.% severe\": {\"displayName\": \"% חמורות\"}, \"accidents.% fatal\": {\"displayName\": \"% קטלניות\"}, \"accidents.Fatal per billion km\": {\"displayName\": \"קטלניות למיליארד ק\\\"מ\"}, \"accidents.Per 100M km\": {\"displayName\": \"תאונות ל־100 מיליון ק\\\"מ\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 400,
+          "z": 7000,
+          "width": 610,
+          "height": 300,
+          "config": "{\"name\": \"86a697c4f6514103b317\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 400, \"z\": 7000, \"width\": 610, \"height\": 300, \"tabOrder\": 7000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"accidents.street_light\"}, {\"queryRef\": \"accidents.Accidents\"}, {\"queryRef\": \"accidents.% fatal\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a0\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"street_light\"}, \"Name\": \"accidents.street_light\", \"NativeReferenceName\": \"street_light\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"Accidents\"}, \"Name\": \"accidents.Accidents\", \"NativeReferenceName\": \"Accidents\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a0\"}}, \"Property\": \"% fatal\"}, \"Name\": \"accidents.% fatal\", \"NativeReferenceName\": \"% fatal\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'בדיקה 2: עמודות מחושבות (street_light)'\"}}}}}]}, \"columnProperties\": {\"accidents.street_light\": {\"displayName\": \"תאורת רחוב\"}, \"accidents.Accidents\": {\"displayName\": \"תאונות\"}, \"accidents.% fatal\": {\"displayName\": \"% קטלניות\"}}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 150,
+          "z": 8000,
+          "width": 610,
+          "height": 550,
+          "config": "{\"name\": \"5d64af67236d4632b3ab\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 150, \"z\": 8000, \"width\": 610, \"height\": 550, \"tabOrder\": 8000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"localities.ses_cluster\"}, {\"queryRef\": \"accidents.Accidents\"}, {\"queryRef\": \"accidents.% severe\"}, {\"queryRef\": \"accidents.Per 1,000 residents\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"l0\", \"Entity\": \"localities\", \"Type\": 0}, {\"Name\": \"a1\", \"Entity\": \"accidents\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l0\"}}, \"Property\": \"ses_cluster\"}, \"Name\": \"localities.ses_cluster\", \"NativeReferenceName\": \"ses_cluster\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"Accidents\"}, \"Name\": \"accidents.Accidents\", \"NativeReferenceName\": \"Accidents\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"% severe\"}, \"Name\": \"accidents.% severe\", \"NativeReferenceName\": \"% severe\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a1\"}}, \"Property\": \"Per 1,000 residents\"}, \"Name\": \"accidents.Per 1,000 residents\", \"NativeReferenceName\": \"Per 1,000 residents\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'בדיקה 3: לפי אשכול חברתי־כלכלי (טבלת localities)'\"}}}}}]}, \"columnProperties\": {\"localities.ses_cluster\": {\"displayName\": \"אשכול חברתי־כלכלי\"}, \"accidents.Accidents\": {\"displayName\": \"תאונות\"}, \"accidents.% severe\": {\"displayName\": \"% חמורות\"}, \"accidents.Per 1,000 residents\": {\"displayName\": \"תאונות ל־1,000 תושבים בשנה\"}}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ]
+}
