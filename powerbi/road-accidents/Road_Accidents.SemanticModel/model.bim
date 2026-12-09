@@ -447,14 +447,14 @@
     ],
     "relationships": [
       {
-        "name": "e8da1e5a-9587-4799-af6a-9f10878f10fd",
+        "name": "ffe02458-7572-4830-a13b-24e535fe563d",
         "fromTable": "accidents",
         "fromColumn": "locality_code",
         "toTable": "localities",
         "toColumn": "locality_code"
       },
       {
-        "name": "8a095575-e282-40e1-953e-9fffa783f86c",
+        "name": "c0262669-f35e-48b6-ab94-be4b769737be",
         "fromTable": "accidents",
         "fromColumn": "year",
         "toTable": "years",

@@ -685,6 +685,27 @@ th { background: var(--accent-soft); }
       </ul>
     </li>
 
+    <li class="entry">
+      <header><span class="time">09.12.2026 · 21:07</span><h3>ערכת הנושא של המגמה בקובץ ה־Power BI</h3></header>
+      <p class="ask">"במחיצה D:\Sites\learn_sql\powerbi_theme יש theme שתואם לצבעים של המגמה, האם אתה יכול להציב את זה בקובץ?"</p>
+      <p><span class="lbl">הבחירה:</span> בתיקייה שתי ערכות של המגמה, בהירה וכהה. לפי המדריך שלהן, הבהירה מתאימה לדפי האתר, והדשבורד בנוי עם טקסט כהה, ולכן נבחרה <code>magama-light.json</code> עם תמונת הרקע <code>magama-background-light.png</code> (פס כותרת כחול כהה בגובה 70 פיקסלים ולוגו בפינה הימנית).</p>
+      <p><span class="lbl">מה נעשה:</span></p>
+      <ul>
+        <li>ערכת הנושא ותמונת הרקע הוכנסו לתיקיית הדוח (<code>StaticResources/RegisteredResources</code>) והוגדרו כערכת הנושא של הדוח וכרקע של כל הדפים.</li>
+        <li>כותרת כל דף עברה לפס הכחול, בלבן, משמאל ללוגו. הפלחים על הפס, בצד שמאל.</li>
+        <li>בדפי הפתיחה, הלקוחה, הסיכום והבדיקה התוכן הוזז מתחת לפס.</li>
+        <li>צבע הרקע במטריצות הוחלף לכחול של המגמה (<code>#25AAE2</code>).</li>
+      </ul>
+      <p><span class="lbl">מה נשאר:</span> לבדוק בפתיחה שערכת הנושא והרקע נטענו. אחר כך לשמור מחדש את <code>Road_Accidents.pbix</code> ולעדכן את <code>road-accidents.zip</code>.</p>
+    </li>
+
+    <li class="entry">
+      <header><span class="time">09.12.2026 · 21:11</span><h3>הקובץ בצבעי המגמה: שמירה מחדש, ZIP ו־commit</h3></header>
+      <p class="ask">"שמרתי את PBIX מחדש, עדכן את קובץ ה־ZIP ובצע commit"</p>
+      <p><span class="lbl">מה נבדק:</span> ב־<code>Road_Accidents.pbix</code> החדש נמצאות ערכת הנושא <code>magama-light.json</code> ותמונת הרקע, וגם הרקע של הדפים מפנה לתמונה. כלומר, ערכת הנושא והרקע נטענו ב־Power BI.</p>
+      <p><span class="lbl">מה נעשה:</span> <code>road-accidents.zip</code> נבנה מחדש מתיקיית הפרויקט, באותו מבנה (התיקייה <code>road-accidents/</code> בראש ה־ZIP). נוספו בו שני קבצים: ערכת הנושא ותמונת הרקע. בדף ההורדה עודכנו גודל ה־ZIP (31 KB) ותיאור הקובץ. נוצר commit עם הקובץ, ה־ZIP, תיקיית הפרויקט, דף ההורדה והיומן.</p>
+    </li>
+
     <!-- LOG-END: new entries go above this line -->
   </ol>
 </section>
