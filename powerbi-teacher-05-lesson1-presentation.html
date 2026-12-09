@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שיעור 1: הדפים ב־Power BI · מצגת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a 1600x900 slide stage scaled to the window (presentation), or all slides stacked (document). RTL. */
+:root {
+  --bg: #E9EDF2;
+  --page: #FCFCFD;
+  --ink: #172033;
+  --muted: #556074;
+  --line: #D6DBE3;
+  --soft: #E4E9F1;
+  --accent: #2457C5;
+  --warm: #A34E16;
+  --deep: #14213D;
+  --deep-ink: #E9EEF8;
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1017; --page: #161D29; --ink: #E7EBF2; --muted: #9AA5B8; --line: #2B3546; --soft: #1F2836;
+    --accent: #84A9FF; --warm: #F0A46F; --deep: #0E1626; --deep-ink: #E7EBF2; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1017; --page: #161D29; --ink: #E7EBF2; --muted: #9AA5B8; --line: #2B3546; --soft: #1F2836;
+  --accent: #84A9FF; --warm: #F0A46F; --deep: #0E1626; --deep-ink: #E7EBF2; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); display: flex; flex-direction: column; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--page); }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: .86em; background: var(--soft); padding: 1px 7px; border-radius: 5px; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+
+/* bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--page); border-bottom: 1px solid var(--line);
+  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar-in { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; max-width: 1600px; margin: 0 auto; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+.brand span { font-weight: 400; color: var(--muted); }
+.spacer { flex: 1; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: none; padding: 6px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--page); }
+.btn { border: 1px solid var(--line); background: var(--page); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+.btn:disabled { opacity: .4; cursor: default; }
+.where { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 64px; text-align: center; }
+.notes-btn[aria-pressed="true"] { background: var(--soft); }
+
+/* stage */
+main { flex: 1; min-height: 0; position: relative; }
+.deck { position: absolute; inset: 0; }
+.slide { width: 1600px; height: 900px; background: var(--page); position: absolute; top: 0; left: 0; transform-origin: 0 0; overflow: hidden; display: none; direction: rtl; border-radius: 6px; box-shadow: 0 6px 30px rgba(20, 33, 61, .12); }
+.slide.on { display: block; }
+.slide > .in { position: absolute; inset: 0; padding: 64px 88px 88px; display: flex; flex-direction: column; gap: 26px; }
+.foot { position: absolute; left: 88px; right: 88px; bottom: 30px; display: flex; justify-content: space-between; font-size: 18px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.notes { display: none; }
+body.shownotes .slide .notes { display: block; position: absolute; left: 88px; right: 88px; bottom: 64px; background: var(--soft); border-radius: 10px; padding: 12px 18px; font-size: 20px; color: var(--ink); }
+
+/* document view */
+body.doc main { overflow-y: auto; }
+body.doc .deck { position: relative; inset: auto; padding-block: 24px 48px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+body.doc .slot { position: relative; flex: none; }
+body.doc .slide { display: block; }
+
+/* type */
+.eyebrow { font-size: 20px; font-weight: 700; letter-spacing: .08em; color: var(--accent); }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+h1 { font-size: 92px; line-height: 1.05; font-weight: 700; letter-spacing: -1px; }
+h1 span { display: block; font-weight: 400; font-size: 60px; color: var(--accent); margin-top: 10px; }
+h2 { font-size: 50px; line-height: 1.15; font-weight: 700; }
+h3 { font-size: 26px; line-height: 1.25; font-weight: 500; }
+p { margin: 0; font-size: 26px; line-height: 1.5; }
+.lead { font-size: 32px; color: var(--muted); max-width: 1180px; }
+.note { font-size: 23px; color: var(--muted); border-right: 4px solid var(--warm); padding-right: 16px; margin-top: auto; }
+.k, .key { font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: var(--warm); background: transparent; }
+.tname { font-size: .82em; background: var(--soft); color: var(--accent); padding: 2px 12px; }
+
+/* cover */
+.slide.cover { background: var(--deep); color: var(--deep-ink); }
+.slide.cover .in { justify-content: center; gap: 34px; padding: 96px 120px; }
+.slide.cover .eyebrow { color: #F0A46F; }
+.slide.cover h1 span { color: #9CB8FF; }
+.slide.cover .lead { color: #B8C4DA; }
+.slide.cover code { background: rgba(255, 255, 255, .1); color: var(--deep-ink); }
+.facts { display: flex; gap: 56px; margin-top: 18px; }
+.facts div { display: flex; flex-direction: column; border-top: 2px solid rgba(255, 255, 255, .25); padding-top: 14px; min-width: 170px; }
+.facts b { font-family: var(--font-display); font-size: 64px; line-height: 1; }
+.facts span { font-size: 22px; color: #B8C4DA; margin-top: 8px; }
+
+/* two columns, stats */
+.two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: start; }
+.text { display: flex; flex-direction: column; gap: 18px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.stats div { background: var(--soft); border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.stats b { font-family: var(--font-display); font-size: 46px; line-height: 1.05; color: var(--accent); overflow-wrap: anywhere; }
+.stats span { font-size: 21px; color: var(--muted); line-height: 1.35; }
+
+/* process */
+.flow { display: flex; align-items: stretch; gap: 10px; margin-top: 10px; }
+.step { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 20px 18px; display: flex; flex-direction: column; gap: 10px; background: var(--page); }
+.step .n { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--page); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 22px; }
+.step h3 { font-size: 28px; font-weight: 700; }
+.step p { font-size: 21px; color: var(--muted); line-height: 1.4; flex: 1; }
+.step code { font-size: 15px; white-space: normal; align-self: flex-start; }
+.arr { align-self: center; font-size: 34px; color: var(--muted); }
+
+/* data tables */
+table { border-collapse: collapse; }
+.data { font-size: 23px; align-self: start; }
+.data.wide { width: 100%; }
+.data th { text-align: right; font-size: 18px; font-weight: 700; color: var(--muted); padding: 8px 14px; border-bottom: 2px solid var(--ink); }
+.data td { padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.35; }
+.data td.num { text-align: left; font-variant-numeric: tabular-nums; direction: ltr; }
+.data tr.tot td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--ink); }
+.data.map td { font-size: 24px; }
+.data.map .old { color: var(--muted); background: none; }
+.arrc { color: var(--muted); text-align: center; }
+.rules { margin: 0; padding-right: 30px; display: flex; flex-direction: column; gap: 14px; font-size: 25px; line-height: 1.45; }
+
+/* column tables on the table slides */
+.tgrid { display: grid; grid-template-columns: 330px 1fr; gap: 40px; align-items: start; flex: 1; min-height: 0; }
+.tnotes { margin: 0; padding-right: 24px; display: flex; flex-direction: column; gap: 16px; font-size: 23px; line-height: 1.45; color: var(--muted); }
+.tnotes code { white-space: normal; }
+.tnotes code.blk { display: block; margin-top: 8px; padding: 8px 10px; font-size: 16px; line-height: 1.5; text-align: left; }
+.cols { width: 100%; font-size: 20px; }
+.cols th { text-align: right; font-size: 16px; font-weight: 700; color: var(--muted); padding: 6px 10px; border-bottom: 2px solid var(--ink); }
+.cols td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.35; }
+.cols .cn { font-family: var(--font-mono); font-weight: 600; font-size: 17px; direction: ltr; text-align: left; white-space: nowrap; }
+.cols .ct { font-family: var(--font-mono); font-size: 15px; color: var(--muted); direction: ltr; text-align: left; }
+.cols .ck { white-space: nowrap; }
+.cols code { font-size: 15px; }
+.cols.sm { font-size: 18px; }
+.halves { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.half { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.half h3 { font-size: 24px; display: flex; flex-direction: column; gap: 6px; }
+.half h3 span { font-family: var(--font-body); font-size: 20px; color: var(--muted); font-weight: 400; }
+
+/* ERD */
+.erd { position: relative; width: 1344px; height: 600px; direction: ltr; margin-inline: auto; }
+.erd .lines { position: absolute; inset: 0; }
+.erd .lines path { fill: none; stroke: var(--muted); stroke-width: 2; }
+.tb { position: absolute; background: var(--page); border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; }
+.tb .h { background: var(--deep); color: var(--deep-ink); font-family: var(--font-mono); font-weight: 600; font-size: 17px; padding: 8px 12px; height: 40px; }
+.tb .f { display: flex; gap: 8px; align-items: center; height: 28px; padding: 0 12px; font-size: 15px; }
+.tb .f code { background: none; padding: 0; font-size: 15px; }
+.tb .f .k { min-width: 22px; font-size: 13px; }
+
+/* example + quirks cards */
+.example { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card { background: var(--soft); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card h3 { font-size: 22px; font-weight: 700; color: var(--accent); }
+.card p { font-size: 21px; line-height: 1.4; }
+.card code { white-space: normal; font-size: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.grid3 .card { padding: 24px 26px; }
+.grid3 .card h3 { font-size: 26px; }
+.grid3 .card p { font-size: 22px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print { .bar { display: none; } }
+</style>
+<style>
+/* Back link to the page's topic in index.html */
+.site-back{color:var(--accent);font-family:var(--font-body,"Assistant","Arial Hebrew",Arial,sans-serif);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print{.site-back{display:none}}
+</style>
+<style>
+/* analyst decks: extra pieces on top of the site presentation layout */
+.in > ul, .in > ol, .pc ul, .pc ol, .pair > ul, .pair > ol { margin: 0; padding-right: 34px; display: flex; flex-direction: column; gap: 12px; font-size: 27px; line-height: 1.45; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.pc { border: 2px solid var(--line); border-radius: 12px; padding: 22px 26px; display: flex; flex-direction: column; gap: 10px; background: var(--page); min-width: 0; }
+.pc.good { border-color: var(--accent); background: var(--soft); }
+.pl { display: block; font-size: 20px; font-weight: 700; color: var(--muted); }
+.pc.good .pl { color: var(--accent); }
+.in > .chips, .chips { flex-direction: row; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; list-style: none; padding: 0; margin: 0; }
+.chips li { padding: 12px 20px; border: 2px solid var(--line); border-radius: 10px; font-weight: 700; font-size: 27px; background: var(--page); }
+.chips li.first { background: var(--accent); border-color: var(--accent); color: var(--page); }
+.chips li.chev { border: none; background: none; padding: 0; color: var(--muted); }
+.callout { border-right: 6px solid var(--warm); background: var(--soft); padding: 18px 24px; border-radius: 10px; font-size: 29px; font-weight: 700; line-height: 1.45; }
+.hint { font-size: 22px; color: var(--muted); }
+.data.wide td, .data.wide th { font-size: 23px; }
+.rate { display: grid; grid-template-columns: 1fr auto; gap: 12px 30px; align-items: center; }
+.rate p { font-size: 25px; }
+.dots { display: flex; gap: 10px; }
+.dots span { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 22px; color: var(--muted); }
+.org3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.ocol { display: flex; flex-direction: column; gap: 9px; border-top: 5px solid var(--accent-deco, var(--accent)); padding-top: 10px; }
+.ocol .pl { font-size: 24px; color: var(--accent); }
+.onode { border: 2px dashed var(--line); border-radius: 8px; padding: 8px 14px; font-size: 24px; font-weight: 700; }
+.onode.db { border-style: solid; border-color: var(--accent); background: var(--soft); }
+.slide.cover .pl { color: #B8C4DA; }
+</style>
+<style>
+/* Drawn Power BI Desktop window (illustration, LTR) */
+.pbi { direction: ltr; text-align: left; border: 1px solid #C8C8C8; border-radius: 8px; overflow: hidden; background: #F3F2F1; display: grid; grid-template-rows: 30px 34px 1fr 30px; grid-template-columns: 44px 1fr auto; height: 640px; font-family: "Segoe UI", "Assistant", Arial, sans-serif; color: #252423; box-shadow: 0 4px 18px rgba(0,0,0,.10); }
+.pbi .tt { grid-column: 1 / -1; background: #F3F2F1; border-bottom: 1px solid #E1DFDD; font-size: 14px; display: flex; align-items: center; justify-content: center; color: #605E5C; }
+.pbi .rb { grid-column: 1 / -1; background: #FFF; border-bottom: 1px solid #E1DFDD; display: flex; gap: 22px; align-items: center; padding: 0 16px; font-size: 14px; color: #605E5C; }
+.pbi .rb b { color: #252423; font-weight: 600; border-bottom: 2px solid #C8A400; padding-bottom: 3px; }
+.pbi .nav { background: #FFF; border-right: 1px solid #E1DFDD; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 12px; }
+.pbi .nav i { width: 20px; height: 18px; border: 2px solid #A19F9D; border-radius: 3px; display: block; }
+.pbi .nav i.on { border-color: #C8A400; background: #FFF4CE; }
+.pbi .cv { position: relative; padding: 14px; overflow: hidden; }
+.pbi .pg { position: absolute; inset: 14px; background: #FFF; box-shadow: 0 1px 4px rgba(0,0,0,.12); padding: 12px; display: grid; gap: 12px; }
+.pbi .side { display: flex; border-left: 1px solid #E1DFDD; background: #FFF; }
+.pbi .pane { width: 230px; border-right: 1px solid #E1DFDD; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.pbi .pane h4 { margin: 0; font-size: 15px; font-weight: 600; }
+.pbi .pane .sec { font-size: 12px; color: #605E5C; font-weight: 600; margin-top: 4px; }
+.pbi .fc { border: 1px solid #C8C6C4; border-radius: 4px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; }
+.pbi .fc.act { border-color: #C8A400; background: #FFFCEB; }
+.pbi .fc b { font-size: 13px; font-weight: 600; }
+.pbi .fc span { font-size: 12px; color: #605E5C; }
+.pbi .tabs3 { display: flex; flex-direction: column; width: 30px; }
+.pbi .tabs3 span { writing-mode: vertical-rl; font-size: 12px; color: #605E5C; padding: 10px 6px; border-bottom: 1px solid #E1DFDD; }
+.pbi .ft { grid-column: 1 / -1; background: #F3F2F1; border-top: 1px solid #E1DFDD; display: flex; align-items: stretch; font-size: 13px; padding-left: 44px; }
+.pbi .ft span { padding: 6px 16px; color: #605E5C; border-right: 1px solid #E1DFDD; direction: rtl; }
+.pbi .ft span.on { background: #FFF; color: #252423; font-weight: 600; border-bottom: 3px solid #C8A400; }
+.vis { border: 1px solid #EDEBE9; padding: 6px 8px; overflow: hidden; display: flex; flex-direction: column; min-height: 0; position: relative; }
+.vis .vt { font-size: 14px; font-weight: 600; margin-bottom: 4px; direction: rtl; text-align: right; }
+.vis table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.vis th { text-align: left; font-weight: 600; padding: 3px 6px; border-bottom: 1px solid #8A8886; white-space: nowrap; }
+.vis td { padding: 3px 6px; border-bottom: 1px solid #F3F2F1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+.vis td.n { text-align: right; }
+.vis tr.sel td { background: #FFF4CE; font-weight: 600; }
+.vis tr.more td { color: #A19F9D; border: 0; }
+.vis .mk { position: absolute; left: 8px; top: 6px; background: #D83B01; color: #FFF; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 10px; direction: rtl; }
+.slc .it { display: flex; align-items: center; gap: 6px; font-size: 13px; padding: 2px 0; }
+.slc .it i { width: 12px; height: 12px; border: 1px solid #605E5C; display: inline-block; }
+.slc .it.on i { background: #252423; border-color: #252423; }
+.slc .dd { border: 1px solid #8A8886; padding: 4px 8px; font-size: 13px; display: flex; justify-content: space-between; }
+.slc .rng { display: flex; gap: 6px; font-size: 13px; margin-top: 4px; }
+.slc .rng span { border: 1px solid #8A8886; padding: 3px 6px; flex: 1; }
+.slc .bar2 { height: 4px; background: #C8C6C4; margin: 14px 4px 4px; position: relative; }
+.slc .bar2 b { position: absolute; top: -4px; height: 12px; background: #252423; }
+.cap { display: flex; gap: 18px; align-items: baseline; }
+.cap p { font-size: 25px; color: var(--muted); }
+.ill { font-size: 16px; color: var(--muted); }
+.slide > .in.tight { gap: 14px; padding-top: 44px; }
+.slide > .in.tight h2 { font-size: 42px; }
+.mlines { position: absolute; inset: 0; }
+.chain { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; direction: rtl; }
+.chain .t { font-family: var(--font-mono); font-weight: 600; font-size: 24px; padding: 12px 18px; border-radius: 10px; border: 2px solid var(--accent); background: var(--page); direction: ltr; }
+.chain .a { font-size: 30px; color: var(--muted); }
+.notes-btn { border: 1px solid var(--line); background: var(--page); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="bar" dir="rtl">
+  <div class="bar-in">
+    <a class="site-back" href="index.html#powerbi-teacher">→ חזרה לנושא: Power BI למורים</a>
+    <div class="brand">Power BI <span>· שיעור 1: הדפים אחרי שבונים אותם</span></div>
+    <div class="spacer"></div>
+    <span id="fs-slot"></span>
+    <button type="button" class="notes-btn" id="notes" aria-pressed="false">הערות למורה</button>
+    <button type="button" class="btn" id="prev">→ הקודם</button>
+    <div class="where" id="where"></div>
+    <button type="button" class="btn" id="next">הבא ←</button>
+    <div class="seg" role="group" aria-label="תצוגה">
+      <button type="button" id="v-slides" aria-pressed="true">מצגת</button>
+      <button type="button" id="v-doc" aria-pressed="false">מסמך</button>
+    </div>
+  </div>
+</div>
+
+<main><div class="deck" id="deck">
+<section class="slide cover" id="s1" data-n="1"><div class="in">
+<div class="eyebrow">Power BI · Northwind · שיעור 1</div>
+<h1>צפייה בנתונים<span>כך נראים הדפים אחרי שבונים אותם</span></h1>
+<p class="lead">ציורים של דפי הדוח ב־Power BI, עם הנתונים האמיתיים של Northwind, בכל שלב של השיעור: לפני לחיצה, אחרי לחיצה, עם מסנן לדף ועם פלחים.</p>
+<div class="facts"><div><b>4</b><span>דפים</span></div><div><b>8</b><span>טבלאות</span></div><div><b>830</b><span>הזמנות</span></div><div><b>0</b><span>שורות SQL</span></div></div>
+</div><div class="notes"><b>למורה:</b> הציורים מבוססים על הנתונים בקובץ, עם התאריכים של 2016–2018. במסך האמיתי הגופנים, הרוחב של העמודות ותבנית התאריך יכולים להיות שונים.</div><div class="foot"><span>שיעור 1 · הדפים ב־Power BI</span><span dir="ltr">1 / 14</span></div></section>
+<section class="slide content" id="s2" data-n="2"><div class="in">
+<div class="eyebrow">המודל</div>
+<h2>הטבלאות כבר מחוברות</h2>
+<div class="chain"><span class="t">customers</span><span class="a">←</span><span class="t">orders</span><span class="a">←</span><span class="t">order_details</span><span class="a">→</span><span class="t">products</span><span class="a">→</span><span class="t">categories</span></div>
+<p>גם <code>employees</code> ו־<code>shippers</code> מחוברות ל־<code>orders</code>, ו־<code>suppliers</code> ל־<code>products</code>.</p>
+<p class="callout">כל דף בהמשך הוא שרשרת של טבלאות מהמודל. לחיצה בטבלה אחת מסננת את הטבלאות שאחריה בשרשרת, כמו JOIN ו־WHERE, בלי לכתוב SQL.</p>
+</div><div class="foot"><span>שיעור 1 · הדפים ב־Power BI</span><span dir="ltr">2 / 14</span></div></section>
+<section class="slide content" id="s3" data-n="3"><div class="in tight">
+<div class="eyebrow">1 · הדף לקוחות והזמנות</div><div class="cap"><h2>שתי טבלאות, לפני לחיצה</h2></div><p class="lead" style="font-size:25px">למעלה 91 לקוחות, למטה 830 הזמנות. שם העובד וחברת המשלוחים בטבלה התחתונה מגיעים מטבלאות אחרות, דרך הקשרים.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr;grid-template-rows:1fr 1fr"><div class="vis"><div class="vt">לקוחות</div><table><tr><th>company_name</th><th>contact_name</th><th>city</th><th>country</th><th>phone</th></tr><tr><td>Alfreds Futterkiste</td><td>Maria Anders</td><td>Berlin</td><td>Germany</td><td>030-0074321</td></tr><tr><td>Ana Trujillo Emparedados y helados</td><td>Ana Trujillo</td><td>México D.F.</td><td>Mexico</td><td>(5) 555-4729</td></tr><tr><td>Antonio Moreno Taquería</td><td>Antonio Moreno</td><td>México D.F.</td><td>Mexico</td><td>(5) 555-3932</td></tr><tr><td>Around the Horn</td><td>Thomas Hardy</td><td>London</td><td>UK</td><td>(171) 555-7788</td></tr><tr><td>B&#x27;s Beverages</td><td>Victoria Ashworth</td><td>London</td><td>UK</td><td>(171) 555-1212</td></tr><tr><td>Berglunds snabbköp</td><td>Christina Berglund</td><td>Luleå</td><td>Sweden</td><td>0921-12 34 65</td></tr><tr class="more"><td colspan="5">… ועוד 85 שורות (גוללים בטבלה)</td></tr></table></div><div class="vis"><div class="vt">הזמנות</div><table><tr><th>order_id</th><th>order_date</th><th>required_date</th><th>shipped_date</th><th>freight</th><th>ship_city</th><th>last_name</th><th>shipper</th></tr><tr><td class=n>10248</td><td>04/07/2016</td><td>01/08/2016</td><td>16/07/2016</td><td class=n>32.38</td><td>Reims</td><td>Buchanan</td><td>Federal Shipping</td></tr><tr><td class=n>10249</td><td>05/07/2016</td><td>16/08/2016</td><td>10/07/2016</td><td class=n>11.61</td><td>Münster</td><td>Suyama</td><td>Speedy Express</td></tr><tr><td class=n>10250</td><td>08/07/2016</td><td>05/08/2016</td><td>12/07/2016</td><td class=n>65.83</td><td>Rio de Janeiro</td><td>Peacock</td><td>United Package</td></tr><tr><td class=n>10251</td><td>08/07/2016</td><td>05/08/2016</td><td>15/07/2016</td><td class=n>41.34</td><td>Lyon</td><td>Leverling</td><td>Speedy Express</td></tr><tr><td class=n>10252</td><td>09/07/2016</td><td>06/08/2016</td><td>11/07/2016</td><td class=n>51.30</td><td>Charleroi</td><td>Peacock</td><td>United Package</td></tr><tr><td class=n>10253</td><td>10/07/2016</td><td>24/07/2016</td><td>16/07/2016</td><td class=n>58.17</td><td>Rio de Janeiro</td><td>Leverling</td><td>United Package</td></tr><tr class="more"><td colspan="8">… ועוד 824 שורות (גוללים בטבלה)</td></tr></table></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="on">לקוחות והזמנות</span><span class="">משלוחים</span><span class="">מוצרים</span><span class="">עובדים</span></div></div>
+</div><div class="notes"><b>למורה:</b> להראות שכל טבלה נגללת בנפרד. למעלה העמודות מ־customers, למטה מ־orders, employees ו־shippers.</div><div class="foot"><span>שיעור 1 · הדפים ב־Power BI</span><span dir="ltr">3 / 14</span></div></section>
+<section class="slide content" id="s4" data-n="4"><div class="in tight">
+<div class="eyebrow">1 · סינון בלחיצה</div><div class="cap"><h2>לוחצים על Alfreds Futterkiste</h2></div><p class="lead" style="font-size:25px">הטבלה התחתונה מציגה רק את 6 ההזמנות של הלקוח. לחיצה נוספת על השורה מבטלת את הסינון.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr;grid-template-rows:1fr 1fr"><div class="vis"><span class="mk">לחיצה</span><div class="vt">לקוחות</div><table><tr><th>company_name</th><th>contact_name</th><th>city</th><th>country</th><th>phone</th></tr><tr class="sel"><td>Alfreds Futterkiste</td><td>Maria Anders</td><td>Berlin</td><td>Germany</td><td>030-0074321</td></tr><tr><td>Ana Trujillo Emparedados y helados</td><td>Ana Trujillo</td><td>México D.F.</td><td>Mexico</td><td>(5) 555-4729</td></tr><tr><td>Antonio Moreno Taquería</td><td>Antonio Moreno</td><td>México D.F.</td><td>Mexico</td><td>(5) 555-3932</td></tr><tr><td>Around the Horn</td><td>Thomas Hardy</td><td>London</td><td>UK</td><td>(171) 555-7788</td></tr><tr><td>B&#x27;s Beverages</td><td>Victoria Ashworth</td><td>London</td><td>UK</td><td>(171) 555-1212</td></tr><tr><td>Berglunds snabbköp</td><td>Christina Berglund</td><td>Luleå</td><td>Sweden</td><td>0921-12 34 65</td></tr><tr class="more"><td colspan="5">… ועוד 85 שורות (גוללים בטבלה)</td></tr></table></div><div class="vis"><div class="vt">הזמנות</div><table><tr><th>order_id</th><th>order_date</th><th>required_date</th><th>shipped_date</th><th>freight</th><th>ship_city</th><th>last_name</th><th>shipper</th></tr><tr><td class=n>10643</td><td>25/08/2017</td><td>22/09/2017</td><td>02/09/2017</td><td class=n>29.46</td><td>Berlin</td><td>Suyama</td><td>Speedy Express</td></tr><tr><td class=n>10692</td><td>03/10/2017</td><td>31/10/2017</td><td>13/10/2017</td><td class=n>61.02</td><td>Berlin</td><td>Peacock</td><td>United Package</td></tr><tr><td class=n>10702</td><td>13/10/2017</td><td>24/11/2017</td><td>21/10/2017</td><td class=n>23.94</td><td>Berlin</td><td>Peacock</td><td>Speedy Express</td></tr><tr><td class=n>10835</td><td>15/01/2018</td><td>12/02/2018</td><td>21/01/2018</td><td class=n>69.53</td><td>Berlin</td><td>Davolio</td><td>Federal Shipping</td></tr><tr><td class=n>10952</td><td>16/03/2018</td><td>27/04/2018</td><td>24/03/2018</td><td class=n>40.42</td><td>Berlin</td><td>Davolio</td><td>Speedy Express</td></tr><tr><td class=n>11011</td><td>09/04/2018</td><td>07/05/2018</td><td>13/04/2018</td><td class=n>1.21</td><td>Berlin</td><td>Leverling</td><td>Speedy Express</td></tr></table></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="on">לקוחות והזמנות</span><span class="">משלוחים</span><span class="">מוצרים</span><span class="">עובדים</span></div></div>
+</div><div class="notes"><b>למורה:</b> ב־SQL זה היה WHERE customer_id = 'ALFKI' עם שני JOIN. לנסות גם Ctrl + לחיצה על לקוח נוסף, ואת FISSA שאין לו הזמנות.</div><div class="foot"><span>שיעור 1 · הדפים ב־Power BI</span><span dir="ltr">4 / 14</span></div></section>
+<section class="slide content" id="s5" data-n="5"><div class="in tight">
+<div class="eyebrow">2 · כיוון הסינון</div><div class="cap"><h2>ומה אם לוחצים על הזמנה?</h2></div><p class="lead" style="font-size:25px">בציור: טבלת הלקוחות לא משתנה. הסינון עובר מהצד של "אחד" (לקוח) לצד של "הרבה" (הזמנות), ולא בכיוון ההפוך.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr;grid-template-rows:1fr 1fr"><div class="vis"><div class="vt">לקוחות</div><table><tr><th>company_name</th><th>contact_name</th><th>city</th><th>country</th><th>phone</th></tr><tr><td>Alfreds Futterkiste</td><td>Maria Anders</td><td>Berlin</td><td>Germany</td><td>030-0074321</td></tr><tr><td>Ana Trujillo Emparedados y helados</td><td>Ana Trujillo</td><td>México D.F.</td><td>Mexico</td><td>(5) 555-4729</td></tr><tr><td>Antonio Moreno Taquería</td><td>Antonio Moreno</td><td>México D.F.</td><td>Mexico</td><td>(5) 555-3932</td></tr><tr><td>Around the Horn</td><td>Thomas Hardy</td><td>London</td><td>UK</td><td>(171) 555-7788</td></tr><tr><td>B&#x27;s Beverages</td><td>Victoria Ashworth</td><td>London</td><td>UK</td><td>(171) 555-1212</td></tr><tr><td>Berglunds snabbköp</td><td>Christina Berglund</td><td>Luleå</td><td>Sweden</td><td>0921-12 34 65</td></tr><tr class="more"><td colspan="5">… ועוד 85 שורות (גוללים בטבלה)</td></tr></table></div><div class="vis"><span class="mk">לחיצה</span><div class="vt">הזמנות</div><table><tr><th>order_id</th><th>order_date</th><th>required_date</th><th>shipped_date</th><th>freight</th><th>ship_city</th><th>last_name</th><th>shipper</th></tr><tr class="sel"><td class=n>10248</td><td>04/07/2016</td><td>01/08/2016</td><td>16/07/2016</td><td class=n>32.38</td><td>Reims</td><td>Buchanan</td><td>Federal Shipping</td></tr><tr><td class=n>10249</td><td>05/07/2016</td><td>16/08/2016</td><td>10/07/2016</td><td class=n>11.61</td><td>Münster</td><td>Suyama</td><td>Speedy Express</td></tr><tr><td class=n>10250</td><td>08/07/2016</td><td>05/08/2016</td><td>12/07/2016</td><td class=n>65.83</td><td>Rio de Janeiro</td><td>Peacock</td><td>United Package</td></tr><tr><td class=n>10251</td><td>08/07/2016</td><td>05/08/2016</td><td>15/07/2016</td><td class=n>41.34</td><td>Lyon</td><td>Leverling</td><td>Speedy Express</td></tr><tr><td class=n>10252</td><td>09/07/2016</td><td>06/08/2016</td><td>11/07/2016</td><td class=n>51.30</td><td>Charleroi</td><td>Peacock</td><td>United Package</td></tr><tr><td class=n>10253</td><td>10/07/2016</td><td>24/07/2016</td><td>16/07/2016</td><td class=n>58.17</td><td>Rio de Janeiro</td><td>Leverling</td><td>United Package</td></tr><tr class="more"><td colspan="8">… ועוד 824 שורות (גוללים בטבלה)</td></tr></table></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="on">לקוחות והזמנות</span><span class="">משלוחים</span><span class="">מוצרים</span><span class="">עובדים</span></div></div>
+</div><div class="notes"><b>למורה:</b> זה מה שצפוי לפי כיוון החץ במודל. כדאי לבדוק מראש בקובץ ולהראות לתלמידים בתצוגת המודל.</div><div class="foot"><span>שיעור 1 · הדפים ב־Power BI</span><span dir="ltr">5 / 14</span></div></section>
+<section class="slide content" id="s6" data-n="6"><div class="in tight">
+<div class="eyebrow">3 · שרשרת של שלוש טבלאות</div><div class="cap"><h2>לקוח ← ההזמנות שלו ← כל המוצרים שקנה</h2></div><p class="lead" style="font-size:25px">בחירה של לקוח אחד מסננת שתי טבלאות: 6 הזמנות ו־12 שורות הזמנה.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr"><div class="vis" style="grid-row:1"><span class="mk">לחיצה</span><div class="vt">לקוחות</div><table><tr><th>company_name</th><th>city</th><th>country</th></tr><tr class="sel"><td>Alfreds Futterkiste</td><td>Berlin</td><td>Germany</td></tr><tr><td>Ana Trujillo Emparedados y helados</td><td>México D.F.</td><td>Mexico</td></tr><tr><td>Antonio Moreno Taquería</td><td>México D.F.</td><td>Mexico</td></tr><tr><td>Around the Horn</td><td>London</td><td>UK</td></tr><tr><td>B&#x27;s Beverages</td><td>London</td><td>UK</td></tr><tr class="more"><td colspan="3">… ועוד 86 שורות (גוללים בטבלה)</td></tr></table></div><div class="vis"><div class="vt">הזמנות</div><table><tr><th>order_id</th><th>order_date</th><th>shipped_date</th><th>shipper</th></tr><tr><td>10643</td><td>25/08/2017</td><td>02/09/2017</td><td>Speedy Express</td></tr><tr><td>10692</td><td>03/10/2017</td><td>13/10/2017</td><td>United Package</td></tr><tr><td>10702</td><td>13/10/2017</td><td>21/10/2017</td><td>Speedy Express</td></tr><tr><td>10835</td><td>15/01/2018</td><td>21/01/2018</td><td>Federal Shipping</td></tr><tr><td>10952</td><td>16/03/2018</td><td>24/03/2018</td><td>Speedy Express</td></tr><tr><td>11011</td><td>09/04/2018</td><td>13/04/2018</td><td>Speedy Express</td></tr></table></div><div class="vis" style="grid-column:1 / -1"><div class="vt">שורות ההזמנה</div><table><tr><th>order_id</th><th>product_name</th><th>category_name</th><th>unit_price</th><th>quantity</th><th>discount</th></tr><tr><td class=n>10643</td><td>Rössle Sauerkraut</td><td>Produce</td><td class=n>45.60</td><td class=n>15</td><td class=n>0.25</td></tr><tr><td class=n>10643</td><td>Chartreuse verte</td><td>Beverages</td><td class=n>18.00</td><td class=n>21</td><td class=n>0.25</td></tr><tr><td class=n>10643</td><td>Spegesild</td><td>Seafood</td><td class=n>12.00</td><td class=n>2</td><td class=n>0.25</td></tr><tr><td class=n>10692</td><td>Vegie-spread</td><td>Condiments</td><td class=n>43.90</td><td class=n>20</td><td class=n>0.00</td></tr><tr><td class=n>10702</td><td>Aniseed Syrup</td><td>Condiments</td><td class=n>10.00</td><td class=n>6</td><td class=n>0.00</td></tr><tr><td class=n>10702</td><td>Lakkalikööri</td><td>Beverages</td><td class=n>18.00</td><td class=n>15</td><td class=n>0.00</td></tr><tr><td class=n>10835</td><td>Raclette Courdavault</td><td>Dairy Products</td><td class=n>55.00</td><td class=n>15</td><td class=n>0.00</td></tr><tr><td class=n>10835</td><td>Original Frankfurter grüne Soße</td><td>Condiments</td><td class=n>13.00</td><td class=n>2</td><td class=n>0.20</td></tr><tr class="more"><td colspan="6">… ועוד 4 שורות (גוללים בטבלה)</td></tr></table></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="on">לקוחות והזמנות</span><span class="">משלוחים</span><span class="">מוצרים</span><span class="">עובדים</span></div></div>
+</div><div class="notes"><b>למורה:</b> שלוש טבלאות ולחיצה אחת במקום ארבעה JOIN.</div><div class="foot"><span>שיעור 1 · הדפים ב־Power BI</span><span dir="ltr">6 / 14</span></div></section>
+<section class="slide content" id="s7" data-n="7"><div class="in tight">
+<div class="eyebrow">3 · שרשרת של שלוש טבלאות</div><div class="cap"><h2>ועכשיו לוחצים על הזמנה 10643</h2></div><p class="lead" style="font-size:25px">שורות ההזמנה מציגות רק את 3 המוצרים של ההזמנה הזאת, עם המחיר ששולם ביום ההזמנה וההנחה.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr"><div class="vis"><div class="vt">לקוחות</div><table><tr><th>company_name</th><th>city</th><th>country</th></tr><tr class="sel"><td>Alfreds Futterkiste</td><td>Berlin</td><td>Germany</td></tr><tr><td>Ana Trujillo Emparedados y helados</td><td>México D.F.</td><td>Mexico</td></tr><tr><td>Antonio Moreno Taquería</td><td>México D.F.</td><td>Mexico</td></tr><tr><td>Around the Horn</td><td>London</td><td>UK</td></tr><tr><td>B&#x27;s Beverages</td><td>London</td><td>UK</td></tr><tr class="more"><td colspan="3">… ועוד 86 שורות (גוללים בטבלה)</td></tr></table></div><div class="vis"><span class="mk">לחיצה</span><div class="vt">הזמנות</div><table><tr><th>order_id</th><th>order_date</th><th>shipped_date</th><th>shipper</th></tr><tr class="sel"><td>10643</td><td>25/08/2017</td><td>02/09/2017</td><td>Speedy Express</td></tr><tr><td>10692</td><td>03/10/2017</td><td>13/10/2017</td><td>United Package</td></tr><tr><td>10702</td><td>13/10/2017</td><td>21/10/2017</td><td>Speedy Express</td></tr><tr><td>10835</td><td>15/01/2018</td><td>21/01/2018</td><td>Federal Shipping</td></tr><tr><td>10952</td><td>16/03/2018</td><td>24/03/2018</td><td>Speedy Express</td></tr><tr><td>11011</td><td>09/04/2018</td><td>13/04/2018</td><td>Speedy Express</td></tr></table></div><div class="vis" style="grid-column:1 / -1"><div class="vt">שורות ההזמנה</div><table><tr><th>order_id</th><th>product_name</th><th>category_name</th><th>unit_price</th><th>quantity</th><th>discount</th></tr><tr><td class=n>10643</td><td>Rössle Sauerkraut</td><td>Produce</td><td class=n>45.60</td><td class=n>15</td><td class=n>0.25</td></tr><tr><td class=n>10643</td><td>Chartreuse verte</td><td>Beverages</td><td class=n>18.00</td><td class=n>21</td><td class=n>0.25</td></tr><tr><td class=n>10643</td><td>Spegesild</td><td>Seafood</td><td class=n>12.00</td><td class=n>2</td><td class=n>0.25</td></tr></table></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="on">לקוחות והזמנות</span><span class="">משלוחים</span><span class="">מוצרים</span><span class="">עובדים</span></div></div>
+</div><div class="notes"><b>למורה:</b> Spegesild בהנחה של 25%. המחיר בשורה (unit_price) הוא המחיר ששולם, לא המחיר הנוכחי של המוצר.</div><div class="foot"><span>שיעור 1 · הדפים ב־Power BI</span><span dir="ltr">7 / 14</span></div></section>
+<section class="slide content" id="s8" data-n="8"><div class="in tight">
+<div class="eyebrow">4 · מסנן לדף</div><div class="cap"><h2>Filters on this page: country = Brazil</h2></div><p class="lead" style="font-size:25px">מסנן אחד בחלונית Filters, וכל שלוש הטבלאות מסתננות: 9 לקוחות מברזיל, 83 ההזמנות שלהם והמוצרים שקנו.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr"><div class="vis"><div class="vt">לקוחות</div><table><tr><th>company_name</th><th>city</th><th>country</th></tr><tr><td>Comércio Mineiro</td><td>Sao Paulo</td><td>Brazil</td></tr><tr><td>Familia Arquibaldo</td><td>Sao Paulo</td><td>Brazil</td></tr><tr><td>Gourmet Lanchonetes</td><td>Campinas</td><td>Brazil</td></tr><tr><td>Hanari Carnes</td><td>Rio de Janeiro</td><td>Brazil</td></tr><tr><td>Que Delícia</td><td>Rio de Janeiro</td><td>Brazil</td></tr><tr class="more"><td colspan="3">… ועוד 4 שורות (גוללים בטבלה)</td></tr></table></div><div class="vis"><div class="vt">הזמנות</div><table><tr><th>order_id</th><th>order_date</th><th>shipped_date</th><th>shipper</th></tr><tr><td>10250</td><td>08/07/2016</td><td>12/07/2016</td><td>United Package</td></tr><tr><td>10253</td><td>10/07/2016</td><td>16/07/2016</td><td>United Package</td></tr><tr><td>10256</td><td>15/07/2016</td><td>17/07/2016</td><td>United Package</td></tr><tr><td>10261</td><td>19/07/2016</td><td>30/07/2016</td><td>United Package</td></tr><tr><td>10287</td><td>22/08/2016</td><td>28/08/2016</td><td>Federal Shipping</td></tr><tr><td>10290</td><td>27/08/2016</td><td>03/09/2016</td><td>Speedy Express</td></tr><tr class="more"><td colspan="4">… ועוד 77 שורות (גוללים בטבלה)</td></tr></table></div><div class="vis" style="grid-column:1 / -1"><div class="vt">שורות ההזמנה</div><table><tr><th>order_id</th><th>product_name</th><th>category_name</th><th>unit_price</th><th>quantity</th><th>discount</th></tr><tr><td class=n>10250</td><td>Jack&#x27;s New England Clam Chowder</td><td>Seafood</td><td class=n>7.70</td><td class=n>10</td><td class=n>0.00</td></tr><tr><td class=n>10250</td><td>Manjimup Dried Apples</td><td>Produce</td><td class=n>42.40</td><td class=n>35</td><td class=n>0.15</td></tr><tr><td class=n>10250</td><td>Louisiana Fiery Hot Pepper Sauce</td><td>Condiments</td><td class=n>16.80</td><td class=n>15</td><td class=n>0.15</td></tr><tr><td class=n>10253</td><td>Gorgonzola Telino</td><td>Dairy Products</td><td class=n>10.00</td><td class=n>20</td><td class=n>0.00</td></tr><tr><td class=n>10253</td><td>Chartreuse verte</td><td>Beverages</td><td class=n>14.40</td><td class=n>42</td><td class=n>0.00</td></tr><tr><td class=n>10253</td><td>Maxilaku</td><td>Confections</td><td class=n>16.00</td><td class=n>40</td><td class=n>0.00</td></tr></table></div></div></div><div class="side"><div class="pane"><h4>Filters</h4><div class="sec">Filters on this page</div><div class="fc act"><b>country</b><span>is Brazil</span></div><div class="sec">Filters on all pages</div><div class="fc"><span>Add data fields here</span></div></div><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="on">לקוחות והזמנות</span><span class="">משלוחים</span><span class="">מוצרים</span><span class="">עובדים</span></div></div>
+</div><div class="notes"><b>למורה:</b> להראות את שלוש הרמות בחלונית: מסנן לוויזואל, לדף ולכל הדוח. להעביר את המסנן לוויזואל אחד ולראות שרק הוא מסתנן.</div><div class="foot"><span>שיעור 1 · הדפים ב־Power BI</span><span dir="ltr">8 / 14</span></div></section>
+<section class="slide content" id="s9" data-n="9"><div class="in tight">
+<div class="eyebrow">5 · פלחים</div><div class="cap"><h2>פלח של ארץ ופלח של עיר</h2></div><p class="lead" style="font-size:25px">בוחרים Germany: בפלח הערים נשארות רק 11 הערים של גרמניה. בוחרים Berlin: לקוח אחד וההזמנות שלו.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:230px 1fr;grid-template-rows:auto 1fr"><div class="vis slc"><div class="vt">country</div><div class="dd"><span>Germany</span><span>⌄</span></div></div><div class="vis"><div class="vt">לקוחות</div><table><tr><th>company_name</th><th>city</th><th>country</th></tr><tr><td>Alfreds Futterkiste</td><td>Berlin</td><td>Germany</td></tr></table></div><div class="vis slc"><div class="vt">city</div><div class="it"><i></i>Aachen</div><div class="it on"><i></i>Berlin</div><div class="it"><i></i>Brandenburg</div><div class="it"><i></i>Cunewalde</div><div class="it"><i></i>Frankfurt a.M.</div><div class="it"><i></i>Köln</div><div class="it"><i></i>Leipzig</div><div class="it"><i></i>Mannheim</div><div class="it"><i></i>München</div><div class="it"><i></i>Münster</div><div class="it"><i></i>Stuttgart</div></div><div class="vis"><div class="vt">הזמנות</div><table><tr><th>order_id</th><th>order_date</th><th>shipped_date</th><th>shipper</th></tr><tr><td>10643</td><td>25/08/2017</td><td>02/09/2017</td><td>Speedy Express</td></tr><tr><td>10692</td><td>03/10/2017</td><td>13/10/2017</td><td>United Package</td></tr><tr><td>10702</td><td>13/10/2017</td><td>21/10/2017</td><td>Speedy Express</td></tr><tr><td>10835</td><td>15/01/2018</td><td>21/01/2018</td><td>Federal Shipping</td></tr><tr><td>10952</td><td>16/03/2018</td><td>24/03/2018</td><td>Speedy Express</td></tr><tr><td>11011</td><td>09/04/2018</td><td>13/04/2018</td><td>Speedy Express</td></tr></table></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="on">לקוחות והזמנות</span><span class="">משלוחים</span><span class="">מוצרים</span><span class="">עובדים</span></div></div>
+</div><div class="notes"><b>למורה:</b> פלח הוא חלק מהדף, ומי שקורא את הדוח רואה מה נבחר. בפלח העליון: Style ← Dropdown.</div><div class="foot"><span>שיעור 1 · הדפים ב־Power BI</span><span dir="ltr">9 / 14</span></div></section>
+<section class="slide content" id="s10" data-n="10"><div class="in tight">
+<div class="eyebrow">6 · פלח של תאריכים</div><div class="cap"><h2>רק ינואר 2017</h2></div><p class="lead" style="font-size:25px">פלח על ינואר 2017: 33 הזמנות. טבלת הלקוחות לא משתנה, כי הפלח הוא על ההזמנות.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:260px 1fr;grid-template-rows:auto 1fr"><div class="vis slc"><div class="vt">order_date</div><div class="rng"><span>01/01/2017</span><span>31/01/2017</span></div><div class="bar2"><b style="left:33%;width:6%"></b></div></div><div class="vis"><div class="vt">לקוחות</div><table><tr><th>company_name</th><th>city</th><th>country</th></tr><tr><td>Alfreds Futterkiste</td><td>Berlin</td><td>Germany</td></tr><tr><td>Ana Trujillo Emparedados y helados</td><td>México D.F.</td><td>Mexico</td></tr><tr><td>Antonio Moreno Taquería</td><td>México D.F.</td><td>Mexico</td></tr><tr><td>Around the Horn</td><td>London</td><td>UK</td></tr><tr class="more"><td colspan="3">… ועוד 87 שורות (גוללים בטבלה)</td></tr></table></div><div></div><div class="vis"><div class="vt">הזמנות</div><table><tr><th>order_id</th><th>order_date</th><th>required_date</th><th>shipped_date</th><th>freight</th><th>ship_city</th><th>last_name</th><th>shipper</th></tr><tr><td class=n>10400</td><td>01/01/2017</td><td>29/01/2017</td><td>16/01/2017</td><td class=n>83.93</td><td>London</td><td>Davolio</td><td>Federal Shipping</td></tr><tr><td class=n>10401</td><td>01/01/2017</td><td>29/01/2017</td><td>10/01/2017</td><td class=n>12.51</td><td>Albuquerque</td><td>Davolio</td><td>Speedy Express</td></tr><tr><td class=n>10402</td><td>02/01/2017</td><td>13/02/2017</td><td>10/01/2017</td><td class=n>67.88</td><td>Graz</td><td>Callahan</td><td>United Package</td></tr><tr><td class=n>10403</td><td>03/01/2017</td><td>31/01/2017</td><td>09/01/2017</td><td class=n>73.79</td><td>Graz</td><td>Peacock</td><td>Federal Shipping</td></tr><tr><td class=n>10404</td><td>03/01/2017</td><td>31/01/2017</td><td>08/01/2017</td><td class=n>155.97</td><td>Bergamo</td><td>Fuller</td><td>Speedy Express</td></tr><tr><td class=n>10405</td><td>06/01/2017</td><td>03/02/2017</td><td>22/01/2017</td><td class=n>34.82</td><td>I. de Margarita</td><td>Davolio</td><td>Speedy Express</td></tr><tr class="more"><td colspan="8">… ועוד 27 שורות (גוללים בטבלה)</td></tr></table></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="on">לקוחות והזמנות</span><span class="">משלוחים</span><span class="">מוצרים</span><span class="">עובדים</span></div></div>
+</div><div class="notes"><b>למורה:</b> שוב כיוון הסינון: הפלח על orders לא עולה ל־customers. כדאי לבדוק בקובץ לפני השיעור.</div><div class="foot"><span>שיעור 1 · הדפים ב־Power BI</span><span dir="ltr">10 / 14</span></div></section>
+<section class="slide content" id="s11" data-n="11"><div class="in tight">
+<div class="eyebrow">7 · הדף משלוחים</div><div class="cap"><h2>Speedy Express, משלוחים לצרפת</h2></div><p class="lead" style="font-size:25px">פלח של ארץ היעד ולחיצה על חברה פועלים יחד: 27 הזמנות. חברות 4–6 בטבלה לא שלחו אף הזמנה.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:230px 1fr;grid-template-rows:auto 1fr"><div class="vis slc"><div class="vt">ship_country</div><div class="dd"><span>France</span><span>⌄</span></div></div><div class="vis"><span class="mk">לחיצה</span><div class="vt">חברות משלוחים</div><table><tr><th>shipper_id</th><th>company_name</th><th>phone</th></tr><tr class="sel"><td>1</td><td>Speedy Express</td><td>(503) 555-9831</td></tr><tr><td>2</td><td>United Package</td><td>(503) 555-3199</td></tr><tr><td>3</td><td>Federal Shipping</td><td>(503) 555-9931</td></tr><tr><td>4</td><td>Alliance Shippers</td><td>1-800-222-0451</td></tr><tr><td>5</td><td>UPS</td><td>1-800-782-7892</td></tr><tr><td>6</td><td>DHL</td><td>1-800-225-5345</td></tr></table></div><div></div><div class="vis"><div class="vt">הזמנות</div><table><tr><th>order_id</th><th>order_date</th><th>shipped_date</th><th>freight</th><th>ship_city</th><th>ship_country</th><th>customer</th></tr><tr><td class=n>10251</td><td>08/07/2016</td><td>15/07/2016</td><td class=n>41.34</td><td>Lyon</td><td>France</td><td>Victuailles en stock</td></tr><tr><td class=n>10265</td><td>25/07/2016</td><td>12/08/2016</td><td class=n>55.28</td><td>Strasbourg</td><td>France</td><td>Blondesddsl père et fils</td></tr><tr><td class=n>10274</td><td>06/08/2016</td><td>16/08/2016</td><td class=n>6.01</td><td>Reims</td><td>France</td><td>Vins et alcools Chevalier</td></tr><tr><td class=n>10331</td><td>16/10/2016</td><td>21/10/2016</td><td class=n>10.19</td><td>Marseille</td><td>France</td><td>Bon app&#x27;</td></tr><tr><td class=n>10358</td><td>20/11/2016</td><td>27/11/2016</td><td class=n>19.64</td><td>Toulouse</td><td>France</td><td>La maison d&#x27;Asie</td></tr><tr><td class=n>10362</td><td>25/11/2016</td><td>28/11/2016</td><td class=n>96.04</td><td>Marseille</td><td>France</td><td>Bon app&#x27;</td></tr><tr><td class=n>10371</td><td>03/12/2016</td><td>24/12/2016</td><td class=n>0.45</td><td>Toulouse</td><td>France</td><td>La maison d&#x27;Asie</td></tr><tr><td class=n>10408</td><td>08/01/2017</td><td>14/01/2017</td><td class=n>11.26</td><td>Lille</td><td>France</td><td>Folies gourmandes</td></tr><tr class="more"><td colspan="7">… ועוד 19 שורות (גוללים בטבלה)</td></tr></table></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="">לקוחות והזמנות</span><span class="on">משלוחים</span><span class="">מוצרים</span><span class="">עובדים</span></div></div>
+</div><div class="notes"><b>למורה:</b> שני מסננים יחד, כמו AND. טבלת החברות לא מסתננת לפי הפלח, כי היא הצד של 'אחד'.</div><div class="foot"><span>שיעור 1 · הדפים ב־Power BI</span><span dir="ltr">11 / 14</span></div></section>
+<section class="slide content" id="s12" data-n="12"><div class="in tight">
+<div class="eyebrow">8 · הדף מוצרים</div><div class="cap"><h2>Dairy Products ← Camembert Pierrot ← גרמניה</h2></div><p class="lead" style="font-size:25px">שורות ההזמנה מסתננות משני הכיוונים, מהמוצר ומארץ הלקוח: 10 מכירות ללקוחות מגרמניה.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:200px 220px 1fr;grid-template-rows:auto 1fr"><div class="vis slc"><div class="vt">country</div><div class="dd"><span>Germany</span><span>⌄</span></div></div><div class="vis"><span class="mk">לחיצה</span><div class="vt">קטגוריות</div><table><tr><th>category_name</th></tr><tr><td>Beverages</td></tr><tr><td>Condiments</td></tr><tr><td>Confections</td></tr><tr class="sel"><td>Dairy Products</td></tr><tr><td>Grains/Cereals</td></tr><tr><td>Meat/Poultry</td></tr><tr><td>Produce</td></tr><tr><td>Seafood</td></tr></table></div><div class="vis"><span class="mk">לחיצה</span><div class="vt">מוצרים</div><table><tr><th>product_name</th><th>unit_price</th><th>units_in_stock</th><th>supplier</th></tr><tr class="sel"><td>Camembert Pierrot</td><td class=n>34.00</td><td class=n>19</td><td>Gai pâturage</td></tr><tr><td>Flotemysost</td><td class=n>21.50</td><td class=n>26</td><td>Norske Meierier</td></tr><tr><td>Geitost</td><td class=n>2.50</td><td class=n>112</td><td>Norske Meierier</td></tr><tr><td>Gorgonzola Telino</td><td class=n>12.50</td><td class=n>0</td><td>Formaggi Fortini s.r.l.</td></tr><tr><td>Gudbrandsdalsost</td><td class=n>36.00</td><td class=n>26</td><td>Norske Meierier</td></tr><tr><td>Mascarpone Fabioli</td><td class=n>32.00</td><td class=n>9</td><td>Formaggi Fortini s.r.l.</td></tr><tr><td>Mozzarella di Giovanni</td><td class=n>34.80</td><td class=n>14</td><td>Formaggi Fortini s.r.l.</td></tr><tr class="more"><td colspan="4">… ועוד 3 שורות (גוללים בטבלה)</td></tr></table></div><div></div><div class="vis" style="grid-column:2 / -1"><div class="vt">שורות ההזמנה</div><table><tr><th>order_id</th><th>order_date</th><th>customer</th><th>country</th><th>unit_price</th><th>quantity</th><th>discount</th></tr><tr><td class=n>10284</td><td>19/08/2016</td><td>Lehmanns Marktstand</td><td>Germany</td><td class=n>27.20</td><td class=n>20</td><td class=n>0.25</td></tr><tr><td class=n>10361</td><td>22/11/2016</td><td>QUICK-Stop</td><td>Germany</td><td class=n>27.20</td><td class=n>55</td><td class=n>0.10</td></tr><tr><td class=n>10515</td><td>23/04/2017</td><td>QUICK-Stop</td><td>Germany</td><td class=n>34.00</td><td class=n>84</td><td class=n>0.15</td></tr><tr><td class=n>10536</td><td>14/05/2017</td><td>Lehmanns Marktstand</td><td>Germany</td><td class=n>34.00</td><td class=n>35</td><td class=n>0.25</td></tr><tr><td class=n>10653</td><td>02/09/2017</td><td>Frankenversand</td><td>Germany</td><td class=n>34.00</td><td class=n>20</td><td class=n>0.10</td></tr><tr><td class=n>10658</td><td>05/09/2017</td><td>QUICK-Stop</td><td>Germany</td><td class=n>34.00</td><td class=n>55</td><td class=n>0.05</td></tr><tr class="more"><td colspan="7">… ועוד 4 שורות (גוללים בטבלה)</td></tr></table></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="">לקוחות והזמנות</span><span class="">משלוחים</span><span class="on">מוצרים</span><span class="">עובדים</span></div></div>
+</div><div class="notes"><b>למורה:</b> השוו את המחיר בטבלת המוצרים (34.00) למחירים בשורות ההזמנה: שתי השורות הראשונות במחיר הישן (27.20).</div><div class="foot"><span>שיעור 1 · הדפים ב־Power BI</span><span dir="ltr">12 / 14</span></div></section>
+<section class="slide content" id="s13" data-n="13"><div class="in tight">
+<div class="eyebrow">9 · הדף עובדים</div><div class="cap"><h2>המשרד בארצות הברית ← Margaret Peacock</h2></div><p class="lead" style="font-size:25px">Peacock טיפלה ב־156 הזמנות, יותר מכל עובד אחר. ליד כל הזמנה: הלקוח והארץ שלו.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:200px 1fr;grid-template-rows:auto 1fr"><div class="vis slc"><div class="vt">country</div><div class="it"><i></i>UK</div><div class="it on"><i></i>USA</div></div><div class="vis"><span class="mk">לחיצה</span><div class="vt">עובדים</div><table><tr><th>first_name</th><th>last_name</th><th>title</th><th>city</th><th>country</th><th>hire_date</th></tr><tr><td>Nancy</td><td>Davolio</td><td>Sales Representative</td><td>Seattle</td><td>USA</td><td>01/05/2012</td></tr><tr><td>Andrew</td><td>Fuller</td><td>Vice President, Sales</td><td>Tacoma</td><td>USA</td><td>14/08/2012</td></tr><tr><td>Janet</td><td>Leverling</td><td>Sales Representative</td><td>Kirkland</td><td>USA</td><td>01/04/2012</td></tr><tr class="sel"><td>Margaret</td><td>Peacock</td><td>Sales Representative</td><td>Redmond</td><td>USA</td><td>03/05/2013</td></tr><tr><td>Laura</td><td>Callahan</td><td>Inside Sales Coordinator</td><td>Seattle</td><td>USA</td><td>05/03/2014</td></tr></table></div><div></div><div class="vis"><div class="vt">הזמנות</div><table><tr><th>order_id</th><th>order_date</th><th>customer</th><th>country</th><th>freight</th></tr><tr><td class=n>10250</td><td>08/07/2016</td><td>Hanari Carnes</td><td>Brazil</td><td class=n>65.83</td></tr><tr><td class=n>10252</td><td>09/07/2016</td><td>Suprêmes délices</td><td>Belgium</td><td class=n>51.30</td></tr><tr><td class=n>10257</td><td>16/07/2016</td><td>HILARION-Abastos</td><td>Venezuela</td><td class=n>81.91</td></tr><tr><td class=n>10259</td><td>18/07/2016</td><td>Centro comercial Moctezuma</td><td>Mexico</td><td class=n>3.25</td></tr><tr><td class=n>10260</td><td>19/07/2016</td><td>Ottilies Käseladen</td><td>Germany</td><td class=n>55.09</td></tr><tr><td class=n>10261</td><td>19/07/2016</td><td>Que Delícia</td><td>Brazil</td><td class=n>3.05</td></tr><tr><td class=n>10267</td><td>29/07/2016</td><td>Frankenversand</td><td>Germany</td><td class=n>208.58</td></tr><tr><td class=n>10281</td><td>14/08/2016</td><td>Romero y tomillo</td><td>Spain</td><td class=n>2.94</td></tr><tr class="more"><td colspan="5">… ועוד 148 שורות (גוללים בטבלה)</td></tr></table></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="">לקוחות והזמנות</span><span class="">משלוחים</span><span class="">מוצרים</span><span class="on">עובדים</span></div></div>
+</div><div class="foot"><span>שיעור 1 · הדפים ב־Power BI</span><span dir="ltr">13 / 14</span></div></section>
+<section class="slide content" id="s14" data-n="14"><div class="in">
+<div class="eyebrow">סיכום</div>
+<h2>מה עשינו בלי SQL</h2>
+<table class="data wide"><thead><tr><th>ב־SQL כתבנו</th><th>ב־Power BI</th></tr></thead><tbody>
+<tr><td><code>JOIN</code> בין טבלאות</td><td>הקשרים במודל, מוגדרים פעם אחת</td></tr>
+<tr><td><code>WHERE customer_id = 'ALFKI'</code></td><td>לחיצה על הלקוח בטבלה</td></tr>
+<tr><td><code>WHERE country = 'Brazil'</code></td><td>מסנן לדף או פלח</td></tr>
+<tr><td><code>WHERE … AND …</code></td><td>שני פלחים, או פלח ולחיצה יחד</td></tr>
+<tr><td><code>WHERE order_date BETWEEN …</code></td><td>פלח תאריכים עם פס גרירה</td></tr>
+</tbody></table>
+<p class="note">הציורים בשקפים מבוססים על הנתונים בקובץ. במסך האמיתי הגופנים, הרוחב של העמודות ותבנית התאריך יכולים להיות שונים.</p>
+</div><div class="foot"><span>שיעור 1 · הדפים ב־Power BI</span><span dir="ltr">14 / 14</span></div></section>
+</div></main>
+<script>
+const deck = document.getElementById("deck");
+const slides = [...deck.querySelectorAll(".slide")];
+const main = document.querySelector("main");
+let cur = 0;
+const W = 1600, H = 900;
+
+function layout() {
+  const doc = document.body.classList.contains("doc");
+  if (doc) {
+    const s = Math.min(1, (main.clientWidth - 32) / W);
+    slides.forEach(el => {
+      let slot = el.parentElement.classList.contains("slot") ? el.parentElement : null;
+      if (!slot) { slot = document.createElement("div"); slot.className = "slot"; el.before(slot); slot.appendChild(el); }
+      slot.style.width = W * s + "px"; slot.style.height = H * s + "px";
+      el.style.transform = `scale(${s})`;
+    });
+  } else {
+    slides.forEach(el => { if (el.parentElement.classList.contains("slot")) { const slot = el.parentElement; slot.before(el); slot.remove(); } });
+    const pad = 24;
+    const s = Math.min((main.clientWidth - pad * 2) / W, (main.clientHeight - pad * 2) / H);
+    const x = (main.clientWidth - W * s) / 2, y = (main.clientHeight - H * s) / 2;
+    slides.forEach(el => el.style.transform = `translate(${x}px, ${y}px) scale(${s})`);
+  }
+}
+function show(i, scroll) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((el, k) => el.classList.toggle("on", k === cur));
+  document.getElementById("where").textContent = `${cur + 1} / ${slides.length}`;
+  document.getElementById("prev").disabled = cur === 0;
+  document.getElementById("next").disabled = cur === slides.length - 1;
+  if (document.body.classList.contains("doc") && scroll) slides[cur].scrollIntoView({ block: "start" });
+  const id = slides[cur].id;
+  try { if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id); } catch (e) {}
+}
+function setView(v) {
+  document.body.classList.toggle("doc", v === "doc");
+  document.getElementById("v-slides").setAttribute("aria-pressed", v === "slides");
+  document.getElementById("v-doc").setAttribute("aria-pressed", v === "doc");
+  try { localStorage.setItem("powerbi-lesson1-view", v); } catch (e) {}
+  layout(); show(cur, true);
+}
+document.getElementById("prev").onclick = () => show(cur - 1);
+document.getElementById("next").onclick = () => show(cur + 1);
+document.getElementById("v-slides").onclick = () => setView("slides");
+document.getElementById("v-doc").onclick = () => setView("doc");
+document.addEventListener("keydown", e => {
+  if (document.body.classList.contains("doc")) return;
+  if (e.target.closest("button") && (e.key === " " || e.key === "Enter")) return;
+  if (["ArrowLeft", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  else if (["ArrowRight", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  else if (e.key === "Home") show(0);
+  else if (e.key === "End") show(slides.length - 1);
+});
+window.addEventListener("resize", layout);
+window.addEventListener("hashchange", () => { const k = slides.findIndex(s => s.id === location.hash.slice(1)); if (k >= 0 && k !== cur) show(k, true); });
+let view = "slides";
+try { view = localStorage.getItem("powerbi-lesson1-view") || "slides"; } catch (e) {}
+const start = slides.findIndex(s => s.id === location.hash.slice(1));
+if (start > 0) cur = start;
+setView(view === "doc" ? "doc" : "slides");
+</script>
+<script>
+document.getElementById("notes").onclick = e => { const on = document.body.classList.toggle("shownotes"); e.currentTarget.setAttribute("aria-pressed", on); };
+</script>
+</body>
+</html>

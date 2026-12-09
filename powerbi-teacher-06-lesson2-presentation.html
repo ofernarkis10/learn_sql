@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שיעור 2: הצגת הנתונים ב־Power BI · מצגת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a 1600x900 slide stage scaled to the window (presentation), or all slides stacked (document). RTL. */
+:root {
+  --bg: #E9EDF2;
+  --page: #FCFCFD;
+  --ink: #172033;
+  --muted: #556074;
+  --line: #D6DBE3;
+  --soft: #E4E9F1;
+  --accent: #2457C5;
+  --warm: #A34E16;
+  --deep: #14213D;
+  --deep-ink: #E9EEF8;
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1017; --page: #161D29; --ink: #E7EBF2; --muted: #9AA5B8; --line: #2B3546; --soft: #1F2836;
+    --accent: #84A9FF; --warm: #F0A46F; --deep: #0E1626; --deep-ink: #E7EBF2; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1017; --page: #161D29; --ink: #E7EBF2; --muted: #9AA5B8; --line: #2B3546; --soft: #1F2836;
+  --accent: #84A9FF; --warm: #F0A46F; --deep: #0E1626; --deep-ink: #E7EBF2; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); display: flex; flex-direction: column; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--page); }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: .86em; background: var(--soft); padding: 1px 7px; border-radius: 5px; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+
+/* bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--page); border-bottom: 1px solid var(--line);
+  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar-in { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; max-width: 1600px; margin: 0 auto; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+.brand span { font-weight: 400; color: var(--muted); }
+.spacer { flex: 1; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: none; padding: 6px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--page); }
+.btn { border: 1px solid var(--line); background: var(--page); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+.btn:disabled { opacity: .4; cursor: default; }
+.where { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 64px; text-align: center; }
+.notes-btn[aria-pressed="true"] { background: var(--soft); }
+
+/* stage */
+main { flex: 1; min-height: 0; position: relative; }
+.deck { position: absolute; inset: 0; }
+.slide { width: 1600px; height: 900px; background: var(--page); position: absolute; top: 0; left: 0; transform-origin: 0 0; overflow: hidden; display: none; direction: rtl; border-radius: 6px; box-shadow: 0 6px 30px rgba(20, 33, 61, .12); }
+.slide.on { display: block; }
+.slide > .in { position: absolute; inset: 0; padding: 64px 88px 88px; display: flex; flex-direction: column; gap: 26px; }
+.foot { position: absolute; left: 88px; right: 88px; bottom: 30px; display: flex; justify-content: space-between; font-size: 18px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.notes { display: none; }
+body.shownotes .slide .notes { display: block; position: absolute; left: 88px; right: 88px; bottom: 64px; background: var(--soft); border-radius: 10px; padding: 12px 18px; font-size: 20px; color: var(--ink); }
+
+/* document view */
+body.doc main { overflow-y: auto; }
+body.doc .deck { position: relative; inset: auto; padding-block: 24px 48px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+body.doc .slot { position: relative; flex: none; }
+body.doc .slide { display: block; }
+
+/* type */
+.eyebrow { font-size: 20px; font-weight: 700; letter-spacing: .08em; color: var(--accent); }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+h1 { font-size: 92px; line-height: 1.05; font-weight: 700; letter-spacing: -1px; }
+h1 span { display: block; font-weight: 400; font-size: 60px; color: var(--accent); margin-top: 10px; }
+h2 { font-size: 50px; line-height: 1.15; font-weight: 700; }
+h3 { font-size: 26px; line-height: 1.25; font-weight: 500; }
+p { margin: 0; font-size: 26px; line-height: 1.5; }
+.lead { font-size: 32px; color: var(--muted); max-width: 1180px; }
+.note { font-size: 23px; color: var(--muted); border-right: 4px solid var(--warm); padding-right: 16px; margin-top: auto; }
+.k, .key { font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: var(--warm); background: transparent; }
+.tname { font-size: .82em; background: var(--soft); color: var(--accent); padding: 2px 12px; }
+
+/* cover */
+.slide.cover { background: var(--deep); color: var(--deep-ink); }
+.slide.cover .in { justify-content: center; gap: 34px; padding: 96px 120px; }
+.slide.cover .eyebrow { color: #F0A46F; }
+.slide.cover h1 span { color: #9CB8FF; }
+.slide.cover .lead { color: #B8C4DA; }
+.slide.cover code { background: rgba(255, 255, 255, .1); color: var(--deep-ink); }
+.facts { display: flex; gap: 56px; margin-top: 18px; }
+.facts div { display: flex; flex-direction: column; border-top: 2px solid rgba(255, 255, 255, .25); padding-top: 14px; min-width: 170px; }
+.facts b { font-family: var(--font-display); font-size: 64px; line-height: 1; }
+.facts span { font-size: 22px; color: #B8C4DA; margin-top: 8px; }
+
+/* two columns, stats */
+.two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: start; }
+.text { display: flex; flex-direction: column; gap: 18px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.stats div { background: var(--soft); border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.stats b { font-family: var(--font-display); font-size: 46px; line-height: 1.05; color: var(--accent); overflow-wrap: anywhere; }
+.stats span { font-size: 21px; color: var(--muted); line-height: 1.35; }
+
+/* process */
+.flow { display: flex; align-items: stretch; gap: 10px; margin-top: 10px; }
+.step { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 20px 18px; display: flex; flex-direction: column; gap: 10px; background: var(--page); }
+.step .n { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--page); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 22px; }
+.step h3 { font-size: 28px; font-weight: 700; }
+.step p { font-size: 21px; color: var(--muted); line-height: 1.4; flex: 1; }
+.step code { font-size: 15px; white-space: normal; align-self: flex-start; }
+.arr { align-self: center; font-size: 34px; color: var(--muted); }
+
+/* data tables */
+table { border-collapse: collapse; }
+.data { font-size: 23px; align-self: start; }
+.data.wide { width: 100%; }
+.data th { text-align: right; font-size: 18px; font-weight: 700; color: var(--muted); padding: 8px 14px; border-bottom: 2px solid var(--ink); }
+.data td { padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.35; }
+.data td.num { text-align: left; font-variant-numeric: tabular-nums; direction: ltr; }
+.data tr.tot td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--ink); }
+.data.map td { font-size: 24px; }
+.data.map .old { color: var(--muted); background: none; }
+.arrc { color: var(--muted); text-align: center; }
+.rules { margin: 0; padding-right: 30px; display: flex; flex-direction: column; gap: 14px; font-size: 25px; line-height: 1.45; }
+
+/* column tables on the table slides */
+.tgrid { display: grid; grid-template-columns: 330px 1fr; gap: 40px; align-items: start; flex: 1; min-height: 0; }
+.tnotes { margin: 0; padding-right: 24px; display: flex; flex-direction: column; gap: 16px; font-size: 23px; line-height: 1.45; color: var(--muted); }
+.tnotes code { white-space: normal; }
+.tnotes code.blk { display: block; margin-top: 8px; padding: 8px 10px; font-size: 16px; line-height: 1.5; text-align: left; }
+.cols { width: 100%; font-size: 20px; }
+.cols th { text-align: right; font-size: 16px; font-weight: 700; color: var(--muted); padding: 6px 10px; border-bottom: 2px solid var(--ink); }
+.cols td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.35; }
+.cols .cn { font-family: var(--font-mono); font-weight: 600; font-size: 17px; direction: ltr; text-align: left; white-space: nowrap; }
+.cols .ct { font-family: var(--font-mono); font-size: 15px; color: var(--muted); direction: ltr; text-align: left; }
+.cols .ck { white-space: nowrap; }
+.cols code { font-size: 15px; }
+.cols.sm { font-size: 18px; }
+.halves { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.half { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.half h3 { font-size: 24px; display: flex; flex-direction: column; gap: 6px; }
+.half h3 span { font-family: var(--font-body); font-size: 20px; color: var(--muted); font-weight: 400; }
+
+/* ERD */
+.erd { position: relative; width: 1344px; height: 600px; direction: ltr; margin-inline: auto; }
+.erd .lines { position: absolute; inset: 0; }
+.erd .lines path { fill: none; stroke: var(--muted); stroke-width: 2; }
+.tb { position: absolute; background: var(--page); border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; }
+.tb .h { background: var(--deep); color: var(--deep-ink); font-family: var(--font-mono); font-weight: 600; font-size: 17px; padding: 8px 12px; height: 40px; }
+.tb .f { display: flex; gap: 8px; align-items: center; height: 28px; padding: 0 12px; font-size: 15px; }
+.tb .f code { background: none; padding: 0; font-size: 15px; }
+.tb .f .k { min-width: 22px; font-size: 13px; }
+
+/* example + quirks cards */
+.example { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card { background: var(--soft); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card h3 { font-size: 22px; font-weight: 700; color: var(--accent); }
+.card p { font-size: 21px; line-height: 1.4; }
+.card code { white-space: normal; font-size: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.grid3 .card { padding: 24px 26px; }
+.grid3 .card h3 { font-size: 26px; }
+.grid3 .card p { font-size: 22px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print { .bar { display: none; } }
+</style>
+<style>
+/* Back link to the page's topic in index.html */
+.site-back{color:var(--accent);font-family:var(--font-body,"Assistant","Arial Hebrew",Arial,sans-serif);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print{.site-back{display:none}}
+</style>
+<style>
+/* analyst decks: extra pieces on top of the site presentation layout */
+.in > ul, .in > ol, .pc ul, .pc ol, .pair > ul, .pair > ol { margin: 0; padding-right: 34px; display: flex; flex-direction: column; gap: 12px; font-size: 27px; line-height: 1.45; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.pc { border: 2px solid var(--line); border-radius: 12px; padding: 22px 26px; display: flex; flex-direction: column; gap: 10px; background: var(--page); min-width: 0; }
+.pc.good { border-color: var(--accent); background: var(--soft); }
+.pl { display: block; font-size: 20px; font-weight: 700; color: var(--muted); }
+.pc.good .pl { color: var(--accent); }
+.in > .chips, .chips { flex-direction: row; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; list-style: none; padding: 0; margin: 0; }
+.chips li { padding: 12px 20px; border: 2px solid var(--line); border-radius: 10px; font-weight: 700; font-size: 27px; background: var(--page); }
+.chips li.first { background: var(--accent); border-color: var(--accent); color: var(--page); }
+.chips li.chev { border: none; background: none; padding: 0; color: var(--muted); }
+.callout { border-right: 6px solid var(--warm); background: var(--soft); padding: 18px 24px; border-radius: 10px; font-size: 29px; font-weight: 700; line-height: 1.45; }
+.hint { font-size: 22px; color: var(--muted); }
+.data.wide td, .data.wide th { font-size: 23px; }
+.rate { display: grid; grid-template-columns: 1fr auto; gap: 12px 30px; align-items: center; }
+.rate p { font-size: 25px; }
+.dots { display: flex; gap: 10px; }
+.dots span { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 22px; color: var(--muted); }
+.org3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.ocol { display: flex; flex-direction: column; gap: 9px; border-top: 5px solid var(--accent-deco, var(--accent)); padding-top: 10px; }
+.ocol .pl { font-size: 24px; color: var(--accent); }
+.onode { border: 2px dashed var(--line); border-radius: 8px; padding: 8px 14px; font-size: 24px; font-weight: 700; }
+.onode.db { border-style: solid; border-color: var(--accent); background: var(--soft); }
+.slide.cover .pl { color: #B8C4DA; }
+</style>
+<style>
+/* Drawn Power BI Desktop window (illustration, LTR) */
+.pbi { direction: ltr; text-align: left; border: 1px solid #C8C8C8; border-radius: 8px; overflow: hidden; background: #F3F2F1; display: grid; grid-template-rows: 30px 34px 1fr 30px; grid-template-columns: 44px 1fr auto; height: 640px; font-family: "Segoe UI", "Assistant", Arial, sans-serif; color: #252423; box-shadow: 0 4px 18px rgba(0,0,0,.10); }
+.pbi .tt { grid-column: 1 / -1; background: #F3F2F1; border-bottom: 1px solid #E1DFDD; font-size: 14px; display: flex; align-items: center; justify-content: center; color: #605E5C; }
+.pbi .rb { grid-column: 1 / -1; background: #FFF; border-bottom: 1px solid #E1DFDD; display: flex; gap: 22px; align-items: center; padding: 0 16px; font-size: 14px; color: #605E5C; }
+.pbi .rb b { color: #252423; font-weight: 600; border-bottom: 2px solid #C8A400; padding-bottom: 3px; }
+.pbi .nav { background: #FFF; border-right: 1px solid #E1DFDD; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 12px; }
+.pbi .nav i { width: 20px; height: 18px; border: 2px solid #A19F9D; border-radius: 3px; display: block; }
+.pbi .nav i.on { border-color: #C8A400; background: #FFF4CE; }
+.pbi .cv { position: relative; padding: 14px; overflow: hidden; }
+.pbi .pg { position: absolute; inset: 14px; background: #FFF; box-shadow: 0 1px 4px rgba(0,0,0,.12); padding: 12px; display: grid; gap: 12px; }
+.pbi .side { display: flex; border-left: 1px solid #E1DFDD; background: #FFF; }
+.pbi .pane { width: 230px; border-right: 1px solid #E1DFDD; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.pbi .pane h4 { margin: 0; font-size: 15px; font-weight: 600; }
+.pbi .pane .sec { font-size: 12px; color: #605E5C; font-weight: 600; margin-top: 4px; }
+.pbi .fc { border: 1px solid #C8C6C4; border-radius: 4px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; }
+.pbi .fc.act { border-color: #C8A400; background: #FFFCEB; }
+.pbi .fc b { font-size: 13px; font-weight: 600; }
+.pbi .fc span { font-size: 12px; color: #605E5C; }
+.pbi .tabs3 { display: flex; flex-direction: column; width: 30px; }
+.pbi .tabs3 span { writing-mode: vertical-rl; font-size: 12px; color: #605E5C; padding: 10px 6px; border-bottom: 1px solid #E1DFDD; }
+.pbi .ft { grid-column: 1 / -1; background: #F3F2F1; border-top: 1px solid #E1DFDD; display: flex; align-items: stretch; font-size: 13px; padding-left: 44px; }
+.pbi .ft span { padding: 6px 16px; color: #605E5C; border-right: 1px solid #E1DFDD; direction: rtl; }
+.pbi .ft span.on { background: #FFF; color: #252423; font-weight: 600; border-bottom: 3px solid #C8A400; }
+.vis { border: 1px solid #EDEBE9; padding: 6px 8px; overflow: hidden; display: flex; flex-direction: column; min-height: 0; position: relative; }
+.vis .vt { font-size: 14px; font-weight: 600; margin-bottom: 4px; direction: rtl; text-align: right; }
+.vis table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.vis th { text-align: left; font-weight: 600; padding: 3px 6px; border-bottom: 1px solid #8A8886; white-space: nowrap; }
+.vis td { padding: 3px 6px; border-bottom: 1px solid #F3F2F1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+.vis td.n { text-align: right; }
+.vis tr.sel td { background: #FFF4CE; font-weight: 600; }
+.vis tr.more td { color: #A19F9D; border: 0; }
+.vis .mk { position: absolute; left: 8px; top: 6px; background: #D83B01; color: #FFF; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 10px; direction: rtl; }
+.slc .it { display: flex; align-items: center; gap: 6px; font-size: 13px; padding: 2px 0; }
+.slc .it i { width: 12px; height: 12px; border: 1px solid #605E5C; display: inline-block; }
+.slc .it.on i { background: #252423; border-color: #252423; }
+.slc .dd { border: 1px solid #8A8886; padding: 4px 8px; font-size: 13px; display: flex; justify-content: space-between; }
+.slc .rng { display: flex; gap: 6px; font-size: 13px; margin-top: 4px; }
+.slc .rng span { border: 1px solid #8A8886; padding: 3px 6px; flex: 1; }
+.slc .bar2 { height: 4px; background: #C8C6C4; margin: 14px 4px 4px; position: relative; }
+.slc .bar2 b { position: absolute; top: -4px; height: 12px; background: #252423; }
+.cap { display: flex; gap: 18px; align-items: baseline; }
+.cap p { font-size: 25px; color: var(--muted); }
+.ill { font-size: 16px; color: var(--muted); }
+.slide > .in.tight { gap: 14px; padding-top: 44px; }
+.slide > .in.tight h2 { font-size: 42px; }
+.mlines { position: absolute; inset: 0; }
+.chain { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; direction: rtl; }
+.chain .t { font-family: var(--font-mono); font-weight: 600; font-size: 24px; padding: 12px 18px; border-radius: 10px; border: 2px solid var(--accent); background: var(--page); direction: ltr; }
+.chain .a { font-size: 30px; color: var(--muted); }
+.notes-btn { border: 1px solid var(--line); background: var(--page); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+</style>
+<style>
+.cardv { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.cardv b { font-size: 34px; font-weight: 600; color: #252423; font-family: "Segoe UI", Arial, sans-serif; direction: ltr; }
+.cardv span { font-size: 13px; color: #605E5C; margin-top: 2px; }
+.cc { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.cc .plot { flex: 1; min-height: 0; display: flex; align-items: flex-end; gap: 6px; border-bottom: 1px solid #C8C6C4; padding: 16px 4px 0; position: relative; }
+.cc .bw { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.cc .bw.grp { flex-direction: row; align-items: flex-end; gap: 2px; }
+.cc .bw.grp > div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.cc .b { width: 78%; min-height: 1px; }
+.cc .bw.grp .b { width: 100%; }
+.cc .lv { font-size: 11px; color: #605E5C; white-space: nowrap; margin-bottom: 2px; }
+.cc .xl { display: flex; gap: 6px; padding: 4px 4px 0; }
+.cc .xl span { flex: 1; min-width: 0; font-size: 11.5px; color: #605E5C; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc.rot .xl { height: 64px; }
+.cc.rot .xl span { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; white-space: nowrap; overflow: visible; }
+.lg { display: flex; gap: 14px; font-size: 12px; color: #605E5C; margin-bottom: 2px; }
+.lg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+.bc { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-around; gap: 2px; }
+.bc .r { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 8px; font-size: 12px; }
+.bc .r > span { text-align: right; color: #605E5C; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bc .r > div { display: flex; align-items: center; gap: 6px; }
+.bc .r b { height: 14px; display: block; }
+.bc .r em { font-style: normal; font-size: 11px; color: #605E5C; white-space: nowrap; }
+.lc { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.lc svg { flex: 1; width: 100%; min-height: 0; }
+.dn { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 24px; }
+.dn svg { height: 100%; max-height: 220px; }
+.dn .lgv { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.dn .lgv i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.mx { font-size: 12.5px; }
+.mx td.h { background: none; }
+.vis .sub { font-size: 12px; color: #605E5C; direction: rtl; text-align: right; margin-top: -2px; margin-bottom: 4px; }
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="bar" dir="rtl">
+  <div class="bar-in">
+    <a class="site-back" href="index.html#powerbi-teacher">→ חזרה לנושא: Power BI למורים</a>
+    <div class="brand">Power BI <span>· שיעור 2: הגרפים אחרי שבונים אותם</span></div>
+    <div class="spacer"></div>
+    <span id="fs-slot"></span>
+    <button type="button" class="notes-btn" id="notes" aria-pressed="false">הערות למורה</button>
+    <button type="button" class="btn" id="prev">→ הקודם</button>
+    <div class="where" id="where"></div>
+    <button type="button" class="btn" id="next">הבא ←</button>
+    <div class="seg" role="group" aria-label="תצוגה">
+      <button type="button" id="v-slides" aria-pressed="true">מצגת</button>
+      <button type="button" id="v-doc" aria-pressed="false">מסמך</button>
+    </div>
+  </div>
+</div>
+
+<main><div class="deck" id="deck">
+<section class="slide cover" id="s1" data-n="1"><div class="in">
+<div class="eyebrow">Power BI · Northwind · שיעור 2</div>
+<h1>הצגת הנתונים<span>כך נראים הגרפים אחרי שבונים אותם</span></h1>
+<p class="lead">ציורים של דפי הדוח של שיעור 2, עם הנתונים האמיתיים של Northwind: כרטיסים, טבלאות, עמודות, פסים, קו, טבעת ומטריצה. רק מהעמודות שכבר נמצאות בטבלאות, בלי נוסחאות.</p>
+<div class="facts"><div><b>17</b><span>משימות</span></div><div><b>8</b><span>סוגי ויזואלים</span></div><div><b>5</b><span>דפים</span></div><div><b>0</b><span>נוסחאות</span></div></div>
+</div><div class="notes"><b>למורה:</b> הציורים מבוססים על הנתונים בקובץ, עם התאריכים של 2016–2018. Power BI מקצר לפעמים מספרים גדולים (51.32K במקום 51,317): ההגדרה Display units בעיצוב הוויזואל.</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">1 / 19</span></div></section>
+<section class="slide content" id="s2" data-n="2"><div class="in tight">
+<div class="eyebrow">1 · כרטיסים</div><div class="cap"><h2>כמה יש מכל דבר?</h2></div><p class="lead" style="font-size:25px">כרטיס מציג מספר אחד. ב־order_id בוחרים Count, כי סכום של מספרי הזמנות הוא חסר משמעות.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:repeat(5, 1fr);grid-template-rows:160px"><div class="vis cardv" style=""><b>830</b><span>Count of order_id</span></div><div class="vis cardv" style=""><b>91</b><span>Count of customer_id</span></div><div class="vis cardv" style=""><b>77</b><span>Count of product_id</span></div><div class="vis cardv" style=""><b>51,317</b><span>Sum of quantity</span></div><div class="vis cardv" style=""><b>64,942.69</b><span>Sum of freight</span></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="">מוצרים</span><span class="">לקוחות</span><span class="">זמן</span><span class="">משלוחים ועובדים</span><span class="on">Overview</span></div></div>
+</div><div class="notes"><b>למורה:</b> לשאול: מה היה מוצג אם משאירים Sum of order_id? (מספר של מיליונים, בלי משמעות).</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">2 / 19</span></div></section>
+<section class="slide content" id="s3" data-n="3"><div class="in tight">
+<div class="eyebrow">2 · טבלה</div><div class="cap"><h2>רשימת המוצרים, ממוינת לפי מחיר</h2></div><p class="lead" style="font-size:25px">Côte de Blaye הוא המוצר היקר ביותר: 263.50. הקטגוריה מגיעה מטבלה אחרת, דרך הקשר במודל.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr;grid-template-rows:1fr"><div class="vis"><div class="vt">מוצרים</div><table><tr><th>product_name</th><th>category_name</th><th>unit_price</th><th>units_in_stock</th></tr><tr><td>Côte de Blaye</td><td>Beverages</td><td class=n>263.50</td><td class=n>17</td></tr><tr><td>Thüringer Rostbratwurst</td><td>Meat/Poultry</td><td class=n>123.79</td><td class=n>0</td></tr><tr><td>Mishi Kobe Niku</td><td>Meat/Poultry</td><td class=n>97.00</td><td class=n>29</td></tr><tr><td>Sir Rodney&#x27;s Marmalade</td><td>Confections</td><td class=n>81.00</td><td class=n>40</td></tr><tr><td>Carnarvon Tigers</td><td>Seafood</td><td class=n>62.50</td><td class=n>42</td></tr><tr><td>Raclette Courdavault</td><td>Dairy Products</td><td class=n>55.00</td><td class=n>79</td></tr><tr><td>Manjimup Dried Apples</td><td>Produce</td><td class=n>53.00</td><td class=n>20</td></tr><tr><td>Tarte au sucre</td><td>Confections</td><td class=n>49.30</td><td class=n>17</td></tr><tr><td>Ipoh Coffee</td><td>Beverages</td><td class=n>46.00</td><td class=n>17</td></tr><tr class="more"><td colspan="4">… ועוד 68 שורות (גוללים בטבלה)</td></tr></table></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="on">מוצרים</span><span class="">לקוחות</span><span class="">זמן</span><span class="">משלוחים ועובדים</span><span class="">Overview</span></div></div>
+</div><div class="notes"><b>למורה:</b> לוחצים על כותרת העמודה unit_price כדי למיין. ב־unit_price וב־units_in_stock: Don't summarize.</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">3 / 19</span></div></section>
+<section class="slide content" id="s4" data-n="4"><div class="in tight">
+<div class="eyebrow">3 · עמודות, Count</div><div class="cap"><h2>מוצרים בכל קטגוריה</h2></div><p class="lead" style="font-size:25px">Confections: 13 מוצרים. Produce: 5 בלבד.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr;grid-template-rows:1fr"><div class="vis" style=""><div class="vt">Count of product_id by category_name</div><div class="cc"><div class="plot"><div class="bw"><span class=lv>13</span><div class="b" style="height:88.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>12</span><div class="b" style="height:81.2%;background:#118DFF"></div></div><div class="bw"><span class=lv>12</span><div class="b" style="height:81.2%;background:#118DFF"></div></div><div class="bw"><span class=lv>12</span><div class="b" style="height:81.2%;background:#118DFF"></div></div><div class="bw"><span class=lv>10</span><div class="b" style="height:67.7%;background:#118DFF"></div></div><div class="bw"><span class=lv>7</span><div class="b" style="height:47.4%;background:#118DFF"></div></div><div class="bw"><span class=lv>6</span><div class="b" style="height:40.6%;background:#118DFF"></div></div><div class="bw"><span class=lv>5</span><div class="b" style="height:33.8%;background:#118DFF"></div></div></div><div class="xl"><span>Confections</span><span>Seafood</span><span>Condiments</span><span>Beverages</span><span>Dairy Products</span><span>Grains/Cereals</span><span>Meat/Poultry</span><span>Produce</span></div></div></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="on">מוצרים</span><span class="">לקוחות</span><span class="">זמן</span><span class="">משלוחים ועובדים</span><span class="">Overview</span></div></div>
+</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">4 / 19</span></div></section>
+<section class="slide content" id="s5" data-n="5"><div class="in tight">
+<div class="eyebrow">4 · Average במקום Sum</div><div class="cap"><h2>מחיר ממוצע בכל קטגוריה</h2></div><p class="lead" style="font-size:25px">Meat/Poultry היקרה ביותר בממוצע: 54.01. עם Sum היינו רואים בעיקר כמה מוצרים יש בקטגוריה.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr;grid-template-rows:1fr"><div class="vis" style=""><div class="vt">Average of unit_price by category_name</div><div class="cc"><div class="plot"><div class="bw"><span class=lv>54.01</span><div class="b" style="height:88.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>37.98</span><div class="b" style="height:61.9%;background:#118DFF"></div></div><div class="bw"><span class=lv>32.37</span><div class="b" style="height:52.7%;background:#118DFF"></div></div><div class="bw"><span class=lv>28.73</span><div class="b" style="height:46.8%;background:#118DFF"></div></div><div class="bw"><span class=lv>25.16</span><div class="b" style="height:41.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>22.85</span><div class="b" style="height:37.2%;background:#118DFF"></div></div><div class="bw"><span class=lv>20.68</span><div class="b" style="height:33.7%;background:#118DFF"></div></div><div class="bw"><span class=lv>20.25</span><div class="b" style="height:33.0%;background:#118DFF"></div></div></div><div class="xl"><span>Meat/Poultry</span><span>Beverages</span><span>Produce</span><span>Dairy Products</span><span>Confections</span><span>Condiments</span><span>Seafood</span><span>Grains/Cereals</span></div></div></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="on">מוצרים</span><span class="">לקוחות</span><span class="">זמן</span><span class="">משלוחים ועובדים</span><span class="">Overview</span></div></div>
+</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">5 / 19</span></div></section>
+<section class="slide content" id="s6" data-n="6"><div class="in tight">
+<div class="eyebrow">5 · שדות משתי טבלאות</div><div class="cap"><h2>יחידות שנמכרו בכל קטגוריה</h2></div><p class="lead" style="font-size:25px">Beverages מכרה הכי הרבה יחידות: 9,532. הקטגוריה מסננת את שורות ההזמנה דרך products.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr;grid-template-rows:1fr"><div class="vis" style=""><div class="vt">Sum of quantity by category_name</div><div class="cc"><div class="plot"><div class="bw"><span class=lv>9,532</span><div class="b" style="height:88.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>9,149</span><div class="b" style="height:84.5%;background:#118DFF"></div></div><div class="bw"><span class=lv>7,906</span><div class="b" style="height:73.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>7,681</span><div class="b" style="height:70.9%;background:#118DFF"></div></div><div class="bw"><span class=lv>5,298</span><div class="b" style="height:48.9%;background:#118DFF"></div></div><div class="bw"><span class=lv>4,562</span><div class="b" style="height:42.1%;background:#118DFF"></div></div><div class="bw"><span class=lv>4,199</span><div class="b" style="height:38.8%;background:#118DFF"></div></div><div class="bw"><span class=lv>2,990</span><div class="b" style="height:27.6%;background:#118DFF"></div></div></div><div class="xl"><span>Beverages</span><span>Dairy Products</span><span>Confections</span><span>Seafood</span><span>Condiments</span><span>Grains/Cereals</span><span>Meat/Poultry</span><span>Produce</span></div></div></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="on">מוצרים</span><span class="">לקוחות</span><span class="">זמן</span><span class="">משלוחים ועובדים</span><span class="">Overview</span></div></div>
+</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">6 / 19</span></div></section>
+<section class="slide content" id="s7" data-n="7"><div class="in tight">
+<div class="eyebrow">6 · פסים, Top N</div><div class="cap"><h2>10 המוצרים הנמכרים ביותר</h2></div><p class="lead" style="font-size:25px">שלושת הראשונים גבינות: Camembert Pierrot (1,577), Raclette Courdavault ו־Gorgonzola Telino.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr;grid-template-rows:1fr"><div class="vis" style=""><div class="vt">Sum of quantity by product_name</div><div class="sub">Top 10 by quantity</div><div class="bc"><div class="r"><span>Camembert Pierrot</span><div><b style="width:82.0%;background:#118DFF"></b><em>1,577</em></div></div><div class="r"><span>Raclette Courdavault</span><div><b style="width:77.8%;background:#118DFF"></b><em>1,496</em></div></div><div class="r"><span>Gorgonzola Telino</span><div><b style="width:72.6%;background:#118DFF"></b><em>1,397</em></div></div><div class="r"><span>Gnocchi di nonna Alice</span><div><b style="width:65.7%;background:#118DFF"></b><em>1,263</em></div></div><div class="r"><span>Pavlova</span><div><b style="width:60.2%;background:#118DFF"></b><em>1,158</em></div></div><div class="r"><span>Rhönbräu Klosterbier</span><div><b style="width:60.1%;background:#118DFF"></b><em>1,155</em></div></div><div class="r"><span>Guaraná Fantástica</span><div><b style="width:58.5%;background:#118DFF"></b><em>1,125</em></div></div><div class="r"><span>Boston Crab Meat</span><div><b style="width:57.4%;background:#118DFF"></b><em>1,103</em></div></div><div class="r"><span>Tarte au sucre</span><div><b style="width:56.3%;background:#118DFF"></b><em>1,083</em></div></div><div class="r"><span>Flotemysost</span><div><b style="width:55.0%;background:#118DFF"></b><em>1,057</em></div></div></div></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="on">מוצרים</span><span class="">לקוחות</span><span class="">זמן</span><span class="">משלוחים ועובדים</span><span class="">Overview</span></div></div>
+</div><div class="notes"><b>למורה:</b> המסנן Top N נמצא ב־Filters on this visual, על product_name, By value: quantity.</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">7 / 19</span></div></section>
+<section class="slide content" id="s8" data-n="8"><div class="in tight">
+<div class="eyebrow">7 · ספירה דרך קשר</div><div class="cap"><h2>הזמנות לפי ארץ הלקוח</h2></div><p class="lead" style="font-size:25px">USA ו־Germany בתיקו: 122 הזמנות כל אחת. בשיעור 4 נראה שהמכירות שלהן לא שוות.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr;grid-template-rows:1fr"><div class="vis" style=""><div class="vt">Count of order_id by country</div><div class="cc rot"><div class="plot"><div class="bw"><span class=lv>122</span><div class="b" style="height:88.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>122</span><div class="b" style="height:88.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>83</span><div class="b" style="height:59.9%;background:#118DFF"></div></div><div class="bw"><span class=lv>77</span><div class="b" style="height:55.5%;background:#118DFF"></div></div><div class="bw"><span class=lv>56</span><div class="b" style="height:40.4%;background:#118DFF"></div></div><div class="bw"><span class=lv>46</span><div class="b" style="height:33.2%;background:#118DFF"></div></div><div class="bw"><span class=lv>40</span><div class="b" style="height:28.9%;background:#118DFF"></div></div><div class="bw"><span class=lv>37</span><div class="b" style="height:26.7%;background:#118DFF"></div></div><div class="bw"><span class=lv>30</span><div class="b" style="height:21.6%;background:#118DFF"></div></div><div class="bw"><span class=lv>28</span><div class="b" style="height:20.2%;background:#118DFF"></div></div><div class="bw"><span class=lv>28</span><div class="b" style="height:20.2%;background:#118DFF"></div></div><div class="bw"><span class=lv>23</span><div class="b" style="height:16.6%;background:#118DFF"></div></div><div class="bw"><span class=lv>22</span><div class="b" style="height:15.9%;background:#118DFF"></div></div><div class="bw"><span class=lv>19</span><div class="b" style="height:13.7%;background:#118DFF"></div></div><div class="bw"><span class=lv>19</span><div class="b" style="height:13.7%;background:#118DFF"></div></div><div class="bw"><span class=lv>18</span><div class="b" style="height:13.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>18</span><div class="b" style="height:13.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>16</span><div class="b" style="height:11.5%;background:#118DFF"></div></div><div class="bw"><span class=lv>13</span><div class="b" style="height:9.4%;background:#118DFF"></div></div><div class="bw"><span class=lv>7</span><div class="b" style="height:5.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>6</span><div class="b" style="height:4.3%;background:#118DFF"></div></div></div><div class="xl"><span>USA</span><span>Germany</span><span>Brazil</span><span>France</span><span>UK</span><span>Venezuela</span><span>Austria</span><span>Sweden</span><span>Canada</span><span>Mexico</span><span>Italy</span><span>Spain</span><span>Finland</span><span>Ireland</span><span>Belgium</span><span>Switzerland</span><span>Denmark</span><span>Argentina</span><span>Portugal</span><span>Poland</span><span>Norway</span></div></div></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="">מוצרים</span><span class="on">לקוחות</span><span class="">זמן</span><span class="">משלוחים ועובדים</span><span class="">Overview</span></div></div>
+</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">8 / 19</span></div></section>
+<section class="slide content" id="s9" data-n="9"><div class="in tight">
+<div class="eyebrow">8 · מפה או עמודות</div><div class="cap"><h2>לקוחות לפי ארץ</h2></div><p class="lead" style="font-size:25px">לקוחות מ־21 ארצות. USA: 13 לקוחות, אחריה Germany ו־France עם 11.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr;grid-template-rows:1fr"><div class="vis" style=""><div class="vt">Count of customer_id by country</div><div class="cc rot"><div class="plot"><div class="bw"><span class=lv>13</span><div class="b" style="height:88.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>11</span><div class="b" style="height:74.5%;background:#118DFF"></div></div><div class="bw"><span class=lv>11</span><div class="b" style="height:74.5%;background:#118DFF"></div></div><div class="bw"><span class=lv>9</span><div class="b" style="height:60.9%;background:#118DFF"></div></div><div class="bw"><span class=lv>7</span><div class="b" style="height:47.4%;background:#118DFF"></div></div><div class="bw"><span class=lv>5</span><div class="b" style="height:33.8%;background:#118DFF"></div></div><div class="bw"><span class=lv>5</span><div class="b" style="height:33.8%;background:#118DFF"></div></div><div class="bw"><span class=lv>4</span><div class="b" style="height:27.1%;background:#118DFF"></div></div><div class="bw"><span class=lv>3</span><div class="b" style="height:20.3%;background:#118DFF"></div></div><div class="bw"><span class=lv>3</span><div class="b" style="height:20.3%;background:#118DFF"></div></div><div class="bw"><span class=lv>3</span><div class="b" style="height:20.3%;background:#118DFF"></div></div><div class="bw"><span class=lv>2</span><div class="b" style="height:13.5%;background:#118DFF"></div></div><div class="bw"><span class=lv>2</span><div class="b" style="height:13.5%;background:#118DFF"></div></div><div class="bw"><span class=lv>2</span><div class="b" style="height:13.5%;background:#118DFF"></div></div><div class="bw"><span class=lv>2</span><div class="b" style="height:13.5%;background:#118DFF"></div></div><div class="bw"><span class=lv>2</span><div class="b" style="height:13.5%;background:#118DFF"></div></div><div class="bw"><span class=lv>2</span><div class="b" style="height:13.5%;background:#118DFF"></div></div><div class="bw"><span class=lv>2</span><div class="b" style="height:13.5%;background:#118DFF"></div></div><div class="bw"><span class=lv>1</span><div class="b" style="height:6.8%;background:#118DFF"></div></div><div class="bw"><span class=lv>1</span><div class="b" style="height:6.8%;background:#118DFF"></div></div><div class="bw"><span class=lv>1</span><div class="b" style="height:6.8%;background:#118DFF"></div></div></div><div class="xl"><span>USA</span><span>Germany</span><span>France</span><span>Brazil</span><span>UK</span><span>Spain</span><span>Mexico</span><span>Venezuela</span><span>Italy</span><span>Canada</span><span>Argentina</span><span>Switzerland</span><span>Sweden</span><span>Portugal</span><span>Finland</span><span>Denmark</span><span>Belgium</span><span>Austria</span><span>Poland</span><span>Norway</span><span>Ireland</span></div></div></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="">מוצרים</span><span class="on">לקוחות</span><span class="">זמן</span><span class="">משלוחים ועובדים</span><span class="">Overview</span></div></div>
+</div><div class="notes"><b>למורה:</b> בחלק מהמחשבים המפה כבויה. אז בונים גרף עמודות עם אותם שדות, כמו בציור.</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">9 / 19</span></div></section>
+<section class="slide content" id="s10" data-n="10"><div class="in tight">
+<div class="eyebrow">9 · היררכיית תאריך</div><div class="cap"><h2>הזמנות לאורך זמן, ברמת החודש</h2></div><p class="lead" style="font-size:25px">אחרי Drill down משנים לחודשים. החודש החזק: אפריל 2018 (74). מאי 2018 נראה כמו נפילה כי יש בו רק 6 ימים.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:2.2fr 1fr;grid-template-rows:1fr"><div class="vis" style=""><div class="vt">Count of order_id by Year, Month</div><div class="lc"><svg viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid meet" style="overflow:visible"><line x1="70" x2="990" y1="386.0" y2="386.0" stroke="#EDEBE9"/><text x="64" y="390.0" font-size="13" text-anchor="end" fill="#605E5C">0</text><line x1="70" x2="990" y1="292.0" y2="292.0" stroke="#EDEBE9"/><text x="64" y="296.0" font-size="13" text-anchor="end" fill="#605E5C">20</text><line x1="70" x2="990" y1="198.0" y2="198.0" stroke="#EDEBE9"/><text x="64" y="202.0" font-size="13" text-anchor="end" fill="#605E5C">41</text><line x1="70" x2="990" y1="104.0" y2="104.0" stroke="#EDEBE9"/><text x="64" y="108.0" font-size="13" text-anchor="end" fill="#605E5C">61</text><line x1="70" x2="990" y1="10.0" y2="10.0" stroke="#EDEBE9"/><text x="64" y="14.0" font-size="13" text-anchor="end" fill="#605E5C">81</text><polyline points="70.0,284.4 111.8,270.5 153.6,279.8 195.5,265.9 237.3,270.5 279.1,242.8 320.9,233.6 362.7,252.0 404.5,247.4 446.4,242.8 488.2,238.2 530.0,247.4 571.8,233.6 613.6,233.6 655.5,215.1 697.3,210.5 739.1,228.9 780.9,164.3 822.7,131.9 864.5,136.6 906.4,48.8 948.2,44.2 990.0,321.3" fill="none" stroke="#118DFF" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="70.0" cy="284.4" r="3.5" fill="#118DFF"/><circle cx="111.8" cy="270.5" r="3.5" fill="#118DFF"/><circle cx="153.6" cy="279.8" r="3.5" fill="#118DFF"/><circle cx="195.5" cy="265.9" r="3.5" fill="#118DFF"/><circle cx="237.3" cy="270.5" r="3.5" fill="#118DFF"/><circle cx="279.1" cy="242.8" r="3.5" fill="#118DFF"/><circle cx="320.9" cy="233.6" r="3.5" fill="#118DFF"/><circle cx="362.7" cy="252.0" r="3.5" fill="#118DFF"/><circle cx="404.5" cy="247.4" r="3.5" fill="#118DFF"/><circle cx="446.4" cy="242.8" r="3.5" fill="#118DFF"/><circle cx="488.2" cy="238.2" r="3.5" fill="#118DFF"/><circle cx="530.0" cy="247.4" r="3.5" fill="#118DFF"/><circle cx="571.8" cy="233.6" r="3.5" fill="#118DFF"/><circle cx="613.6" cy="233.6" r="3.5" fill="#118DFF"/><circle cx="655.5" cy="215.1" r="3.5" fill="#118DFF"/><circle cx="697.3" cy="210.5" r="3.5" fill="#118DFF"/><circle cx="739.1" cy="228.9" r="3.5" fill="#118DFF"/><circle cx="780.9" cy="164.3" r="3.5" fill="#118DFF"/><circle cx="822.7" cy="131.9" r="3.5" fill="#118DFF"/><circle cx="864.5" cy="136.6" r="3.5" fill="#118DFF"/><circle cx="906.4" cy="48.8" r="3.5" fill="#118DFF"/><circle cx="948.2" cy="44.2" r="3.5" fill="#118DFF"/><circle cx="990.0" cy="321.3" r="3.5" fill="#118DFF"/><text x="70.0" y="412" font-size="13" text-anchor="middle" fill="#605E5C">2016-07</text><text x="195.5" y="412" font-size="13" text-anchor="middle" fill="#605E5C">2016-10</text><text x="320.9" y="412" font-size="13" text-anchor="middle" fill="#605E5C">2017-01</text><text x="446.4" y="412" font-size="13" text-anchor="middle" fill="#605E5C">2017-04</text><text x="571.8" y="412" font-size="13" text-anchor="middle" fill="#605E5C">2017-07</text><text x="697.3" y="412" font-size="13" text-anchor="middle" fill="#605E5C">2017-10</text><text x="822.7" y="412" font-size="13" text-anchor="middle" fill="#605E5C">2018-01</text><text x="948.2" y="412" font-size="13" text-anchor="middle" fill="#605E5C">2018-04</text></svg></div></div><div class="vis" style=""><div class="vt">ברמת השנה</div><div class="cc"><div class="plot"><div class="bw"><span class=lv>152</span><div class="b" style="height:32.8%;background:#118DFF"></div></div><div class="bw"><span class=lv>408</span><div class="b" style="height:88.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>270</span><div class="b" style="height:58.2%;background:#118DFF"></div></div></div><div class="xl"><span>2016</span><span>2017</span><span>2018</span></div></div></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="">מוצרים</span><span class="">לקוחות</span><span class="on">זמן</span><span class="">משלוחים ועובדים</span><span class="">Overview</span></div></div>
+</div><div class="notes"><b>למורה:</b> להראות את החצים בפינת הגרף: קודם שנים, אחר כך רבעונים וחודשים.</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">10 / 19</span></div></section>
+<section class="slide content" id="s11" data-n="11"><div class="in tight">
+<div class="eyebrow">10 · טבעת, אחוז מהסך</div><div class="cap"><h2>איך מתחלקות ההזמנות בין חברות המשלוחים</h2></div><p class="lead" style="font-size:25px">United Package שלחה 326 הזמנות, כ־39%. רק 3 מתוך 6 החברות מופיעות, כי לאחרות אין הזמנות.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr;grid-template-rows:1fr"><div class="vis" style=""><div class="vt">Count of order_id by company_name</div><div class="dn"><svg viewBox="-40 -20 280 240"><path d="M100.00,20.00 A80,80 0 0 1 149.91,162.52" fill="none" stroke="#118DFF" stroke-width="36"/><text x="215.1" y="63.7" font-size="13" text-anchor="middle" fill="#252423">39.28%</text><path d="M149.91,162.52 A80,80 0 0 1 23.92,124.72" fill="none" stroke="#12239E" stroke-width="36"/><text x="64.9" y="220.9" font-size="13" text-anchor="middle" fill="#252423">30.72%</text><path d="M23.92,124.72 A80,80 0 0 1 100.00,20.00" fill="none" stroke="#E66C37" stroke-width="36"/><text x="1.3" y="32.3" font-size="13" text-anchor="middle" fill="#252423">30.00%</text></svg><div class="lgv"><span><i style="background:#118DFF"></i>United Package</span><span><i style="background:#12239E"></i>Federal Shipping</span><span><i style="background:#E66C37"></i>Speedy Express</span></div></div></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="">מוצרים</span><span class="">לקוחות</span><span class="">זמן</span><span class="on">משלוחים ועובדים</span><span class="">Overview</span></div></div>
+</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">11 / 19</span></div></section>
+<section class="slide content" id="s12" data-n="12"><div class="in tight">
+<div class="eyebrow">11 · Sum מול Average</div><div class="cap"><h2>דמי משלוח לפי חברה</h2></div><p class="lead" style="font-size:25px">United Package ראשונה בשניהם: 28,244.85 בסך הכול ו־86.64 בממוצע. Speedy Express הזולה ביותר בממוצע.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr"><div class="vis" style=""><div class="vt">Sum of freight</div><div class="cc"><div class="plot"><div class="bw"><span class=lv>20,512.51</span><div class="b" style="height:63.9%;background:#118DFF"></div></div><div class="bw"><span class=lv>16,185.33</span><div class="b" style="height:50.4%;background:#118DFF"></div></div><div class="bw"><span class=lv>28,244.85</span><div class="b" style="height:88.0%;background:#118DFF"></div></div></div><div class="xl"><span>Federal Shipping</span><span>Speedy Express</span><span>United Package</span></div></div></div><div class="vis" style=""><div class="vt">Average of freight</div><div class="cc"><div class="plot"><div class="bw"><span class=lv>80.44</span><div class="b" style="height:81.7%;background:#E66C37"></div></div><div class="bw"><span class=lv>65.00</span><div class="b" style="height:66.0%;background:#E66C37"></div></div><div class="bw"><span class=lv>86.64</span><div class="b" style="height:88.0%;background:#E66C37"></div></div></div><div class="xl"><span>Federal Shipping</span><span>Speedy Express</span><span>United Package</span></div></div></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="">מוצרים</span><span class="">לקוחות</span><span class="">זמן</span><span class="on">משלוחים ועובדים</span><span class="">Overview</span></div></div>
+</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">12 / 19</span></div></section>
+<section class="slide content" id="s13" data-n="13"><div class="in tight">
+<div class="eyebrow">12 · פסים עם מקרא</div><div class="cap"><h2>הזמנות לפי עובד, בצבע לפי משרד</h2></div><p class="lead" style="font-size:25px">Peacock טיפלה ב־156 הזמנות, Buchanan ב־42 בלבד. העובדים בארצות הברית טיפלו ביותר הזמנות.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr;grid-template-rows:1fr"><div class="vis" style=""><div class="vt">Count of order_id by last_name and country</div><div class="lg"><span><i style="background:#118DFF"></i>USA</span><span><i style="background:#E66C37"></i>UK</span></div><div class="bc"><div class="r"><span>Peacock</span><div><b style="width:82.0%;background:#118DFF"></b><em>156</em></div></div><div class="r"><span>Leverling</span><div><b style="width:66.8%;background:#118DFF"></b><em>127</em></div></div><div class="r"><span>Davolio</span><div><b style="width:64.7%;background:#118DFF"></b><em>123</em></div></div><div class="r"><span>Callahan</span><div><b style="width:54.7%;background:#118DFF"></b><em>104</em></div></div><div class="r"><span>Fuller</span><div><b style="width:50.5%;background:#118DFF"></b><em>96</em></div></div><div class="r"><span>King</span><div><b style="width:37.8%;background:#E66C37"></b><em>72</em></div></div><div class="r"><span>Suyama</span><div><b style="width:35.2%;background:#E66C37"></b><em>67</em></div></div><div class="r"><span>Dodsworth</span><div><b style="width:22.6%;background:#E66C37"></b><em>43</em></div></div><div class="r"><span>Buchanan</span><div><b style="width:22.1%;background:#E66C37"></b><em>42</em></div></div></div></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="">מוצרים</span><span class="">לקוחות</span><span class="">זמן</span><span class="on">משלוחים ועובדים</span><span class="">Overview</span></div></div>
+</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">13 / 19</span></div></section>
+<section class="slide content" id="s14" data-n="14"><div class="in tight">
+<div class="eyebrow">13 · מטריצה</div><div class="cap"><h2>יחידות לפי קטגוריה ושנה</h2></div><p class="lead" style="font-size:25px">Beverages: 1,842 ב־2016, 3,996 ב־2017 ו־3,694 ב־2018. ב־4 החודשים של 2018 כמעט כמו בכל 2017.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr;grid-template-rows:1fr"><div class="vis" style=""><div class="vt">Sum of quantity</div><table class="mx"><tr><th></th><th>2016</th><th>2017</th><th>2018</th><th>Total</th></tr><tr><td>Beverages</td><td class="n" style="background:rgb(210,233,255)">1,842</td><td class="n" style="background:rgb(137,198,255)">3,996</td><td class="n" style="background:rgb(147,203,255)">3,694</td><td class="n"><b>9,532</b></td></tr><tr><td>Condiments</td><td class="n" style="background:rgb(240,248,255)">962</td><td class="n" style="background:rgb(174,216,255)">2,895</td><td class="n" style="background:rgb(224,240,255)">1,441</td><td class="n"><b>5,298</b></td></tr><tr><td>Confections</td><td class="n" style="background:rgb(227,241,255)">1,357</td><td class="n" style="background:rgb(132,196,255)">4,137</td><td class="n" style="background:rgb(191,224,255)">2,412</td><td class="n"><b>7,906</b></td></tr><tr><td>Dairy Products</td><td class="n" style="background:rgb(202,229,255)">2,086</td><td class="n" style="background:rgb(124,192,255)">4,374</td><td class="n" style="background:rgb(181,219,255)">2,689</td><td class="n"><b>9,149</b></td></tr><tr><td>Grains/Cereals</td><td class="n" style="background:rgb(255,255,255)">549</td><td class="n" style="background:rgb(183,220,255)">2,636</td><td class="n" style="background:rgb(226,241,255)">1,377</td><td class="n"><b>4,562</b></td></tr><tr><td>Meat/Poultry</td><td class="n" style="background:rgb(241,248,255)">950</td><td class="n" style="background:rgb(198,228,255)">2,189</td><td class="n" style="background:rgb(237,246,255)">1,060</td><td class="n"><b>4,199</b></td></tr><tr><td>Produce</td><td class="n" style="background:rgb(255,255,255)">549</td><td class="n" style="background:rgb(219,238,255)">1,583</td><td class="n" style="background:rgb(244,249,255)">858</td><td class="n"><b>2,990</b></td></tr><tr><td>Seafood</td><td class="n" style="background:rgb(229,242,255)">1,286</td><td class="n" style="background:rgb(147,203,255)">3,679</td><td class="n" style="background:rgb(180,219,255)">2,716</td><td class="n"><b>7,681</b></td></tr><tr><td><b>Total</b></td><td class="n"><b>9,581</b></td><td class="n"><b>25,489</b></td><td class="n"><b>16,247</b></td><td class="n"><b>51,317</b></td></tr></table></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="on">מוצרים</span><span class="">לקוחות</span><span class="">זמן</span><span class="">משלוחים ועובדים</span><span class="">Overview</span></div></div>
+</div><div class="notes"><b>למורה:</b> צבע הרקע: Format ← Cell elements ← Background color. התאים הכהים הם הערכים הגבוהים.</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">14 / 19</span></div></section>
+<section class="slide content" id="s15" data-n="15"><div class="in tight">
+<div class="eyebrow">14 · פלח</div><div class="cap"><h2>פלח של קטגוריה: Seafood</h2></div><p class="lead" style="font-size:25px">הפלח מסנן את כל הגרפים בדף. Boston Crab Meat ו־Inlagd Sill בראש הרשימה של Seafood.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:220px 1fr;grid-template-rows:1fr"><div class="vis slc"><div class="vt">category_name</div><div class="it"><i></i>Beverages</div><div class="it"><i></i>Condiments</div><div class="it"><i></i>Confections</div><div class="it"><i></i>Dairy Products</div><div class="it"><i></i>Grains/Cereals</div><div class="it"><i></i>Meat/Poultry</div><div class="it"><i></i>Produce</div><div class="it on"><i></i>Seafood</div></div><div class="vis" style=""><div class="vt">Sum of quantity by product_name</div><div class="sub">Top 10 · Seafood</div><div class="bc"><div class="r"><span>Boston Crab Meat</span><div><b style="width:82.0%;background:#118DFF"></b><em>1,103</em></div></div><div class="r"><span>Jack&#x27;s New England Clam Chowder</span><div><b style="width:72.9%;background:#118DFF"></b><em>981</em></div></div><div class="r"><span>Konbu</span><div><b style="width:66.2%;background:#118DFF"></b><em>891</em></div></div><div class="r"><span>Inlagd Sill</span><div><b style="width:59.8%;background:#118DFF"></b><em>805</em></div></div><div class="r"><span>Ikura</span><div><b style="width:55.2%;background:#118DFF"></b><em>742</em></div></div><div class="r"><span>Nord-Ost Matjeshering</span><div><b style="width:45.5%;background:#118DFF"></b><em>612</em></div></div><div class="r"><span>Spegesild</span><div><b style="width:40.7%;background:#118DFF"></b><em>548</em></div></div><div class="r"><span>Carnarvon Tigers</span><div><b style="width:40.1%;background:#118DFF"></b><em>539</em></div></div><div class="r"><span>Escargots de Bourgogne</span><div><b style="width:39.7%;background:#118DFF"></b><em>534</em></div></div><div class="r"><span>Rogede sild</span><div><b style="width:37.8%;background:#118DFF"></b><em>508</em></div></div></div></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="on">מוצרים</span><span class="">לקוחות</span><span class="">זמן</span><span class="">משלוחים ועובדים</span><span class="">Overview</span></div></div>
+</div><div class="notes"><b>למורה:</b> לחיצה על עמודה בגרף היא סינון זמני. הפלח נשאר גלוי ומסנן תמיד.</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">15 / 19</span></div></section>
+<section class="slide content" id="s16" data-n="16"><div class="in tight">
+<div class="eyebrow">15 · מסנן לגרף</div><div class="cap"><h2>מוצרים שאזלו מהמלאי, ומוצרים שהופסקו</h2></div><p class="lead" style="font-size:25px">5 מוצרים אזלו מהמלאי (units_in_stock = 0), ו־10 מוצרים הופסקו (discontinued = 1).</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr"><div class="vis"><div class="vt">units_in_stock is 0</div><table><tr><th>product_name</th><th>units_in_stock</th><th>discontinued</th></tr><tr><td>Alice Mutton</td><td class=n>0</td><td class=n>1</td></tr><tr><td>Chef Anton&#x27;s Gumbo Mix</td><td class=n>0</td><td class=n>1</td></tr><tr><td>Gorgonzola Telino</td><td class=n>0</td><td class=n>0</td></tr><tr><td>Perth Pasties</td><td class=n>0</td><td class=n>1</td></tr><tr><td>Thüringer Rostbratwurst</td><td class=n>0</td><td class=n>1</td></tr></table></div><div class="vis"><div class="vt">discontinued is 1</div><table><tr><th>product_name</th><th>units_in_stock</th><th>discontinued</th></tr><tr><td>Alice Mutton</td><td class=n>0</td><td class=n>1</td></tr><tr><td>Chai</td><td class=n>39</td><td class=n>1</td></tr><tr><td>Chang</td><td class=n>17</td><td class=n>1</td></tr><tr><td>Chef Anton&#x27;s Gumbo Mix</td><td class=n>0</td><td class=n>1</td></tr><tr><td>Guaraná Fantástica</td><td class=n>20</td><td class=n>1</td></tr><tr><td>Mishi Kobe Niku</td><td class=n>29</td><td class=n>1</td></tr><tr><td>Perth Pasties</td><td class=n>0</td><td class=n>1</td></tr><tr><td>Rössle Sauerkraut</td><td class=n>26</td><td class=n>1</td></tr><tr><td>Singaporean Hokkien Fried Mee</td><td class=n>26</td><td class=n>1</td></tr><tr><td>Thüringer Rostbratwurst</td><td class=n>0</td><td class=n>1</td></tr></table></div></div></div><div class="side"><div class="pane"><h4>Filters</h4><div class="sec">Filters on this page</div><div class="fc act"><b>units_in_stock</b><span>is 0 (visual)</span></div><div class="fc act"><b>discontinued</b><span>is 1 (visual)</span></div><div class="sec">Filters on all pages</div><div class="fc"><span>Add data fields here</span></div></div><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="on">מוצרים</span><span class="">לקוחות</span><span class="">זמן</span><span class="">משלוחים ועובדים</span><span class="">Overview</span></div></div>
+</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">16 / 19</span></div></section>
+<section class="slide content" id="s17" data-n="17"><div class="in tight">
+<div class="eyebrow">16 · טבלה נוספת</div><div class="cap"><h2>הספקים לפי ארץ</h2></div><p class="lead" style="font-size:25px">USA: 4 ספקים. אחריה Germany ו־France עם 3.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr;grid-template-rows:1fr"><div class="vis" style=""><div class="vt">Count of supplier_id by country</div><div class="cc rot"><div class="plot"><div class="bw"><span class=lv>4</span><div class="b" style="height:88.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>3</span><div class="b" style="height:66.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>3</span><div class="b" style="height:66.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>2</span><div class="b" style="height:44.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>2</span><div class="b" style="height:44.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>2</span><div class="b" style="height:44.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>2</span><div class="b" style="height:44.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>2</span><div class="b" style="height:44.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>2</span><div class="b" style="height:44.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>1</span><div class="b" style="height:22.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>1</span><div class="b" style="height:22.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>1</span><div class="b" style="height:22.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>1</span><div class="b" style="height:22.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>1</span><div class="b" style="height:22.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>1</span><div class="b" style="height:22.0%;background:#118DFF"></div></div><div class="bw"><span class=lv>1</span><div class="b" style="height:22.0%;background:#118DFF"></div></div></div><div class="xl"><span>USA</span><span>Germany</span><span>France</span><span>UK</span><span>Sweden</span><span>Japan</span><span>Italy</span><span>Canada</span><span>Australia</span><span>Spain</span><span>Singapore</span><span>Norway</span><span>Netherlands</span><span>Finland</span><span>Denmark</span><span>Brazil</span></div></div></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="">מוצרים</span><span class="">לקוחות</span><span class="">זמן</span><span class="on">משלוחים ועובדים</span><span class="">Overview</span></div></div>
+</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">17 / 19</span></div></section>
+<section class="slide content" id="s18" data-n="18"><div class="in tight">
+<div class="eyebrow">17 · דף סיכום</div><div class="cap"><h2>Overview</h2></div><p class="lead" style="font-size:25px">ארבעה כרטיסים, שני גרפים לבחירה ופלח של שנה. כותרות ברורות לכל ויזואל.</p><div class="pbi"><div class="tt">Northwind_Compatible · Power BI Desktop</div><div class="rb"><span>File</span><b>Home</b><span>Insert</span><span>Modeling</span><span>View</span><span>Help</span></div><div class="nav"><i class="on"></i><i></i><i></i></div><div class="cv"><div class="pg" style="grid-template-columns:1fr 1fr 1fr 1fr;grid-template-rows:110px 1fr"><div class="vis cardv" style=""><b>830</b><span>הזמנות</span></div><div class="vis cardv" style=""><b>91</b><span>לקוחות</span></div><div class="vis cardv" style=""><b>77</b><span>מוצרים</span></div><div class="vis cardv" style=""><b>51,317</b><span>יחידות שנמכרו</span></div><div class="vis slc"><div class="vt">Year</div><div class="it"><i></i>2016</div><div class="it"><i></i>2017</div><div class="it"><i></i>2018</div></div><div class="vis" style="grid-column: span 2"><div class="vt">יחידות לפי קטגוריה</div><div class="cc"><div class="plot"><div class="bw"><div class="b" style="height:88.0%;background:#118DFF"></div></div><div class="bw"><div class="b" style="height:84.5%;background:#118DFF"></div></div><div class="bw"><div class="b" style="height:73.0%;background:#118DFF"></div></div><div class="bw"><div class="b" style="height:70.9%;background:#118DFF"></div></div><div class="bw"><div class="b" style="height:48.9%;background:#118DFF"></div></div><div class="bw"><div class="b" style="height:42.1%;background:#118DFF"></div></div><div class="bw"><div class="b" style="height:38.8%;background:#118DFF"></div></div><div class="bw"><div class="b" style="height:27.6%;background:#118DFF"></div></div></div><div class="xl"><span>Beverages</span><span>Dairy Products</span><span>Confections</span><span>Seafood</span><span>Condiments</span><span>Grains/Cereals</span><span>Meat/Poultry</span><span>Produce</span></div></div></div><div class="vis" style=""><div class="vt">הזמנות לפי חברת משלוחים</div><div class="dn"><svg viewBox="-40 -20 280 240"><path d="M100.00,20.00 A80,80 0 0 1 149.91,162.52" fill="none" stroke="#118DFF" stroke-width="36"/><text x="215.1" y="63.7" font-size="13" text-anchor="middle" fill="#252423">39.28%</text><path d="M149.91,162.52 A80,80 0 0 1 23.92,124.72" fill="none" stroke="#12239E" stroke-width="36"/><text x="64.9" y="220.9" font-size="13" text-anchor="middle" fill="#252423">30.72%</text><path d="M23.92,124.72 A80,80 0 0 1 100.00,20.00" fill="none" stroke="#E66C37" stroke-width="36"/><text x="1.3" y="32.3" font-size="13" text-anchor="middle" fill="#252423">30.00%</text></svg><div class="lgv"><span><i style="background:#118DFF"></i>United Package</span><span><i style="background:#12239E"></i>Federal Shipping</span><span><i style="background:#E66C37"></i>Speedy Express</span></div></div></div></div></div><div class="side"><div class="tabs3"><span>Filters</span><span>Visualizations</span><span>Data</span></div></div><div class="ft"><span class="">מוצרים</span><span class="">לקוחות</span><span class="">זמן</span><span class="">משלוחים ועובדים</span><span class="on">Overview</span></div></div>
+</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">18 / 19</span></div></section>
+<section class="slide content" id="s19" data-n="19"><div class="in">
+<div class="eyebrow">סיכום</div>
+<h2>מה למדנו בשיעור 2</h2>
+<table class="data wide"><thead><tr><th>ויזואל</th><th>מתי משתמשים</th></tr></thead><tbody>
+<tr><td>כרטיס</td><td>מספר אחד חשוב: סך, ממוצע או ספירה</td></tr>
+<tr><td>עמודות ופסים</td><td>השוואה בין קבוצות. פסים כשהשמות ארוכים</td></tr>
+<tr><td>קו</td><td>שינוי לאורך זמן</td></tr>
+<tr><td>טבעת</td><td>חלוקה של סך לחלקים, כשיש מעט חלקים</td></tr>
+<tr><td>מטריצה</td><td>שני משתנים יחד, כמו טבלת ציר באקסל</td></tr>
+<tr><td>פלח ומסנן</td><td>לבחור מה רואים, בכל הדף או בוויזואל אחד</td></tr>
+</tbody></table>
+<p class="note">בשיעור 3 מוסיפים עמודות מחושבות ומדדים, ובשיעור 4 שואלים כמה כסף נכנס.</p>
+</div><div class="foot"><span>שיעור 2 · הגרפים ב־Power BI</span><span dir="ltr">19 / 19</span></div></section>
+</div></main>
+<script>
+const deck = document.getElementById("deck");
+const slides = [...deck.querySelectorAll(".slide")];
+const main = document.querySelector("main");
+let cur = 0;
+const W = 1600, H = 900;
+
+function layout() {
+  const doc = document.body.classList.contains("doc");
+  if (doc) {
+    const s = Math.min(1, (main.clientWidth - 32) / W);
+    slides.forEach(el => {
+      let slot = el.parentElement.classList.contains("slot") ? el.parentElement : null;
+      if (!slot) { slot = document.createElement("div"); slot.className = "slot"; el.before(slot); slot.appendChild(el); }
+      slot.style.width = W * s + "px"; slot.style.height = H * s + "px";
+      el.style.transform = `scale(${s})`;
+    });
+  } else {
+    slides.forEach(el => { if (el.parentElement.classList.contains("slot")) { const slot = el.parentElement; slot.before(el); slot.remove(); } });
+    const pad = 24;
+    const s = Math.min((main.clientWidth - pad * 2) / W, (main.clientHeight - pad * 2) / H);
+    const x = (main.clientWidth - W * s) / 2, y = (main.clientHeight - H * s) / 2;
+    slides.forEach(el => el.style.transform = `translate(${x}px, ${y}px) scale(${s})`);
+  }
+}
+function show(i, scroll) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((el, k) => el.classList.toggle("on", k === cur));
+  document.getElementById("where").textContent = `${cur + 1} / ${slides.length}`;
+  document.getElementById("prev").disabled = cur === 0;
+  document.getElementById("next").disabled = cur === slides.length - 1;
+  if (document.body.classList.contains("doc") && scroll) slides[cur].scrollIntoView({ block: "start" });
+  const id = slides[cur].id;
+  try { if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id); } catch (e) {}
+}
+function setView(v) {
+  document.body.classList.toggle("doc", v === "doc");
+  document.getElementById("v-slides").setAttribute("aria-pressed", v === "slides");
+  document.getElementById("v-doc").setAttribute("aria-pressed", v === "doc");
+  try { localStorage.setItem("powerbi-lesson2-view", v); } catch (e) {}
+  layout(); show(cur, true);
+}
+document.getElementById("prev").onclick = () => show(cur - 1);
+document.getElementById("next").onclick = () => show(cur + 1);
+document.getElementById("v-slides").onclick = () => setView("slides");
+document.getElementById("v-doc").onclick = () => setView("doc");
+document.addEventListener("keydown", e => {
+  if (document.body.classList.contains("doc")) return;
+  if (e.target.closest("button") && (e.key === " " || e.key === "Enter")) return;
+  if (["ArrowLeft", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  else if (["ArrowRight", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  else if (e.key === "Home") show(0);
+  else if (e.key === "End") show(slides.length - 1);
+});
+window.addEventListener("resize", layout);
+window.addEventListener("hashchange", () => { const k = slides.findIndex(s => s.id === location.hash.slice(1)); if (k >= 0 && k !== cur) show(k, true); });
+let view = "slides";
+try { view = localStorage.getItem("powerbi-lesson2-view") || "slides"; } catch (e) {}
+const start = slides.findIndex(s => s.id === location.hash.slice(1));
+if (start > 0) cur = start;
+setView(view === "doc" ? "doc" : "slides");
+</script>
+<script>
+document.getElementById("notes").onclick = e => { const on = document.body.classList.toggle("shownotes"); e.currentTarget.setAttribute("aria-pressed", on); };
+</script>
+</body>
+</html>
