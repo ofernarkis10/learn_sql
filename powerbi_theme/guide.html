@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ערכת נושא ל-Power BI – Slate &amp; Gold Dark</title>
+<style>
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:linear-gradient(#373737,#151515) fixed;color:#D8D8D8;line-height:1.6}
+  header{background:#507999;color:#fff;padding:14px 28px;font-size:20px;font-weight:600}
+  main{max-width:960px;margin:0 auto;padding:24px}
+  h2{color:#fff;border-bottom:2px solid #3F5567;padding-bottom:4px;margin-top:36px}
+  .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .s{border-radius:6px;overflow:hidden;border:1px solid #333;background:#1E1E1E}
+  .s div:first-child{height:54px}
+  .s div:last-child{padding:6px 10px;font-size:13px}
+  code{background:#2A2A2A;padding:1px 6px;border-radius:4px;direction:ltr;unicode-bidi:embed;color:#C69303}
+  .kpis{display:flex;gap:10px;flex-wrap:wrap}
+  .kpi{background:#3F5567;border:1px solid #507999;border-radius:4px;padding:8px 14px;min-width:120px}
+  .kpi small{display:block;color:#D8D8D8;font-size:11px}
+  .kpi b{font-size:22px;color:#fff}
+  .up{color:#4CAF50;font-size:11px}.dn{color:#E53935;font-size:11px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th{background:#606060;color:#fff;padding:6px}
+  td{padding:6px;border-bottom:1px solid #2E2E2E}
+  tr:nth-child(odd) td{background:#1E1E1E} tr:nth-child(even) td{background:#262626}
+  ol li{margin-bottom:6px}
+  .note{background:#2A2A2A;border-right:4px solid #C69303;padding:10px 14px;border-radius:4px}
+  img{max-width:100%;border:1px solid #333;border-radius:4px}
+</style>
+</head>
+<body>
+<header>ערכת נושא ל-Power BI · Slate &amp; Gold Dark</header>
+<main>
+<p>הערכה בנויה לפי דשבורד לדוגמה: רקע כהה בהדרגה, פס כותרת כחול-אפור, כרטיסי KPI בצבע צפחה, גרפי קו בירוק ובכחול, ודונאטים בזהב.</p>
+
+<h2>קבצים בתיקייה</h2>
+<ul>
+  <li><code>slate-gold-dark.json</code> – ערכת הנושא עצמה</li>
+  <li><code>background-plain.png</code> – רקע לעמוד: הדרגה כהה ופס כותרת</li>
+  <li><code>background-layout.png</code> – רקע עם חלוקה לאזורים: 3 אזורים למעלה ו-2 למטה, כמו בדוגמה</li>
+</ul>
+
+<h2>פלטת הצבעים</h2>
+<p>צבעי הנתונים מופיעים לפי הסדר שבו Power BI משתמש בהם. הסדרה הראשונה בגרף תקבל זהב, השנייה כחול, וכן הלאה.</p>
+<div class="sw">
+  <div class="s"><div style="background:#C69303"></div><div>1 · זהב <code>#C69303</code></div></div>
+  <div class="s"><div style="background:#2196F3"></div><div>2 · כחול <code>#2196F3</code></div></div>
+  <div class="s"><div style="background:#4CAF50"></div><div>3 · ירוק <code>#4CAF50</code></div></div>
+  <div class="s"><div style="background:#396EC7"></div><div>4 · כחול כהה <code>#396EC7</code></div></div>
+  <div class="s"><div style="background:#E53935"></div><div>5 · אדום <code>#E53935</code></div></div>
+  <div class="s"><div style="background:#507999"></div><div>6 · כחול-אפור <code>#507999</code></div></div>
+  <div class="s"><div style="background:#FFB300"></div><div>7 · ענבר <code>#FFB300</code></div></div>
+  <div class="s"><div style="background:#26A69A"></div><div>8 · טורקיז <code>#26A69A</code></div></div>
+</div>
+<p>צבעי מבנה: רקע <code>#1E1E1E</code> · כרטיס <code>#3F5567</code> · כותרת עמוד <code>#507999</code> · כותרת טבלה <code>#606060</code> · טקסט <code>#D8D8D8</code></p>
+
+<h2>איך הבקרים ייראו</h2>
+<div class="kpis">
+  <div class="kpi"><small>Clicks</small><b>46.4K</b> <span class="up">▲ 22.3%</span></div>
+  <div class="kpi"><small>CTR</small><b>3.6%</b> <span class="up">▲ 12.2%</span></div>
+  <div class="kpi"><small>Cost / conv.</small><b>$0.04</b> <span class="dn">▼ 10.4%</span></div>
+</div>
+<br>
+<table>
+  <tr><th>קטגוריה</th><th>מכירות</th><th>הזמנות</th></tr>
+  <tr><td>Beverages</td><td>$267,868</td><td>354</td></tr>
+  <tr><td>Dairy Products</td><td>$234,507</td><td>303</td></tr>
+  <tr><td>Confections</td><td>$167,357</td><td>334</td></tr>
+</table>
+
+<h2>טעינת ערכת הנושא</h2>
+<ol>
+  <li>פותחים את הדוח ב-Power BI Desktop.</li>
+  <li><b>תצוגה (View)</b> ← בקבוצה <b>ערכות נושא (Themes)</b> לוחצים על החץ ← <b>עיון בערכות נושא (Browse for themes)</b>.</li>
+  <li>בוחרים את <code>slate-gold-dark.json</code>. כל הבקרים בדוח מתעדכנים מיד.</li>
+</ol>
+
+<h2>הוספת תמונת הרקע</h2>
+<ol>
+  <li>לוחצים על מקום ריק בעמוד, בלי לבחור בקר.</li>
+  <li>בחלונית <b>עיצוב (Format)</b> ← <b>הגדרות קנבס (Canvas settings)</b>: מוודאים שהסוג הוא <b>16:9</b>.</li>
+  <li><b>רקע קנבס (Canvas background)</b> ← <b>תמונה (Image)</b> ← <b>עיון</b> ← בוחרים אחת מתמונות הרקע.</li>
+  <li><b>התאמת תמונה (Image fit)</b>: <b>התאמה (Fit)</b>. <b>שקיפות (Transparency)</b>: <b>0%</b>.</li>
+  <li>מוסיפים תיבת טקסט לבנה מעל הפס הכחול בשביל כותרת העמוד.</li>
+</ol>
+
+<div class="note">
+  <b>שימו לב:</b> הבקרים בערכה הזו שקופים, כך שהרקע נראה דרכם. כרטיסים, טבלאות ו-Slicers הם יוצאי הדופן ומקבלים רקע משלהם.
+  אם רוצים להחליף את סדר הצבעים, אפשר לערוך את השורה <code>dataColors</code> בקובץ ה-JSON או לבחור <b>תצוגה ← ערכות נושא ← התאמה אישית של ערכת הנושא הנוכחית</b>.
+</div>
+
+<h2>תמונות הרקע</h2>
+<p>רקע פשוט:</p>
+<img src="background-plain.png" alt="רקע פשוט">
+<p>רקע עם חלוקה לאזורים:</p>
+<img src="background-layout.png" alt="רקע עם אזורים">
+</main>
+</body>
+</html>

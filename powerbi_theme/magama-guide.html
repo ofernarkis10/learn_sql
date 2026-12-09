@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ערכת נושא ל-Power BI בצבעי מגמת מידע ונתונים</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;700&display=swap">
+<style>
+:root{--bg:#F3F7FA;--paper:#fff;--ink:#0D2A3D;--muted:#5C5A5B;--line:#D3E2EC;--accent:#0B6FA4;--soft:#E3F3FB}
+body{margin:0;font-family:Assistant,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
+header{background:#0D4062;color:#E8F2F8;padding:22px 32px}
+header h1{margin:0;font-family:Rubik,Assistant,sans-serif;font-size:28px}
+header p{margin:4px 0 0;color:#9FD8F2}
+.strip{height:5px;background:linear-gradient(to left,#25AAE2 0 70%,#FFCA08 70% 100%)}
+main{max-width:1100px;margin:0 auto;padding:24px}
+h2{font-family:Rubik,Assistant,sans-serif;color:var(--accent);margin-top:38px}
+code{background:var(--soft);padding:1px 6px;border-radius:4px;direction:ltr;unicode-bidi:embed;font-size:14px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.s{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;font-size:14px}
+.s div:first-child{height:44px} .s div:last-child{padding:4px 8px}
+.dash{border:1px solid var(--line);border-radius:10px;aspect-ratio:16/9;padding:6.5% 2% 2%;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;font-family:"Segoe UI",Assistant,Arial,sans-serif;position:relative;overflow:hidden}
+.dtitle{position:absolute;top:2.2%;right:14%;color:#fff;font-size:20px;font-weight:600}
+.drow{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:12px}
+.drow.g3{grid-template-columns:1fr 1fr 1.1fr;flex:1}
+.v{border:1px solid;border-radius:8px;padding:10px 12px;box-sizing:border-box}
+.vt{font-weight:600;font-size:14px;margin-bottom:6px}
+.kpi b{display:block;font-size:26px;line-height:1.2} .kpi span{font-size:13px}
+.slc b{font-size:13px} .dd{border:1px solid;border-radius:4px;padding:2px 8px;font-size:13px;margin-top:4px;direction:ltr;text-align:left}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px}
+.bc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:11px}
+.bb{border-radius:3px 3px 0 0}
+.lg{display:flex;gap:12px;font-size:12px} .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:4px}
+.tb{width:100%;border-collapse:collapse;font-size:12.5px} .tb th,.tb td{padding:4px 6px;text-align:center} .tb td{border-bottom:1px solid var(--line)}
+ol li{margin-bottom:6px}
+.note{background:#FFF4CC;border-right:5px solid #FFCA08;padding:12px 16px;border-radius:6px}
+table.map{border-collapse:collapse;width:100%;background:#fff;font-size:15px} table.map th{background:#0D4062;color:#fff;padding:6px} table.map td{border:1px solid var(--line);padding:6px 8px}
+</style></head><body>
+<header><h1>ערכת נושא ל-Power BI בצבעי מגמת מידע ונתונים</h1><p>שתי גרסאות, בהירה וכהה, לפי הצבעים של אתר המגמה</p></header>
+<div class="strip"></div>
+<main>
+<p>הצבעים לקוחים מהקובץ <code>brand.css</code> של האתר, כלומר מהלוגו (פסים כחולים, נורה צהובה ואותיות אפורות) ומהמצגות בכחול כהה. הגרסה הבהירה מתאימה לדפי האתר, והגרסה הכהה מתאימה למצגות.</p>
+
+<h2>הקבצים בתיקייה <code>powerbi_theme</code></h2>
+<table class="map"><tr><th>קובץ</th><th>מה זה</th></tr>
+<tr><td><code>magama-light.json</code></td><td>ערכת הנושא הבהירה</td></tr>
+<tr><td><code>magama-dark.json</code></td><td>ערכת הנושא הכהה</td></tr>
+<tr><td><code>magama-background-light.png</code></td><td>רקע לעמוד הבהיר: פס כותרת כחול כהה, פס בצבעי הלוגו והלוגו בפינה</td></tr>
+<tr><td><code>magama-background-dark.png</code></td><td>רקע לעמוד הכהה</td></tr>
+</table>
+
+<h2>כך ייראה דף בגרסה הבהירה</h2>
+
+<div class="dash" style="background:#F3F7FA url('magama-background-light.png') top/100% auto no-repeat;color:#0D2A3D">
+ <div class="dtitle">ניתוח מכירות Northwind</div>
+ <div class="drow">
+  <div class="slc v" style="background:#FFFFFF;border-color:#D3E2EC"><b style="color:#0B6FA4">שנה</b><div class="dd" style="border-color:#D3E2EC">All ⌄</div></div>
+  <div class="kpi v" style="background:#FFFFFF;border-color:#D3E2EC"><b>1.27M</b><span style="color:#5C5A5B">סך המכירות</span></div>
+  <div class="kpi v" style="background:#FFFFFF;border-color:#D3E2EC"><b>830</b><span style="color:#5C5A5B">הזמנות</span></div>
+  <div class="kpi v" style="background:#FFFFFF;border-color:#D3E2EC"><b>89</b><span style="color:#5C5A5B">לקוחות</span></div>
+ </div>
+ <div class="drow g3">
+  <div class="v" style="background:#FFFFFF;border-color:#D3E2EC"><div class="vt">הזמנות לפי יום בשבוע</div><div class="bars"><div class="bc"><div class="bb" style="height:62%;background:#25AAE2"></div><span>ראשון</span></div><div class="bc"><div class="bb" style="height:48%;background:#25AAE2"></div><span>שני</span></div><div class="bc"><div class="bb" style="height:55%;background:#25AAE2"></div><span>שלישי</span></div><div class="bc"><div class="bb" style="height:71%;background:#25AAE2"></div><span>רביעי</span></div><div class="bc"><div class="bb" style="height:80%;background:#25AAE2"></div><span>חמישי</span></div><div class="bc"><div class="bb" style="height:39%;background:#25AAE2"></div><span>שישי</span></div></div></div>
+  <div class="v" style="background:#FFFFFF;border-color:#D3E2EC"><div class="vt">מכירות לפי חודש</div>
+   <div class="lg"><span><i style="background:#25AAE2"></i>2017</span><span><i style="background:#E0A800"></i>2016</span></div>
+   <svg viewBox="0 0 320 120" style="width:100%;height:120px"><line x1="10" x2="310" y1="20" y2="20" stroke="#E6EEF4"/><line x1="10" x2="310" y1="50" y2="50" stroke="#E6EEF4"/><line x1="10" x2="310" y1="80" y2="80" stroke="#E6EEF4"/><line x1="10" x2="310" y1="110" y2="110" stroke="#E6EEF4"/><polyline points="10,90 60,70 110,78 160,50 210,58 260,30 310,40" fill="none" stroke="#25AAE2" stroke-width="3"/><polyline points="10,100 60,95 110,85 160,88 210,72 260,75 310,62" fill="none" stroke="#E0A800" stroke-width="3"/></svg></div>
+  <div class="v" style="background:#FFFFFF;border-color:#D3E2EC"><div class="vt">מכירות לפי קטגוריה</div>
+   <table class="tb" style="border-color:#D3E2EC"><tr style="background:#0D4062;color:#fff"><th>קטגוריה</th><th>מכירות</th><th>הזמנות</th></tr><tr style="background:#FFFFFF"><td>Beverages</td><td>267,868</td><td>354</td></tr><tr style="background:#F3F9FD"><td>Dairy Products</td><td>234,507</td><td>303</td></tr><tr style="background:#FFFFFF"><td>Confections</td><td>167,357</td><td>334</td></tr><tr style="background:#F3F9FD"><td>Meat/Poultry</td><td>163,022</td><td>161</td></tr>
+   <tr style="background:#E3F3FB;font-weight:600"><td>סה"כ</td><td>832,754</td><td>1,152</td></tr></table></div>
+ </div>
+</div>
+<h2>כך ייראה דף בגרסה הכהה</h2>
+
+<div class="dash" style="background:#0A2233 url('magama-background-dark.png') top/100% auto no-repeat;color:#E8F2F8">
+ <div class="dtitle">ניתוח מכירות Northwind</div>
+ <div class="drow">
+  <div class="slc v" style="background:#10304A;border-color:#1F4560"><b style="color:#5CC4F0">שנה</b><div class="dd" style="border-color:#1F4560">All ⌄</div></div>
+  <div class="kpi v" style="background:#10304A;border-color:#1F4560"><b>1.27M</b><span style="color:#A9BCCB">סך המכירות</span></div>
+  <div class="kpi v" style="background:#10304A;border-color:#1F4560"><b>830</b><span style="color:#A9BCCB">הזמנות</span></div>
+  <div class="kpi v" style="background:#10304A;border-color:#1F4560"><b>89</b><span style="color:#A9BCCB">לקוחות</span></div>
+ </div>
+ <div class="drow g3">
+  <div class="v" style="background:#10304A;border-color:#1F4560"><div class="vt">הזמנות לפי יום בשבוע</div><div class="bars"><div class="bc"><div class="bb" style="height:62%;background:#5CC4F0"></div><span>ראשון</span></div><div class="bc"><div class="bb" style="height:48%;background:#5CC4F0"></div><span>שני</span></div><div class="bc"><div class="bb" style="height:55%;background:#5CC4F0"></div><span>שלישי</span></div><div class="bc"><div class="bb" style="height:71%;background:#5CC4F0"></div><span>רביעי</span></div><div class="bc"><div class="bb" style="height:80%;background:#5CC4F0"></div><span>חמישי</span></div><div class="bc"><div class="bb" style="height:39%;background:#5CC4F0"></div><span>שישי</span></div></div></div>
+  <div class="v" style="background:#10304A;border-color:#1F4560"><div class="vt">מכירות לפי חודש</div>
+   <div class="lg"><span><i style="background:#5CC4F0"></i>2017</span><span><i style="background:#FFCA08"></i>2016</span></div>
+   <svg viewBox="0 0 320 120" style="width:100%;height:120px"><line x1="10" x2="310" y1="20" y2="20" stroke="#1A3F5A"/><line x1="10" x2="310" y1="50" y2="50" stroke="#1A3F5A"/><line x1="10" x2="310" y1="80" y2="80" stroke="#1A3F5A"/><line x1="10" x2="310" y1="110" y2="110" stroke="#1A3F5A"/><polyline points="10,90 60,70 110,78 160,50 210,58 260,30 310,40" fill="none" stroke="#5CC4F0" stroke-width="3"/><polyline points="10,100 60,95 110,85 160,88 210,72 260,75 310,62" fill="none" stroke="#FFCA08" stroke-width="3"/></svg></div>
+  <div class="v" style="background:#10304A;border-color:#1F4560"><div class="vt">מכירות לפי קטגוריה</div>
+   <table class="tb" style="border-color:#1F4560"><tr style="background:#0B617C;color:#fff"><th>קטגוריה</th><th>מכירות</th><th>הזמנות</th></tr><tr style="background:#10304A"><td>Beverages</td><td>267,868</td><td>354</td></tr><tr style="background:#0E2A40"><td>Dairy Products</td><td>234,507</td><td>303</td></tr><tr style="background:#10304A"><td>Confections</td><td>167,357</td><td>334</td></tr><tr style="background:#0E2A40"><td>Meat/Poultry</td><td>163,022</td><td>161</td></tr>
+   <tr style="background:#143A55;font-weight:600"><td>סה"כ</td><td>832,754</td><td>1,152</td></tr></table></div>
+ </div>
+</div>
+<p style="font-size:14px;color:var(--muted)">זה איור של הסגנון, לא צילום מ-Power BI. המספרים להמחשה בלבד.</p>
+
+<h2>צבעי הנתונים, לפי הסדר</h2>
+<p>הסדרה הראשונה בכל גרף מקבלת את הצבע הראשון, השנייה את השני, וכן הלאה.</p>
+<p><b>בהירה:</b></p><div class="sw"><div class="s"><div style="background:#25AAE2"></div><div>1 · <code>#25AAE2</code></div></div><div class="s"><div style="background:#E0A800"></div><div>2 · <code>#E0A800</code></div></div><div class="s"><div style="background:#0D4062"></div><div>3 · <code>#0D4062</code></div></div><div class="s"><div style="background:#706D6E"></div><div>4 · <code>#706D6E</code></div></div><div class="s"><div style="background:#0B617C"></div><div>5 · <code>#0B617C</code></div></div><div class="s"><div style="background:#9FD8F2"></div><div>6 · <code>#9FD8F2</code></div></div><div class="s"><div style="background:#8C6400"></div><div>7 · <code>#8C6400</code></div></div><div class="s"><div style="background:#1F7A55"></div><div>8 · <code>#1F7A55</code></div></div></div>
+<p><b>כהה:</b></p><div class="sw"><div class="s"><div style="background:#5CC4F0"></div><div>1 · <code>#5CC4F0</code></div></div><div class="s"><div style="background:#FFCA08"></div><div>2 · <code>#FFCA08</code></div></div><div class="s"><div style="background:#9FD8F2"></div><div>3 · <code>#9FD8F2</code></div></div><div class="s"><div style="background:#A9BCCB"></div><div>4 · <code>#A9BCCB</code></div></div><div class="s"><div style="background:#25AAE2"></div><div>5 · <code>#25AAE2</code></div></div><div class="s"><div style="background:#7FD3A0"></div><div>6 · <code>#7FD3A0</code></div></div><div class="s"><div style="background:#F0A46F"></div><div>7 · <code>#F0A46F</code></div></div><div class="s"><div style="background:#E8F2F8"></div><div>8 · <code>#E8F2F8</code></div></div></div>
+
+<h2>מה ערכת הנושא קובעת</h2>
+<ul>
+<li><b>כל בקר</b> מקבל כרטיס לבן (או כחול כהה בגרסה הכהה) עם מסגרת דקה ופינות מעוגלות. הכותרת מיושרת לימין.</li>
+<li><b>כרטיסי מדד:</b> מספר גדול בכחול כהה ותווית באפור מתחתיו.</li>
+<li><b>טבלה ומטריצה:</b> שורת כותרת בכחול הכהה של המגמה, שורות לסירוגין ושורת סה"כ בתכלת.</li>
+<li><b>Slicer:</b> הכותרת בכחול של הלוגו.</li>
+<li><b>טוב, ניטרלי ורע</b> (לעיצוב מותנה ול-KPI): ירוק, צהוב ואדום.</li>
+<li><b>תיבות טקסט, תמונות וצורות</b> נשארות שקופות, כדי שאפשר יהיה להניח כותרת על הפס העליון.</li>
+</ul>
+
+<h2>טעינת ערכת הנושא</h2>
+<ol>
+<li>פותחים את הדוח ב-Power BI Desktop.</li>
+<li><b>תצוגה (View)</b> ← בקבוצה <b>ערכות נושא (Themes)</b> לוחצים על החץ ← <b>עיון בערכות נושא (Browse for themes)</b>.</li>
+<li>בוחרים את <code>magama-light.json</code> או את <code>magama-dark.json</code>.</li>
+</ol>
+
+<h2>הוספת תמונת הרקע</h2>
+<ol>
+<li>לוחצים על מקום ריק בעמוד.</li>
+<li>בחלונית <b>עיצוב (Format)</b> ← <b>הגדרות קנבס (Canvas settings)</b>: הסוג <b>16:9</b>.</li>
+<li><b>רקע קנבס (Canvas background)</b> ← <b>תמונה (Image)</b> ← <b>עיון</b> ← בוחרים את קובץ הרקע המתאים.</li>
+<li><b>התאמת תמונה (Image fit)</b>: <b>התאמה (Fit)</b>. <b>שקיפות (Transparency)</b>: <b>0%</b>.</li>
+<li>מוסיפים תיבת טקסט עם כותרת הדף על הפס הכחול. בגרסה הבהירה צבע הטקסט צריך להיות לבן.</li>
+<li>הבקרים מתחילים מתחת לפס הצבעוני, בערך 75 פיקסלים מראש העמוד.</li>
+</ol>
+
+<div class="note"><b>שימו לב:</b> הגופנים של האתר (Rubik ו-Assistant) לא קיימים ב-Power BI, ולכן ערכת הנושא משתמשת ב-Segoe UI. הוא תומך בעברית ומותקן בכל מחשב Windows. כדי לשנות צבע של סדרה אחת בגרף מסוים, משנים אותו בחלונית העיצוב של הגרף. הקובץ עצמו לא משתנה.</div>
+</main></body></html>
