@@ -170,6 +170,9 @@ th { background: var(--accent-soft); }
     <tr><td><a href="charts-05-vehicles-data-decision.html"><code>charts-05-vehicles-data-decision.html</code></a></td><td>תיעוד הדיון על הוספת נתוני כלי הרכב והנסועה</td></tr>
     <tr><td><a href="charts-06-powerbi-build.html"><code>charts-06-powerbi-build.html</code></a></td><td>הוראות לבניית קובץ ה־Power BI של הפרויקט לדוגמה</td></tr>
     <tr><td><a href="charts-07-powerbi-pages.html"><code>charts-07-powerbi-pages.html</code></a></td><td>מצגת: ציור של כל דף בדשבורד כפי שייראה ב־Power BI</td></tr>
+    <tr><td><a href="charts-08-project-document.html"><code>charts-08-project-document.html</code></a></td><td>המסמך המלווה לפרויקט, לפי מבנה העבודה הכתובה של משרד החינוך</td></tr>
+    <tr><td><a href="charts-09-downloads.html"><code>charts-09-downloads.html</code></a></td><td>דף הורדה: קובץ ה־Power BI, הפרויקט בפורמט הישן וקובצי הנתונים</td></tr>
+    <tr><td><code>powerbi/Road_Accidents.pbix</code>, <code>powerbi/road-accidents.zip</code>, <code>powerbi/road-accidents-data.zip</code></td><td>הדשבורד המוכן (שמר המורה), תיקיית הפרויקט כ־ZIP (ארז המורה), וכל קובצי הנתונים כ־ZIP</td></tr>
     <tr><td><code>powerbi/road-accidents/Road_Accidents.pbip</code></td><td>פרויקט Power BI של הפרויקט לדוגמה. פותחים אותו ב־Power BI Desktop ולוחצים Refresh. נתיב תיקיית הנתונים הוא הפרמטר <code>DataFolder</code>.</td></tr>
     <tr><td><code>powerbi/road-accidents/Road_Accidents.SemanticModel/model.bim</code></td><td>המודל בפורמט שגם גרסאות ישנות קוראות: כל שאילתות ה־Power Query, שלוש הטבלאות, שני הקשרים ו־13 מדדים</td></tr>
     <tr><td><code>powerbi/road-accidents/Road_Accidents.Report/report.json</code></td><td>הדוח בפורמט הישן: 8 דפים, 22 גרפים עם כותרת והסבר בעברית, ודף בדיקה עם מספרים לבדיקה. ערכת הנושא נמצאת בתיקייה <code>StaticResources</code>.</td></tr>
@@ -666,6 +669,20 @@ th { background: var(--accent-soft); }
       <p class="ask">"הוספתי קובץ pbix במחיצה D:\Sites\learn_sql\powerbi וגם קובץ ZIP" ואחר כך "commit changes and push"</p>
       <p><span class="lbl">מה נבדק:</span> המורה שמר את הדשבורד כ־<code>powerbi/Road_Accidents.pbix</code> (הגרסה שלו שמרה אותו בפורמט החדש) וארז את תיקיית הפרויקט ל־<code>powerbi/road-accidents.zip</code>. Claude בדק שהקבצים בתוך ה־ZIP זהים לגרסה האחרונה שנבנתה, אחרי כל התיקונים.</p>
       <p><span class="lbl">מה נעשה:</span> נוצר commit עם ההוראות, המצגת, תיקיית הפרויקט, קובץ ה־<code>.pbix</code>, קובץ ה־ZIP, הדף הראשי, ה־README והיומן. לא נכללו <code>NorthWindSqline tests.pbix</code> והתיקייה <code>powerbi_theme</code>, שאינם חלק מהעבודה הזאת, ותיקיית <code>Claude outputs</code>. את <code>git push</code> מריץ המורה מהמחשב.</p>
+    </li>
+
+    <li class="entry">
+      <header><span class="time">09.12.2026 · 20:53 – 21:05</span><h3>המסמך המלווה ודף הקבצים להורדה</h3></header>
+      <p class="ask">"1. הכן מסמך מלווה של הפרוייקט על פי ההגדרות של ההגשה של הפרוייקט 2. הוספתי קובץ pbix במחיצה D:\Sites\learn_sql\powerbi וגם קובץ ZIP 3. הכן מסמך נוסף של הורדת קבצים עם קישור להורדת קובץ ה ZIP והקובץ של PBI"</p>
+      <p><span class="lbl">מקור ההגדרות:</span> דף ההנחיה של האתר מתאר את הצעת הפרויקט, אבל לא את העבודה הכתובה. Claude מצא באתר משרד החינוך את "הנחיות לביצוע פרויקט הגמר, מקצוע התמחות", עם מבנה העבודה הכתובה: שער; רקע והגדרת המטרה; תיעוד מסד הנתונים (מקורות, מבנה, ERD, METADATA, והתפלגות 4–5 עמודות לפני הטיוב); טיוב והכנת הנתונים; תקציר הניתוח; סיכום; ומקורות מידע (לפחות 3, עם קישור, מקום ואופן השימוש). דרישות העיצוב: תוכן עניינים, מספור עמודים, כל פרק בעמוד חדש, יישור לשני הצדדים, גופן David 12 ומרווח 1.5.</p>
+      <p><span class="lbl">מה נעשה:</span></p>
+      <ul>
+        <li><code>charts-08-project-document.html</code>: המסמך המלווה לפי המבנה הזה, מוכן להדפסה או לשמירה כ־PDF (15 עמודים ב־A4). חמשת גרפי ההתפלגות חושבו מהקבצים המקוריים, לפני כל שינוי: רבע השעה (SHAA), החומרה, מזג האוויר (13.7% "לא ידוע"), המהירות המותרת (11.1% "לא ידוע") וסמל היישוב (33% מחוץ ליישוב). מספרי העמודים בתוכן העניינים חושבו מהדפסה של המסמך לקובץ PDF. הגופן הוא David Libre, הגרסה הפתוחה של David.</li>
+        <li>שני מספרים נבדקו מול הקבצים לפני שנכתבו: במילון יש 715 קודים, ובמדד הפריפריאליות 255 רשויות (201 מקומיות ו־54 מועצות אזוריות).</li>
+        <li><code>charts-09-downloads.html</code>: דף הורדה עם קובץ ה־<code>.pbix</code> והקובץ <code>road-accidents.zip</code> שהמורה הוסיף, והוראות פתיחה ורענון.</li>
+        <li>ב־<code>road-accidents.zip</code> יש רק את הגדרת הפרויקט, בלי נתונים, וקובץ ה־<code>.pbix</code> מפנה לתיקיית הנתונים במחשב של המורה. לכן נוסף <code>powerbi/road-accidents-data.zip</code> עם כל קובצי הנתונים, במבנה התיקיות שהפרמטר <code>DataFolder</code> מצפה לו, כדי שהרענון יעבוד בכל מחשב.</li>
+        <li>שני הדפים נוספו לקבוצה "הצגת נתונים - תאונות דרכים" כמסמכים 08 ו־09, והיומן הוא עכשיו מסמך 10. ה־README עודכן.</li>
+      </ul>
     </li>
 
     <!-- LOG-END: new entries go above this line -->
