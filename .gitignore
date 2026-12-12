@@ -19,3 +19,5 @@ Gemfile.lock
 
 # Git bundle exports
 *.bundle
+/.archify
+/Claude outputs
