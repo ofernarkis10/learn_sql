@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מודל נתונים: מ־ERD ועד מודל כוכב</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: explanatory sheet with two diagrams — an ERD and a star schema. */
+:root {
+  --bg: #EEF1F5;
+  --page: #FCFCFD;
+  --ink: #172033;
+  --muted: #556074;
+  --line: #D6DBE3;
+  --soft: #E4E9F1;
+  --accent: #2457C5;
+  --key: #A34E16;
+  --key-soft: #F7E9DE;
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E131B; --page: #161D29; --ink: #E7EBF2; --muted: #9AA5B8; --line: #2B3546; --soft: #1F2836;
+    --accent: #84A9FF; --key: #F0A066; --key-soft: #2E241C; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E131B; --page: #161D29; --ink: #E7EBF2; --muted: #9AA5B8; --line: #2B3546; --soft: #1F2836;
+  --accent: #84A9FF; --key: #F0A066; --key-soft: #2E241C; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap {
+  max-width: 1180px; margin: 0 auto;
+  padding-block: 28px 60px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px;
+}
+header { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .05em; color: var(--accent); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 4.4vw, 48px); line-height: 1.15; margin: 0; text-wrap: balance; }
+.lead { margin: 0; max-width: 760px; color: var(--muted); font-size: 18px; }
+h2 { font-family: var(--font-display); font-weight: 500; font-size: 24px; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 500; font-size: 19px; margin: 0; }
+p { margin: 0; }
+ul { margin: 0; padding-inline-start: 22px; }
+li { margin-block: 4px; }
+code, .mono { font-family: var(--font-mono); font-size: .86em; }
+code { background: var(--soft); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.panel { background: var(--page); border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 2.6vw, 30px); display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 16px; }
+.diagram { overflow-x: auto; direction: ltr; }
+.diagram svg { display: block; width: 100%; min-width: 720px; height: auto; }
+.box { fill: var(--page); stroke: var(--line); stroke-width: 2; }
+.box.hub { stroke: var(--accent); stroke-width: 3; }
+.bname { fill: var(--ink); font: 700 17px var(--font-mono); }
+.bmeta { fill: var(--muted); font: 400 14px var(--font-body); }
+.link { stroke: var(--muted); stroke-width: 2; fill: none; }
+.lbl { fill: var(--key); font: 600 13px var(--font-mono); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; color: var(--muted); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: right; vertical-align: top; }
+th { font-size: 13px; color: var(--muted); font-weight: 700; letter-spacing: .04em; }
+td.c, th.c { direction: ltr; text-align: left; font-family: var(--font-mono); font-size: 14px; white-space: nowrap; }
+.note { border-inline-start: 4px solid var(--key); background: var(--key-soft); padding: 10px 14px; border-radius: 6px; }
+.steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: st; }
+.steps li { margin: 0; display: flex; gap: 12px; align-items: baseline; }
+.steps li::before { counter-increment: st; content: counter(st); font-family: var(--font-mono); font-weight: 700; color: var(--paper, #fff); background: var(--accent); border-radius: 99px; min-width: 1.9rem; text-align: center; font-size: 14px; }
+.source { font-size: 14px; color: var(--muted); }
+@media print {
+  body { background: #fff; }
+  .panel { border: 0; padding: 0 0 16px; }
+}
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print{.site-back{display:none}}
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#database">→ חזרה לנושא: מסד הנתונים Northwind</a>
+  <header>
+    <div class="eyebrow">דף הסבר · מודל נתונים · Northwind · sql-practice.com</div>
+    <h1>מודל נתונים: מ־ERD ועד מודל כוכב</h1>
+    <p class="lead">לפני שכותבים שאילתה אחת — מישהו תכנן איפה הנתונים חיים ואיך הם מתחברים. הדף הזה מסביר את ארבעת המושגים של התכנון: תרשים ERD, שלושת סוגי הקשרים בין טבלאות, ההבדל בין טבלת עובדות לטבלת ממד, ומודל כוכב — כולל איך כל זה נראה על Northwind, ואיפה נגמר הרלציוני ומתחיל אגם הנתונים.</p>
+  </header>
+
+  <section class="panel" id="why">
+    <h2>למה בכלל צריך מודל נתונים</h2>
+    <p>מודל נתונים הוא תוכנית הבנייה של הנתונים. הוא עונה על שלוש שאלות, לפני שנוגעים בכלי:</p>
+    <div class="scroll"><table>
+      <tr><th>השאלה</th><th>מה היא מייצרת</th><th>דוגמה ב־Northwind</th></tr>
+      <tr><td>מה קיים בעולם?</td><td>ישויות — כל אחד מקבל טבלה</td><td class="c">customers, orders, products</td></tr>
+      <tr><td>איך הדברים מתחברים?</td><td>קשרים — דרך מפתחות</td><td class="c">customer_id, order_id, product_id</td></tr>
+      <tr><td>מה מודדים?</td><td>שדות מספריים לניתוח</td><td class="c">quantity, unit_price, freight</td></tr>
+    </table></div>
+    <p class="note">מי שמבין את המודל, יודע איפה לחפש. זה ההבדל בין תלמיד שמנחש באיזו טבלה נמצא המידע לבין אחד שיודע — וזה בדיוק מה שנמדד גם בפרויקט הגמר (שבו מתעדים את תרשים ה־ERD) וגם בשאלות ה־<code>JOIN</code> בבחינה.</p>
+  </section>
+
+  <section class="panel" id="erd">
+    <h2>ERD — תרשים ישויות וקשרים</h2>
+    <p><b>ERD (Entity Relationship Diagram)</b> הוא ציור של המודל: תיבה לכל ישות (טבלה), שורות של תכונות (שדות) בתוכה, וקו בין תיבות לכל קשר. הוא נבנה לפני שטוענים נתונים — והוא המסמך שמצרפים לפרויקט ולדוח האנליטי.</p>
+    <h3>הסימונים</h3>
+    <div class="scroll"><table>
+      <tr><th>סימן</th><th>מה הוא</th><th>דוגמה</th></tr>
+      <tr><td class="c">תיבה</td><td>ישות — טבלה אחת</td><td class="c">orders</td></tr>
+      <tr><td class="c">תג PK</td><td>מפתח ראשי — מזהה ייחודי לכל רשומה</td><td class="c">order_id</td></tr>
+      <tr><td class="c">תג FK</td><td>מפתח זר — מצביע על טבלה אחרת</td><td class="c">customer_id</td></tr>
+      <tr><td class="c">קו</td><td>קשר בין שתי ישויות</td><td class="c">customers — orders</td></tr>
+      <tr><td class="c">1 · N</td><td>כיוון הקשר והכפילות (קרדינליות)</td><td class="c">לקוח אחד, הרבה הזמנות</td></tr>
+    </table></div>
+    <h3>איך מציירים — חמישה שלבים</h3>
+    <ol class="steps">
+      <li>מפרידים ישויות: כל דבר שמקבל שורות משלו — תיבה.</li>
+      <li>מסמנים מפתח ראשי בכל תיבה.</li>
+      <li>מציירים קשרים: מי ״מחזיק״ במי, ומסמנים מפתח זר בצד הרבים.</li>
+      <li>מסמנים קרדינליות: 1, N, או N:M.</li>
+      <li>בודקים: האם אפשר לענות על השאלות העסקיות מהמודל הזה?</li>
+    </ol>
+    <h3>ERD של Northwind — הגרעין המרכזי</h3>
+    <div class="diagram">
+      <svg viewBox="0 0 1120 400" role="img" aria-label="ERD של Northwind: customers ל-orders, orders ל-order_details, order_details ל-products, products ל-categories ול-suppliers, orders ל-employees ול-shippers, employees לעצמם ודרך employee_territories ל-territories">
+        <!-- boxes -->
+        <rect class="box" x="20" y="24" width="190" height="60" rx="8"/><text class="bname" x="115" y="52" text-anchor="middle">customers</text><text class="bmeta" x="115" y="72" text-anchor="middle">PK customer_id</text>
+        <rect class="box" x="280" y="24" width="190" height="60" rx="8"/><text class="bname" x="375" y="52" text-anchor="middle">orders</text><text class="bmeta" x="375" y="72" text-anchor="middle">PK order_id · FK 4×</text>
+        <rect class="box" x="540" y="24" width="190" height="60" rx="8"/><text class="bname" x="635" y="52" text-anchor="middle">order_details</text><text class="bmeta" x="635" y="72" text-anchor="middle">PK order_id + product_id</text>
+        <rect class="box" x="800" y="24" width="190" height="60" rx="8"/><text class="bname" x="895" y="52" text-anchor="middle">products</text><text class="bmeta" x="895" y="72" text-anchor="middle">PK product_id</text>
+        <rect class="box" x="800" y="150" width="190" height="60" rx="8"/><text class="bname" x="895" y="178" text-anchor="middle">categories</text><text class="bmeta" x="895" y="198" text-anchor="middle">PK category_id</text>
+        <rect class="box" x="800" y="276" width="190" height="60" rx="8"/><text class="bname" x="895" y="304" text-anchor="middle">suppliers</text><text class="bmeta" x="895" y="324" text-anchor="middle">PK supplier_id</text>
+        <rect class="box" x="280" y="150" width="190" height="60" rx="8"/><text class="bname" x="375" y="178" text-anchor="middle">employees</text><text class="bmeta" x="375" y="198" text-anchor="middle">PK employee_id · reports_to</text>
+        <rect class="box" x="20" y="150" width="190" height="60" rx="8"/><text class="bname" x="115" y="178" text-anchor="middle">shippers</text><text class="bmeta" x="115" y="198" text-anchor="middle">PK shipper_id</text>
+        <rect class="box" x="280" y="276" width="190" height="60" rx="8"/><text class="bname" x="375" y="304" text-anchor="middle">employee_territories</text><text class="bmeta" x="375" y="324" text-anchor="middle">טבלת ביניים</text>
+        <rect class="box" x="20" y="276" width="190" height="60" rx="8"/><text class="bname" x="115" y="304" text-anchor="middle">territories</text><text class="bmeta" x="115" y="324" text-anchor="middle">PK territory_id</text>
+        <!-- links -->
+        <path class="link" d="M210 54 H280"/><text class="lbl" x="228" y="44">1</text><text class="lbl" x="258" y="44">N</text>
+        <path class="link" d="M470 54 H540"/><text class="lbl" x="488" y="44">1</text><text class="lbl" x="518" y="44">N</text>
+        <path class="link" d="M730 54 H800"/><text class="lbl" x="744" y="44">N</text><text class="lbl" x="776" y="44">1</text>
+        <path class="link" d="M895 84 V150"/><text class="lbl" x="902" y="104">N</text><text class="lbl" x="902" y="142">1</text>
+        <path class="link" d="M895 210 V276"/><text class="lbl" x="902" y="230">N</text><text class="lbl" x="902" y="268">1</text>
+        <path class="link" d="M375 84 V150"/><text class="lbl" x="382" y="104">N</text><text class="lbl" x="382" y="142">1</text>
+        <path class="link" d="M310 84 V120 H115 V150"/><text class="lbl" x="122" y="126">ship_via</text>
+        <path class="link" d="M375 210 V276"/><text class="lbl" x="382" y="230">1</text><text class="lbl" x="382" y="268">N</text>
+        <path class="link" d="M280 306 H210"/><text class="lbl" x="226" y="296">N</text><text class="lbl" x="256" y="296">M</text>
+        <path class="link" d="M330 150 C290 128 290 108 330 96"/><text class="lbl" x="272" y="128">reports_to</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <span><b>PK</b> — מפתח ראשי</span><span><b>FK</b> — מפתח זר</span><span><b>1 : N</b> — אחד לרבים</span><span><b>N : M</b> — רבים לרבים, דרך טבלת ביניים</span>
+    </div>
+    <p>אותו מבנה מופיע גם כ<a href="database-02-schema.html">מפת הקשרים של הטבלאות</a>, עם תיאור של כל שדה. ההבדל הוא רק בסימון: ERD הוא שפה תקנית שמשתמשים בה גם במסמכי הפרויקט.</p>
+  </section>
+
+  <section class="panel" id="card">
+    <h2>שלושת סוגי הקשרים</h2>
+    <div class="scroll"><table>
+      <tr><th>סוג הקשר</th><th>מה הוא אומר</th><th>דוגמה ב־Northwind</th><th>איפה נמצאים המפתחות</th></tr>
+      <tr><td><b>1:1</b> — אחד לאחד</td><td>רשומה אחת כאן מתאימה בדיוק לרשומה אחת שם. נדיר יחסית.</td><td class="c">employees ↔ פרטי עובד</td><td>אפשר בכל אחד מהצדדים</td></tr>
+      <tr><td><b>1:N</b> — אחד לרבים</td><td>רשומה אחת יכולה להיות מקושרת לרשומות רבות. זה הקשר הנפוץ.</td><td class="c">customers → orders, categories → products</td><td>המפתח הזר בצד הרבים</td></tr>
+      <tr><td><b>N:M</b> — רבים לרבים</td><td>הרבה משני הצדדים — ודורש טבלת ביניים שמפרקת אותו לשני קשרים של 1:N.</td><td class="c">employees ↔ territories (דרך employee_territories)</td><td>שתי מפתחות זרים בטבלת הביניים</td></tr>
+    </table></div>
+    <p class="note"><b>הטבלה שכולנו כבר מכירים:</b> <code>order_details</code> היא טבלת ביניים קלאסית — היא מפרקת את הקשר הרבים־לרבים בין הזמנות למוצרים לשני קשרים של אחד לרבים. על זה בדיוק מדבר השיעור <a href="lessons-01-foreign-keys.html">מפתחות ראשיים ומפתחות זרים</a>.</p>
+  </section>
+
+  <section class="panel" id="fact">
+    <h2>טבלת עובדות וטבלת ממד</h2>
+    <p>כשמתכננים נתונים <b>לניתוח</b> — ולא לתפעול — מחלקים את הטבלאות לשני תפקידים:</p>
+    <div class="scroll"><table>
+      <tr><th></th><th>טבלת עובדות (Fact)</th><th>טבלת ממד (Dimension)</th></tr>
+      <tr><td>מה יש בה</td><td>אירועים כמותיים: מה קרה, כמה, כמה עלה</td><td>תיאורים: מי, מה, איפה, מתי</td></tr>
+      <tr><td>דוגמה ב־Northwind</td><td class="c">order_details — שורת הזמנה</td><td class="c">products, customers, employees, shippers</td></tr>
+      <tr><td>מה מודדים בה</td><td>מספרים שמסכימים: <code>quantity</code>, <code>unit_price</code>, <code>discount</code>, <code>freight</code></td><td>לא מסכימים — חותכים ומקבצים לפיה</td></tr>
+      <tr><td>מהי שורה אחת</td><td>הגרעון: מוצר אחד בהזמנה אחת</td><td>לקוח אחד, מוצר אחד, עובד אחד</td></tr>
+      <tr><td>גודל טיפוסי</td><td>הרבה שורות</td><td>מעט שורות</td></tr>
+    </table></div>
+    <p><b>הגרעון (Grain)</b> הוא השאלה הראשונה בכל תכנון: מה מייצגת שורה אחת בטבלת העובדות? ב־<code>order_details</code> — מוצר אחד בהזמנה אחת. מי שמגדיר גרעון לא נכון, מקבל סכומים לא נכונים.</p>
+    <p class="note">איך יודעים ש־<code>orders</code> היא לא טבלת העובדות? אפשר — תלוי בשאלה. כשמחפשים <b>כמה נמכר</b>, העובדות נמצאות בשורות (<code>order_details</code>); כשמחפשים <b>איך הולך למכירות</b> לאורך זמן, גם <code>orders</code> היא טבלת אירועים. זו בדיוק ההחלטה שעומדת מאחורי כל דשבורד.</p>
+  </section>
+
+  <section class="panel" id="star">
+    <h2>מודל כוכב (Star Schema)</h2>
+    <p>כשטבלת עובדות אחת מקושרת לכמה טבלאות ממד — מתקבל ציור של כוכב. זה המודל הנפוץ בעולם ה־BI: הוא פשוט לחיפוש, מהיר לחיתוך, וטבעי לדשבורדים.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 1040 420" role="img" aria-label="מודל כוכב: order_details במרכז, וסביבה products, customers, employees ו-shippers">
+        <rect class="box hub" x="420" y="175" width="210" height="72" rx="10"/><text class="bname" x="525" y="205" text-anchor="middle">order_details</text><text class="bmeta" x="525" y="226" text-anchor="middle">טבלת עובדות · quantity, unit_price</text>
+        <rect class="box" x="60" y="36" width="190" height="60" rx="8"/><text class="bname" x="155" y="64" text-anchor="middle">products</text><text class="bmeta" x="155" y="84" text-anchor="middle">ממד: מוצר</text>
+        <rect class="box" x="60" y="322" width="190" height="60" rx="8"/><text class="bname" x="155" y="350" text-anchor="middle">customers</text><text class="bmeta" x="155" y="370" text-anchor="middle">ממד: לקוח</text>
+        <rect class="box" x="790" y="36" width="190" height="60" rx="8"/><text class="bname" x="885" y="64" text-anchor="middle">employees</text><text class="bmeta" x="885" y="84" text-anchor="middle">ממד: עובד</text>
+        <rect class="box" x="790" y="322" width="190" height="60" rx="8"/><text class="bname" x="885" y="350" text-anchor="middle">shippers</text><text class="bmeta" x="885" y="370" text-anchor="middle">ממד: מוביל</text>
+        <path class="link" d="M420 195 C340 170 300 120 250 96"/><text class="lbl" x="268" y="128">1</text><text class="lbl" x="360" y="172">N</text>
+        <path class="link" d="M420 228 C340 254 300 314 250 344"/><text class="lbl" x="268" y="312">1</text><text class="lbl" x="360" y="256">N</text>
+        <path class="link" d="M630 195 C710 170 750 120 790 96"/><text class="lbl" x="768" y="128">1</text><text class="lbl" x="672" y="172">N</text>
+        <path class="link" d="M630 228 C710 254 750 314 790 344"/><text class="lbl" x="768" y="312">1</text><text class="lbl" x="672" y="256">N</text>
+      </svg>
+    </div>
+    <p>במודל כוכב אפשר לשאול כל שאלה בשורה אחת: ״כמה מכר <b>עובד</b> X של <b>מוצר</b> מקטגוריה Y ללקוחות ב<b>מדינה</b> Z״ — כי כל ממד הוא עוד כיוון של חיתוך. כשמוסיפים ממד תאריכים (שמבוסס על <code>order_date</code>) מקבלים גם ציר זמן.</p>
+    <ul>
+      <li><b>למה זה טוב:</b> מעט <code>JOIN</code>, סכומים נכונים, וגרירה של פילטרים בדשבורד.</li>
+      <li><b>מודל פתית שלג (Snowflake):</b> כשכל ממד מתפצל בעצמו לטבלאות קטנות יותר (מוצר ← קטגוריה ← ספק). חוסך חזרתיות — אבל מקשה על השאילתות.</li>
+      <li><b>Northwind עצמה אינה כוכב:</b> היא סכימה תפעולית (OLTP) שנועדה לרשום הזמנות. את הנתונים שלה אפשר לארגן לכוכב — וזו בדיוק העבודה שלוקחת Power BI: שמונה טבלאות מחוברות, שמהן נבנים החיתוכים. ראו <a href="powerbi-01-intro.html">היכרות עם הנתונים ב־Power BI</a>.</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="lake">
+    <h2>אגם נתונים (Data Lake) — ואיפה זה פוגש את הרלציוני</h2>
+    <p>לא הכול טבלאות. בעולם שבו זורמים תמונות, לוגים וקובצי JSON, שומרים הרבה נתונים <b>בצורתם הגולמית</b> — ומתעדים אותם רק כשצריך. זה אגם נתונים, והוא ההיפך מהסכימה שראינו עד עכשיו.</p>
+    <div class="scroll"><table>
+      <tr><th></th><th>בסיס נתונים רלציוני</th><th>אגם נתונים (Data Lake)</th></tr>
+      <tr><td>מה נשמר</td><td>רק נתונים מובנים, לפי סכימה</td><td>הכול: מספרים, טקסט, תמונות, לוגים</td></tr>
+      <tr><td>מתי מתכננים</td><td>לפני — תכנון טבלאות ומפתחות</td><td>אחר כך — ״לאסוף הכל עכשיו, לנתח אחר כך״</td></tr>
+      <tr><td>חוזק</td><td>שלמות, קשרים, שאילתות מדויקות</td><td>גודל, גמישות, למידת מכונה</td></tr>
+      <tr><td>דוגמה</td><td class="c">northwind.db</td><td>תיקיית <code>data/</code> של האתר: קובצי הלמ״ס הגולמיים</td></tr>
+    </table></div>
+    <p class="note">בפרויקט הגמר זה מופיע הלכה למעשה: בוחרים <b>שני קבצים</b> — וכל קובץ הוא עולם שלם של נתונים גולמיים. רק אחרי שמגדירים מפתח משותף ומבצעים טיוב — הם הופכים למודל שאפשר לנתח.</p>
+  </section>
+
+  <section class="panel" id="project">
+    <h2>איפה זה פוגש אתכם בהמשך</h2>
+    <div class="scroll"><table>
+      <tr><th>מתי</th><th>מה צריך</th><th>איפה מתרגלים כאן</th></tr>
+      <tr><td>שיעורי SQL</td><td>להבין קשרים לפני <code>JOIN</code></td><td><a href="lessons-01-foreign-keys.html">מפתחות ראשיים ומפתחות זרים</a> · <a href="lessons-04-join-groupby.html">JOIN ו־GROUP BY</a></td></tr>
+      <tr><td>שיעורי Power BI</td><td>מודל והקשרים לפני הגרפים</td><td><a href="powerbi-01-intro.html">היכרות עם הנתונים</a></td></tr>
+      <tr><td>בחינת הבגרות בכיתה י״א</td><td>גיליון METADATA ותרשים ERD בקובץ האקסל</td><td><a href="curriculum-04-grade11-bagrut.html">מבנה הבחינה</a></td></tr>
+      <tr><td>פרויקט הגמר</td><td>תיעוד מסד הנתונים: מקורות, מבנה ותרשים ERD</td><td><a href="charts-08-project-document.html">המסמך המלווה</a> · <a href="project-01-proposal-guide.html">דף ההנחיה</a></td></tr>
+    </table></div>
+    <p class="source">המושגים והפירוט מתאימים לתוכנית הלימודים של מקצוע ההתמחות, פרק ״יסודות מערכות מידע וארגון נתונים״. הדוגמאות לקוחות מ־Northwind כפי שהוא באתר sql-practice.com.</p>
+  </section>
+
+</div>
+</body>
+</html>
