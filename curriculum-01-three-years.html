@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תכנית הלימודים המלאה: כיתות י–י״ב, שלב אחרי שלב</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 44px); display: flex; flex-direction: column; gap: 30px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(28px, 4vw, 42px); }
+h2 { font-size: 26px; color: var(--accent); }
+h3 { font-size: 21px; font-weight: 500; }
+p { margin: 0; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--font-mono); font-size: .86em; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+code { background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--mark); }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 3px double var(--line); padding-bottom: 20px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 75ch; }
+section { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
+ul { margin: 0; padding-inline-start: 22px; }
+li { margin-block: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: right; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 700; }
+.tbl-wrap { overflow-x: auto; }
+td.num, th.num { direction: ltr; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { border-inline-start: 4px solid var(--brand-yellow); background: var(--warm-soft); padding: 10px 14px; border-radius: 6px; }
+.source { font-size: 14px; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.stat { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg); }
+.stat b { display: block; font-family: var(--font-display); font-size: 21px; color: var(--accent); }
+.stat span { font-size: 14px; color: var(--muted); }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; text-decoration: none; font-size: 15px; background: var(--paper); }
+.toc a:hover { background: var(--accent-soft); }
+.stages { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.stages > li { border: 1px solid var(--line); border-inline-start: 5px solid var(--accent-deco); border-radius: 8px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+.stages .hd { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.stages .hd b { font-family: var(--font-display); font-size: 21px; }
+.hours { font-family: var(--font-display); font-weight: 700; font-size: 14px; background: var(--mark-bg); color: var(--mark-fg); border-radius: 99px; padding: 1px 11px; white-space: nowrap; }
+.goal { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; }
+.goal b { color: var(--mark); }
+.more { font-size: 15px; }
+.links { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.links li { margin: 0; }
+.links a { display: inline-flex; gap: 8px; align-items: baseline; font-weight: 700; text-decoration: none; }
+.links a:hover, .links a:focus-visible { text-decoration: underline; }
+.links span { color: var(--muted); font-weight: 400; font-size: 15px; }
+.ladder td:first-child { font-weight: 700; white-space: nowrap; }
+.ladder th { white-space: nowrap; }
+@media (max-width: 760px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  body { background: #fff; }
+  .sheet { border: 0; padding: 0; }
+  .toc { display: none; }
+}
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print{.site-back{display:none}}
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#curriculum">→ חזרה לנושא: תוכניות לימודים</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="brand-strip"></div>
+    <div class="eyebrow">מגמת מידע ונתונים · תוכנית לימודים · כיתות י–י״ב</div>
+    <h1>תכנית הלימודים המלאה: כיתות י–י״ב, שלב אחרי שלב</h1>
+    <p class="lead">שלוש שנות הלימוד במגמה בנויות כמדרגה אחת גדולה: כיתה י׳ בונה יסודות ונותנת לתלמידים תהליך ניתוח שלם ראשון, כיתה י״א מעמיקה ומוסיפה את הכלים של המקצוע, וכיתה י״ב הופכת את כל זה לעבודה של אנליסט — עם לקוח, נתונים, דשבורד והמלצות. המסמך הזה מראה את שלושת השלבים, מה מנסים ללמד בכל אחד מהם, ואיך כל נושא מטפס משנה לשנה.</p>
+  </header>
+
+  <nav class="toc" aria-label="תוכן המסמך">
+    <a href="#glance">במבט אחד</a>
+    <a href="#s10">שלב 1: כיתה י׳</a>
+    <a href="#s11">שלב 2: כיתה י״א</a>
+    <a href="#s12">שלב 3: כיתה י״ב</a>
+    <a href="#ladder">המדרגות לפי נושאים</a>
+    <a href="#site">איפה זה באתר</a>
+    <a href="#docs">קישורים רשמיים</a>
+  </nav>
+
+  <section id="glance">
+    <h2>במבט אחד</h2>
+    <div class="stats">
+      <div class="stat"><b>3 שנים</b><span>כיתות י, י״א ו־י״ב, שתי תוכניות שמצטרפות זו לזו</span></div>
+      <div class="stat"><b>2 מקצועות</b><span>מקצוע מוביל (סמל 784) ומקצוע התמחות (סמל 785)</span></div>
+      <div class="stat"><b>10 יח״ל</b><span>לימודי המגמה, ועוד 5 יח״ל של המקצוע המדעי</span></div>
+      <div class="stat"><b>3 תוצרים</b><span>פרויקט כיתה י׳, בחינת כיתה י״א ופרויקט גמר כיתה י״ב</span></div>
+    </div>
+    <div class="tbl-wrap"><table>
+      <tr><th>כיתה</th><th>המקצוע</th><th>מה מנסים ללמד</th><th>איך זה נמדד</th></tr>
+      <tr><td>י׳</td><td>מקצוע מוביל<br><span class="source">270 שעות</span></td><td>יסודות: מה זה דאטה ואיך עובדים איתו, שליטה בכלים (אקסל, סטטיסטיקה בסיסית), ותהליך ניתוח שלם אחד — בליווי צמוד</td><td>הערכה חלופית: עבודת חקר (שאלון 784283) — 30% מהבגרות</td></tr>
+      <tr><td>י״א</td><td>מקצוע מוביל<br><span class="source">180 שעות</span></td><td>עצמאות: לבחור לבד איך לנתח, להעמיק בסטטיסטיקה, ולקרוא נתונים כמו אנליסט</td><td>בחינה חיצונית מתוקשבת (שאלון 784367) — 70% מהבגרות. מתקיימת גם במתכונת בינה מלאכותית (שאלון 784357)</td></tr>
+      <tr><td>י״א</td><td>מקצוע התמחות<br><span class="source">140 שעות</span></td><td>ארגז הכלים המקצועי: מודל נתונים, ETL, SQL ומבוא ל־BI</td><td>הצעת פרויקט הגמר: איתור מסדי נתונים, לקוח ומטרה אנליטית — מוגשת עד סוף אפריל</td></tr>
+      <tr><td>י״ב</td><td>מקצוע התמחות<br><span class="source">380 שעות</span></td><td>לעבוד כמו אנליסט: חקירה ראשונית של נתונים, כלי BI, דשבורד, והצגת המלצות ללקוח</td><td>פרויקט גמר (שאלון 785589): הציון הסופי — 50% ציון מורה (ציון הגשה) ו־50% בוחן חיצוני, שבתוכו עבודה כתובה 20% והגנה 80%</td></tr>
+    </table></div>
+    <p class="note"><b>למה שתי תוכניות ולא אחת:</b> המקצוע המוביל (5 יח״ל) נלמד בכיתות י–יא ומסתיים בבחינה, והמקצוע התמחות (5 יח״ל) מתחיל כבר בכיתה י״א ומסתיים בפרויקט הגמר בכיתה י״ב. יחד הם 10 יח״ל של לימודי מגמה, ועוד 5 יח״ל של המקצוע המדעי — 15 יח״ל בסך הכול.</p>
+  </section>
+
+  <section id="s10">
+    <h2>שלב 1 · כיתה י׳: יסודות ותהליך ראשון</h2>
+    <ul class="stages">
+      <li>
+        <div class="hd"><b>המקצוע המוביל: יסודות ותהליך ניתוח ראשון</b><span class="hours">270 שעות</span></div>
+        <p>שישה פרקים: יסודות הדאטה, יסודות המידע, אינפואתיקה, ניתוח נתונים באמצעות אקסל (85 שעות), מושגי יסוד בסטטיסטיקה, והערכה חלופית (90 שעות) שבה נבנה לאט לאט הפרויקט.</p>
+        <div class="goal"><b>מה מנסים ללמד:</b> להפוך תלמידים ש״מסתדרים עם נתונים״ לכאלה שמבינים מה קורה איתם. השנה הזאת עוסקת בהרגלים: לבדוק מאיפה הנתונים הגיעו, לשאול שאלה לפני שנוגעים במחשב, לפקפק בתשובה של בינה מלאכותית, ולדעת להציג מספרים במילים. הכלים (אקסל, סטטיסטיקה בסיסית) הם האמצעי, לא המטרה.</div>
+        <p class="more">הפירוט המלא, כולל המחוון של הפרויקט: <a href="curriculum-02-grade10.html">תכנית הלימודים בכיתה י׳: יסודות המקצוע והפרויקט</a></p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="s11">
+    <h2>שלב 2 · כיתה י״א: עומק, עצמאות וארגז כלים</h2>
+    <ul class="stages">
+      <li>
+        <div class="hd"><b>המקצוע המוביל: מעבדים נתונים כמו מקצוענים</b><span class="hours">180 שעות</span></div>
+        <p>ארבעה פרקים: עקרונות ניתוח נתונים (טיוב, פונקציות מתקדמות, פיבוט מתקדם), יישומי סטטיסטיקה לניתוח נתונים (פיזור, התפלגויות, מדגם, רגרסיה וקורלציה), מחזור הנתונים והחלטות מבוססות נתונים (DDDM), ואוריינות נתונים — שמרוכזת בהכנה לחלק א׳ של הבחינה. הבחינה עצמה מתקיימת בשני סמלים: בחינה מתוקשבת (784367) ובחינה עם בינה מלאכותית (784357).</p>
+        <div class="goal"><b>מה מנסים ללמד:</b> עצמאות. ״בכיתה י״א כבר לא מנחים את התלמידים כיצד להגיע לתוצאה הרצויה — הם אמורים להבין זאת לבד״ (מתוך התוכנית הרשמית). השנה הזאת גם משלימה את התמונה הסטטיסטית שהחלה בכיתה י׳, ומביאה את התלמידים מ״מה זה ממוצע״ עד ״האם הקשר בין המשתנים באמת משמעותי״.</div>
+        <p class="more">הפירוט המלא ומבנה הבחינה: <a href="curriculum-03-grade11-bagrut.html">תכנית הלימודים בכיתה י״א והבגרות במקצוע המוביל</a></p>
+      </li>
+      <li>
+        <div class="hd"><b>מקצוע ההתמחות: מתחילים לעבוד עם הכלים של התעשייה</b><span class="hours">140 שעות</span></div>
+        <p>יסודות מערכות מידע וארגון נתונים (טבלאות, מפתחות, ERD, טבלאות Fact ו־Dimension ומודל כוכב), הכנת נתונים לעבודה — ETL עם Power Query (40 שעות), SQL (40 שעות), מבוא לכלי BI וניהול ידע בארגון. בנוסף, פרק ״מהו דוח אנליטי״ (20 שעות) שנפרש על כיתות י״א–י״ב, ובסוף השנה מוגשת <b>הצעת פרויקט הגמר</b>: איתור מסדי נתונים, הגדרת לקוח ומטרה אנליטית — עד סוף אפריל.</p>
+        <div class="goal"><b>מה מנסים ללמד:</b> שהנתונים לא חיים בגיליון אחד. כאן התלמידים לומדים איך נתונים באמת מאורגנים בעולם — טבלאות שקשורות זו לזו, שאילתות ששולפות בדיוק את מה שצריך, ותהליך ETL שמכין נתונים לעבודה. זה השלב שבו הכלים מפסיקים להיות ״תוכנה״ ומתחילים להיות מקצוע.</div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="s12">
+    <h2>שלב 3 · כיתה י״ב: לעבוד כמו אנליסט</h2>
+    <ul class="stages">
+      <li>
+        <div class="hd"><b>המקצוע ההתמחות והפרויקט</b><span class="hours">380 שעות</span></div>
+        <p>חקירה ראשונית של הנתונים (EDA, 50 שעות), כלי BI (60 שעות), דשבורד (40 שעות), עקרונות Storytelling (10 שעות), ויישום: כתיבת פרויקט הגמר — דוח אנליטי (220 שעות). הפרויקט כולל עבודה כתובה (כ־10 עמודים, PDF) ודשבורד של לפחות שמונה גיליונות, והגנה בעל פה — בחינה בפני בוחן חיצוני של משרד החינוך בחודש יוני.</p>
+        <div class="goal"><b>מה מנסים ללמד:</b> לעבוד כמו אנליסט מול לקוח. פרויקט הגמר הוא לא טופס שממלאים אלא תפקיד שממלאים: יש לקוח (פרסונה, כולל שם ותפקיד) עם מטרה אנליטית, שני קבצי נתונים משלימים שמאפשרים הצלבת מידע, חמש שאלות חקר עם 3–4 גרפים לכל אחת, דשבורד שמספר את הסיפור, והמלצות מעשיות. ההכנה של כיתות י׳ ו־י״א — ההרגלים, הסטטיסטיקה, הכלים — כולה מתנקזת לכאן.</div>
+        <div class="goal"><b>חשוב לדעת על הציון:</b> חצי מהציון הסופי הוא <b>ציון המורה (ציון הגשה)</b>, וחצי — ציון הבוחן החיצוני (שנחלק 20% עבודה כתובה ו־80% הגנה). ציון ההגשה נקבע לאורך כל העבודה, והוא כולל גם את ה־SQL: 15% ממנו בתשפ״ז ו־30% בתשפ״ח, לצד תלמידאות (10%), העבודה הכתובה (25% בתשפ״ז) והדשבורד והבחינה המעשית (50% בתשפ״ז). גם ה־Power BI נמדד כאן — דרך הדשבורד והבחינה המעשית.</div>
+        <p class="more">ההנחיות, דוגמאות לפרויקטים ומסמכי ההורדה של הפרויקט: <a href="project-01-proposal-guide.html">דף ההנחיה לפרויקט</a> ו<a href="project-02-datasets.html">מאגרי נתונים לפרויקט</a></p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="ladder">
+    <h2>המדרגות לפי נושאים: איך כל נושא מטפס משנה לשנה</h2>
+    <p>אותם נושאים חוזרים בשלוש השנים, ובכל שנה הם מטפסים מדרגה: יותר עצמאות, יותר עומק, יותר קירבה לעולם העבודה.</p>
+    <div class="tbl-wrap"><table class="ladder">
+      <tr><th>נושא</th><th>כיתה י׳ — יסודות</th><th>כיתה י״א — עומק</th><th>כיתה י״ב — יישום</th></tr>
+      <tr>
+        <td>דאטה, מידע ואוריינות נתונים</td>
+        <td>מה זה דאטה, פירמידת המידע, סוגי מידע, מקורות ראשוניים ושניוניים, ידע גלוי וסמוי</td>
+        <td>אוריינות נתונים: ניתוח גרפים, שאלות סטטיסטיות מגרפים וטבלאות, קשרים בין מקורות, קריאת דשבורד</td>
+        <td>תובנות ממקורות מרובים: לחבר בין הנתונים, המקורות והסיפור שהלקוח צריך לשמוע</td>
+      </tr>
+      <tr>
+        <td>מודל נתונים ומסדי נתונים</td>
+        <td>למה מפצלים מידע לטבלאות, מזהה ייחודי ושדה משותף בין טבלאות וגיליונות</td>
+        <td>יסודות מערכות מידע: טבלאות, שדות, מפתחות, ERD, סוגי קשרים, Fact ו־Dimension ומודל כוכב</td>
+        <td>שני קבצי נתונים משלימים להצלבת מידע, שמחוברים לפי מפתח משותף</td>
+      </tr>
+      <tr>
+        <td>כלים לעבודה עם נתונים</td>
+        <td>אקסל (85 שעות): נוסחאות, פונקציות, טבלאות, טבלאות ציר וגרפים</td>
+        <td>ETL עם Power Query, SQL (40 שעות), מבוא לכלי BI</td>
+        <td>EDA (50 שעות) וכלי BI (60 שעות) — עבודה מלאה על נתונים אמיתיים</td>
+      </tr>
+      <tr>
+        <td>סטטיסטיקה</td>
+        <td>סוגי משתנים, טבלת שכיחויות, ממוצע, חציון ושכיח</td>
+        <td>מדדי פיזור, התפלגויות, מדגם ואוכלוסייה, רגרסיה לינארית וקורלציה</td>
+        <td>חקירה ראשונית של הנתונים (EDA): מה ההתפלגות אומרת לפני שנכנסים לניתוח</td>
+      </tr>
+      <tr>
+        <td>ויזואליזציה והצגת נתונים</td>
+        <td>מבוא לגרפים, קריאת גרף, הטיות בגרפים, דרכים להצגת נתונים, בניית מצגת</td>
+        <td>ניתוח גרפים ודשבורד בבחינה, והיכרות עם כלי BI</td>
+        <td>דשבורד (40 שעות) ועקרונות Storytelling: הגרף הוא אמצעי להעברת מסר</td>
+      </tr>
+      <tr>
+        <td>תהליך הניתוח (מחזור הנתונים)</td>
+        <td>היכרות עם מחזור הנתונים, ופרויקט מלווה שעוברים בו צעד אחר צעד</td>
+        <td>העמקת מחזור הנתונים, החלטות מבוססות נתונים (DDDM) ומקרי בוחן</td>
+        <td>דוח אנליטי שלם: מהשאלה של הלקוח, דרך הנתונים והניתוח, ועד ההמלצה</td>
+      </tr>
+      <tr>
+        <td>AI, אינפואתיקה וחשיבה ביקורתית</td>
+        <td>היכרות עם הכלים, כתיבת פרומפט, הטיות אלגוריתמיות, פרטיות, אינפואתיקה</td>
+        <td>שילוב AI במקרי בוחן (case studies), ובחינת בגרות עם חומר פתוח וכלי AI (שאלון 784357)</td>
+        <td>עבודה שקופה עם AI בפרויקט: תיעוד, בדיקה עצמית, ואתיקה של עבודה עם נתונים</td>
+      </tr>
+      <tr>
+        <td>עבודה עצמאית ופרויקט</td>
+        <td>פרויקט מלווה משותף, ופרויקט הערכה חלופית אישי או בזוגות</td>
+        <td>שאילת שאלות חקר, מקרי בוחן, ועצמאות בבחירת דרך הניתוח</td>
+        <td>פרויקט גמר עצמאי: לקוח (פרסונה) ומטרה אנליטית, נתונים, ניתוח, דשבורד והמלצות</td>
+      </tr>
+      <tr>
+        <td>ההערכה</td>
+        <td>הערכה חלופית (784283) — 30% מציון הבגרות</td>
+        <td>בחינה חיצונית מתוקשבת (784367) — 70% מציון הבגרות, גם במתכונת AI (784357)</td>
+        <td>פרויקט גמר (785589): 50% ציון מורה (הגשה — SQL, תלמידאות, עבודה כתובה, דשבורד) + 50% בוחן חיצוני</td>
+      </tr>
+    </table></div>
+  </section>
+
+  <section id="site">
+    <h2>איפה זה באתר</h2>
+    <p>האתר מלווה את שלושת השלבים, עם דגש על הכלים ועל הפרויקט: ה־SQL וה־Power BI הם לב ליבה של ההתמחות, והסטטיסטיקה והגרפים תומכים בשתי התוכניות.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>השלב</th><th>איפה מתרגלים כאן</th></tr>
+      <tr><td>כיתה י׳</td><td><a href="database-04-what-is-a-database.html">מה זה בסיס נתונים</a> · <a href="analyst-01-guide.html">מדריך הכשרת Data Analyst</a> · <a href="analyst-02-module-2.html">מחזור הנתונים</a> · <a href="analyst-18-terms.html">מושגי יסוד</a> · <a href="project-01-proposal-guide.html">דף ההנחיה לפרויקט</a></td></tr>
+      <tr><td>כיתה י״א</td><td><a href="statistics-01-measures-regression.html">סטטיסטיקה ב־SQL</a> · <a href="analysis-01-research-questions.html">שאלות מחקר</a> · <a href="charts-01-accidents.html">קריאת גרפים</a> · <a href="charts-07-powerbi-pages.html">קריאת דשבורד</a> · <a href="analyst-16-data.html">הכרת הנתונים</a></td></tr>
+      <tr><td>כיתה י״ב</td><td><a href="formulas-01-sql-sheet.html">דף נוסחאות SQL</a> · <a href="lessons-04-join-groupby.html">כיצד פועל מנוע SQL</a> · <a href="practice-01-30-questions.html">תרגול SQL</a> · <a href="powerbi-01-intro.html">Power BI</a> · <a href="charts-06-powerbi-build.html">בניית דשבורד</a> · <a href="charts-08-project-document.html">המסמך המלווה</a></td></tr>
+    </table></div>
+  </section>
+
+  <section id="docs">
+    <h2>קישורים רשמיים</h2>
+    <ul class="links">
+      <li><a href="https://meyda.education.gov.il/files/Pop/0files/data-analysis/2026/leading-curriculum-2026.pdf" target="_blank" rel="noopener">תכנית המקצוע המוביל, תשפ״ז</a> <span>כיתות י–יא: הפרקים, השעות והפירוט (PDF)</span></li>
+      <li><a href="https://meyda.education.gov.il/files/Pop/0files/data-analysis/2025/speciality-curriculum.pdf" target="_blank" rel="noopener">תכנית מקצוע ההתמחות, תשפ״ז</a> <span>כיתות י״א–י״ב: SQL, ETL, BI, דשבורד והפרויקט (PDF, בתהליך עדכונים)</span></li>
+      <li><a href="https://meyda.education.gov.il/files/Pop/0files/data-analysis/2025/herkev-mivne-hamegama-nagish.docx" target="_blank" rel="noopener">הרכב ומבנה המגמה</a> <span>סמלי השאלונים: 784283, 784367, 784357 ו־785589 (Word)</span></li>
+      <li><a href="https://pop.education.gov.il/tchumey_daat/data-analysis/high-school/curriculum/expertise-profession/" target="_blank" rel="noopener">מפרט התכנים של ההתמחות</a> <span>הפירוט לפי פרקים, באתר המגמה</span></li>
+      <li><a href="https://pop.education.gov.il/tchumey_daat/data-analysis/high-school/curriculum/final-project/" target="_blank" rel="noopener">פרויקט הגמר</a> <span>דוגמאות לפרויקטים של תלמידים והמחוון</span></li>
+      <li><a href="https://pop.education.gov.il/tchumey_daat/data-analysis/high-school/teaching-data-analysis/final-project-guidelines/" target="_blank" rel="noopener">הנחיות לביצוע פרויקט הגמר</a> <span>הדרישות המלאות לפרויקט, מקצוע התמחות</span></li>
+      <li><a href="https://meyda.education.gov.il/files/Pop/0files/data-analysis/2025/hozer-mafmar-2027.pdf" target="_blank" rel="noopener">חוזר מפמ״ר, תשפ״ז</a> <span>המסמך השנתי של ועדת המקצוע</span></li>
+      <li><a href="https://pop.education.gov.il/tchumey_daat/data-analysis/" target="_blank" rel="noopener">אתר מגמת מידע ונתונים</a> <span>כל תכניות הלימודים, חומרי ההוראה והעדכונים של הפיקוח</span></li>
+    </ul>
+    <p class="source">המסמך מתעדכן לפי פרסומי משרד החינוך. גרסה אחרונה: תוכנית המקצוע המוביל (גרסה 1.7) ותוכנית מקצוע ההתמחות (גרסה 1.6, בתהליך עדכונים) — שתיהן מ־11.8.2026; מבנה פרויקט הגמר, המועדים והרכב הציון (ובו הרכב ציון ההגשה של המורה) — לפי סעיף ״אופן ההערכה״ שב״הנחיות לביצוע פרויקט הגמר״; סמלי השאלונים — לפי מסמך ״הרכב ומבנה המגמה״. חלוקת השעות בין כיתה י״א לי״ב בתוכנית ההתמחות ניתנת להתאמה על ידי בית הספר, וסכומי השעות כאן הם כפי שהם מופיעים במסמכים. תיבות ״מה מנסים ללמד״ הן ניסוח המחבר, לא ציטוט ממסמכי המשרד (למעט הציטוט המסומן).</p>
+  </section>
+
+</div>
+</div>
+</body>
+</html>

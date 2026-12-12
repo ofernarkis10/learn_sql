@@ -8,6 +8,7 @@ The pages are in Hebrew (right-to-left); SQL code is left-to-right. Every query 
 
 - **Locally:** open `index.html` in any browser. No build step, server or installation is needed. The fonts load from Google Fonts; without an internet connection the pages fall back to Arial.
 - **Online:** the repository can be served by GitHub Pages from the `main` branch.
+- **The track:** the official site of [מגמת מידע ונתונים](https://pop.education.gov.il/tchumey_daat/data-analysis/) (Ministry of Education, the pedagogical portal) holds the curriculum documents, teaching materials and supervision updates. It is also linked from the home page of `index.html`.
 
 `index.html` is the whole navigation of the site, in one file. It holds the list of every topic and document (the `TOPICS` data at the bottom of the file) and shows one view at a time, chosen by the part of the URL after `#`:
 
@@ -28,6 +29,9 @@ The pages are in Hebrew (right-to-left); SQL code is left-to-right. Every query 
 
 | Topic | File | Description |
 |---|---|---|
+| Curriculum plans (תוכניות לימודים) | `curriculum-01-three-years.html` | The whole programme at a glance: what each stage tries to teach (grade 10 foundations and a first full analysis, grade 11 depth plus the professional toolbox — data modelling, ETL, SQL, BI — and grade 12 working like an analyst with a client and a final project), the three assessment products, and a topic-by-topic ladder showing how every thread (data and information, databases, tools, statistics, visualization, AI, independent work, assessment) climbs from year to year, with the official documents |
+| | `curriculum-02-grade10.html` | The grade-10 curriculum of the leading profession (מקצוע מוביל): the 270 hours of the year in six chapters (data and information foundations, AI tools, infoethics, data analysis with Excel — 85 hours, basic statistics, and the alternative assessment), the project that is 30% of the bagrut grade, its official rubric (question code 784283: a data file of at least 200 rows and 6 columns, a research question, four charts, conclusions and a visual product), the handover to grade 11, the official documents, and where each chapter is practised on this site |
+| | `curriculum-03-grade11-bagrut.html` | The grade-11 curriculum of the leading profession (5 units) and the bagrut exam it leads to: the 180 hours of the year in four chapters (data analysis principles, statistics for data analysis, the data cycle, data literacy), how the final grade is built (30% the grade-10 alternative assessment project, question code 784283 + 70% the computerized external exam, question code 784367, with open material and AI tools), the exam's two parts and nine questions with the answering rules, the official documents, and where each chapter is practised on this site |
 | Northwind database | `database-01-tables.html` | Short reference: the 11 tables, field names and types only |
 | | `database-02-schema.html` | Detailed reference: relationship map, keys, a description and an example value for every field, notes on the data |
 | | `database-04-what-is-a-database.html` | What a database is, as a tool in its own right: complex linked data with each fact stored once (order 10248 across five tables), the schema, integrity checks (`PRIMARY KEY`, `FOREIGN KEY`, `NOT NULL`, `UNIQUE`, `CHECK`, data type) each with a failed attempt and the SQLite error, transactions, what the checks do not catch in Northwind, review questions. |
@@ -117,7 +121,7 @@ All the question sets are graded in the same five stages: aggregate functions, `
 | `lead` | Text under the title of the topic view | May be longer than `desc` |
 | `items` | The topic's documents | See below |
 
-Current topic ids: `database`, `formulas`, `lessons`, `practice`, `statistics`, `analyst`, `analysis`, `charts`, `powerbi`, `powerbi-teacher`, `assignments`, `project`. `q` is reserved.
+Current topic ids: `curriculum`, `database`, `formulas`, `lessons`, `practice`, `statistics`, `analyst`, `analysis`, `charts`, `powerbi`, `powerbi-teacher`, `assignments`, `project`. `q` is reserved.
 
 ### The data: documents
 
@@ -141,6 +145,7 @@ Current topic ids: `database`, `formulas`, `lessons`, `practice`, `statistics`, 
 ```
 learn_sql/
 ├── index.html                       all navigation: home page, topic lists (#<topic-id>) and search (#q=…)
+├── curriculum-NN-<name>.html        curriculum plans (01 the whole programme across grades 10–12 with the topic ladder, 02 the grade-10 curriculum and the alternative assessment project, 03 the grade-11 curriculum and the bagrut exam)
 ├── database-NN-<name>.html          Northwind database reference (01 short tables, 02 detailed schema, 03 presentation, 04 what is a database)
 ├── formulas-NN-<name>.html          SQL formula sheet
 ├── lessons-NN-<name>.html           animated presentations for class (01 primary and foreign keys, 02 GROUP BY step by step, 03 JOIN products and categories, 04 JOIN and GROUP BY)
