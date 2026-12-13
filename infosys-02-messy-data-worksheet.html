@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>דף עבודה: מבלגן לטבלאות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root { --bg:#EEF1F5; --sheet:#FCFCFD; --ink:#172033; --muted:#556074; --line:#D6DBE3; --soft:#E4E9F1; --accent:#2457C5; --ok:#2E7D4F; --ok-soft:#E2F3EA; --warm:#A34E16; --warm-soft:#F6E8DD;
+  --font-display:"Rubik","Arial Hebrew",Arial,sans-serif; --font-body:"Assistant","Arial Hebrew",Arial,sans-serif; --font-mono:"JetBrains Mono",Consolas,"Courier New",monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0E131B; --sheet:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --ok:#7FD3A0; --ok-soft:#163A2B; --warm:#F0A46F; --warm-soft:#3A2A1E; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0E131B; --sheet:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --ok:#7FD3A0; --ok-soft:#163A2B; --warm:#F0A46F; --warm-soft:#3A2A1E; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.55; }
+.wrap { max-width:1100px; margin:0 auto; padding-block:28px 64px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:clamp(16px, 3vw, 40px); display:flex; flex-direction:column; gap:26px; }
+h1, h2, h3 { font-family:var(--font-display); margin:0; line-height:1.2; text-wrap:balance; }
+h1 { font-size:clamp(28px, 4vw, 40px); } h2 { font-size:25px; } h3 { font-size:20px; font-weight:500; }
+p { margin:0; }
+code { font-family:var(--font-mono); font-size:.86em; background:var(--soft); padding:1px 6px; border-radius:4px; direction:ltr; unicode-bidi:isolate; }
+.eyebrow { font-size:14px; font-weight:700; letter-spacing:.05em; color:var(--accent); }
+header.top { display:flex; flex-direction:column; gap:10px; border-bottom:3px double var(--line); padding-bottom:18px; }
+.lead { font-size:19px; color:var(--muted); max-width:78ch; }
+.who { display:flex; gap:28px; flex-wrap:wrap; font-size:16px; color:var(--muted); }
+.who span { min-width:220px; border-bottom:1px solid var(--muted); padding-bottom:2px; }
+.tools { display:flex; gap:10px; flex-wrap:wrap; }
+.btn { font:inherit; font-size:15px; border:1px solid var(--line); background:var(--sheet); color:var(--ink); border-radius:8px; padding:6px 14px; cursor:pointer; }
+.btn[aria-pressed="true"] { background:var(--accent); color:var(--sheet); border-color:var(--accent); }
+.box { border:1px solid var(--line); border-radius:10px; padding:18px 22px; display:flex; flex-direction:column; gap:10px; }
+.box ol, .box ul { margin:0; padding-right:22px; display:flex; flex-direction:column; gap:6px; }
+.marks { display:flex; gap:18px; flex-wrap:wrap; font-size:15.5px; }
+.tag { font-size:12px; font-weight:700; padding:1px 7px; border-radius:4px; font-family:var(--font-mono); margin-inline-end:4px; }
+.tag.pk { background:#FFCA08; color:#0D2A3D; }
+.tag.fk { background:var(--warm-soft); color:var(--warm); border:1px solid var(--warm); }
+h2.part { border-bottom:2px solid var(--accent); padding-bottom:6px; margin-top:10px; display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+h2.part small { font-family:var(--font-body); font-size:15px; font-weight:600; color:var(--muted); }
+.story { background:var(--soft); border-radius:8px; padding:12px 16px; font-size:16.5px; }
+.tw { overflow-x:auto; }
+table.t { width:100%; border-collapse:collapse; font-size:15.5px; }
+table.t th { text-align:right; font-size:13.5px; color:var(--muted); padding:6px 8px; border-bottom:2px solid var(--ink); white-space:nowrap; }
+table.t td { padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+table.t td.l, table.t th.l { direction:ltr; text-align:left; font-family:var(--font-mono); font-size:13.5px; white-space:nowrap; }
+table.t.messy { border:1px solid var(--line); }
+table.t.messy td { border-left:1px solid var(--line); }
+table.t.messy th { background:var(--soft); border-left:1px solid var(--line); }
+.q { display:flex; flex-direction:column; gap:8px; }
+.q > ol { margin:0; padding-right:22px; display:flex; flex-direction:column; gap:14px; }
+.q li > p { margin-bottom:4px; }
+.lines { display:flex; flex-direction:column; }
+.lines i { display:block; height:30px; border-bottom:1px dotted var(--muted); }
+.tpls { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(300px,100%), 1fr)); gap:14px; }
+.tpl { border:1.5px solid var(--accent); border-radius:8px; overflow:hidden; break-inside:avoid; }
+.tpl .h { padding:6px 10px; border-bottom:1.5px solid var(--accent); font-size:14px; color:var(--muted); display:flex; gap:6px; }
+.tpl .h span { flex:1; border-bottom:1px dotted var(--muted); }
+.tpl table { width:100%; border-collapse:collapse; font-size:13px; }
+.tpl th { color:var(--muted); font-weight:700; text-align:right; padding:3px 8px; border-bottom:1px solid var(--line); }
+.tpl td { height:28px; border-bottom:1px dotted var(--line); border-left:1px dotted var(--line); }
+.tpl td:last-child { border-left:0; }
+.hint { font-size:15px; color:var(--muted); border-inline-start:4px solid var(--warm); padding:2px 12px; }
+.hint b { color:var(--warm); }
+details.sol { border:1px solid var(--ok); border-radius:10px; background:var(--ok-soft); }
+details.sol summary { cursor:pointer; padding:10px 16px; font-weight:700; color:var(--ok); font-family:var(--font-display); }
+details.sol .in { padding:4px 18px 18px; display:flex; flex-direction:column; gap:12px; }
+details.sol table.t { background:var(--sheet); font-size:14.5px; }
+details.sol h4 { margin:6px 0 0; font-family:var(--font-mono); font-size:15px; color:var(--accent); direction:ltr; text-align:left; }
+.sgrid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(240px,100%), 1fr)); gap:12px 18px; align-items:start; }
+details.sol ul { margin:0; padding-right:22px; display:flex; flex-direction:column; gap:4px; }
+.null { color:var(--muted); font-style:italic; }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print {
+  @page { margin:14mm; }
+  body { background:none; font-size:14.5px; }
+  .sheet { border:0; padding:0; gap:18px; }
+  .site-back, .tools { display:none; }
+  details.sol:not([open]) { display:none; }
+  section.ex { break-before:page; }
+  .tpl, .box, table.t { break-inside:avoid; }
+}
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap">
+<a class="site-back" href="index.html#infosys">→ חזרה לנושא: מערכות מידע</a>
+<div class="sheet">
+
+<header class="top">
+  <div class="eyebrow">מקצוע התמחות · יסודות מערכות מידע · כיתה י״א</div>
+  <h1>דף עבודה: מבלגן לטבלאות</h1>
+  <p class="lead">בכל תרגיל יש גיליון אחד מבולגן, כמו שאנשים באמת שומרים נתונים. התפקיד שלכם: למצוא את הבעיות, לפרק את הגיליון לטבלאות, לקבוע לכל טבלה שדות ומפתח ראשי, ולחבר בין הטבלאות במפתחות זרים.</p>
+  <div class="who"><span>שם:</span><span>כיתה:</span><span>תאריך:</span></div>
+  <div class="tools">
+    <button type="button" class="btn" id="solBtn" aria-pressed="false">הצג את כל הפתרונות</button>
+    <button type="button" class="btn" onclick="window.print()">הדפסה</button>
+  </div>
+</header>
+
+<div class="box">
+  <h3>חמשת הצעדים (מהמצגת)</h3>
+  <ol>
+    <li><b>מצאו ישויות:</b> על אילו ״דברים״ ואירועים יש מידע? כל אחד יהיה טבלה.</li>
+    <li><b>שייכו שדות:</b> כל עמודה שייכת לישות אחת. פצלו תאים שיש בהם כמה ערכים.</li>
+    <li><b>מפתח ראשי:</b> לכל טבלה — שדה ייחודי, לא ריק ולא משתנה. אין כזה? הוסיפו מספר רץ (<code>_id</code>).</li>
+    <li><b>מפתחות זרים:</b> טבלת האירוע מקבלת את המפתחות של הישויות שהיא מחברת.</li>
+    <li><b>בדיקה:</b> כל עובדה נשמרת פעם אחת. אחידו כתיבים, ואל תשמרו ערכים שאפשר לחשב.</li>
+  </ol>
+  <div class="marks"><span><span class="tag pk">PK</span> מפתח ראשי</span><span><span class="tag fk">FK</span> מפתח זר — כתבו לאן הוא מצביע, למשל <code>FK → students</code></span><span>שמות טבלאות ושדות באנגלית, בלי רווחים</span></div>
+</div>
+
+<!-- ===== Part A ===== -->
+<h2 class="part">חלק א׳ · חימום: מה יש בטבלה <small>10 דקות</small></h2>
+<p class="story">זו טבלת המוצרים של הקפיטריה של בית הספר.</p>
+<div class="tw"><table class="t messy">
+<tr><th>מק״ט</th><th>שם מוצר</th><th>קטגוריה</th><th>מחיר</th><th>במלאי</th></tr>
+<tr><td>101</td><td>טוסט גבינה</td><td>מאפים</td><td>14.00</td><td>כן</td></tr>
+<tr><td>102</td><td>סלט ירקות</td><td>סלטים</td><td>18.50</td><td>כן</td></tr>
+<tr><td>103</td><td>שוקו</td><td>שתייה</td><td>7.00</td><td>לא</td></tr>
+<tr><td>104</td><td>טוסט גבינה</td><td>מאפים</td><td>19.00</td><td>כן</td></tr>
+<tr><td>105</td><td>מים מינרליים</td><td>שתייה</td><td>5.00</td><td>כן</td></tr>
+</table></div>
+<div class="q"><ol>
+  <li><p>כמה <b>רשומות</b> יש בטבלה, וכמה <b>שדות</b>?</p><div class="lines" data-n="1"></div></li>
+  <li><p>כתבו לכל שדה את סוג הנתונים המתאים (טקסט, מספר שלם, מספר עשרוני, תאריך, כן/לא).</p><div class="lines" data-n="2"></div></li>
+  <li><p>איזה שדה מתאים להיות המפתח הראשי? הסבירו למה <b>שם המוצר</b> לא מתאים — מצאו בטבלה הוכחה.</p><div class="lines" data-n="2"></div></li>
+  <li><p>הקטגוריה נכתבת שוב ושוב כטקסט. איך הייתם משפרים את זה בעזרת טבלה נוספת ומפתח זר?</p><div class="lines" data-n="2"></div></li>
+  <li><p>מה עדיף: שדה ״במלאי״ (כן/לא) או שדה ״כמות במלאי״ (מספר)? נמקו.</p><div class="lines" data-n="2"></div></li>
+</ol></div>
+<details class="sol"><summary>פתרון — חלק א׳</summary><div class="in">
+<ul>
+  <li>5 רשומות, 5 שדות.</li>
+  <li>מק״ט — מספר שלם; שם מוצר וקטגוריה — טקסט; מחיר — עשרוני; במלאי — כן/לא.</li>
+  <li>מק״ט. שם המוצר חוזר: ״טוסט גבינה״ מופיע ב־101 וב־104 (כנראה קטן וגדול). גם שם יכול להשתנות.</li>
+  <li>טבלת <code>categories</code> (<code>category_id</code> PK, <code>category_name</code>), ובטבלת המוצרים <code>category_id</code> FK → categories. כך ״מאפים״ נכתב פעם אחת ואי אפשר לכתוב ״מאפה״ בטעות.</li>
+  <li>״כמות במלאי״. ״במלאי״ נגזר מהכמות (כמות &gt; 0), והכמות נותנת יותר מידע — למשל מתי להזמין מחדש, כמו <code>units_in_stock</code> ו־<code>reorder_level</code> ב־Northwind.</li>
+</ul>
+</div></details>
+
+<!-- ===== Part B ===== -->
+<section class="ex" style="display:flex;flex-direction:column;gap:18px">
+<h2 class="part">חלק ב׳ · תרגיל 1: חוגי אחר הצהריים <small>מודרך · 25 דקות</small></h2>
+<p class="story">רכזת החוגים רושמת את כל ההרשמות בגיליון אחד. בכל שורה — תלמיד, החוג שלו, המדריך והתשלום.</p>
+<div class="tw"><table class="t messy">
+<tr><th>שם התלמיד</th><th>כיתה</th><th>טלפון הורה</th><th>חוג</th><th>מדריך</th><th>טלפון מדריך</th><th>יום ושעה</th><th>מחיר חודשי</th></tr>
+<tr><td>יואב שרון</td><td>יא3</td><td class="l">050-2223344</td><td>כדורסל</td><td>אבי מזרחי</td><td class="l">052-1110001</td><td>ראשון 16:00</td><td>120</td></tr>
+<tr><td>מאיה פרץ</td><td>י׳2</td><td class="l">054-3334455</td><td>כדורסל, רובוטיקה</td><td>אבי מזרחי; שירה גל</td><td class="l">052-1110001; 053-2220002</td><td>ראשון 16:00; שלישי 15:00</td><td>120+150</td></tr>
+<tr><td>יואב שרון</td><td>יא3</td><td class="l">050-2223344</td><td>רובוטיקה</td><td>שירה גל</td><td class="l">053-2220002</td><td>שלישי 15:00</td><td>150</td></tr>
+<tr><td>עומר חדד</td><td>יב1</td><td class="l">058-4445566</td><td>תיאטרון</td><td>שירה גל</td><td class="l">0532220002</td><td>רביעי 17:00</td><td>100</td></tr>
+<tr><td>נוי אברהם</td><td>יא3</td><td class="l">050-5556677</td><td>כדורסל</td><td>אבי מזרחי</td><td class="l">052-1110001</td><td>ראשון 4 אחה״צ</td><td>120 ₪</td></tr>
+<tr><td>מאיה פרץ</td><td>י2</td><td class="l">054-3334455</td><td>תיאטרון</td><td>שירה גל</td><td class="l">053-2220002</td><td>רביעי 17:00</td><td>100</td></tr>
+</table></div>
+<div class="q"><ol>
+  <li><p><b>מצאו בעיות.</b> כתבו לפחות חמש בעיות בגיליון, ולכל אחת דוגמה מהטבלה (שורה ועמודה).</p><div class="lines" data-n="5"></div></li>
+  <li><p><b>ישויות.</b> אילו ״דברים״ מעורבבים בגיליון? <span class="hint" style="display:inline;border:0;padding:0"><b>רמז:</b> יש שלוש ישויות ועוד אירוע אחד שמחבר ביניהן.</span></p><div class="lines" data-n="2"></div></li>
+  <li><p><b>בנו את הטבלאות.</b> לכל טבלה: שם, שדות, סוג לכל שדה, וסימון PK / FK.</p>
+    <div class="tpls" data-tpl="4" data-rows="6"></div></li>
+  <li><p><b>מלאו נתונים.</b> כתבו את כל השורות של טבלת ההרשמות, עם מספרים במקום שמות.</p><div class="tpls" data-tpl="1" data-rows="8" data-cols="מפתח 1|מפתח 2|"></div></li>
+  <li><p><b>בדיקה.</b> (א) כמה שורות יש בטבלת ההרשמות? למה זה יותר משש? (ב) שירה גל מחליפה מספר טלפון. בכמה מקומות צריך לתקן בגיליון המקורי, ובכמה במבנה החדש? (ג) נפתח חוג שחמט, ועדיין לא נרשם אליו אף אחד. איפה אפשר לרשום אותו בגיליון המקורי?</p><div class="lines" data-n="4"></div></li>
+</ol></div>
+<details class="sol"><summary>פתרון — תרגיל 1</summary><div class="in">
+<p><b>בעיות:</b></p>
+<ul>
+  <li>שני ערכים בתא אחד: שורה 2 — שני חוגים, שני מדריכים, שני טלפונים, שני מועדים, ״120+150״.</li>
+  <li>כתיבים שונים: ״י׳2״ ו־״י2״; ״053-2220002״ ו־״0532220002״; ״16:00״ ו־״4 אחה״צ״; ״120״ ו־״120 ₪״.</li>
+  <li>חזרות: פרטי המדריך, יום החוג והמחיר נכתבים מחדש בכל הרשמה; פרטי יואב ומאיה חוזרים.</li>
+  <li>״יום ושעה״ ו־״שם התלמיד״ אינם אטומיים — כדאי לפצל ליום ולשעה, לשם פרטי ולשם משפחה.</li>
+  <li>אין מפתח: אין דרך בטוחה להבדיל בין שני תלמידים עם אותו שם.</li>
+  <li>המחיר שייך לחוג ולא להרשמה, ובכל זאת נשמר בכל שורה — אם המחיר עולה, צריך לתקן הרבה שורות.</li>
+</ul>
+<p><b>ישויות:</b> תלמידים, מדריכים, חוגים — והאירוע: הרשמה (תלמיד נרשם לחוג).</p>
+<div class="sgrid">
+  <div><h4>students</h4><table class="t"><tr><th class="l">student_id PK</th><th>first_name</th><th>last_name</th><th>class</th><th class="l">parent_phone</th></tr>
+    <tr><td class="l">1</td><td>יואב</td><td>שרון</td><td>יא3</td><td class="l">050-2223344</td></tr>
+    <tr><td class="l">2</td><td>מאיה</td><td>פרץ</td><td>י2</td><td class="l">054-3334455</td></tr>
+    <tr><td class="l">3</td><td>עומר</td><td>חדד</td><td>יב1</td><td class="l">058-4445566</td></tr>
+    <tr><td class="l">4</td><td>נוי</td><td>אברהם</td><td>יא3</td><td class="l">050-5556677</td></tr></table></div>
+  <div><h4>instructors</h4><table class="t"><tr><th class="l">instructor_id PK</th><th>first_name</th><th>last_name</th><th class="l">phone</th></tr>
+    <tr><td class="l">1</td><td>אבי</td><td>מזרחי</td><td class="l">052-1110001</td></tr>
+    <tr><td class="l">2</td><td>שירה</td><td>גל</td><td class="l">053-2220002</td></tr></table></div>
+  <div><h4>clubs</h4><table class="t"><tr><th class="l">club_id PK</th><th>club_name</th><th class="l">instructor_id FK</th><th>day</th><th class="l">start_time</th><th class="l">price</th></tr>
+    <tr><td class="l">10</td><td>כדורסל</td><td class="l">1</td><td>ראשון</td><td class="l">16:00</td><td class="l">120</td></tr>
+    <tr><td class="l">11</td><td>רובוטיקה</td><td class="l">2</td><td>שלישי</td><td class="l">15:00</td><td class="l">150</td></tr>
+    <tr><td class="l">12</td><td>תיאטרון</td><td class="l">2</td><td>רביעי</td><td class="l">17:00</td><td class="l">100</td></tr></table></div>
+  <div><h4>registrations</h4><table class="t"><tr><th class="l">student_id PK, FK</th><th class="l">club_id PK, FK</th></tr>
+    <tr><td class="l">1</td><td class="l">10</td></tr><tr><td class="l">2</td><td class="l">10</td></tr><tr><td class="l">2</td><td class="l">11</td></tr><tr><td class="l">1</td><td class="l">11</td></tr>
+    <tr><td class="l">3</td><td class="l">12</td></tr><tr><td class="l">4</td><td class="l">10</td></tr><tr><td class="l">2</td><td class="l">12</td></tr></table></div>
+</div>
+<p>סוגים: מזהים ומחיר — מספר שלם; שמות, כיתה, יום וטלפונים — טקסט; שעה — טקסט או TIME. מפתח ההרשמות מורכב: <code>(student_id, club_id)</code>. מותר גם <code>reg_id</code> מלאכותי, ואז הזוג צריך להיות UNIQUE. אפשר להוסיף <code>reg_date</code>.</p>
+<p><b>בדיקה:</b> (א) 7 שורות — כי שורה 2 בגיליון הכילה שתי הרשמות של מאיה. (ב) בגיליון: 4 מקומות (שורות 2, 3, 4, 6); במבנה החדש: מקום אחד ב־<code>instructors</code>. (ג) אין איפה — אין שורה בלי תלמיד. בטבלת <code>clubs</code> מוסיפים שורה 13, בלי שום הרשמה.</p>
+<p><b>קשרים:</b> מדריך—חוג הוא אחד־לרבים (מדריך מעביר כמה חוגים); תלמיד—חוג הוא רבים־לרבים, ולכן צריך את טבלת הקישור <code>registrations</code>.</p>
+</div></details>
+</section>
+
+<!-- ===== Part C ===== -->
+<section class="ex" style="display:flex;flex-direction:column;gap:18px">
+<h2 class="part">חלק ג׳ · תרגיל 2: הזמנות מהפיצרייה <small>עצמאי · 25 דקות</small></h2>
+<p class="story">פיצרייה קטנה בכדימה רושמת את המשלוחים בגיליון אחד. המחירים בתפריט: מרגריטה 42 ₪, פטריות 52 ₪, קולה 14 ₪.</p>
+<div class="tw"><table class="t messy">
+<tr><th>מס׳ הזמנה</th><th>תאריך</th><th>לקוח</th><th>כתובת</th><th>טלפון</th><th>פריטים</th><th>שליח</th><th>סה״כ</th></tr>
+<tr><td>1001</td><td>10/11/2026</td><td>רון כץ</td><td>הרצל 5, כדימה</td><td class="l">050-1010101</td><td>2 מרגריטה, 1 קולה</td><td>משה</td><td>98</td></tr>
+<tr><td>1002</td><td>10/11/2026</td><td>ליאת בן דוד</td><td>הגפן 12, כדימה</td><td class="l">052-2020202</td><td>1 פטריות</td><td>דנה</td><td>52</td></tr>
+<tr><td>1003</td><td>11/11/2026</td><td>רון כץ</td><td>הרצל 5 כדימה</td><td class="l">0501010101</td><td>1 מרגריטה, 2 קולה, 1 פטריות</td><td>דנה</td><td>122</td></tr>
+<tr><td>1004</td><td>12/11/2026</td><td>נועם שלו</td><td>האלה 3, צור משה</td><td class="l">054-3030303</td><td>3 קולה, 1 מרגריטה</td><td>משה</td><td>80</td></tr>
+</table></div>
+<div class="q"><ol>
+  <li><p>מצאו את הבעיות בגיליון. בדקו גם את עמודת ״סה״כ״ מול המחירים בתפריט — מה גיליתם?</p><div class="lines" data-n="4"></div></li>
+  <li><p>פרקו את הגיליון לטבלאות. <span class="hint" style="display:inline;border:0;padding:0"><b>רמז:</b> בעמודה ״פריטים״ מסתתרת טבלה שלמה. כמה שורות יהיו בה?</span></p>
+    <div class="tpls" data-tpl="5" data-rows="5"></div></li>
+  <li><p>האם כדאי לשמור את ״סה״כ״ בטבלת ההזמנות? ומה יקרה לחשבון של הזמנה 1001 אם בחודש הבא מחיר המרגריטה יעלה ל־45 ₪? הציעו פתרון.</p><div class="lines" data-n="4"></div></li>
+  <li><p>כתבו את כל השורות של הטבלה שיצאה מעמודת ״פריטים״.</p><div class="tpls" data-tpl="1" data-rows="9" data-cols="||||"></div></li>
+</ol></div>
+<details class="sol"><summary>פתרון — תרגיל 2</summary><div class="in">
+<ul>
+  <li>״פריטים״ מכיל כמה מוצרים וכמויות בתא אחד. הכתובת כוללת את העיר, ופעם עם פסיק ופעם בלי. הטלפון של רון כתוב בשני פורמטים. פרטי הלקוח חוזרים בכל הזמנה. השליח מזוהה רק בשם פרטי.</li>
+  <li><b>הסכום של 1004 שגוי:</b> 3×14 + 42 = 84, לא 80. זה בדיוק הסיכון של ערך נגזר שנשמר ביד.</li>
+</ul>
+<div class="sgrid">
+  <div><h4>customers</h4><table class="t"><tr><th class="l">customer_id PK</th><th>name</th><th>address</th><th>city</th><th class="l">phone</th></tr>
+    <tr><td class="l">1</td><td>רון כץ</td><td>הרצל 5</td><td>כדימה</td><td class="l">050-1010101</td></tr>
+    <tr><td class="l">2</td><td>ליאת בן דוד</td><td>הגפן 12</td><td>כדימה</td><td class="l">052-2020202</td></tr>
+    <tr><td class="l">3</td><td>נועם שלו</td><td>האלה 3</td><td>צור משה</td><td class="l">054-3030303</td></tr></table></div>
+  <div><h4>couriers</h4><table class="t"><tr><th class="l">courier_id PK</th><th>name</th></tr><tr><td class="l">1</td><td>משה</td></tr><tr><td class="l">2</td><td>דנה</td></tr></table>
+       <h4>products</h4><table class="t"><tr><th class="l">product_id PK</th><th>name</th><th class="l">price</th></tr><tr><td class="l">1</td><td>מרגריטה</td><td class="l">42</td></tr><tr><td class="l">2</td><td>פטריות</td><td class="l">52</td></tr><tr><td class="l">3</td><td>קולה</td><td class="l">14</td></tr></table></div>
+  <div><h4>orders</h4><table class="t"><tr><th class="l">order_id PK</th><th class="l">customer_id FK</th><th class="l">courier_id FK</th><th class="l">order_date</th></tr>
+    <tr><td class="l">1001</td><td class="l">1</td><td class="l">1</td><td class="l">2026-11-10</td></tr><tr><td class="l">1002</td><td class="l">2</td><td class="l">2</td><td class="l">2026-11-10</td></tr>
+    <tr><td class="l">1003</td><td class="l">1</td><td class="l">2</td><td class="l">2026-11-11</td></tr><tr><td class="l">1004</td><td class="l">3</td><td class="l">1</td><td class="l">2026-11-12</td></tr></table></div>
+  <div><h4>order_items</h4><table class="t"><tr><th class="l">order_id PK, FK</th><th class="l">product_id PK, FK</th><th class="l">quantity</th><th class="l">unit_price</th></tr>
+    <tr><td class="l">1001</td><td class="l">1</td><td class="l">2</td><td class="l">42</td></tr><tr><td class="l">1001</td><td class="l">3</td><td class="l">1</td><td class="l">14</td></tr>
+    <tr><td class="l">1002</td><td class="l">2</td><td class="l">1</td><td class="l">52</td></tr><tr><td class="l">1003</td><td class="l">1</td><td class="l">1</td><td class="l">42</td></tr>
+    <tr><td class="l">1003</td><td class="l">3</td><td class="l">2</td><td class="l">14</td></tr><tr><td class="l">1003</td><td class="l">2</td><td class="l">1</td><td class="l">52</td></tr>
+    <tr><td class="l">1004</td><td class="l">3</td><td class="l">3</td><td class="l">14</td></tr><tr><td class="l">1004</td><td class="l">1</td><td class="l">1</td><td class="l">42</td></tr></table></div>
+</div>
+<p><b>סה״כ:</b> לא שומרים — מחשבים <code>SUM(quantity * unit_price)</code>. אבל אם המחיר נלקח רק מ־<code>products</code>, העלאת מחיר תשנה בדיעבד את החשבון של 1001. לכן שומרים ב־<code>order_items</code> את <code>unit_price</code> — <b>המחיר ביום ההזמנה</b>. זו לא כפילות: זו עובדה אחרת (״כמה הלקוח שילם״), וכך בדיוק בנויה <code>order_details</code> ב־Northwind.</p>
+<p>8 שורות ב־<code>order_items</code>, מפתח מורכב <code>(order_id, product_id)</code>.</p>
+</div></details>
+</section>
+
+<!-- ===== Part D ===== -->
+<section class="ex" style="display:flex;flex-direction:column;gap:18px">
+<h2 class="part">חלק ד׳ · תרגיל 3 (אתגר): ליגת הכדורגל של השכבה <small>20 דקות</small></h2>
+<p class="story">ועד השכבה מנהל את ליגת הכדורגל בין כיתות י״א. כל משחק הוא בין קבוצת בית לקבוצת חוץ, וכל כיתה היא קבוצה.</p>
+<div class="tw"><table class="t messy">
+<tr><th>מחזור</th><th>תאריך</th><th>קבוצת בית</th><th>קבוצת חוץ</th><th>תוצאה</th><th>מבקיעים</th></tr>
+<tr><td>1</td><td>01/12/2026</td><td>יא1</td><td>יא2</td><td class="l">2-1</td><td>איתי (יא1) x2, רז (יא2)</td></tr>
+<tr><td>1</td><td>01/12/2026</td><td>יא3</td><td>יא4</td><td class="l">0-0</td><td></td></tr>
+<tr><td>2</td><td>08/12/2026</td><td>יא2</td><td>יא3</td><td class="l">1-3</td><td>רז (יא2); גיא (יא3), גיא (יא3), טל (יא3)</td></tr>
+<tr><td>2</td><td>08/12/2026</td><td>יא4</td><td>יא1</td><td class="l">2-2</td><td>עדי (יא4) 2; איתי, נדב (יא1)</td></tr>
+</table></div>
+<div class="q"><ol>
+  <li><p>אילו ישויות יש כאן? <span class="hint" style="display:inline;border:0;padding:0"><b>רמז:</b> אחת מהן היא ״שער״.</span></p><div class="lines" data-n="2"></div></li>
+  <li><p>בנו את הטבלאות. שימו לב: בטבלת המשחקים יש <b>שני</b> מפתחות זרים שמצביעים על <b>אותה</b> טבלה. איך תקראו להם?</p>
+    <div class="tpls" data-tpl="4" data-rows="6"></div></li>
+  <li><p>״2-1״ הוא ערך אחד או שניים? איך תשמרו את התוצאה?</p><div class="lines" data-n="2"></div></li>
+  <li><p>כמה שורות יהיו בטבלת השערים? מה מאפשר המבנה החדש לשאול שהגיליון לא מאפשר בקלות? (למשל: מלך השערים)</p><div class="lines" data-n="3"></div></li>
+  <li><p>דיון: אם יש לנו טבלת שערים, האם עדיין צריך לשמור את התוצאה בטבלת המשחקים? מה עם גול עצמי?</p><div class="lines" data-n="3"></div></li>
+</ol></div>
+<details class="sol"><summary>פתרון — תרגיל 3</summary><div class="in">
+<p><b>ישויות:</b> קבוצות, שחקנים, משחקים, שערים.</p>
+<div class="sgrid">
+  <div><h4>teams</h4><table class="t"><tr><th class="l">team_id PK</th><th>class_name</th></tr><tr><td class="l">1</td><td>יא1</td></tr><tr><td class="l">2</td><td>יא2</td></tr><tr><td class="l">3</td><td>יא3</td></tr><tr><td class="l">4</td><td>יא4</td></tr></table></div>
+  <div><h4>players</h4><table class="t"><tr><th class="l">player_id PK</th><th>name</th><th class="l">team_id FK</th></tr>
+    <tr><td class="l">1</td><td>איתי</td><td class="l">1</td></tr><tr><td class="l">2</td><td>נדב</td><td class="l">1</td></tr><tr><td class="l">3</td><td>רז</td><td class="l">2</td></tr>
+    <tr><td class="l">4</td><td>גיא</td><td class="l">3</td></tr><tr><td class="l">5</td><td>טל</td><td class="l">3</td></tr><tr><td class="l">6</td><td>עדי</td><td class="l">4</td></tr></table></div>
+  <div><h4>matches</h4><table class="t"><tr><th class="l">match_id PK</th><th class="l">round</th><th class="l">match_date</th><th class="l">home_team_id FK</th><th class="l">away_team_id FK</th><th class="l">home_goals</th><th class="l">away_goals</th></tr>
+    <tr><td class="l">1</td><td class="l">1</td><td class="l">2026-12-01</td><td class="l">1</td><td class="l">2</td><td class="l">2</td><td class="l">1</td></tr>
+    <tr><td class="l">2</td><td class="l">1</td><td class="l">2026-12-01</td><td class="l">3</td><td class="l">4</td><td class="l">0</td><td class="l">0</td></tr>
+    <tr><td class="l">3</td><td class="l">2</td><td class="l">2026-12-08</td><td class="l">2</td><td class="l">3</td><td class="l">1</td><td class="l">3</td></tr>
+    <tr><td class="l">4</td><td class="l">2</td><td class="l">2026-12-08</td><td class="l">4</td><td class="l">1</td><td class="l">2</td><td class="l">2</td></tr></table></div>
+  <div><h4>goals</h4><table class="t"><tr><th class="l">goal_id PK</th><th class="l">match_id FK</th><th class="l">player_id FK</th></tr>
+    <tr><td class="l">1</td><td class="l">1</td><td class="l">1</td></tr><tr><td class="l">2</td><td class="l">1</td><td class="l">1</td></tr><tr><td class="l">3</td><td class="l">1</td><td class="l">3</td></tr>
+    <tr><td class="l">4</td><td class="l">3</td><td class="l">3</td></tr><tr><td class="l">5</td><td class="l">3</td><td class="l">4</td></tr><tr><td class="l">6</td><td class="l">3</td><td class="l">4</td></tr>
+    <tr><td class="l">7</td><td class="l">3</td><td class="l">5</td></tr><tr><td class="l">8</td><td class="l">4</td><td class="l">6</td></tr><tr><td class="l">9</td><td class="l">4</td><td class="l">6</td></tr>
+    <tr><td class="l">10</td><td class="l">4</td><td class="l">1</td></tr><tr><td class="l">11</td><td class="l">4</td><td class="l">2</td></tr></table></div>
+</div>
+<ul>
+  <li>שני המפתחות הזרים <code>home_team_id</code> ו־<code>away_team_id</code> מצביעים שניהם על <code>teams.team_id</code>. השם מסביר את התפקיד של כל אחד.</li>
+  <li>״2-1״ הם שני ערכים: <code>home_goals</code> ו־<code>away_goals</code>, מספרים שלמים.</li>
+  <li>11 שערים. מלך השערים: <code>SELECT player_id, COUNT(*) FROM goals GROUP BY player_id</code> — איתי, 3 שערים. בגיליון צריך לפענח טקסט כמו ״x2״ ו־״2״.</li>
+  <li>דיון — שתי תשובות סבירות: (1) לא לשמור תוצאה, ולחשב אותה מ־<code>goals</code> — אבל גול עצמי נספר לקבוצה השנייה, אז צריך שדה <code>team_id</code> (לזכות מי השער) או <code>own_goal</code> בטבלת השערים. (2) לשמור תוצאה במשחקים כנתון רשמי, ולבדוק שהיא מתאימה לשערים. מה שחשוב: נימוק.</li>
+  <li>המשחק 0-0 לא מוסיף אף שורה לשערים, אבל הוא קיים בטבלת המשחקים — עוד יתרון של הפיצול.</li>
+</ul>
+</div></details>
+</section>
+
+<!-- ===== Part E ===== -->
+<h2 class="part">סיכום · שאלה אחת על Northwind</h2>
+<div class="q"><ol>
+  <li><p>בטבלה <code>orders</code> של Northwind אין את שם הלקוח, שם העובד ושם חברת המשלוחים — רק מספרים וקודים. הסבירו במשפט או שניים למה, והיעזרו במושגים מפתח ראשי, מפתח זר וכפילות.</p><div class="lines" data-n="3"></div></li>
+</ol></div>
+<details class="sol"><summary>פתרון — סיכום</summary><div class="in">
+<p>השם של כל לקוח, עובד וחברת משלוחים נשמר פעם אחת בטבלה שלו, ומזוהה במפתח הראשי שלה. ב־<code>orders</code> שומרים רק מפתחות זרים (<code>customer_id</code>, <code>employee_id</code>, <code>ship_via</code>) שמצביעים עליהם. כך אין כפילות, שינוי שם נעשה במקום אחד, ובעזרת <code>JOIN</code> מקבלים את השמות בחזרה.</p>
+</div></details>
+
+</div>
+</div>
+<script>
+document.querySelectorAll(".lines").forEach(el => { el.innerHTML = "<i></i>".repeat(+el.dataset.n || 1); });
+document.querySelectorAll(".tpls").forEach(el => {
+  const n = +el.dataset.tpl || 1, rows = +el.dataset.rows || 6;
+  const cols = el.dataset.cols ? el.dataset.cols.split("|") : ["שם השדה", "סוג", "PK / FK → לאן"];
+  const head = `<tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr>`;
+  const body = `<tr>${cols.map(() => "<td></td>").join("")}</tr>`.repeat(rows);
+  el.innerHTML = Array.from({ length: n }, () => `<div class="tpl"><div class="h">שם הטבלה:<span></span></div><table>${head}${body}</table></div>`).join("");
+});
+const sols = [...document.querySelectorAll("details.sol")];
+const solBtn = document.getElementById("solBtn");
+solBtn.onclick = () => {
+  const open = solBtn.getAttribute("aria-pressed") !== "true";
+  sols.forEach(d => d.open = open);
+  solBtn.setAttribute("aria-pressed", open);
+  solBtn.textContent = open ? "הסתר את כל הפתרונות" : "הצג את כל הפתרונות";
+};
+</script>
+</body>
+</html>

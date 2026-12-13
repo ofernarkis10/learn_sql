@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>טבלאות, שדות ומפתחות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a 1600x900 slide stage scaled to the window (presentation), or all slides stacked (document). RTL. */
+:root {
+  --bg: #E9EDF2; --page: #FCFCFD; --ink: #172033; --muted: #556074; --line: #D6DBE3; --soft: #E4E9F1;
+  --accent: #2457C5; --warm: #A34E16; --warm-soft: #F6E8DD; --ok: #2E7D4F; --ok-soft: #E2F3EA; --bad: #B3261E; --bad-soft: #FBE4E2;
+  --deep: #14213D; --deep-ink: #E9EEF8;
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1017; --page: #161D29; --ink: #E7EBF2; --muted: #9AA5B8; --line: #2B3546; --soft: #1F2836;
+    --accent: #84A9FF; --warm: #F0A46F; --warm-soft: #3A2A1E; --ok: #7FD3A0; --ok-soft: #163A2B; --bad: #FF9A90; --bad-soft: #3D1F1C;
+    --deep: #0E1626; --deep-ink: #E7EBF2; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1017; --page: #161D29; --ink: #E7EBF2; --muted: #9AA5B8; --line: #2B3546; --soft: #1F2836;
+  --accent: #84A9FF; --warm: #F0A46F; --warm-soft: #3A2A1E; --ok: #7FD3A0; --ok-soft: #163A2B; --bad: #FF9A90; --bad-soft: #3D1F1C;
+  --deep: #0E1626; --deep-ink: #E7EBF2; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); display: flex; flex-direction: column; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--page); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: .84em; background: var(--soft); padding: 1px 7px; border-radius: 5px; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+
+/* bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--page); border-bottom: 1px solid var(--line);
+  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar-in { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; max-width: 1600px; margin: 0 auto; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+.brand span { font-weight: 400; color: var(--muted); }
+.spacer { flex: 1; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: none; padding: 6px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--page); }
+.btn { border: 1px solid var(--line); background: var(--page); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+.btn:disabled { opacity: .4; cursor: default; }
+.where { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 64px; text-align: center; }
+.notes-btn[aria-pressed="true"] { background: var(--soft); }
+
+/* stage */
+main { flex: 1; min-height: 0; position: relative; }
+.deck { position: absolute; inset: 0; }
+.slide { width: 1600px; height: 900px; background: var(--page); position: absolute; top: 0; left: 0; transform-origin: 0 0; overflow: hidden; display: none; direction: rtl; border-radius: 6px; box-shadow: 0 6px 30px rgba(20, 33, 61, .12); }
+.slide.on { display: block; }
+.slide > .in { position: absolute; inset: 0; padding: 60px 88px 88px; display: flex; flex-direction: column; gap: 24px; }
+.foot { position: absolute; left: 88px; right: 88px; bottom: 30px; display: flex; justify-content: space-between; font-size: 18px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.notes { display: none; }
+body.shownotes .slide .notes { display: block; position: absolute; left: 88px; right: 88px; bottom: 64px; background: var(--soft); border-radius: 10px; padding: 12px 18px; font-size: 20px; line-height: 1.45; color: var(--ink); box-shadow: 0 4px 18px rgba(0,0,0,.15); z-index: 3; }
+body.doc main { overflow-y: auto; }
+body.doc .deck { position: relative; inset: auto; padding-block: 24px 48px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+body.doc .slot { position: relative; flex: none; }
+body.doc .slide { display: block; }
+
+/* type */
+.eyebrow { font-size: 20px; font-weight: 700; letter-spacing: .08em; color: var(--accent); }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+h1 { font-size: 92px; line-height: 1.05; font-weight: 700; letter-spacing: -1px; }
+h1 span { display: block; font-weight: 400; font-size: 56px; color: #9CB8FF; margin-top: 12px; }
+h2 { font-size: 50px; line-height: 1.15; font-weight: 700; }
+h3 { font-size: 28px; line-height: 1.25; font-weight: 700; }
+p { margin: 0; font-size: 26px; line-height: 1.5; }
+.lead { font-size: 30px; color: var(--muted); max-width: 1250px; line-height: 1.45; }
+.note { font-size: 23px; color: var(--muted); border-right: 4px solid var(--warm); padding-right: 16px; margin-top: auto; line-height: 1.45; }
+.en { font-family: var(--font-mono); font-size: .7em; color: var(--muted); font-weight: 400; direction: ltr; unicode-bidi: isolate; }
+
+/* cover */
+.slide.cover { background: var(--deep); color: var(--deep-ink); }
+.slide.cover .in { justify-content: center; gap: 34px; padding: 96px 120px; }
+.slide.cover .eyebrow { color: #F0A46F; }
+.slide.cover .lead { color: #B8C4DA; }
+.facts { display: flex; gap: 56px; margin-top: 18px; }
+.facts div { display: flex; flex-direction: column; border-top: 2px solid rgba(255, 255, 255, .25); padding-top: 14px; min-width: 190px; }
+.facts b { font-family: var(--font-display); font-size: 40px; line-height: 1.1; }
+.facts span { font-size: 22px; color: #B8C4DA; margin-top: 6px; font-family: var(--font-mono); direction: ltr; text-align: right; }
+
+/* layouts */
+.two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: start; }
+.two.even { grid-template-columns: 1fr 1fr; }
+.text { display: flex; flex-direction: column; gap: 18px; }
+.rules { margin: 0; padding-right: 30px; display: flex; flex-direction: column; gap: 14px; font-size: 26px; line-height: 1.45; }
+.cards { display: grid; gap: 18px; }
+.cards.c2 { grid-template-columns: 1fr 1fr; } .cards.c3 { grid-template-columns: repeat(3, 1fr); } .cards.c4 { grid-template-columns: repeat(4, 1fr); }
+.card { background: var(--soft); border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card p { font-size: 22px; color: var(--muted); line-height: 1.4; }
+.card .big { font-family: var(--font-display); font-size: 40px; font-weight: 700; color: var(--accent); line-height: 1.05; }
+.card.ok { background: var(--ok-soft); } .card.ok h3 { color: var(--ok); }
+.card.bad { background: var(--bad-soft); } .card.bad h3 { color: var(--bad); }
+.n { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--page); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 24px; flex: none; }
+
+/* data tables */
+table { border-collapse: collapse; }
+.data { font-size: 23px; align-self: start; }
+.data.wide { width: 100%; }
+.data th { text-align: right; font-size: 19px; font-weight: 700; color: var(--muted); padding: 8px 14px; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+.data td { padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.35; }
+.data td.ltr, .data th.ltr { direction: ltr; text-align: left; font-family: var(--font-mono); font-size: .86em; }
+.data td.bad { background: var(--bad-soft); color: var(--bad); font-weight: 600; }
+.data td.null { color: var(--muted); font-family: var(--font-mono); font-style: italic; }
+.data .y { color: var(--ok); font-weight: 700; } .data .x { color: var(--bad); font-weight: 700; } .data .m { color: var(--warm); font-weight: 700; }
+.data.messy td { font-size: 22px; }
+
+/* anatomy */
+.anat td.colhl, .anat th.colhl { background: rgba(36, 87, 197, .12); }
+.anat tr.rowhl td { background: var(--warm-soft); }
+.anat tr.rowhl td.colhl { background: var(--warm-soft); outline: 3px solid var(--ok); outline-offset: -3px; }
+.legend { display: flex; flex-direction: column; gap: 18px; }
+.legend div { display: flex; gap: 16px; align-items: flex-start; }
+.sw { width: 30px; height: 30px; border-radius: 6px; flex: none; margin-top: 4px; }
+.legend b { font-family: var(--font-display); font-size: 28px; display: block; }
+.legend p { font-size: 22px; color: var(--muted); line-height: 1.35; }
+
+/* schema cards */
+.data:not([dir="ltr"]) td.ltr { text-align: right; }
+.schema { display: flex; align-items: flex-start; justify-content: center; gap: 0; direction: ltr; margin-top: 6px; }
+.tc { border: 2px solid var(--accent); border-radius: 12px; overflow: hidden; background: var(--page); min-width: 300px; font-family: var(--font-mono); font-size: 22px; direction: ltr; }
+.tc .h { background: var(--accent); color: var(--page); font-weight: 600; padding: 9px 16px; font-size: 24px; }
+.tc .r { display: flex; justify-content: space-between; gap: 18px; padding: 7px 16px; border-top: 1px solid var(--line); }
+.tc .r span:last-child { color: var(--muted); font-size: .82em; }
+.tag { font-size: 14px; font-weight: 700; padding: 2px 8px; border-radius: 5px; margin-left: 8px; vertical-align: 2px; font-family: var(--font-mono); }
+.tag.pk { background: #FFCA08; color: #0D2A3D; }
+.tag.fk { background: var(--warm-soft); color: var(--warm); border: 1px solid var(--warm); }
+.link { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 14px; color: var(--warm); font-family: var(--font-mono); font-size: 18px; min-width: 150px; margin-top: 62px; }
+.link .ln { width: 100%; height: 3px; background: var(--warm); position: relative; }
+.link .ln.l::before { content: ""; position: absolute; left: -2px; top: -7px; border: 8px solid transparent; border-right-color: var(--warm); border-left: 0; }
+.link .ln.r::after { content: ""; position: absolute; right: -2px; top: -7px; border: 8px solid transparent; border-left-color: var(--warm); border-right: 0; }
+.link b { font-size: 22px; }
+
+/* flow */
+.flow { display: flex; align-items: stretch; gap: 10px; }
+.step { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 20px 18px; display: flex; flex-direction: column; gap: 10px; background: var(--page); }
+.step p { font-size: 21px; color: var(--muted); line-height: 1.4; }
+.arr { align-self: center; font-size: 34px; color: var(--muted); }
+pre.sql { margin: 0; direction: ltr; text-align: left; background: var(--soft); border-radius: 12px; padding: 20px 26px; font-family: var(--font-mono); font-size: 21px; line-height: 1.5; white-space: pre; }
+pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(--muted); } pre.sql .f { color: var(--warm); font-weight: 600; }
+.mini { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 26px; align-items: start; direction: ltr; }
+.mini .data { font-size: 20px; width: 100%; }
+.mini .data th { font-family: var(--font-mono); font-size: 16px; text-align: left; }
+.mini .data td { text-align: left; padding: 7px 10px; }
+.mini h3 { font-family: var(--font-mono); font-size: 22px; color: var(--accent); margin-bottom: 6px; text-align: left; }
+.qs { margin: 0; padding-right: 34px; display: flex; flex-direction: column; gap: 18px; font-size: 27px; line-height: 1.4; }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+@media print{.site-back{display:none}}
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="bar" dir="rtl">
+  <div class="bar-in">
+    <a class="site-back" href="index.html#infosys">→ חזרה לנושא: מערכות מידע</a>
+    <div class="brand">טבלאות, שדות ומפתחות <span>· יסודות מערכות מידע · כיתה י״א</span></div>
+    <div class="spacer"></div>
+    <span id="fs-slot"></span>
+    <button type="button" class="btn" id="prev">→ הקודם</button>
+    <div class="where" id="where"></div>
+    <button type="button" class="btn" id="next">הבא ←</button>
+    <button type="button" class="btn notes-btn" id="notes" aria-pressed="false">הערות למורה</button>
+    <div class="seg" role="group" aria-label="תצוגה">
+      <button type="button" id="v-slides" aria-pressed="true">מצגת</button>
+      <button type="button" id="v-doc" aria-pressed="false">מסמך</button>
+    </div>
+  </div>
+</div>
+
+<main><div class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide cover" id="s1"><div class="in">
+<div class="eyebrow">מקצוע התמחות · יסודות מערכות מידע</div>
+<h1>טבלאות, שדות ומפתחות<span>איך מסדרים נתונים כך שכל עובדה נשמרת פעם אחת</span></h1>
+<p class="lead">נתחיל מגיליון מבולגן של ספריית בית הספר, ונבנה ממנו בסיס נתונים מסודר: שלוש טבלאות, שדות עם סוג, מפתח ראשי לכל טבלה ומפתחות זרים שמחברים ביניהן.</p>
+<div class="facts">
+  <div><b>טבלה</b><span>Table</span></div>
+  <div><b>שדה</b><span>Field</span></div>
+  <div><b>רשומה</b><span>Record</span></div>
+  <div><b>מפתח ראשי</b><span>Primary Key</span></div>
+  <div><b>מפתח זר</b><span>Foreign Key</span></div>
+</div>
+<div class="notes">מטרת השיעור: התלמידים יוכלו להגדיר טבלה, שדה, רשומה, מפתח ראשי ומפתח זר, ולפרק גיליון מבולגן לטבלאות. אחרי המצגת עובדים על דף העבודה ״מבלגן לטבלאות״. ההמשך הטבעי: ERD וסוגי קשרים (database-05-data-modeling.html).</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">1 / 20</span></div></section>
+
+<!-- 2 -->
+<section class="slide" id="s2"><div class="in">
+<div class="eyebrow">נקודת פתיחה</div>
+<h2>הגיליון של הספרנית: מה לא בסדר כאן?</h2>
+<table class="data wide messy">
+<tr><th>תאריך השאלה</th><th>תלמיד</th><th>כיתה</th><th>טלפון</th><th>ספר</th><th>מחבר</th><th>הוחזר</th></tr>
+<tr><td>01/09/2026</td><td>נועה לוי</td><td>יא2</td><td class="ltr">050-1234567</td><td>הנסיך הקטן</td><td>אנטואן דה סנט־אכזופרי</td><td>15/09/2026</td></tr>
+<tr><td>03/09/2026</td><td>נועה לוי</td><td class="bad">י״א 2</td><td class="ltr bad">0501234567</td><td>1984</td><td>ג׳ורג׳ אורוול</td><td class="bad"></td></tr>
+<tr><td>08/09/2026</td><td class="bad">נועה לוי</td><td>יא1</td><td class="ltr">052-9998877</td><td>חסמבה</td><td>יגאל מוסינזון</td><td class="bad"></td></tr>
+<tr><td>16/09/2026</td><td>דניאל כהן</td><td>יא1</td><td class="ltr bad">052-7654321, 054-1112233</td><td>הנסיך הקטן</td><td class="bad">סנט־אכזופרי</td><td>30/09/2026</td></tr>
+</table>
+<p class="lead">ארבע שורות בלבד, ובכל זאת יש כאן לפחות שש בעיות. התאים האדומים הם רמז. מצאו אותן לפני שעוברים לשקופית הבאה.</p>
+<div class="notes">לתת לכיתה 3–4 דקות בזוגות. שאלה מכוונת: ״נועה לוי בשורה 3 — זו אותה נועה?״ אין דרך לדעת. זה בדיוק הצורך במפתח ראשי. שאלה נוספת: ״הטלפון של נועה השתנה — בכמה מקומות צריך לתקן?״</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">2 / 20</span></div></section>
+
+<!-- 3 -->
+<section class="slide" id="s3"><div class="in">
+<div class="eyebrow">נקודת פתיחה</div>
+<h2>שש בעיות בגיליון אחד</h2>
+<div class="cards c3">
+  <div class="card bad"><h3>1. אותו מידע חוזר</h3><p>השם, הכיתה והטלפון של נועה נכתבים מחדש בכל השאלה. ״הנסיך הקטן״ והמחבר שלו מופיעים פעמיים.</p></div>
+  <div class="card bad"><h3>2. אותו דבר, שני כתיבים</h3><p>״יא2״ ו־״י״א 2״, ״050-1234567״ ו־״0501234567״, ״אנטואן דה סנט־אכזופרי״ ו־״סנט־אכזופרי״. מחשב רואה כאן ערכים שונים.</p></div>
+  <div class="card bad"><h3>3. שני ערכים בתא אחד</h3><p>לדניאל שני טלפונים באותו תא. אי אפשר לחפש, למיין או לסנן לפי אחד מהם.</p></div>
+  <div class="card bad"><h3>4. אין דרך לזהות שורה</h3><p>יש שתי ״נועה לוי״ בכיתות שונות. האם זו אותה תלמידה שעברה כיתה, או שתי תלמידות?</p></div>
+  <div class="card bad"><h3>5. תא ריק — מה הוא אומר?</h3><p>״הוחזר״ ריק: עוד לא הוחזר? שכחו לכתוב? הספר אבד?</p></div>
+  <div class="card bad"><h3>6. שינוי אחד, הרבה תיקונים</h3><p>אם נועה מחליפה טלפון, צריך לתקן בכל השורות שלה. מספיק לפספס אחת, והנתונים סותרים את עצמם.</p></div>
+</div>
+<p class="note">כל הבעיות נובעות מאותה סיבה: בטבלה אחת מעורבבים שלושה ״דברים״ שונים — תלמידים, ספרים והשאלות.</p>
+<div class="notes">בעיה 6 נקראת ״אנומליית עדכון״. יש עוד שתיים: אי אפשר להוסיף ספר חדש לקטלוג לפני שמישהו השאיל אותו (אנומליית הוספה), ואם מוחקים את ההשאלה היחידה של דניאל — נעלם כל המידע עליו (אנומליית מחיקה).</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">3 / 20</span></div></section>
+
+<!-- 4 -->
+<section class="slide" id="s4"><div class="in">
+<div class="eyebrow">טבלה · Table</div>
+<h2>טבלה מתארת סוג אחד של דבר</h2>
+<div class="two">
+  <div class="text">
+    <p><b>טבלה</b> היא אוסף של רשומות על <b>ישות</b> אחת (Entity) — סוג של דבר שהארגון רוצה לשמור עליו מידע: אדם, חפץ, מקום או אירוע.</p>
+    <p>מבחן פשוט: אפשר להשלים את המשפט <b>״כל שורה בטבלה היא ___ אחד״</b>. אם יוצא ״תלמיד אחד וגם ספר אחד וגם השאלה אחת״ — הטבלה מערבבת כמה ישויות וצריך לפרק אותה.</p>
+    <p>שם הטבלה הוא שם עצם ברבים: <code>students</code>, <code>books</code>, <code>loans</code>.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>אנשים</h3><p>תלמידים, עובדים, לקוחות, ספקים</p></div>
+    <div class="card"><h3>דברים ומקומות</h3><p>ספרים, מוצרים, כיתות, סניפים</p></div>
+    <div class="card"><h3>אירועים</h3><p>השאלות, הזמנות, משחקים, תשלומים — לאירוע יש תאריך, והוא מחבר בין ישויות אחרות</p></div>
+  </div>
+</div>
+<p class="note">ב־Northwind: <code>customers</code> ו־<code>products</code> הם ״דברים״, ו־<code>orders</code> הוא אירוע שמחבר לקוח, עובד וחברת משלוחים.</p>
+<div class="notes">טיפ למציאת ישויות בטקסט: שמות העצם בתיאור של הארגון הם מועמדים לטבלאות, והתארים והפרטים עליהם הם מועמדים לשדות. ״התלמיד משאיל ספר״ → תלמיד, ספר, השאלה.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">4 / 20</span></div></section>
+
+<!-- 5 -->
+<section class="slide" id="s5"><div class="in">
+<div class="eyebrow">המבנה של טבלה</div>
+<h2>טבלה, שדה, רשומה וערך</h2>
+<div class="two">
+  <div>
+    <div style="font-family:var(--font-mono);font-size:24px;font-weight:600;color:var(--accent);margin-bottom:8px;direction:ltr;text-align:left">students</div>
+    <table class="data wide anat" dir="ltr">
+      <tr><th class="ltr">student_id</th><th class="ltr colhl">first_name</th><th class="ltr">last_name</th><th class="ltr">class</th><th class="ltr">phone</th></tr>
+      <tr><td class="ltr">1</td><td class="colhl">נועה</td><td>לוי</td><td>יא2</td><td class="ltr">050-1234567</td></tr>
+      <tr class="rowhl"><td class="ltr">2</td><td class="colhl">נועה</td><td>לוי</td><td>יא1</td><td class="ltr">052-9998877</td></tr>
+      <tr><td class="ltr">3</td><td class="colhl">דניאל</td><td>כהן</td><td>יא1</td><td class="ltr">052-7654321</td></tr>
+    </table>
+  </div>
+  <div class="legend">
+    <div><span class="sw" style="background:var(--accent)"></span><span><b>טבלה <span class="en">Table</span></b><p>כל הנתונים על ישות אחת. כאן: התלמידים.</p></span></div>
+    <div><span class="sw" style="background:rgba(36,87,197,.25)"></span><span><b>שדה / עמודה <span class="en">Field · Column</span></b><p>תכונה אחת של הישות, עם שם וסוג נתונים. כאן: שם פרטי.</p></span></div>
+    <div><span class="sw" style="background:var(--warm-soft);border:1px solid var(--warm)"></span><span><b>רשומה / שורה <span class="en">Record · Row</span></b><p>מופע אחד של הישות: תלמידה אחת וכל הפרטים שלה.</p></span></div>
+    <div><span class="sw" style="border:3px solid var(--ok)"></span><span><b>ערך / תא <span class="en">Value · Cell</span></b><p>המפגש בין רשומה לשדה: הערך אחד בלבד.</p></span></div>
+  </div>
+</div>
+<p class="note">מספר השדות קבוע ונקבע בתכנון. מספר הרשומות משתנה כל הזמן — כל תלמיד חדש הוא רשומה חדשה.</p>
+<div class="notes">באקסל: שדה = עמודה, רשומה = שורה, שורת הכותרות = שמות השדות. ההבדל: בבסיס נתונים לכל שדה יש סוג קבוע, ואי אפשר לכתוב בו ״בערך 5״.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">5 / 20</span></div></section>
+
+<!-- 6 -->
+<section class="slide" id="s6"><div class="in">
+<div class="eyebrow">שדה · Field</div>
+<h2>לכל שדה יש שם וסוג נתונים</h2>
+<table class="data wide">
+<tr><th>סוג הנתונים</th><th class="ltr">ב־SQL</th><th>דוגמה</th><th>מתי משתמשים</th></tr>
+<tr><td><b>טקסט</b></td><td class="ltr">TEXT / VARCHAR(50)</td><td>נועה, יא2, 050-1234567</td><td>שמות, כתובות, קודים — וגם ״מספרים״ שלא מחשבים איתם</td></tr>
+<tr><td><b>מספר שלם</b></td><td class="ltr">INTEGER</td><td>3, 120, 10248</td><td>כמויות, מזהים, ספירות</td></tr>
+<tr><td><b>מספר עשרוני</b></td><td class="ltr">REAL / DECIMAL(8,2)</td><td>42.90, 0.15</td><td>מחירים, אחוזים, מדידות</td></tr>
+<tr><td><b>תאריך ושעה</b></td><td class="ltr">DATE / DATETIME</td><td class="ltr">2026-09-01</td><td>תאריך השאלה, תאריך לידה, שעת הזמנה</td></tr>
+<tr><td><b>כן / לא</b></td><td class="ltr">BOOLEAN (0 / 1)</td><td>1</td><td>האם הספר זמין, האם המוצר הופסק</td></tr>
+</table>
+<p class="note"><b>טלפון, מיקוד ותעודת זהות הם טקסט, לא מספר.</b> שומרים בהם אפסים מובילים (050), ואף אחד לא מחבר שני טלפונים. כלל אצבע: אם לא עושים עם זה חשבון — זה טקסט.</p>
+<div class="notes">הסוג הוא חלק מבדיקות השלמות: שדה תאריך לא יקבל ״אתמול״. ב־SQLite הבדיקה רופפת יותר מבמערכות אחרות, אבל בתכנון תמיד מגדירים סוג. ב־Northwind כל התאריכים בפורמט YYYY-MM-DD — זה מה שמאפשר למיין אותם.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">6 / 20</span></div></section>
+
+<!-- 7 -->
+<section class="slide" id="s7"><div class="in">
+<div class="eyebrow">שדה · Field</div>
+<h2>ארבעה כללים לשדה טוב</h2>
+<table class="data wide">
+<tr><th style="width:23%">הכלל</th><th style="width:33%">לא כך</th><th style="width:44%">אלא כך</th></tr>
+<tr><td><b>אטומי:</b> ערך אחד בתא</td><td class="x">טלפון: 052-7654321, 054-1112233<br>שם מלא: דניאל כהן</td><td class="y">טלפון אחד לשדה (או טבלת טלפונים נפרדת)<br><code>first_name</code> ו־<code>last_name</code> בנפרד</td></tr>
+<tr><td><b>אחיד:</b> פורמט אחד</td><td class="x">יא2 · י״א 2 · 11/2</td><td class="y">ערכים מתוך רשימה קבועה, או שני שדות: <code>grade</code>=11, <code>class_no</code>=2</td></tr>
+<tr><td><b>לא נגזר:</b> לא שומרים חישוב</td><td class="x">גיל: 16<br>סה״כ: 98 ₪</td><td class="y">שומרים <code>birth_date</code> ומחשבים גיל בשאילתה<br>שומרים כמות ומחיר, הסכום מחושב</td></tr>
+<tr><td><b>שם ברור</b> ובאנגלית</td><td class="x">שדה1 · תאריך · Date</td><td class="y"><code>loan_date</code>, <code>return_date</code> — בלי רווחים, אותיות קטנות</td></tr>
+</table>
+<p class="note">ערך נגזר מתיישן: הגיל ששמרנו היום יהיה שגוי בשנה הבאה, ותאריך הלידה נשאר נכון לתמיד.</p>
+<div class="notes">״אטומי״ הוא הדרישה של הצורה הנורמלית הראשונה (1NF), בלי להיכנס למונח עכשיו. כדאי לשאול: ״למה לפצל שם מלא?״ — כדי למיין לפי שם משפחה ולכתוב ״שלום נועה״ במכתב.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">7 / 20</span></div></section>
+
+<!-- 8 -->
+<section class="slide" id="s8"><div class="in">
+<div class="eyebrow">ערך חסר · NULL</div>
+<h2>תא ריק הוא NULL: ״אין ערך״, לא אפס</h2>
+<div class="two">
+  <div class="text">
+    <p><code>NULL</code> אומר שהערך <b>לא ידוע או עוד לא קיים</b>. הוא שונה מ־<code>0</code> (מספר) ומ־<code>''</code> (טקסט ריק).</p>
+    <p>בטבלת ההשאלות, <code>return_date</code> = <code>NULL</code> אומר: <b>הספר עוד לא הוחזר.</b> כשמגדירים את זה מראש, התא הריק כבר לא מעורפל.</p>
+    <p>שדה שחייב ערך מסמנים <code>NOT NULL</code> — למשל שם התלמיד או תאריך ההשאלה.</p>
+  </div>
+  <div class="text">
+    <table class="data wide" dir="ltr">
+      <tr><th class="ltr">loan_id</th><th class="ltr">loan_date</th><th class="ltr">return_date</th></tr>
+      <tr><td class="ltr">1</td><td class="ltr">2026-09-01</td><td class="ltr">2026-09-15</td></tr>
+      <tr><td class="ltr">2</td><td class="ltr">2026-09-03</td><td class="null">NULL</td></tr>
+      <tr><td class="ltr">3</td><td class="ltr">2026-09-08</td><td class="null">NULL</td></tr>
+    </table>
+    <pre class="sql"><span class="k">SELECT</span> * <span class="k">FROM</span> loans
+<span class="k">WHERE</span> return_date <span class="k">IS NULL</span>;  <span class="c">-- לא = NULL</span></pre>
+  </div>
+</div>
+<p class="note">ב־Northwind: <code>shipped_date</code> ריק בהזמנות שעוד לא נשלחו, ו־<code>region</code> ריק אצל רוב הלקוחות מחוץ לארה״ב.</p>
+<div class="notes">הטעות הנפוצה בשאילתות: WHERE return_date = NULL מחזיר אפס שורות. משווים ל־NULL רק עם IS NULL / IS NOT NULL. ב־COUNT(return_date) ערכי NULL לא נספרים.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">8 / 20</span></div></section>
+
+<!-- 9 -->
+<section class="slide" id="s9"><div class="in">
+<div class="eyebrow">מפתח ראשי · Primary Key</div>
+<h2>מפתח ראשי מזהה כל רשומה באופן חד־ערכי</h2>
+<p class="lead">מפתח ראשי (PK) הוא שדה — או צירוף של שדות — שהערך שלו שונה בכל רשומה. בעזרתו אפשר להצביע על רשומה אחת בדיוק: ״תלמיד מספר 2״, ולא ״נועה לוי״.</p>
+<div class="cards c3">
+  <div class="card"><div class="n">1</div><h3>ייחודי</h3><p>אין שתי רשומות עם אותו ערך. בסיס הנתונים ידחה רשומה כפולה.</p></div>
+  <div class="card"><div class="n">2</div><h3>אף פעם לא ריק</h3><p>לכל רשומה חייב להיות ערך. מפתח ראשי הוא תמיד <code>NOT NULL</code>.</p></div>
+  <div class="card"><div class="n">3</div><h3>לא משתנה</h3><p>הערך נשאר קבוע לאורך כל חיי הרשומה, כי טבלאות אחרות מצביעות עליו.</p></div>
+</div>
+<p class="note">דוגמאות מהחיים: מספר תעודת זהות, מספר רישוי של רכב, מספר הזמנה בחשבונית, ברקוד של מוצר.</p>
+<div class="notes">לכל טבלה יש מפתח ראשי אחד בדיוק (שיכול להיות מורכב מכמה שדות). בתרשים מסמנים אותו בקו תחתון או במילה PK / בציור מפתח.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">9 / 20</span></div></section>
+
+<!-- 10 -->
+<section class="slide" id="s10"><div class="in">
+<div class="eyebrow">מפתח ראשי · Primary Key</div>
+<h2>מי יכול להיות המפתח הראשי של תלמידים?</h2>
+<table class="data wide">
+<tr><th>שדה</th><th>ייחודי?</th><th>לא ריק?</th><th>לא משתנה?</th><th>החלטה</th></tr>
+<tr><td>שם מלא</td><td class="x">✗ שתי ״נועה לוי״</td><td class="y">✓</td><td class="m">~ שם יכול להשתנות</td><td class="x">לא מתאים</td></tr>
+<tr><td>טלפון</td><td class="x">✗ אחים חולקים טלפון</td><td class="x">✗ לא לכולם</td><td class="x">✗ מחליפים מספרים</td><td class="x">לא מתאים</td></tr>
+<tr><td>כתובת אימייל</td><td class="y">✓</td><td class="m">~</td><td class="m">~ אפשר להחליף</td><td class="m">מפתח מועמד חלש</td></tr>
+<tr><td>תעודת זהות</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="m">מפתח טבעי — אבל מידע רגיש</td></tr>
+<tr><td><code>student_id</code> = 1, 2, 3…</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">מפתח מלאכותי — הבחירה המקובלת</td></tr>
+</table>
+<div class="cards c3">
+  <div class="card"><h3>מפתח מועמד <span class="en">Candidate Key</span></h3><p>כל שדה שעומד בשלושת התנאים ויכול לשמש מפתח.</p></div>
+  <div class="card"><h3>מפתח טבעי <span class="en">Natural Key</span></h3><p>ערך שקיים בעולם האמיתי: ת״ז, ברקוד, מספר רישוי.</p></div>
+  <div class="card"><h3>מפתח מלאכותי <span class="en">Surrogate Key</span></h3><p>מספר רץ שבסיס הנתונים ממציא. אין לו משמעות, ולכן אין סיבה שישתנה.</p></div>
+</div>
+<div class="notes">למה לא ת״ז? פרטיות (שומרים אותו רק אם חייבים, ולא מפזרים אותו בכל טבלה כמפתח זר), תלמידים בלי ת״ז ישראלית, וטעויות הקלדה. ב־Northwind רוב המפתחות מלאכותיים (product_id), אבל customer_id הוא קוד טקסט כמו ALFKI.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">10 / 20</span></div></section>
+
+<!-- 11 -->
+<section class="slide" id="s11"><div class="in">
+<div class="eyebrow">מפתח מורכב · Composite Key</div>
+<h2>לפעמים רק צירוף של שני שדות הוא ייחודי</h2>
+<div class="two even">
+  <div class="text">
+    <p>בטבלת <b>הרשמה לחוגים</b>, תלמיד מופיע כמה פעמים וחוג מופיע כמה פעמים. אף אחד מהשדות לא ייחודי לבד.</p>
+    <p>אבל <b>הזוג</b> (תלמיד, חוג) ייחודי: תלמיד לא נרשם לאותו חוג פעמיים. הזוג הזה הוא <b>מפתח ראשי מורכב</b>.</p>
+    <p>ב־Northwind: בטבלה <code>order_details</code> המפתח הוא <code>(order_id, product_id)</code> — מוצר מופיע פעם אחת בכל הזמנה.</p>
+  </div>
+  <div>
+    <div style="font-family:var(--font-mono);font-size:24px;font-weight:600;color:var(--accent);margin-bottom:8px;direction:ltr;text-align:left">registrations</div>
+    <table class="data wide" dir="ltr">
+      <tr><th class="ltr"><span class="tag pk">PK</span>student_id</th><th class="ltr"><span class="tag pk">PK</span>club_id</th><th class="ltr">reg_date</th></tr>
+      <tr><td class="ltr">1</td><td class="ltr">10</td><td class="ltr">2026-09-05</td></tr>
+      <tr><td class="ltr">2</td><td class="ltr">10</td><td class="ltr">2026-09-05</td></tr>
+      <tr><td class="ltr">2</td><td class="ltr">11</td><td class="ltr">2026-09-07</td></tr>
+      <tr><td class="ltr">3</td><td class="ltr">11</td><td class="ltr">2026-09-12</td></tr>
+      <tr><td class="ltr bad">2</td><td class="ltr bad">10</td><td class="ltr bad">← נדחה: כפילות</td></tr>
+    </table>
+  </div>
+</div>
+<p class="note">אפשר גם להוסיף מפתח מלאכותי <code>reg_id</code>. אז צריך להגדיר את הזוג כ־<code>UNIQUE</code>, אחרת הכפילות תיכנס.</p>
+<div class="notes">טבלת הרשמות היא ״טבלת קישור״ (junction) — היא מממשת קשר רבים־לרבים בין תלמידים לחוגים. סוגי הקשרים יידונו בשיעור על ERD.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">11 / 20</span></div></section>
+
+<!-- 12 -->
+<section class="slide" id="s12"><div class="in">
+<div class="eyebrow">מפתח זר · Foreign Key</div>
+<h2>מפתח זר מצביע על מפתח ראשי בטבלה אחרת</h2>
+<p class="lead">במקום לכתוב בכל השאלה את השם, הכיתה והטלפון של התלמידה, כותבים רק את המספר שלה. השדה <code>loans.student_id</code> הוא <b>מפתח זר</b> (FK): הערך שלו חייב להופיע ב־<code>students.student_id</code>.</p>
+<div class="schema">
+  <div class="tc"><div class="h">students</div>
+    <div class="r"><span><span class="tag pk">PK</span>student_id</span><span>INTEGER</span></div>
+    <div class="r"><span>first_name</span><span>TEXT</span></div>
+    <div class="r"><span>last_name</span><span>TEXT</span></div>
+    <div class="r"><span>class</span><span>TEXT</span></div>
+    <div class="r"><span>phone</span><span>TEXT</span></div>
+  </div>
+  <div class="link"><b>1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; N</b><div class="ln l"></div><span>student_id</span></div>
+  <div class="tc"><div class="h">loans</div>
+    <div class="r"><span><span class="tag pk">PK</span>loan_id</span><span>INTEGER</span></div>
+    <div class="r"><span><span class="tag fk">FK</span>student_id</span><span>INTEGER</span></div>
+    <div class="r"><span><span class="tag fk">FK</span>book_id</span><span>INTEGER</span></div>
+    <div class="r"><span>loan_date</span><span>DATE</span></div>
+    <div class="r"><span>return_date</span><span>DATE</span></div>
+  </div>
+  <div class="link"><b>N &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1</b><div class="ln r"></div><span>book_id</span></div>
+  <div class="tc"><div class="h">books</div>
+    <div class="r"><span><span class="tag pk">PK</span>book_id</span><span>INTEGER</span></div>
+    <div class="r"><span>title</span><span>TEXT</span></div>
+    <div class="r"><span>author</span><span>TEXT</span></div>
+  </div>
+</div>
+<p class="note">החץ יוצא מהמפתח הזר ומגיע למפתח הראשי. תלמיד אחד יכול להופיע בהרבה השאלות (1 ל־N), ולכן המפתח הזר, בניגוד למפתח הראשי, <b>יכול לחזור</b>.</p>
+<div class="notes">שם המפתח הזר בדרך כלל זהה לשם המפתח הראשי שהוא מצביע עליו — כך קל לראות את הקשר. חריג ב־Northwind: orders.ship_via מצביע על shippers.shipper_id.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">12 / 20</span></div></section>
+
+<!-- 13 -->
+<section class="slide" id="s13"><div class="in">
+<div class="eyebrow">מפתח זר · Foreign Key</div>
+<h2>מה המפתח הזר שומר: שלמות הפניה</h2>
+<p class="lead">שלמות הפניה (Referential Integrity) פירושה שכל הפניה מובילה לרשומה שבאמת קיימת. בסיס הנתונים בודק את זה בעצמו:</p>
+<div class="cards c3">
+  <div class="card bad"><h3>הוספה — נדחית</h3><p>השאלה עם <code>student_id = 99</code> כשאין תלמיד 99. אי אפשר להשאיל ספר ל״אף אחד״.</p></div>
+  <div class="card bad"><h3>מחיקה — נדחית</h3><p>מחיקת תלמידה 1 כשיש לה השאלות. אחרת יישארו השאלות ״יתומות״ שלא ידוע של מי הן.</p></div>
+  <div class="card ok"><h3>עדכון — במקום אחד</h3><p>נועה מחליפה טלפון: משנים שורה אחת ב־<code>students</code>, וכל ההשאלות שלה ״רואות״ את המספר החדש.</p></div>
+</div>
+<p class="note">זה הפתרון לבעיה 6 מהגיליון: כל עובדה נשמרת פעם אחת, וכל השאר מצביעים עליה.</p>
+<div class="notes">בדף ״מה זה בסיס נתונים״ (database-04) יש ניסיון אמיתי לשבור FOREIGN KEY ב־SQLite והודעת השגיאה. אפשר להגדיר גם ON DELETE CASCADE — מחיקת התלמיד מוחקת את ההשאלות שלו — אבל זו החלטה עסקית ולא ברירת מחדל.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">13 / 20</span></div></section>
+
+<!-- 14 -->
+<section class="slide" id="s14"><div class="in">
+<div class="eyebrow">השוואה</div>
+<h2>מפתח ראשי מול מפתח זר</h2>
+<table class="data wide">
+<tr><th style="width:30%"></th><th>מפתח ראשי · PK</th><th>מפתח זר · FK</th></tr>
+<tr><td><b>התפקיד</b></td><td>מזהה את הרשומה בטבלה שלו</td><td>מחבר את הרשומה לרשומה בטבלה אחרת</td></tr>
+<tr><td><b>ייחודי?</b></td><td class="y">כן, תמיד</td><td>לא — אותו ערך יכול לחזור הרבה פעמים</td></tr>
+<tr><td><b>יכול להיות ריק?</b></td><td class="x">לעולם לא</td><td>מותר, אם הקשר לא חובה (הזמנה שעוד לא שובצה לשליח)</td></tr>
+<tr><td><b>כמה בטבלה?</b></td><td>אחד בדיוק (יכול להיות מורכב)</td><td>אפס, אחד או כמה</td></tr>
+<tr><td><b>הערך שלו</b></td><td>נקבע כאן</td><td>חייב להופיע כמפתח ראשי בטבלה שהוא מצביע עליה</td></tr>
+<tr><td><b>דוגמה</b></td><td><code>students.student_id</code></td><td><code>loans.student_id</code></td></tr>
+</table>
+<p class="note">שדה יכול להיות גם וגם: ב־<code>order_details</code> כל אחד מהשדות <code>order_id</code> ו־<code>product_id</code> הוא מפתח זר, ויחד הם המפתח הראשי.</p>
+<div class="notes">שאלה לכיתה: האם employees.reports_to ב־Northwind הוא מפתח זר? כן — הוא מצביע על employees.employee_id באותה טבלה (המנהל של העובד). זה קשר עצמי.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">14 / 20</span></div></section>
+
+<!-- 15 -->
+<section class="slide" id="s15"><div class="in">
+<div class="eyebrow">דוגמה מוכרת</div>
+<h2>המפתחות של Northwind</h2>
+<table class="data wide">
+<tr><th>טבלה</th><th>מפתח ראשי</th><th>מפתחות זרים ← מצביעים על</th></tr>
+<tr><td><code>customers</code></td><td><code>customer_id</code> (טקסט, למשל ALFKI)</td><td>—</td></tr>
+<tr><td><code>orders</code></td><td><code>order_id</code></td><td><code>customer_id</code> ← customers · <code>employee_id</code> ← employees · <code>ship_via</code> ← shippers</td></tr>
+<tr><td><code>order_details</code></td><td><code>(order_id, product_id)</code> מורכב</td><td><code>order_id</code> ← orders · <code>product_id</code> ← products</td></tr>
+<tr><td><code>products</code></td><td><code>product_id</code></td><td><code>supplier_id</code> ← suppliers · <code>category_id</code> ← categories</td></tr>
+<tr><td><code>employees</code></td><td><code>employee_id</code></td><td><code>reports_to</code> ← employees (המנהל)</td></tr>
+<tr><td><code>categories</code>, <code>suppliers</code>, <code>shippers</code></td><td><code>category_id</code>, <code>supplier_id</code>, <code>shipper_id</code></td><td>—</td></tr>
+</table>
+<p class="note">כל <code>JOIN</code> שכתבתם ב־SQL הלך בדיוק בדרך הזאת: <code>ON orders.customer_id = customers.customer_id</code> — מפתח זר שווה למפתח ראשי.</p>
+<div class="notes">כדאי לפתוח לצד השקופית את ״מבנה הטבלאות של Northwind״ (database-02). שאלה: למה אין בטבלת orders את שם הלקוח? כי הוא כבר ב־customers, ו־customer_id מספיק.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">15 / 20</span></div></section>
+
+<!-- 16 -->
+<section class="slide" id="s16"><div class="in">
+<div class="eyebrow">שיטת עבודה</div>
+<h2>מבלגן לטבלאות בחמישה צעדים</h2>
+<div class="flow">
+  <div class="step"><div class="n">1</div><h3>מצאו ישויות</h3><p>על אילו ״דברים״ ואירועים יש מידע? כל אחד יהיה טבלה.</p><p><b>תלמיד, ספר, השאלה</b></p></div>
+  <div class="arr">←</div>
+  <div class="step"><div class="n">2</div><h3>שייכו שדות</h3><p>כל עמודה בגיליון שייכת לישות אחת. פצלו תאים עם כמה ערכים.</p><p><b>מחבר → ספר; טלפון → תלמיד</b></p></div>
+  <div class="arr">←</div>
+  <div class="step"><div class="n">3</div><h3>מפתח ראשי</h3><p>לכל טבלה שדה ייחודי, לא ריק ולא משתנה. אין כזה? הוסיפו מספר רץ.</p><p><b>student_id, book_id, loan_id</b></p></div>
+  <div class="arr">←</div>
+  <div class="step"><div class="n">4</div><h3>מפתחות זרים</h3><p>טבלת האירוע מקבלת את המפתחות של הישויות שהיא מחברת.</p><p><b>loans.student_id, loans.book_id</b></p></div>
+  <div class="arr">←</div>
+  <div class="step"><div class="n">5</div><h3>בדיקה</h3><p>כל עובדה נשמרת פעם אחת? אחידו כתיבים, מחקו כפילויות וערכים נגזרים.</p><p><b>״יא2״ אחד, ״סנט־אכזופרי״ אחד</b></p></div>
+</div>
+<p class="note">אלה בדיוק הצעדים של דף העבודה. בצעד 5 שואלים על כל שדה: ״אם הערך הזה משתנה — בכמה שורות צריך לתקן?״ התשובה הנכונה היא תמיד: באחת.</p>
+<div class="notes">צעד 1 הוא הקשה ביותר. לעזור בשאלה: ״מה קורה כאן?״ — הפועל (״משאיל״) הוא בדרך כלל טבלת האירוע, ושמות העצם סביבו הם הישויות.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">16 / 20</span></div></section>
+
+<!-- 17 -->
+<section class="slide" id="s17"><div class="in">
+<div class="eyebrow">התוצאה</div>
+<h2>הגיליון של הספרנית — אחרי הסידור</h2>
+<div class="mini">
+  <div><h3>students</h3>
+    <table class="data"><tr><th>student_id</th><th>name</th><th>class</th></tr>
+    <tr><td>1</td><td>נועה לוי</td><td>יא2</td></tr><tr><td>2</td><td>נועה לוי</td><td>יא1</td></tr><tr><td>3</td><td>דניאל כהן</td><td>יא1</td></tr></table></div>
+  <div><h3>books</h3>
+    <table class="data"><tr><th>book_id</th><th>title</th></tr>
+    <tr><td>1</td><td>הנסיך הקטן</td></tr><tr><td>2</td><td>1984</td></tr><tr><td>3</td><td>חסמבה</td></tr></table></div>
+  <div><h3>loans</h3>
+    <table class="data"><tr><th>loan_id</th><th>student_id</th><th>book_id</th><th>loan_date</th><th>return_date</th></tr>
+    <tr><td>1</td><td>1</td><td>1</td><td>2026-09-01</td><td>2026-09-15</td></tr>
+    <tr><td>2</td><td>1</td><td>2</td><td>2026-09-03</td><td class="null">NULL</td></tr>
+    <tr><td>3</td><td>2</td><td>3</td><td>2026-09-08</td><td class="null">NULL</td></tr>
+    <tr><td>4</td><td>3</td><td>1</td><td>2026-09-16</td><td>2026-09-30</td></tr></table></div>
+</div>
+<p class="note">הוסתרו כאן הטלפון והמחבר כדי שהכול ייכנס, אבל הם שם: הטלפון פעם אחת לכל תלמיד ב־<code>students</code>, והמחבר פעם אחת לכל ספר ב־<code>books</code>. השם ״נועה לוי״ חוזר, אבל אלה שתי תלמידות — והמפתח מבדיל ביניהן.</p>
+<div class="notes">שאלות לכיתה: (1) מי מחזיקה עכשיו את ״1984״? — loan 2, student 1, נועה מיא2. (2) מה עשינו עם שני הטלפונים של דניאל? החלטה: שדה phone אחד (הראשי), או שדה phone2, או טבלת phones נפרדת אם מספר הטלפונים לא מוגבל. (3) אם לספרייה יש שני עותקים של אותו ספר — צריך טבלת copies. זה אתגר טוב לתלמידים חזקים.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">17 / 20</span></div></section>
+
+<!-- 18 -->
+<section class="slide" id="s18"><div class="in">
+<div class="eyebrow">אותו דבר ב־SQL</div>
+<h2>כך מגדירים את הטבלאות</h2>
+<div class="two even">
+<pre class="sql"><span class="k">CREATE TABLE</span> students (
+  <span class="f">student_id</span> <span class="k">INTEGER PRIMARY KEY</span>,
+  first_name <span class="k">TEXT NOT NULL</span>,
+  last_name  <span class="k">TEXT NOT NULL</span>,
+  class      <span class="k">TEXT</span>,
+  phone      <span class="k">TEXT</span>
+);
+
+<span class="k">CREATE TABLE</span> books (
+  <span class="f">book_id</span> <span class="k">INTEGER PRIMARY KEY</span>,
+  title   <span class="k">TEXT NOT NULL</span>,
+  author  <span class="k">TEXT</span>
+);</pre>
+<pre class="sql"><span class="k">CREATE TABLE</span> loans (
+  <span class="f">loan_id</span>     <span class="k">INTEGER PRIMARY KEY</span>,
+  student_id  <span class="k">INTEGER NOT NULL</span>,
+  book_id     <span class="k">INTEGER NOT NULL</span>,
+  loan_date   <span class="k">DATE NOT NULL</span>,
+  return_date <span class="k">DATE</span>,  <span class="c">-- NULL = לא הוחזר</span>
+  <span class="k">FOREIGN KEY</span> (student_id)
+    <span class="k">REFERENCES</span> students(<span class="f">student_id</span>),
+  <span class="k">FOREIGN KEY</span> (book_id)
+    <span class="k">REFERENCES</span> books(<span class="f">book_id</span>)
+);</pre>
+</div>
+<p class="note">סדר היצירה חשוב: קודם הטבלאות שמצביעים עליהן (<code>students</code>, <code>books</code>), ורק אחר כך <code>loans</code> שמצביעה עליהן.</p>
+<div class="notes">אפשר להריץ את זה ב־sqliteonline.com או ב־DB Browser for SQLite. ב־SQLite צריך להפעיל PRAGMA foreign_keys = ON; כדי שהבדיקה של המפתח הזר תפעל.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">18 / 20</span></div></section>
+
+<!-- 19 -->
+<section class="slide" id="s19"><div class="in">
+<div class="eyebrow">סיכום</div>
+<h2>מילון מושגים</h2>
+<table class="data wide">
+<tr><th style="width:20%">מושג</th><th style="width:20%">באנגלית</th><th>הגדרה</th></tr>
+<tr><td><b>ישות</b></td><td class="ltr">Entity</td><td>סוג של דבר או אירוע שהארגון שומר עליו מידע</td></tr>
+<tr><td><b>טבלה</b></td><td class="ltr">Table</td><td>אוסף הרשומות על ישות אחת</td></tr>
+<tr><td><b>שדה / עמודה</b></td><td class="ltr">Field / Column</td><td>תכונה אחת של הישות, עם שם וסוג נתונים</td></tr>
+<tr><td><b>רשומה / שורה</b></td><td class="ltr">Record / Row</td><td>מופע אחד של הישות</td></tr>
+<tr><td><b>ערך חסר</b></td><td class="ltr">NULL</td><td>אין ערך — שונה מ־0 ומטקסט ריק</td></tr>
+<tr><td><b>מפתח ראשי</b></td><td class="ltr">Primary Key</td><td>שדה ייחודי, לא ריק ולא משתנה, שמזהה כל רשומה</td></tr>
+<tr><td><b>מפתח מורכב</b></td><td class="ltr">Composite Key</td><td>מפתח ראשי שבנוי מכמה שדות יחד</td></tr>
+<tr><td><b>מפתח זר</b></td><td class="ltr">Foreign Key</td><td>שדה שהערך שלו חייב להופיע כמפתח ראשי בטבלה אחרת</td></tr>
+<tr><td><b>שלמות הפניה</b></td><td class="ltr">Referential Integrity</td><td>כל מפתח זר מצביע על רשומה שקיימת</td></tr>
+</table>
+<div class="notes">כדאי להדפיס את השקופית הזו (תצוגת ״מסמך״ → הדפסה) ולתת לתלמידים לצד דף העבודה.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">19 / 20</span></div></section>
+
+<!-- 20 -->
+<section class="slide" id="s20"><div class="in">
+<div class="eyebrow">בדיקה עצמית</div>
+<h2>חמש שאלות לסיום</h2>
+<ol class="qs">
+  <li>בטבלת <code>products</code> יש 77 שורות ו־10 עמודות. כמה רשומות יש בה, וכמה שדות?</li>
+  <li>למה שם המוצר לא מתאים להיות מפתח ראשי, גם אם היום כל השמות שונים?</li>
+  <li>בטבלה <code>orders</code> הערך <code>customer_id = 'QUICK'</code> מופיע 28 פעמים. האם זה תקין? למה?</li>
+  <li>בטבלת עובדים יש שדה ״גיל״. מה הבעיה, ובמה כדאי להחליף אותו?</li>
+  <li>חנות שומרת בטבלה אחת: מספר הזמנה, שם לקוח, טלפון לקוח, שם מוצר, מחיר, כמות. לאילו טבלאות תפרקו אותה?</li>
+</ol>
+<div class="notes">תשובות: (1) 77 רשומות, 10 שדות. (2) שם יכול להשתנות (מיתוג מחדש) ועלול לחזור בעתיד; מפתח חייב להיות קבוע וייחודי לתמיד. (3) תקין — customer_id ב־orders הוא מפתח זר, ומפתח זר יכול לחזור: ללקוח QUICK-Stop יש 28 הזמנות. (4) ערך נגזר שמתיישן; שומרים birth_date. (5) customers, products, orders, order_items (מפתח מורכב order_id + product_id, עם quantity ומחיר בזמן ההזמנה) — בדיוק כמו Northwind.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">20 / 20</span></div></section>
+
+</div></main>
+
+<script>
+const deck = document.getElementById("deck");
+const slides = [...deck.querySelectorAll(".slide")];
+const main = document.querySelector("main");
+let cur = 0;
+const W = 1600, H = 900;
+function layout() {
+  const doc = document.body.classList.contains("doc");
+  if (doc) {
+    const s = Math.min(1, (main.clientWidth - 32) / W);
+    slides.forEach(el => {
+      let slot = el.parentElement.classList.contains("slot") ? el.parentElement : null;
+      if (!slot) { slot = document.createElement("div"); slot.className = "slot"; el.before(slot); slot.appendChild(el); }
+      slot.style.width = W * s + "px"; slot.style.height = H * s + "px";
+      el.style.transform = `scale(${s})`;
+    });
+  } else {
+    slides.forEach(el => { if (el.parentElement.classList.contains("slot")) { const slot = el.parentElement; slot.before(el); slot.remove(); } });
+    const pad = 24;
+    const s = Math.min((main.clientWidth - pad * 2) / W, (main.clientHeight - pad * 2) / H);
+    const x = (main.clientWidth - W * s) / 2, y = (main.clientHeight - H * s) / 2;
+    slides.forEach(el => el.style.transform = `translate(${x}px, ${y}px) scale(${s})`);
+  }
+}
+function show(i, scroll) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((el, k) => el.classList.toggle("on", k === cur));
+  document.getElementById("where").textContent = `${cur + 1} / ${slides.length}`;
+  document.getElementById("prev").disabled = cur === 0;
+  document.getElementById("next").disabled = cur === slides.length - 1;
+  if (document.body.classList.contains("doc") && scroll) slides[cur].scrollIntoView({ block: "start" });
+  const id = slides[cur].id;
+  try { if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id); } catch (e) {}
+}
+function setView(v) {
+  document.body.classList.toggle("doc", v === "doc");
+  document.getElementById("v-slides").setAttribute("aria-pressed", v === "slides");
+  document.getElementById("v-doc").setAttribute("aria-pressed", v === "doc");
+  try { localStorage.setItem("tfkdeck-view", v); } catch (e) {}
+  layout(); show(cur, true);
+}
+document.getElementById("prev").onclick = () => show(cur - 1);
+document.getElementById("next").onclick = () => show(cur + 1);
+document.getElementById("v-slides").onclick = () => setView("slides");
+document.getElementById("v-doc").onclick = () => setView("doc");
+document.getElementById("notes").onclick = e => { const on = document.body.classList.toggle("shownotes"); e.currentTarget.setAttribute("aria-pressed", on); };
+document.addEventListener("keydown", e => {
+  if (document.body.classList.contains("doc")) return;
+  if (e.target.closest("button") && (e.key === " " || e.key === "Enter")) return;
+  if (["ArrowLeft", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  else if (["ArrowRight", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  else if (e.key === "Home") show(0);
+  else if (e.key === "End") show(slides.length - 1);
+});
+window.addEventListener("resize", layout);
+window.addEventListener("hashchange", () => { const k = slides.findIndex(s => s.id === location.hash.slice(1)); if (k >= 0 && k !== cur) show(k, true); });
+let view = "slides";
+try { view = localStorage.getItem("tfkdeck-view") || "slides"; } catch (e) {}
+const start = slides.findIndex(s => s.id === location.hash.slice(1));
+if (start > 0) cur = start;
+setView(view === "doc" ? "doc" : "slides");
+</script>
+</body>
+</html>
