@@ -230,6 +230,7 @@ else if [lighting_code] = 3 or [lighting_code] = 7 then "<bdi>פעלה</bdi>"
 else if [lighting_code] = 4 or [lighting_code] = 8 then "<bdi>לא תקינה</bdi>"
 else if [lighting_code] = 5 or [lighting_code] = 9 then "<bdi>אין תאורה</bdi>"
 else null</code></td><td>Text</td><td>2</td></tr>
+      <tr><td><code>road_group</code></td><td><code class="code">if Text.StartsWith([road_type], "<bdi>עירונית</bdi>") then "<bdi>עירונית</bdi>" else "<bdi>בין־עירונית</bdi>"</code></td><td>Text</td><td>2</td></tr>
     </table></div>
     <ul>
       <li><code>time_slot</code> הוא רבע שעה: 1 = 00:00 עד 00:14. לכן מחסרים 1 ומחלקים ב־4: <code>hour</code> הוא 0 עד 23.</li>
@@ -334,7 +335,7 @@ DIVIDE([Accidents], SUM(localities[population])) * 1000
   <div class="stage">
     <h2><span class="n">שלב ה</span>שמונת הדפים</h2>
     <p>בכל דף של שאלת חקר יש שני פלחים (Slicer) בשורה העליונה: <span class="fld">accidents[year]</span> ו־<span class="fld">accidents[district]</span>, בצורת Dropdown. מגדירים אותם פעם אחת בדף 3, ואז View ← <b>Sync slicers</b> ומסמנים את דפים 3 עד 7, כך שבחירה בדף אחד חלה על כולם. מתחתם ארבעה גרפים ברשת של 2 × 2.</p>
-    <p><b>כותרות בעברית והסבר ליד כל גרף.</b> לכל גרף נותנים כותרת בעברית: Format ← General ← Title ← Text. גם שמות השדות מופיעים בעברית בגרף: בחלונית Visualizations, לחיצה כפולה על שם השדה (למשל <span class="fld">% severe</span>) ← כותבים "% חמורות". השינוי חל רק על הגרף הזה, והמדד במודל לא משתנה. ליד כל גרף מוסיפים Text box (Insert ← Text box) עם ארבע שורות: <b>מה בודקים</b>, <b>למה הגרף הזה</b> (למה נבחר סוג הגרף), <b>מה רואים</b> (המספרים העיקריים), ו<b>מה לומדים</b> (המסקנה, וזהירות כשצריך). כך הדף מספר סיפור, ולא רק מציג נתונים. דוגמאות לכל הטקסטים נמצאות במצגת של הדפים.</p>
+    <p><b>כותרות בעברית והסבר ליד כל גרף.</b> לכל גרף נותנים כותרת בעברית: Format ← General ← Title ← Text. גם שמות השדות מופיעים בעברית בגרף: בחלונית Visualizations, לחיצה כפולה על שם השדה (למשל <span class="fld">% severe</span>) ← כותבים "% חמורות". השינוי חל רק על הגרף הזה, והמדד במודל לא משתנה. ליד כל גרף מוסיפים Text box (Insert ← Text box) עם חמש שורות, לפי המצגת "חקר באמצעות Power BI": <b>תת־שאלה</b> (השאלה שהגרף עונה עליה), <b>למה הגרף הזה</b> (למה נבחר סוג הגרף ומה הוא מוסיף על הקודם), <b>ציפיתי לראות</b>, <b>ממצא</b> (המספרים העיקריים) ו<b>תובנה לרותי</b> (מה היא צריכה לעשות, וזהירות כשצריך). כך הדף מספר סיפור, ולא רק מציג נתונים, וזה בדיוק מה שהבוחן שואל: למה הגרף נמצא שם ומה לומדים ממנו. דוגמאות לכל הטקסטים נמצאות במצגת של הדפים.</p>
 
     <div class="pg"><h3>דף 1: הפרויקט</h3>
       <ul class="vlist"><li>Text box: שם הפרויקט, שם התלמיד, מקור הנתונים (הלמ"ס, 2020 עד 2024).</li>
@@ -344,23 +345,24 @@ DIVIDE([Accidents], SUM(localities[population])) * 1000
       <ul class="vlist"><li>Text box: רותי גורלי, מנהלת תחום הבטיחות בדרכים, משרד התחבורה, והמטרה האנליטית מההצעה.</li>
       <li>ארבעה Card: <span class="fld">Accidents</span>, <span class="fld">% severe</span> (25.9%), <span class="fld">% fatal</span> (3.4%), <span class="fld">Fatal per billion km</span>.</li></ul></div>
 
-    <div class="pg"><h3>דף 3: שאלה 1 · באילו שעות וימים מתרחשות התאונות החמורות?</h3>
+    <div class="pg"><h3>דף 3: שאלה 1 · באילו שעות וימים כדאי למקד את האכיפה כדי להפחית תאונות חמורות?</h3>
       <ol class="vlist">
         <li><b>Line chart</b>: X-axis <span class="fld">hour</span>, Y-axis <span class="fld">% severe</span>. בדיקה: שעה 4 → 42.0%, שעה 8 → 21.9%.</li>
         <li><b>Matrix</b> (מפת חום): Rows <span class="fld">weekday</span>, Columns <span class="fld">hour_band</span>, Values <span class="fld">% severe</span>. Format ← Cell elements ← <b>Background color</b> ← fx ← Gradient.</li>
-        <li><b>100% stacked bar chart</b>: Y-axis <span class="fld">day_night</span>, X-axis <span class="fld">Accidents</span>, Legend <span class="fld">severity</span>. בדיקה: בלילה 4.6% קטלניות, ביום 2.7%.</li>
+        <li><b>100% stacked column chart</b>: X-axis <span class="fld">hour_band</span>, Y-axis <span class="fld">Accidents</span>, Legend <span class="fld">accident_type</span>, עם Filters on this visual ← <span class="fld">accident_type</span> ← Top N ← 6 by <span class="fld">Accidents</span>. זה הגרף של "למה" (5 Whys): למה הלילה חמור יותר? בדיקה: התנגשות בעצם דומם 17.5% ב־03:00 מול 3.3% ב־15:00.</li>
         <li><b>Line and clustered column chart</b>: X-axis <span class="fld">hour</span>, Column y-axis <span class="fld">Accidents</span>, Line y-axis <span class="fld">% fatal</span>.</li>
       </ol></div>
 
-    <div class="pg"><h3>דף 4: שאלה 2 · גשם, מצב הכביש ותאורת הרחוב</h3>
+    <div class="pg"><h3>דף 4: שאלה 2 · האם השקעה בתאורת רחוב תפחית תאונות קטלניות בלילה, ובאילו מחוזות להתחיל?</h3>
       <ol class="vlist">
-        <li><b>Matrix</b>: Rows <span class="fld">rain</span>, Columns <span class="fld">surface_group</span> (מסנן is not blank), Values <span class="fld">Accidents</span>, עם Background color. בדיקת אמינות: 1,663 תאונות בגשם עם כביש רטוב.</li>
-        <li><b>Clustered column chart</b>: X-axis <span class="fld">road_type</span>, Y-axis <span class="fld">% severe</span>, Legend <span class="fld">rain</span>. ב־Filters on this visual: <span class="fld">rain</span> is not blank. בדיקה: עירונית בצומת: 14.1% בלי גשם, 8.9% בגשם.</li>
-        <li><b>Line and clustered column chart</b>: X-axis <span class="fld">month</span>, Column y-axis: מדד נוסף <code>Rain accidents = CALCULATE([Accidents], accidents[rain] = "<bdi>גשם</bdi>")</code>. Line y-axis: מדד נוסף <code>% wet = DIVIDE(CALCULATE([Accidents], accidents[surface_group] = "רטוב"), CALCULATE([Accidents], NOT ISBLANK(accidents[surface_group])))</code>. בדיקה: ינואר 601 תאונות בגשם, 20.4% בכביש רטוב. לא משתמשים כאן במסנן rain = גשם על הגרף: מסנן חל על כל הגרף, גם על הקו, ואז % wet מחושב רק מתוך תאונות הגשם ויוצא גבוה בהרבה.</li>
-        <li><b>Clustered column chart</b>: X-axis <span class="fld">street_light</span>, Y-axis <span class="fld">% fatal</span>, מסנן <span class="fld">street_light</span> is not blank. בדיקה: אין תאורה 14.7%, פעלה 4.6%. עותק של הגרף עם מסנן <span class="fld">road_type</span> = לא-עירונית לא בצומת: 16.7% מול 11.1%.</li>
-      </ol></div>
+        <li><b>Clustered column chart</b>: X-axis <span class="fld">street_light</span>, Y-axis <span class="fld">% fatal</span>, מסנן <span class="fld">street_light</span> is not blank. בדיקה: אין תאורה 14.7%, לא תקינה 13.5%, פעלה 4.6%.</li>
+        <li><b>Clustered column chart</b>: X-axis <span class="fld">road_group</span>, Legend <span class="fld">street_light</span>, Y-axis <span class="fld">% fatal</span>, מסנן <span class="fld">street_light</span> is not blank. הגרף בודק אם ההבדל נובע מסוג הדרך. בדיקה: בדרך בין־עירונית 7.5% עם תאורה מול 16.5% בלי.</li>
+        <li><b>Line and clustered column chart</b>: X-axis <span class="fld">district</span>, Column y-axis <span class="fld">Accidents</span>, Line y-axis <span class="fld">% fatal</span>, עם Filters on this visual ← <span class="fld">street_light</span> = אין תאורה, לא תקינה. בדיקה: הצפון 413 תאונות, הדרום 200 תאונות ו־27.5% קטלניות.</li>
+        <li><b>Clustered column chart</b>: X-axis <span class="fld">road_type</span>, Y-axis <span class="fld">% severe</span>, Legend <span class="fld">rain</span>, מסנן <span class="fld">rain</span> is not blank. הגרף בודק חלופה: האם כדאי להשקיע בקמפיין גשם במקום בתאורה? בדיקה: עירונית בצומת 14.1% בלי גשם, 8.9% בגשם.</li>
+      </ol>
+      <p class="note">בדיקת האמינות של נתוני מזג האוויר (גשם מול כביש רטוב: 1,663 מתוך 1,812 תאונות בגשם בכביש רטוב) אינה עונה על שאלת החקר, ולכן היא לא בדשבורד. מקומה בפרק הטיוב של המסמך המלווה.</p></div>
 
-    <div class="pg"><h3>דף 5: שאלה 3 · סוג הדרך והמהירות המותרת</h3>
+    <div class="pg"><h3>דף 5: שאלה 3 · באילו דרכים ובאיזו מהירות מותרת כדאי למקד את אכיפת המהירות?</h3>
       <ol class="vlist">
         <li><b>Scatter chart</b>: Values <span class="fld">speed_limit</span>, X-axis <span class="fld">speed_limit</span> (Average), Y-axis <span class="fld">% fatal</span>. Analytics ← <b>Trend line</b> ← On. בדיקה: 50 קמ"ש 2.3%, 120 קמ"ש 14.6%.</li>
         <li><b>100% stacked column chart</b>: X-axis <span class="fld">road_type</span>, Y-axis <span class="fld">Accidents</span>, Legend <span class="fld">severity</span>.</li>
@@ -368,7 +370,7 @@ DIVIDE([Accidents], SUM(localities[population])) * 1000
         <li><b>100% stacked bar chart</b>: Y-axis <span class="fld">road_type</span>, X-axis <span class="fld">Accidents</span>, Legend <span class="fld">accident_type</span>. Filters on this visual ← <span class="fld">accident_type</span> ← Top N ← 6 by <span class="fld">Accidents</span>.</li>
       </ol></div>
 
-    <div class="pg"><h3>דף 6: שאלה 4 ★ · מצב חברתי־כלכלי</h3>
+    <div class="pg"><h3>דף 6: שאלה 4 ★ · באילו יישובים, לפי המצב החברתי־כלכלי, כדאי למקד הסברה ותשתיות להולכי רגל?</h3>
       <ol class="vlist">
         <li><b>Clustered column chart</b>: X-axis <span class="fld">localities[ses_cluster]</span>, Y-axis <span class="fld">Per 1,000 residents</span>. מסנן: <span class="fld">ses_cluster</span> is not blank. בדיקה: אשכול 8 → 1.19.</li>
         <li><b>Clustered column chart</b>: X-axis <span class="fld">ses_cluster</span>, Y-axis <span class="fld">% severe</span>. בדיקה: אשכול 1 → 76.4%, אשכול 6 → 18.4%.</li>
@@ -376,10 +378,10 @@ DIVIDE([Accidents], SUM(localities[population])) * 1000
         <li><b>100% stacked column chart</b>: X-axis <span class="fld">ses_cluster</span>, Y-axis <span class="fld">Accidents</span>, Legend <span class="fld">accident_type</span> (Top 6). באשכול 1, 73% מהתאונות בגרף (ששת הסוגים) הן פגיעה בהולך רגל.</li>
       </ol></div>
 
-    <div class="pg"><h3>דף 7: שאלה 5 ★ · פריפריה וגודל היישוב</h3>
+    <div class="pg"><h3>דף 7: שאלה 5 ★ · האם יישובי הפריפריה והיישובים הקטנים צריכים עדיפות בתקציב הבטיחות?</h3>
       <ol class="vlist">
         <li><b>Clustered column chart</b>: X-axis <span class="fld">per_cluster</span>, Y-axis <span class="fld">% severe</span> ו־<span class="fld">% fatal</span>.</li>
-        <li><b>Scatter chart</b>: Values <span class="fld">locality_name</span>, X-axis <span class="fld">population</span> (Average), Y-axis <span class="fld">% severe</span>. Format ← X axis ← Scale type ← <b>Log</b>. מסנן: <span class="fld">Accidents</span> ≥ 30. בדיקה: 98 נקודות.</li>
+        <li><b>100% stacked column chart</b>: X-axis <span class="fld">per_group</span>, Y-axis <span class="fld">Accidents</span>, Legend <span class="fld">road_type</span>, מסנן <span class="fld">per_group</span> is not blank. זה הגרף של "למה": בפריפריה 72.5% מהתאונות ביישוב קורות מחוץ לצומת, במרכז 48%. (תאונה בדרך בין־עירונית אינה משויכת ליישוב, ולכן בגרף מופיעים רק שני הסוגים העירוניים.)</li>
         <li><b>Clustered column chart</b>: X-axis <span class="fld">pop_group</span>, Y-axis <span class="fld">% severe</span>. בדיקה: עד 5,000 תושבים 45.2%, מעל 200,000 22.0%.</li>
         <li><b>Line chart</b>: X-axis <span class="fld">year</span>, Y-axis <span class="fld">% severe</span>, Legend <span class="fld">per_group</span>.</li>
       </ol></div>
