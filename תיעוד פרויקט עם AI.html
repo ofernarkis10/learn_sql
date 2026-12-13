@@ -744,6 +744,14 @@ th { background: var(--accent-soft); }
       <p><span class="lbl">מה נשאר:</span> לפתוח את <code>Road_Accidents.pbip</code>, לרענן ולשמור מחדש את <code>Road_Accidents.pbix</code>, ואז לבנות מחדש את ה־ZIP.</p>
     </li>
 
+    <li class="entry">
+      <header><span class="time">13.12.2026 · 21:41 – 21:45</span><h3>commit, ושחזור תיקיית הפרויקט לפורמט הישן</h3></header>
+      <p class="ask">"commit changes" ואחר כך "restore to the old format"</p>
+      <p><span class="lbl">מה נמצא:</span> קובץ ה־<code>.pbix</code> שהמורה שמר כולל את השינויים. אבל Power BI שמר גם את תיקיית הפרויקט <code>powerbi/road-accidents/</code> בפורמט החדש: <code>report.json</code> נמחק ובמקומו נוצרה תיקייה <code>definition/</code> (PBIR), ונוספו קובצי <code>.platform</code> וקובצי מטמון. בפורמט הזה גרסאות ישנות לא קוראות את הפרויקט.</p>
+      <p><span class="lbl">מה נעשה:</span> נוצר commit לדפי האתר, ל־<code>.pbix</code> וליומן, בלי תיקיית הפרויקט. אחרי אישור המורה למחיקת קבצים בתיקייה, נמחקו קובצי הפורמט החדש והמטמון, תיקיית הפרויקט נבנתה מחדש בפורמט הישן (<code>model.bim</code> ו־<code>report.json</code>) מסקריפט הבנייה, שכבר כולל את כל השינויים של היום, ו־<code>road-accidents.zip</code> נבנה מחדש ממנה. נוצר commit נוסף.</p>
+      <p><span class="lbl">לשמירה בהמשך:</span> לשמור את הפרויקט רק ב־Save As כקובץ <code>.pbix</code>, ולא לשמור חזרה לתיקיית הפרויקט.</p>
+    </li>
+
     <!-- LOG-END: new entries go above this line -->
   </ol>
 </section>

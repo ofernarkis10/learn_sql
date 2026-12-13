@@ -180,6 +180,12 @@
             "dataType": "string",
             "sourceColumn": "street_light",
             "summarizeBy": "none"
+          },
+          {
+            "name": "road_group",
+            "dataType": "string",
+            "sourceColumn": "road_group",
+            "summarizeBy": "none"
           }
         ],
         "partitions": [
@@ -224,7 +230,8 @@
                 "    #\"Added rain\" = Table.AddColumn(#\"Added locality_code\", \"rain\", each if [weather] = \"לא ידוע\" then null else if [weather] = \"גשום\" then \"גשם\" else \"בלי גשם\", type text),",
                 "    #\"Added surface_group\" = Table.AddColumn(#\"Added rain\", \"surface_group\", each if [road_surface] = \"לא ידוע\" then null else if [road_surface] = \"יבש\" then \"יבש\" else if [road_surface] = \"רטוב ממים\" then \"רטוב\" else \"חלק מסיבה אחרת\", type text),",
                 "    #\"Added street_light\" = Table.AddColumn(#\"Added surface_group\", \"street_light\", each if [day_night] <> \"לילה\" then null else if [lighting_code] = 3 or [lighting_code] = 7 then \"פעלה\" else if [lighting_code] = 4 or [lighting_code] = 8 then \"לא תקינה\" else if [lighting_code] = 5 or [lighting_code] = 9 then \"אין תאורה\" else null, type text),",
-                "    #\"Removed Columns\" = Table.RemoveColumns(#\"Added street_light\", {\"day_night_code\", \"severity_code\", \"type_code\", \"road_code\", \"weather_code\", \"surface_code\", \"district_code\", \"yishuv\"})",
+                "    #\"Added road_group\" = Table.AddColumn(#\"Added street_light\", \"road_group\", each if Text.StartsWith([road_type], \"עירונית\") then \"עירונית\" else \"בין־עירונית\", type text),",
+                "    #\"Removed Columns\" = Table.RemoveColumns(#\"Added road_group\", {\"day_night_code\", \"severity_code\", \"type_code\", \"road_code\", \"weather_code\", \"surface_code\", \"district_code\", \"yishuv\"})",
                 "in",
                 "    #\"Removed Columns\""
               ]
@@ -273,23 +280,8 @@
             "formatString": "0.00"
           },
           {
-            "name": "Rain accidents",
-            "expression": "CALCULATE([Accidents], accidents[rain] = \"גשם\")",
-            "formatString": "#,0"
-          },
-          {
-            "name": "% wet",
-            "expression": "DIVIDE(CALCULATE([Accidents], accidents[surface_group] = \"רטוב\"), CALCULATE([Accidents], NOT ISBLANK(accidents[surface_group])))",
-            "formatString": "0.0%"
-          },
-          {
             "name": "% severe (50+)",
             "expression": "IF([Accidents] >= 50, [% severe])",
-            "formatString": "0.0%"
-          },
-          {
-            "name": "% severe (30+)",
-            "expression": "IF([Accidents] >= 30, [% severe])",
             "formatString": "0.0%"
           },
           {
@@ -447,14 +439,14 @@
     ],
     "relationships": [
       {
-        "name": "a1176740-668f-47a4-bf34-d7920937c9cd",
+        "name": "56375b79-e46d-4001-afff-36bd087cef8a",
         "fromTable": "accidents",
         "fromColumn": "locality_code",
         "toTable": "localities",
         "toColumn": "locality_code"
       },
       {
-        "name": "95a28dbd-5b09-4160-baab-c632d06ffd1c",
+        "name": "938df9b9-ad60-4113-bb68-660e8bfb2b4d",
         "fromTable": "accidents",
         "fromColumn": "year",
         "toTable": "years",
