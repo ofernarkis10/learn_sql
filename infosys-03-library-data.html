@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>נתוני הספרייה: Pivot Table וגרף תלת־ממדי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root { --bg:#EEF1F5; --paper:#FCFCFD; --ink:#172033; --muted:#556074; --line:#D6DBE3; --soft:#E4E9F1; --accent:#2457C5; --warm:#A34E16; --warm-soft:#F6E8DD;
+  --font-display:"Rubik","Arial Hebrew",Arial,sans-serif; --font-body:"Assistant","Arial Hebrew",Arial,sans-serif; --font-mono:"JetBrains Mono",Consolas,"Courier New",monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0E131B; --paper:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --warm:#F0A46F; --warm-soft:#3A2A1E; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0E131B; --paper:#161D29; --ink:#E7EBF2; --muted:#9AA5B8; --line:#2B3546; --soft:#1F2836; --accent:#84A9FF; --warm:#F0A46F; --warm-soft:#3A2A1E; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.55; }
+.wrap { max-width:1180px; margin:0 auto; padding-block:28px 64px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:clamp(16px, 3vw, 40px); display:flex; flex-direction:column; gap:24px; }
+h1, h2, h3 { font-family:var(--font-display); margin:0; line-height:1.2; text-wrap:balance; }
+h1 { font-size:clamp(28px, 4vw, 40px); } h2 { font-size:26px; } h3 { font-size:19px; font-weight:500; }
+h2.part { border-bottom:2px solid var(--accent); padding-bottom:6px; margin-top:12px; }
+p { margin:0; }
+code { font-family:var(--font-mono); font-size:.86em; background:var(--soft); padding:1px 6px; border-radius:4px; direction:ltr; unicode-bidi:isolate; }
+.eyebrow { font-size:14px; font-weight:700; letter-spacing:.05em; color:var(--accent); }
+header.top { display:flex; flex-direction:column; gap:10px; border-bottom:3px double var(--line); padding-bottom:18px; }
+.lead { font-size:19px; color:var(--muted); max-width:80ch; }
+.facts { display:flex; gap:12px; flex-wrap:wrap; }
+.facts div { background:var(--soft); border-radius:10px; padding:10px 16px; min-width:120px; }
+.facts b { font-family:var(--font-display); font-size:28px; color:var(--accent); display:block; line-height:1.1; }
+.facts span { font-size:14px; color:var(--muted); }
+.dl { display:flex; gap:8px; flex-wrap:wrap; }
+.dl a { border:1px solid var(--line); border-radius:8px; padding:6px 12px; text-decoration:none; color:var(--accent); font-weight:600; font-size:15px; background:var(--paper); }
+.dl a:hover { background:var(--soft); }
+.dl a small { color:var(--muted); font-weight:400; }
+.note { font-size:16px; color:var(--muted); border-inline-start:4px solid var(--warm); padding:2px 12px; }
+.note b { color:var(--ink); }
+/* schema */
+.schema { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; direction:ltr; }
+.tc { border:2px solid var(--accent); border-radius:10px; overflow:hidden; font-family:var(--font-mono); font-size:13.5px; background:var(--paper); }
+.tc.fact { border-color:var(--warm); }
+.tc .h { background:var(--accent); color:var(--paper); font-weight:600; padding:6px 10px; font-size:15px; display:flex; justify-content:space-between; }
+.tc.fact .h { background:var(--warm); }
+.tc .h span { font-family:var(--font-body); font-weight:600; font-size:13px; opacity:.9; }
+.tc .r { padding:4px 10px; border-top:1px solid var(--line); display:flex; gap:6px; align-items:center; }
+.tc .r small { margin-inline-start:auto; color:var(--muted); font-size:12px; }
+.tag { font-size:11px; font-weight:700; padding:1px 6px; border-radius:4px; }
+.tag.pk { background:#FFCA08; color:#0D2A3D; }
+.tag.fk { background:var(--warm-soft); color:var(--warm); border:1px solid var(--warm); }
+@media (max-width:860px) { .schema { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+/* data tables */
+.tabs { display:flex; gap:6px; flex-wrap:wrap; }
+.tabs button { font:inherit; font-size:15px; border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:8px; padding:6px 14px; cursor:pointer; }
+.tabs button[aria-selected="true"] { background:var(--accent); color:var(--paper); border-color:var(--accent); }
+.tw { overflow:auto; max-height:460px; border:1px solid var(--line); border-radius:8px; }
+table.t { width:100%; border-collapse:collapse; font-size:15px; }
+table.t th { position:sticky; top:0; background:var(--soft); text-align:right; font-size:13px; color:var(--muted); padding:6px 10px; border-bottom:2px solid var(--ink); white-space:nowrap; z-index:1; }
+table.t td { padding:5px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+table.t td.n { font-variant-numeric:tabular-nums; text-align:center; font-family:var(--font-mono); font-size:13.5px; }
+table.t td.null { color:var(--muted); font-style:italic; font-family:var(--font-mono); font-size:13px; }
+/* pivot */
+.ctrl { display:flex; gap:12px; align-items:center; flex-wrap:wrap; font-size:15px; }
+.ctrl select, .ctrl button { font:inherit; font-size:15px; border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:8px; padding:5px 10px; }
+.ctrl button { cursor:pointer; }
+.ctrl button[aria-pressed="true"] { background:var(--accent); color:var(--paper); }
+table.pv { border-collapse:collapse; font-size:15px; width:100%; }
+table.pv th, table.pv td { border:1px solid var(--line); padding:5px 10px; }
+table.pv thead th { background:var(--soft); font-size:14px; text-align:center; }
+table.pv thead th.rl { text-align:right; }
+table.pv td.c { text-align:center; font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:14px; }
+table.pv td.z { color:var(--muted); }
+table.pv tr.tot td, table.pv td.tot { font-weight:700; background:var(--soft); }
+table.pv .grp { font-size:12px; color:var(--muted); font-weight:600; }
+.cap { font-size:14px; color:var(--muted); }
+pre.sql { margin:0; direction:ltr; text-align:left; background:var(--soft); border-radius:8px; padding:12px 16px; font-family:var(--font-mono); font-size:13.5px; line-height:1.55; white-space:pre; overflow-x:auto; }
+.steps { margin:0; padding-right:22px; display:flex; flex-direction:column; gap:6px; }
+.cols2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+@media (max-width:860px) { .cols2 { grid-template-columns:1fr; } }
+.box { border:1px solid var(--line); border-radius:10px; padding:14px 18px; display:flex; flex-direction:column; gap:10px; }
+/* 3d */
+.chart3d { position:relative; border:1px solid var(--line); border-radius:10px; background:var(--paper); }
+.chart3d canvas { display:block; width:100%; height:560px; cursor:grab; touch-action:none; }
+.chart3d canvas:active { cursor:grabbing; }
+.tip { position:absolute; pointer-events:none; background:var(--ink); color:var(--paper); font-size:14px; padding:4px 10px; border-radius:6px; white-space:nowrap; transform:translate(-50%, -130%); display:none; }
+.legend { display:flex; gap:14px; flex-wrap:wrap; font-size:14px; }
+.legend span { display:inline-flex; align-items:center; gap:6px; }
+.legend i { width:14px; height:14px; border-radius:3px; display:inline-block; }
+.insights { margin:0; padding-right:22px; display:flex; flex-direction:column; gap:4px; }
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print { .site-back, .ctrl, .tabs { display:none; } .tw { max-height:none; } }
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap">
+<a class="site-back" href="index.html#infosys">→ חזרה לנושא: מערכות מידע</a>
+<div class="sheet">
+
+<header class="top">
+  <div class="eyebrow">מערכות מידע · נתונים לדוגמה · כיתה י״א</div>
+  <h1>נתוני הספרייה: Pivot Table וגרף תלת־ממדי</h1>
+  <p class="lead">הגיליון של הספרנית, אחרי הסידור, עם נתונים של שנה שלמה: שנת הלימודים 2025–2026. ארבע טבלאות מחוברות במפתחות, ומהן טבלת ציר (Pivot) של ספרים מול כיתות, וגרף תלת־ממדי של ההשאלות לפי חודש ולפי כיתה. הנתונים בדויים.</p>
+  <div class="facts" id="facts"></div>
+  <div class="dl">
+    <a href="data/library/library.xlsx" download>library.xlsx <small>· אקסל, 4 טבלאות + סיכומים</small></a>
+    <a href="data/library/library.db" download>library.db <small>· SQLite</small></a>
+    <a href="data/library/loans_flat.csv" download>loans_flat.csv <small>· ל־Pivot</small></a>
+    <a href="data/library/classes.csv" download>classes.csv</a>
+    <a href="data/library/students.csv" download>students.csv</a>
+    <a href="data/library/books.csv" download>books.csv</a>
+    <a href="data/library/loans.csv" download>loans.csv</a>
+  </div>
+</header>
+
+<h2 class="part">1 · מבנה הנתונים: ארבע טבלאות</h2>
+<p>לטבלאות מהמצגת נוספה טבלת <b>כיתות</b>. כל תלמיד מקושר לכיתה שלו דרך המפתח הזר <code>class_id</code>, ולכן שם הכיתה והמחנכת נשמרים פעם אחת, ולא אצל כל תלמיד.</p>
+<div class="schema">
+  <div class="tc"><div class="h">classes <span>כיתות · 6</span></div>
+    <div class="r"><span class="tag pk">PK</span>class_id</div><div class="r">class_name<small>י1…יב2</small></div><div class="r">grade<small>10–12</small></div><div class="r">class_no</div><div class="r">homeroom_teacher</div></div>
+  <div class="tc"><div class="h">students <span>תלמידים · 36</span></div>
+    <div class="r"><span class="tag pk">PK</span>student_id</div><div class="r">first_name</div><div class="r">last_name</div><div class="r"><span class="tag fk">FK</span>class_id<small>← classes</small></div><div class="r">phone</div></div>
+  <div class="tc fact"><div class="h">loans <span>השאלות · 200</span></div>
+    <div class="r"><span class="tag pk">PK</span>loan_id</div><div class="r"><span class="tag fk">FK</span>student_id<small>← students</small></div><div class="r"><span class="tag fk">FK</span>book_id<small>← books</small></div><div class="r">loan_date</div><div class="r">return_date<small>NULL = לא הוחזר</small></div></div>
+  <div class="tc"><div class="h">books <span>ספרים · 24</span></div>
+    <div class="r"><span class="tag pk">PK</span>book_id</div><div class="r">title</div><div class="r">author</div><div class="r">genre</div><div class="r">copies<small>עותקים</small></div></div>
+</div>
+<p class="note"><b>מודל כוכב או פתית שלג?</b> <code>loans</code> היא טבלת העובדות, ו־<code>students</code> ו־<code>books</code> הם הממדים שלה. <code>classes</code> לא מחוברת ישירות לעובדות אלא דרך <code>students</code>: ממד של ממד. מבנה כזה נקרא <b>פתית שלג</b> (Snowflake). ב־Power BI אפשר להשאיר אותו כך, או להעתיק את <code>class_name</code> לתוך טבלת התלמידים ולחזור למודל כוכב.</p>
+<p class="note"><b>הנתונים תקינים:</b> לכל מפתח זר יש רשומה מתאימה; ספר אף פעם לא מושאל ליותר תלמידים ממספר העותקים שלו (<code>copies</code>); לתלמיד יש לכל היותר שני ספרים בבת אחת; השאלות והחזרות רק בימים א׳–ה׳; ו־<code>return_date</code> תמיד אחרי <code>loan_date</code>. ארבעה ספרים לא הוחזרו עד סוף השנה.</p>
+
+<h2 class="part">2 · הטבלאות עצמן</h2>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="tw"><table class="t" id="dataTable"></table></div>
+<p class="cap" id="dataCap"></p>
+
+<h2 class="part">3 · טבלת ציר: ספרים מול כיתות</h2>
+<p>טבלת ציר (Pivot Table) מסכמת את טבלת העובדות לפי שני ממדים: כל <b>שורה</b> היא ספר, כל <b>עמודה</b> היא כיתה, ובכל תא <b>מספר ההשאלות</b>. כדי לבנות אותה צריך לחבר שלוש טבלאות: <code>loans</code> ← <code>books</code> לשם הספר, ו־<code>loans</code> ← <code>students</code> ← <code>classes</code> לשם הכיתה.</p>
+<div class="ctrl">
+  <label>שורות: <select id="pvRows"><option value="title">ספר</option><option value="genre">ז׳אנר</option><option value="author">מחבר</option></select></label>
+  <label>מיון: <select id="pvSort"><option value="total">לפי סך ההשאלות</option><option value="name">לפי השם</option></select></label>
+  <button type="button" id="pvHeat" aria-pressed="true">צביעה לפי ערך</button>
+</div>
+<div class="tw" style="max-height:none"><table class="pv" id="pivot"></table></div>
+<ul class="insights" id="pvInsights"></ul>
+<div class="cols2">
+  <div class="box">
+    <h3>כך בונים אותה באקסל</h3>
+    <ol class="steps">
+      <li>פותחים את <code>library.xlsx</code> ועוברים לגיליון <code>loans_flat</code>. כל השאלה מופיעה בו עם שם התלמיד, הכיתה והספר, בנוסחאות <code>INDEX/MATCH</code> — זה ה־JOIN של אקסל.</li>
+      <li>מסמנים תא בטבלה ← <b>הוספה</b> ← <b>PivotTable</b>.</li>
+      <li><b>שורות:</b> <code>title</code> · <b>עמודות:</b> <code>class_name</code> · <b>ערכים:</b> <code>loan_id</code> ← ״ספירה״.</li>
+      <li>אפשר לגרור את <code>month</code> לשורות במקום <code>title</code> — וזו הטבלה של הגרף התלת־ממדי.</li>
+    </ol>
+    <p class="cap">דרך נוספת: ב־Power Pivot או ב־Power BI טוענים את ארבע הטבלאות ומגדירים קשרים, בלי לשטח אותן קודם.</p>
+  </div>
+  <div class="box">
+    <h3>אותה טבלה ב־SQL</h3>
+<pre class="sql">SELECT b.title,
+       SUM(c.class_name = 'י1')  AS "י1",
+       SUM(c.class_name = 'י2')  AS "י2",
+       SUM(c.class_name = 'יא1') AS "יא1",
+       -- ... יא2, יב1, יב2
+       COUNT(*)                  AS total
+FROM loans AS l
+JOIN books    AS b ON b.book_id    = l.book_id
+JOIN students AS s ON s.student_id = l.student_id
+JOIN classes  AS c ON c.class_id   = s.class_id
+GROUP BY b.title
+ORDER BY total DESC;</pre>
+    <p class="cap">ב־SQLite השוואה מחזירה 1 או 0, ולכן <code>SUM(c.class_name = 'י1')</code> סופר את ההשאלות של י1. אפשר להריץ על <code>library.db</code>.</p>
+  </div>
+</div>
+
+<h2 class="part">4 · גרף תלת־ממדי: השאלות לפי חודש ולפי כיתה</h2>
+<p>כל עמודה היא חודש אחד של כיתה אחת, והגובה שלה הוא מספר ההשאלות. גוררים את הגרף כדי לסובב אותו, ומעבירים את העכבר מעל עמודה כדי לראות את המספר.</p>
+<div class="ctrl">
+  <button type="button" id="spin" aria-pressed="false">סיבוב אוטומטי</button>
+  <button type="button" id="vals" aria-pressed="false">מספרים על העמודות</button>
+  <button type="button" id="resetView">מבט התחלתי</button>
+  <div class="legend" id="legend"></div>
+</div>
+<div class="chart3d"><canvas id="c3d" aria-label="גרף עמודות תלת־ממדי של מספר ההשאלות לפי חודש ולפי כיתה"></canvas><div class="tip" id="tip"></div></div>
+<ul class="insights" id="trend"></ul>
+<details class="box"><summary><b>הנתונים של הגרף</b> — טבלת ציר: חודשים מול כיתות</summary><div class="tw" style="max-height:none;margin-top:8px"><table class="pv" id="pivotMonth"></table></div></details>
+
+</div>
+</div>
+
+<script>
+const D = {"classes":[{"class_id":1,"class_name":"י1","grade":10,"class_no":1,"homeroom_teacher":"רונית אלמוג"},{"class_id":2,"class_name":"י2","grade":10,"class_no":2,"homeroom_teacher":"יוסי ברק"},{"class_id":3,"class_name":"יא1","grade":11,"class_no":1,"homeroom_teacher":"מיכל דהן"},{"class_id":4,"class_name":"יא2","grade":11,"class_no":2,"homeroom_teacher":"דורית שמעוני"},{"class_id":5,"class_name":"יב1","grade":12,"class_no":1,"homeroom_teacher":"שושנה כרמי"},{"class_id":6,"class_name":"יב2","grade":12,"class_no":2,"homeroom_teacher":"אבי לוטן"}],"students":[{"student_id":1,"first_name":"נועה","last_name":"לוי","class_id":4,"phone":"050-1234567"},{"student_id":2,"first_name":"נועה","last_name":"לוי","class_id":3,"phone":"052-9998877"},{"student_id":3,"first_name":"דניאל","last_name":"כהן","class_id":3,"phone":"052-7654321"},{"student_id":4,"first_name":"יואב","last_name":"דהן","class_id":1,"phone":"058-6717637"},{"student_id":5,"first_name":"עידו","last_name":"מלכה","class_id":1,"phone":"050-3361128"},{"student_id":6,"first_name":"אלון","last_name":"שלום","class_id":1,"phone":"053-4941991"},{"student_id":7,"first_name":"מאיה","last_name":"ביטון","class_id":1,"phone":"054-4376695"},{"student_id":8,"first_name":"תמר","last_name":"אברהם","class_id":1,"phone":"058-3096490"},{"student_id":9,"first_name":"אורי","last_name":"וקנין","class_id":1,"phone":"050-8773777"},{"student_id":10,"first_name":"רועי","last_name":"אוחיון","class_id":2,"phone":"053-6405223"},{"student_id":11,"first_name":"מאיה","last_name":"אדלר","class_id":2,"phone":"050-6560111"},{"student_id":12,"first_name":"עידו","last_name":"כהן","class_id":2,"phone":"053-7590960"},{"student_id":13,"first_name":"רותם","last_name":"סויסה","class_id":2,"phone":"054-2502041"},{"student_id":14,"first_name":"איתי","last_name":"שלום","class_id":2,"phone":"053-3325040"},{"student_id":15,"first_name":"דניאל","last_name":"בן דוד","class_id":2,"phone":"052-4810105"},{"student_id":16,"first_name":"שירה","last_name":"נחום","class_id":3,"phone":"050-3103647"},{"student_id":17,"first_name":"שחר","last_name":"רביבו","class_id":3,"phone":"058-7480822"},{"student_id":18,"first_name":"ליאור","last_name":"מזרחי","class_id":3,"phone":"053-9968136"},{"student_id":19,"first_name":"בן","last_name":"סויסה","class_id":3,"phone":"058-8959174"},{"student_id":20,"first_name":"דניאל","last_name":"אלוני","class_id":4,"phone":"053-1999784"},{"student_id":21,"first_name":"הדר","last_name":"בן דוד","class_id":4,"phone":"052-1549569"},{"student_id":22,"first_name":"ענבל","last_name":"אברהם","class_id":4,"phone":"050-5606112"},{"student_id":23,"first_name":"אגם","last_name":"קפלן","class_id":4,"phone":"054-4668587"},{"student_id":24,"first_name":"איתי","last_name":"ששון","class_id":4,"phone":"058-6088408"},{"student_id":25,"first_name":"רועי","last_name":"נחום","class_id":5,"phone":"052-1327537"},{"student_id":26,"first_name":"שירה","last_name":"לוי","class_id":5,"phone":"053-4170082"},{"student_id":27,"first_name":"אגם","last_name":"אדלר","class_id":5,"phone":"050-8664309"},{"student_id":28,"first_name":"דניאל","last_name":"יוסף","class_id":5,"phone":"058-7138609"},{"student_id":29,"first_name":"הדר","last_name":"יוסף","class_id":5,"phone":"050-3992476"},{"student_id":30,"first_name":"איתי","last_name":"גולן","class_id":5,"phone":"053-4393043"},{"student_id":31,"first_name":"הילה","last_name":"גבאי","class_id":6,"phone":"058-8160629"},{"student_id":32,"first_name":"נדב","last_name":"מלכה","class_id":6,"phone":"058-9941425"},{"student_id":33,"first_name":"בן","last_name":"חדד","class_id":6,"phone":"052-9309079"},{"student_id":34,"first_name":"שירה","last_name":"אזולאי","class_id":6,"phone":"050-7477278"},{"student_id":35,"first_name":"עידו","last_name":"שגיא","class_id":6,"phone":"058-9880875"},{"student_id":36,"first_name":"נגה","last_name":"ששון","class_id":6,"phone":"053-4452802"}],"books":[{"book_id":1,"title":"הנסיך הקטן","author":"אנטואן דה סנט־אכזופרי","genre":"קלאסיקה","copies":2},{"book_id":2,"title":"1984","author":"ג׳ורג׳ אורוול","genre":"דיסטופיה","copies":2},{"book_id":3,"title":"חסמבה","author":"יגאל מוסינזון","genre":"הרפתקאות","copies":1},{"book_id":4,"title":"הארי פוטר ואבן החכמים","author":"ג׳.ק. רולינג","genre":"פנטזיה","copies":3},{"book_id":5,"title":"משחקי הרעב","author":"סוזן קולינס","genre":"דיסטופיה","copies":3},{"book_id":6,"title":"אחוות הטבעת","author":"ג׳.ר.ר. טולקין","genre":"פנטזיה","copies":2},{"book_id":7,"title":"ההוביט","author":"ג׳.ר.ר. טולקין","genre":"פנטזיה","copies":2},{"book_id":8,"title":"סיפור על אהבה וחושך","author":"עמוס עוז","genre":"ספרות ישראלית","copies":1},{"book_id":9,"title":"מיכאל שלי","author":"עמוס עוז","genre":"ספרות ישראלית","copies":1},{"book_id":10,"title":"קיצור תולדות האנושות","author":"יובל נח הררי","genre":"עיון","copies":2},{"book_id":11,"title":"היומן של אנה פרנק","author":"אנה פרנק","genre":"ביוגרפיה","copies":2},{"book_id":12,"title":"הזקן והים","author":"ארנסט המינגוויי","genre":"קלאסיקה","copies":1},{"book_id":13,"title":"חוות החיות","author":"ג׳ורג׳ אורוול","genre":"קלאסיקה","copies":2},{"book_id":14,"title":"האלכימאי","author":"פאולו קואלו","genre":"קלאסיקה","copies":2},{"book_id":15,"title":"פרסי ג׳קסון וגנב הברק","author":"ריק ריורדן","genre":"פנטזיה","copies":2},{"book_id":16,"title":"אליס בארץ הפלאות","author":"לואיס קרול","genre":"קלאסיקה","copies":1},{"book_id":17,"title":"מלכת היופי של ירושלים","author":"שרית ישי־לוי","genre":"ספרות ישראלית","copies":1},{"book_id":18,"title":"הפיזיקה של הבלתי אפשרי","author":"מיצ׳יו קאקו","genre":"עיון","copies":1},{"book_id":19,"title":"דון קישוט","author":"מיגל דה סרוונטס","genre":"קלאסיקה","copies":1},{"book_id":20,"title":"שלושה בסירה אחת","author":"ג׳רום ק. ג׳רום","genre":"הומור","copies":1},{"book_id":21,"title":"ספר הדקדוק הפנימי","author":"דויד גרוסמן","genre":"ספרות ישראלית","copies":1},{"book_id":22,"title":"אישה בורחת מבשורה","author":"דויד גרוסמן","genre":"ספרות ישראלית","copies":1},{"book_id":23,"title":"מדריך הטרמפיסט לגלקסיה","author":"דאגלס אדמס","genre":"מדע בדיוני","copies":2},{"book_id":24,"title":"דיונה","author":"פרנק הרברט","genre":"מדע בדיוני","copies":1}],"loans":[{"loan_id":1,"student_id":22,"book_id":16,"loan_date":"2025-09-03","return_date":"2025-09-24"},{"loan_id":2,"student_id":12,"book_id":24,"loan_date":"2025-09-04","return_date":"2025-09-14"},{"loan_id":3,"student_id":8,"book_id":12,"loan_date":"2025-09-14","return_date":"2025-09-29"},{"loan_id":4,"student_id":24,"book_id":4,"loan_date":"2025-09-17","return_date":"2025-10-01"},{"loan_id":5,"student_id":14,"book_id":5,"loan_date":"2025-09-18","return_date":"2025-10-05"},{"loan_id":6,"student_id":12,"book_id":7,"loan_date":"2025-09-21","return_date":"2025-09-28"},{"loan_id":7,"student_id":23,"book_id":13,"loan_date":"2025-09-23","return_date":"2025-10-09"},{"loan_id":8,"student_id":15,"book_id":18,"loan_date":"2025-09-25","return_date":"2025-10-12"},{"loan_id":9,"student_id":24,"book_id":16,"loan_date":"2025-10-01","return_date":"2025-10-12"},{"loan_id":10,"student_id":15,"book_id":4,"loan_date":"2025-10-01","return_date":"2025-10-19"},{"loan_id":11,"student_id":14,"book_id":10,"loan_date":"2025-10-02","return_date":"2025-10-22"},{"loan_id":12,"student_id":31,"book_id":18,"loan_date":"2025-10-12","return_date":"2025-10-28"},{"loan_id":13,"student_id":12,"book_id":4,"loan_date":"2025-10-15","return_date":"2025-10-22"},{"loan_id":14,"student_id":25,"book_id":4,"loan_date":"2025-10-16","return_date":"2025-10-23"},{"loan_id":15,"student_id":36,"book_id":2,"loan_date":"2025-10-20","return_date":"2025-11-09"},{"loan_id":16,"student_id":23,"book_id":15,"loan_date":"2025-10-28","return_date":"2025-11-17"},{"loan_id":17,"student_id":17,"book_id":18,"loan_date":"2025-10-29","return_date":"2025-11-16"},{"loan_id":18,"student_id":7,"book_id":13,"loan_date":"2025-10-30","return_date":"2025-11-12"},{"loan_id":19,"student_id":2,"book_id":14,"loan_date":"2025-11-02","return_date":"2025-11-16"},{"loan_id":20,"student_id":12,"book_id":15,"loan_date":"2025-11-03","return_date":"2025-11-19"},{"loan_id":21,"student_id":3,"book_id":4,"loan_date":"2025-11-06","return_date":"2025-11-13"},{"loan_id":22,"student_id":2,"book_id":10,"loan_date":"2025-11-11","return_date":"2025-11-23"},{"loan_id":23,"student_id":23,"book_id":4,"loan_date":"2025-11-11","return_date":"2025-11-23"},{"loan_id":24,"student_id":22,"book_id":4,"loan_date":"2025-11-11","return_date":"2025-11-25"},{"loan_id":25,"student_id":34,"book_id":11,"loan_date":"2025-11-11","return_date":"2025-12-01"},{"loan_id":26,"student_id":16,"book_id":5,"loan_date":"2025-11-11","return_date":"2025-11-20"},{"loan_id":27,"student_id":33,"book_id":14,"loan_date":"2025-11-12","return_date":"2025-11-24"},{"loan_id":28,"student_id":22,"book_id":20,"loan_date":"2025-11-20","return_date":"2025-12-07"},{"loan_id":29,"student_id":7,"book_id":16,"loan_date":"2025-11-20","return_date":"2025-11-30"},{"loan_id":30,"student_id":9,"book_id":2,"loan_date":"2025-11-25","return_date":"2025-12-07"},{"loan_id":31,"student_id":34,"book_id":15,"loan_date":"2025-11-25","return_date":"2025-12-08"},{"loan_id":32,"student_id":7,"book_id":13,"loan_date":"2025-11-27","return_date":"2025-12-09"},{"loan_id":33,"student_id":1,"book_id":15,"loan_date":"2025-12-01","return_date":"2025-12-15"},{"loan_id":34,"student_id":19,"book_id":18,"loan_date":"2025-12-02","return_date":"2025-12-21"},{"loan_id":35,"student_id":18,"book_id":17,"loan_date":"2025-12-07","return_date":"2025-12-16"},{"loan_id":36,"student_id":4,"book_id":15,"loan_date":"2025-12-08","return_date":"2025-12-23"},{"loan_id":37,"student_id":34,"book_id":11,"loan_date":"2025-12-11","return_date":"2026-01-01"},{"loan_id":38,"student_id":26,"book_id":1,"loan_date":"2025-12-14","return_date":"2026-01-01"},{"loan_id":39,"student_id":13,"book_id":6,"loan_date":"2025-12-15","return_date":"2025-12-23"},{"loan_id":40,"student_id":18,"book_id":2,"loan_date":"2025-12-15","return_date":"2026-01-04"},{"loan_id":41,"student_id":17,"book_id":2,"loan_date":"2025-12-21","return_date":"2025-12-30"},{"loan_id":42,"student_id":23,"book_id":5,"loan_date":"2025-12-24","return_date":"2026-01-11"},{"loan_id":43,"student_id":18,"book_id":10,"loan_date":"2025-12-24","return_date":"2026-01-12"},{"loan_id":44,"student_id":26,"book_id":6,"loan_date":"2025-12-25","return_date":"2026-01-11"},{"loan_id":45,"student_id":34,"book_id":5,"loan_date":"2025-12-25","return_date":"2026-01-05"},{"loan_id":46,"student_id":22,"book_id":6,"loan_date":"2025-12-25","return_date":"2026-01-08"},{"loan_id":47,"student_id":36,"book_id":5,"loan_date":"2025-12-30","return_date":"2026-01-13"},{"loan_id":48,"student_id":12,"book_id":13,"loan_date":"2025-12-31","return_date":"2026-01-20"},{"loan_id":49,"student_id":19,"book_id":23,"loan_date":"2026-01-05","return_date":"2026-01-25"},{"loan_id":50,"student_id":27,"book_id":13,"loan_date":"2026-01-07","return_date":"2026-01-21"},{"loan_id":51,"student_id":14,"book_id":15,"loan_date":"2026-01-08","return_date":"2026-01-15"},{"loan_id":52,"student_id":25,"book_id":22,"loan_date":"2026-01-08","return_date":"2026-01-28"},{"loan_id":53,"student_id":9,"book_id":1,"loan_date":"2026-01-12","return_date":"2026-01-25"},{"loan_id":54,"student_id":26,"book_id":12,"loan_date":"2026-01-13","return_date":"2026-01-27"},{"loan_id":55,"student_id":24,"book_id":24,"loan_date":"2026-01-13","return_date":"2026-01-21"},{"loan_id":56,"student_id":15,"book_id":5,"loan_date":"2026-01-14","return_date":"2026-01-25"},{"loan_id":57,"student_id":10,"book_id":7,"loan_date":"2026-01-19","return_date":"2026-02-09"},{"loan_id":58,"student_id":13,"book_id":15,"loan_date":"2026-01-19","return_date":"2026-02-02"},{"loan_id":59,"student_id":3,"book_id":18,"loan_date":"2026-01-19","return_date":"2026-02-05"},{"loan_id":60,"student_id":1,"book_id":1,"loan_date":"2026-01-22","return_date":"2026-02-08"},{"loan_id":61,"student_id":4,"book_id":14,"loan_date":"2026-01-25","return_date":"2026-02-15"},{"loan_id":62,"student_id":29,"book_id":4,"loan_date":"2026-01-26","return_date":"2026-02-04"},{"loan_id":63,"student_id":27,"book_id":14,"loan_date":"2026-01-27","return_date":"2026-02-10"},{"loan_id":64,"student_id":26,"book_id":17,"loan_date":"2026-01-27","return_date":"2026-02-17"},{"loan_id":65,"student_id":35,"book_id":5,"loan_date":"2026-01-29","return_date":"2026-02-15"},{"loan_id":66,"student_id":28,"book_id":5,"loan_date":"2026-01-29","return_date":"2026-02-05"},{"loan_id":67,"student_id":14,"book_id":1,"loan_date":"2026-02-03","return_date":"2026-02-12"},{"loan_id":68,"student_id":23,"book_id":6,"loan_date":"2026-02-03","return_date":"2026-02-10"},{"loan_id":69,"student_id":2,"book_id":7,"loan_date":"2026-02-04","return_date":"2026-02-22"},{"loan_id":70,"student_id":22,"book_id":16,"loan_date":"2026-02-09","return_date":"2026-02-22"},{"loan_id":71,"student_id":33,"book_id":13,"loan_date":"2026-02-09","return_date":"2026-02-23"},{"loan_id":72,"student_id":19,"book_id":7,"loan_date":"2026-02-10","return_date":"2026-02-26"},{"loan_id":73,"student_id":27,"book_id":5,"loan_date":"2026-02-15","return_date":"2026-03-05"},{"loan_id":74,"student_id":31,"book_id":6,"loan_date":"2026-02-15","return_date":"2026-03-05"},{"loan_id":75,"student_id":9,"book_id":4,"loan_date":"2026-02-15","return_date":"2026-03-03"},{"loan_id":76,"student_id":23,"book_id":13,"loan_date":"2026-02-15","return_date":"2026-03-04"},{"loan_id":77,"student_id":14,"book_id":15,"loan_date":"2026-02-16","return_date":"2026-03-03"},{"loan_id":78,"student_id":22,"book_id":24,"loan_date":"2026-02-17","return_date":"2026-03-03"},{"loan_id":79,"student_id":8,"book_id":12,"loan_date":"2026-02-17","return_date":"2026-03-09"},{"loan_id":80,"student_id":21,"book_id":5,"loan_date":"2026-02-18","return_date":"2026-03-08"},{"loan_id":81,"student_id":14,"book_id":5,"loan_date":"2026-02-18","return_date":"2026-03-03"},{"loan_id":82,"student_id":18,"book_id":4,"loan_date":"2026-02-18","return_date":"2026-03-11"},{"loan_id":83,"student_id":30,"book_id":15,"loan_date":"2026-02-19","return_date":"2026-03-09"},{"loan_id":84,"student_id":6,"book_id":21,"loan_date":"2026-02-19","return_date":"2026-03-08"},{"loan_id":85,"student_id":31,"book_id":11,"loan_date":"2026-02-22","return_date":"2026-03-15"},{"loan_id":86,"student_id":23,"book_id":7,"loan_date":"2026-02-22","return_date":"2026-03-11"},{"loan_id":87,"student_id":12,"book_id":4,"loan_date":"2026-02-25","return_date":"2026-03-09"},{"loan_id":88,"student_id":35,"book_id":10,"loan_date":"2026-03-01","return_date":"2026-03-15"},{"loan_id":89,"student_id":22,"book_id":1,"loan_date":"2026-03-01","return_date":"2026-03-15"},{"loan_id":90,"student_id":28,"book_id":9,"loan_date":"2026-03-03","return_date":"2026-03-17"},{"loan_id":91,"student_id":19,"book_id":5,"loan_date":"2026-03-04","return_date":"2026-03-15"},{"loan_id":92,"student_id":16,"book_id":5,"loan_date":"2026-03-05","return_date":"2026-03-23"},{"loan_id":93,"student_id":3,"book_id":10,"loan_date":"2026-03-08","return_date":"2026-03-24"},{"loan_id":94,"student_id":27,"book_id":5,"loan_date":"2026-03-09","return_date":"2026-03-30"},{"loan_id":95,"student_id":36,"book_id":18,"loan_date":"2026-03-11","return_date":"2026-03-18"},{"loan_id":96,"student_id":15,"book_id":2,"loan_date":"2026-03-11","return_date":"2026-03-18"},{"loan_id":97,"student_id":15,"book_id":23,"loan_date":"2026-03-11","return_date":"2026-03-26"},{"loan_id":98,"student_id":6,"book_id":17,"loan_date":"2026-03-16","return_date":"2026-04-02"},{"loan_id":99,"student_id":19,"book_id":16,"loan_date":"2026-03-18","return_date":"2026-04-08"},{"loan_id":100,"student_id":18,"book_id":23,"loan_date":"2026-03-18","return_date":"2026-03-29"},{"loan_id":101,"student_id":31,"book_id":8,"loan_date":"2026-03-22","return_date":"2026-03-29"},{"loan_id":102,"student_id":17,"book_id":4,"loan_date":"2026-03-22","return_date":"2026-03-29"},{"loan_id":103,"student_id":12,"book_id":2,"loan_date":"2026-03-23","return_date":"2026-04-13"},{"loan_id":104,"student_id":18,"book_id":10,"loan_date":"2026-03-24","return_date":"2026-04-07"},{"loan_id":105,"student_id":23,"book_id":6,"loan_date":"2026-03-24","return_date":"2026-04-06"},{"loan_id":106,"student_id":24,"book_id":2,"loan_date":"2026-03-29","return_date":"2026-04-05"},{"loan_id":107,"student_id":12,"book_id":23,"loan_date":"2026-03-29","return_date":"2026-04-05"},{"loan_id":108,"student_id":36,"book_id":20,"loan_date":"2026-03-31","return_date":"2026-04-07"},{"loan_id":109,"student_id":17,"book_id":24,"loan_date":"2026-03-31","return_date":"2026-04-19"},{"loan_id":110,"student_id":19,"book_id":1,"loan_date":"2026-03-31","return_date":"2026-04-12"},{"loan_id":111,"student_id":33,"book_id":3,"loan_date":"2026-03-31","return_date":"2026-04-09"},{"loan_id":112,"student_id":1,"book_id":14,"loan_date":"2026-04-01","return_date":"2026-04-20"},{"loan_id":113,"student_id":24,"book_id":11,"loan_date":"2026-04-01","return_date":"2026-04-19"},{"loan_id":114,"student_id":35,"book_id":23,"loan_date":"2026-04-01","return_date":"2026-04-12"},{"loan_id":115,"student_id":34,"book_id":21,"loan_date":"2026-04-02","return_date":"2026-04-16"},{"loan_id":116,"student_id":31,"book_id":1,"loan_date":"2026-04-02","return_date":"2026-04-20"},{"loan_id":117,"student_id":11,"book_id":7,"loan_date":"2026-04-02","return_date":"2026-04-16"},{"loan_id":118,"student_id":9,"book_id":4,"loan_date":"2026-04-05","return_date":"2026-04-13"},{"loan_id":119,"student_id":5,"book_id":14,"loan_date":"2026-04-05","return_date":"2026-04-14"},{"loan_id":120,"student_id":12,"book_id":8,"loan_date":"2026-04-06","return_date":"2026-04-21"},{"loan_id":121,"student_id":15,"book_id":6,"loan_date":"2026-04-06","return_date":"2026-04-15"},{"loan_id":122,"student_id":32,"book_id":6,"loan_date":"2026-04-06","return_date":"2026-04-14"},{"loan_id":123,"student_id":30,"book_id":7,"loan_date":"2026-04-07","return_date":"2026-04-16"},{"loan_id":124,"student_id":35,"book_id":15,"loan_date":"2026-04-07","return_date":"2026-04-19"},{"loan_id":125,"student_id":17,"book_id":13,"loan_date":"2026-04-09","return_date":"2026-04-19"},{"loan_id":126,"student_id":1,"book_id":11,"loan_date":"2026-04-12","return_date":"2026-04-26"},{"loan_id":127,"student_id":29,"book_id":4,"loan_date":"2026-04-16","return_date":"2026-04-26"},{"loan_id":128,"student_id":32,"book_id":5,"loan_date":"2026-04-19","return_date":"2026-04-27"},{"loan_id":129,"student_id":13,"book_id":1,"loan_date":"2026-04-20","return_date":"2026-04-28"},{"loan_id":130,"student_id":18,"book_id":4,"loan_date":"2026-04-21","return_date":"2026-05-10"},{"loan_id":131,"student_id":15,"book_id":13,"loan_date":"2026-04-21","return_date":"2026-05-10"},{"loan_id":132,"student_id":27,"book_id":5,"loan_date":"2026-04-22","return_date":"2026-05-07"},{"loan_id":133,"student_id":3,"book_id":7,"loan_date":"2026-04-22","return_date":"2026-05-13"},{"loan_id":134,"student_id":25,"book_id":24,"loan_date":"2026-04-27","return_date":"2026-05-13"},{"loan_id":135,"student_id":34,"book_id":4,"loan_date":"2026-04-27","return_date":"2026-05-17"},{"loan_id":136,"student_id":15,"book_id":3,"loan_date":"2026-04-29","return_date":"2026-05-12"},{"loan_id":137,"student_id":25,"book_id":17,"loan_date":"2026-04-30","return_date":"2026-05-12"},{"loan_id":138,"student_id":10,"book_id":20,"loan_date":"2026-05-03","return_date":"2026-05-17"},{"loan_id":139,"student_id":22,"book_id":23,"loan_date":"2026-05-03","return_date":"2026-05-19"},{"loan_id":140,"student_id":23,"book_id":5,"loan_date":"2026-05-03","return_date":"2026-05-24"},{"loan_id":141,"student_id":33,"book_id":12,"loan_date":"2026-05-04","return_date":"2026-05-24"},{"loan_id":142,"student_id":18,"book_id":15,"loan_date":"2026-05-05","return_date":"2026-05-17"},{"loan_id":143,"student_id":16,"book_id":11,"loan_date":"2026-05-06","return_date":"2026-05-27"},{"loan_id":144,"student_id":19,"book_id":16,"loan_date":"2026-05-06","return_date":"2026-05-17"},{"loan_id":145,"student_id":19,"book_id":7,"loan_date":"2026-05-06","return_date":"2026-05-17"},{"loan_id":146,"student_id":11,"book_id":4,"loan_date":"2026-05-06","return_date":"2026-05-21"},{"loan_id":147,"student_id":5,"book_id":5,"loan_date":"2026-05-07","return_date":"2026-05-25"},{"loan_id":148,"student_id":8,"book_id":5,"loan_date":"2026-05-10","return_date":"2026-05-24"},{"loan_id":149,"student_id":36,"book_id":11,"loan_date":"2026-05-12","return_date":"2026-05-20"},{"loan_id":150,"student_id":3,"book_id":15,"loan_date":"2026-05-12","return_date":"2026-05-24"},{"loan_id":151,"student_id":21,"book_id":4,"loan_date":"2026-05-12","return_date":"2026-05-26"},{"loan_id":152,"student_id":27,"book_id":1,"loan_date":"2026-05-13","return_date":"2026-05-31"},{"loan_id":153,"student_id":13,"book_id":21,"loan_date":"2026-05-14","return_date":"2026-05-21"},{"loan_id":154,"student_id":8,"book_id":8,"loan_date":"2026-05-14","return_date":"2026-05-27"},{"loan_id":155,"student_id":11,"book_id":2,"loan_date":"2026-05-14","return_date":"2026-05-21"},{"loan_id":156,"student_id":17,"book_id":22,"loan_date":"2026-05-17","return_date":"2026-05-26"},{"loan_id":157,"student_id":30,"book_id":14,"loan_date":"2026-05-17","return_date":"2026-05-31"},{"loan_id":158,"student_id":17,"book_id":20,"loan_date":"2026-05-18","return_date":"2026-06-08"},{"loan_id":159,"student_id":18,"book_id":23,"loan_date":"2026-05-19","return_date":"2026-05-27"},{"loan_id":160,"student_id":26,"book_id":15,"loan_date":"2026-05-19","return_date":"2026-05-28"},{"loan_id":161,"student_id":24,"book_id":14,"loan_date":"2026-05-24","return_date":"2026-06-08"},{"loan_id":162,"student_id":26,"book_id":2,"loan_date":"2026-05-24","return_date":"2026-06-11"},{"loan_id":163,"student_id":7,"book_id":2,"loan_date":"2026-05-24","return_date":"2026-06-09"},{"loan_id":164,"student_id":10,"book_id":4,"loan_date":"2026-05-25","return_date":"2026-06-11"},{"loan_id":165,"student_id":33,"book_id":17,"loan_date":"2026-05-26","return_date":"2026-06-16"},{"loan_id":166,"student_id":23,"book_id":15,"loan_date":"2026-05-31","return_date":"2026-06-16"},{"loan_id":167,"student_id":1,"book_id":5,"loan_date":"2026-05-31","return_date":"2026-06-14"},{"loan_id":168,"student_id":19,"book_id":11,"loan_date":"2026-06-01","return_date":"2026-06-08"},{"loan_id":169,"student_id":29,"book_id":24,"loan_date":"2026-06-01","return_date":"2026-06-09"},{"loan_id":170,"student_id":36,"book_id":10,"loan_date":"2026-06-01","return_date":"2026-06-17"},{"loan_id":171,"student_id":20,"book_id":5,"loan_date":"2026-06-01","return_date":"2026-06-14"},{"loan_id":172,"student_id":36,"book_id":5,"loan_date":"2026-06-02","return_date":"2026-06-10"},{"loan_id":173,"student_id":26,"book_id":4,"loan_date":"2026-06-02","return_date":"2026-06-14"},{"loan_id":174,"student_id":24,"book_id":23,"loan_date":"2026-06-02","return_date":"2026-06-18"},{"loan_id":175,"student_id":23,"book_id":8,"loan_date":"2026-06-03","return_date":"2026-06-14"},{"loan_id":176,"student_id":21,"book_id":4,"loan_date":"2026-06-03","return_date":"2026-06-16"},{"loan_id":177,"student_id":11,"book_id":21,"loan_date":"2026-06-03","return_date":"2026-06-14"},{"loan_id":178,"student_id":19,"book_id":3,"loan_date":"2026-06-04","return_date":"2026-06-14"},{"loan_id":179,"student_id":16,"book_id":14,"loan_date":"2026-06-07","return_date":"2026-06-16"},{"loan_id":180,"student_id":20,"book_id":14,"loan_date":"2026-06-08","return_date":"2026-06-18"},{"loan_id":181,"student_id":10,"book_id":7,"loan_date":"2026-06-08","return_date":"2026-06-17"},{"loan_id":182,"student_id":3,"book_id":18,"loan_date":"2026-06-08","return_date":"2026-06-18"},{"loan_id":183,"student_id":5,"book_id":10,"loan_date":"2026-06-08","return_date":"2026-06-18"},{"loan_id":184,"student_id":12,"book_id":7,"loan_date":"2026-06-08","return_date":"2026-06-16"},{"loan_id":185,"student_id":7,"book_id":6,"loan_date":"2026-06-09","return_date":"2026-06-18"},{"loan_id":186,"student_id":11,"book_id":20,"loan_date":"2026-06-10","return_date":null},{"loan_id":187,"student_id":18,"book_id":12,"loan_date":"2026-06-10","return_date":"2026-06-18"},{"loan_id":188,"student_id":1,"book_id":13,"loan_date":"2026-06-10","return_date":"2026-06-18"},{"loan_id":189,"student_id":31,"book_id":5,"loan_date":"2026-06-10","return_date":null},{"loan_id":190,"student_id":8,"book_id":4,"loan_date":"2026-06-11","return_date":null},{"loan_id":191,"student_id":28,"book_id":4,"loan_date":"2026-06-14","return_date":"2026-06-18"},{"loan_id":192,"student_id":22,"book_id":13,"loan_date":"2026-06-14","return_date":"2026-06-18"},{"loan_id":193,"student_id":20,"book_id":3,"loan_date":"2026-06-14","return_date":null},{"loan_id":194,"student_id":30,"book_id":9,"loan_date":"2026-06-14","return_date":"2026-06-18"},{"loan_id":195,"student_id":3,"book_id":24,"loan_date":"2026-06-14","return_date":"2026-06-18"},{"loan_id":196,"student_id":23,"book_id":23,"loan_date":"2026-06-15","return_date":"2026-06-18"},{"loan_id":197,"student_id":2,"book_id":11,"loan_date":"2026-06-15","return_date":"2026-06-18"},{"loan_id":198,"student_id":5,"book_id":8,"loan_date":"2026-06-15","return_date":"2026-06-18"},{"loan_id":199,"student_id":2,"book_id":15,"loan_date":"2026-06-15","return_date":"2026-06-18"},{"loan_id":200,"student_id":21,"book_id":5,"loan_date":"2026-06-15","return_date":"2026-06-18"}]};
+const MONTH_HE = {"01":"ינואר","02":"פברואר","03":"מרץ","04":"אפריל","05":"מאי","06":"יוני","07":"יולי","08":"אוגוסט","09":"ספטמבר","10":"אוקטובר","11":"נובמבר","12":"דצמבר"};
+const CLASS_COLORS = {"י1":"#6CB4E4","י2":"#1F6FB2","יא1":"#F2B33D","יא2":"#C9771A","יב1":"#7FC48F","יב2":"#2E8A4F"};
+const S = Object.fromEntries(D.students.map(s => [s.student_id, s]));
+const B = Object.fromEntries(D.books.map(b => [b.book_id, b]));
+const C = Object.fromEntries(D.classes.map(c => [c.class_id, c]));
+const classNames = D.classes.map(c => c.class_name);
+// the JOIN: one flat row per loan
+const flat = D.loans.map(l => {
+  const s = S[l.student_id], b = B[l.book_id], c = C[s.class_id];
+  return { ...l, student: s.first_name + " " + s.last_name, class_name: c.class_name, grade: c.grade,
+           title: b.title, author: b.author, genre: b.genre, month: l.loan_date.slice(0, 7) };
+});
+const months = [...new Set(flat.map(r => r.month))].sort();
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const monthLabel = m => MONTH_HE[m.slice(5)] + " " + m.slice(2, 4);
+
+// facts
+const notReturned = D.loans.filter(l => !l.return_date).length;
+document.getElementById("facts").innerHTML = [
+  [D.loans.length, "השאלות"], [D.students.length, "תלמידים"], [D.classes.length, "כיתות"],
+  [D.books.length, "ספרים"], [months.length, "חודשים"], [notReturned, "לא הוחזרו"]
+].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join("");
+
+// ---------- data tables ----------
+const TABLES = {
+  classes: { label: "classes · כיתות", rows: D.classes, cols: ["class_id", "class_name", "grade", "class_no", "homeroom_teacher"] },
+  students: { label: "students · תלמידים", rows: D.students, cols: ["student_id", "first_name", "last_name", "class_id", "phone"] },
+  books: { label: "books · ספרים", rows: D.books, cols: ["book_id", "title", "author", "genre", "copies"] },
+  loans: { label: "loans · השאלות", rows: D.loans, cols: ["loan_id", "student_id", "book_id", "loan_date", "return_date"] },
+};
+const numCols = new Set(["class_id", "grade", "class_no", "student_id", "book_id", "copies", "loan_id", "loan_date", "return_date", "phone"]);
+function showTable(key) {
+  const t = TABLES[key];
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === key));
+  document.getElementById("dataTable").innerHTML =
+    `<thead><tr>${t.cols.map(c => `<th dir="ltr">${c}</th>`).join("")}</tr></thead><tbody>` +
+    t.rows.map(r => `<tr>${t.cols.map(c => r[c] === null ? `<td class="null">NULL</td>` :
+      `<td class="${numCols.has(c) ? "n" : ""}">${esc(r[c])}</td>`).join("")}</tr>`).join("") + "</tbody>";
+  document.getElementById("dataCap").textContent = `${t.rows.length} רשומות · ${t.cols.length} שדות`;
+}
+document.getElementById("tabs").innerHTML = Object.entries(TABLES).map(([k, t]) =>
+  `<button type="button" role="tab" data-k="${k}">${t.label}</button>`).join("");
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => showTable(b.dataset.k));
+showTable("loans");
+
+// ---------- pivot ----------
+function pivot(rowKey, rowsOrder) {
+  const m = new Map();
+  for (const r of flat) {
+    const k = r[rowKey];
+    if (!m.has(k)) m.set(k, Object.fromEntries(classNames.map(c => [c, 0])));
+    m.get(k)[r.class_name]++;
+  }
+  let rows = (rowsOrder || [...m.keys()]).map(k => ({ key: k, cells: m.get(k) || Object.fromEntries(classNames.map(c => [c, 0])) }));
+  rows.forEach(r => r.total = classNames.reduce((a, c) => a + r.cells[c], 0));
+  return rows;
+}
+function renderPivot(el, rows, rowLabel, heat) {
+  const max = Math.max(...rows.flatMap(r => classNames.map(c => r.cells[c])));
+  const colTot = Object.fromEntries(classNames.map(c => [c, rows.reduce((a, r) => a + r.cells[c], 0)]));
+  const grand = rows.reduce((a, r) => a + r.total, 0);
+  const grades = [["י", 2], ["יא", 2], ["יב", 2]];
+  const bg = v => heat && v ? `style="background:color-mix(in srgb, var(--accent) ${Math.round(8 + 52 * v / max)}%, transparent)"` : "";
+  el.innerHTML = `<thead><tr><th class="rl" rowspan="2">${rowLabel}</th>${grades.map(([g, n]) => `<th class="grp" colspan="${n}">שכבה ${g}</th>`).join("")}<th rowspan="2">סה״כ</th></tr>
+    <tr>${classNames.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${esc(r.key)}</td>${classNames.map(c => `<td class="c${r.cells[c] ? "" : " z"}" ${bg(r.cells[c])}>${r.cells[c]}</td>`).join("")}<td class="c tot">${r.total}</td></tr>`).join("") +
+    `<tr class="tot"><td>סה״כ</td>${classNames.map(c => `<td class="c">${colTot[c]}</td>`).join("")}<td class="c">${grand}</td></tr></tbody>`;
+  return { colTot, grand };
+}
+let heat = true;
+function drawBooksPivot() {
+  const key = document.getElementById("pvRows").value;
+  const label = { title: "ספר", genre: "ז׳אנר", author: "מחבר" }[key];
+  let rows = pivot(key);
+  if (document.getElementById("pvSort").value === "total") rows.sort((a, b) => b.total - a.total || a.key.localeCompare(b.key, "he"));
+  else rows.sort((a, b) => a.key.localeCompare(b.key, "he"));
+  const { colTot } = renderPivot(document.getElementById("pivot"), rows, label, heat);
+  const top = rows.filter(r => r.total === rows[0].total).map(r => r.key);
+  const topClass = classNames.reduce((a, c) => colTot[c] > colTot[a] ? c : a);
+  const lowClass = classNames.reduce((a, c) => colTot[c] < colTot[a] ? c : a);
+  const byGrade = g => D.classes.filter(c => c.grade === g).reduce((a, c) => a + colTot[c.class_name], 0);
+  document.getElementById("pvInsights").innerHTML = [
+    `ה${label === "ספר" ? "ספר" : label} עם הכי הרבה השאלות: <b>${top.map(esc).join("</b> ו־<b>")}</b> (${rows[0].total}).`,
+    `הכיתה שמשאילה הכי הרבה: <b>${topClass}</b> (${colTot[topClass]}); הכי מעט: <b>${lowClass}</b> (${colTot[lowClass]}).`,
+    `לפי שכבות: י׳ ${byGrade(10)}, י״א ${byGrade(11)}, י״ב ${byGrade(12)} השאלות.`
+  ].map(t => `<li>${t}</li>`).join("");
+}
+document.getElementById("pvRows").onchange = drawBooksPivot;
+document.getElementById("pvSort").onchange = drawBooksPivot;
+document.getElementById("pvHeat").onclick = e => { heat = !heat; e.currentTarget.setAttribute("aria-pressed", heat); drawBooksPivot(); };
+drawBooksPivot();
+
+// month × class
+const mRows = pivot("month", months);
+mRows.forEach(r => r.key = monthLabel(r.key));
+renderPivot(document.getElementById("pivotMonth"), mRows, "חודש", true);
+const mt = mRows.map(r => r.total);
+const half1 = mt.slice(0, 5).reduce((a, b) => a + b, 0), half2 = mt.slice(5).reduce((a, b) => a + b, 0);
+document.getElementById("trend").innerHTML = [
+  `ההשאלות עולות בכל חודש: מ־<b>${mt[0]}</b> בספטמבר ל־<b>${mt[mt.length - 1]}</b> ביוני — פי ${(mt[mt.length - 1] / mt[0]).toFixed(1)}.`,
+  `בחצי השני של השנה (פברואר–יוני) היו ${half2} השאלות, לעומת ${half1} בחצי הראשון.`,
+  (() => { const g = (grade, m) => flat.filter(r => r.grade === grade && r.month === m).length;
+            const apr = months.find(m => m.endsWith("-04")), jun = months[months.length - 1];
+            return `בשכבה י״ב ההשאלות ירדו מ־${g(12, apr)} באפריל ל־${g(12, jun)} ביוני (תקופת הבגרויות), ובשכבה י״א עלו מ־${g(11, apr)} ל־${g(11, jun)}.`; })()
+].map(t => `<li>${t}</li>`).join("");
+
+// ---------- 3D bar chart (canvas, orthographic, painter's algorithm) ----------
+const cv = document.getElementById("c3d"), ctx = cv.getContext("2d"), tip = document.getElementById("tip");
+const grid = months.map(m => classNames.map(c => flat.filter(r => r.month === m && r.class_name === c).length));
+const maxV = Math.max(...grid.flat());
+const yMax = Math.ceil(maxV / 2) * 2;
+const NX = months.length, NZ = classNames.length, BAR = 0.62, HMAX = 4.2;
+let yaw = -0.62, pitch = 0.5, showVals = false, spinning = false, faces = [], dpr = 1;
+document.getElementById("legend").innerHTML = classNames.map(c => `<span><i style="background:${CLASS_COLORS[c]}"></i>${c}</span>`).join("");
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#888";
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const k = x => Math.max(0, Math.min(255, Math.round(f >= 1 ? x + (255 - x) * (f - 1) : x * f)));
+  return `rgb(${k(r)},${k(g)},${k(b)})`;
+}
+function proj(x, y, z) {   // world -> [screenX, screenY, depth]
+  const cx = x - (NX - 1) / 2, cz = z - (NZ - 1) / 2;
+  const xr = cx * Math.cos(yaw) - cz * Math.sin(yaw);
+  const zr = cx * Math.sin(yaw) + cz * Math.cos(yaw);
+  const up = y * Math.cos(pitch) + zr * Math.sin(pitch);
+  const depth = zr * Math.cos(pitch) - y * Math.sin(pitch);
+  return [xr, up, depth];
+}
+function draw() {
+  const W = cv.clientWidth, H = cv.clientHeight;
+  dpr = window.devicePixelRatio || 1;
+  if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const R = Math.hypot(NX / 2 + 0.6, NZ / 2 + 0.6, HMAX / 2);
+  const sc = Math.min(W, H * 1.25) / (2 * R + 1.2);
+  const ox = W / 2, oy = H * 0.56 + HMAX * sc * 0.18;
+  const P = (x, y, z) => { const [a, b, d] = proj(x, y, z); return [ox + a * sc, oy - b * sc, d]; };
+  const ink = css("--ink"), muted = css("--muted"), line = css("--line");
+  const ys = v => v / yMax * HMAX;
+  // floor + back walls (the two walls farthest from the viewer)
+  const x0 = -0.6, x1 = NX - 0.4, z0 = -0.6, z1 = NZ - 0.4;
+  const corners = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
+  const far = corners.reduce((a, c) => proj(c[0], 0, c[1])[2] > proj(a[0], 0, a[1])[2] ? c : a);
+  const nb = corners.filter(c => (c[0] === far[0]) !== (c[1] === far[1]));
+  ctx.lineWidth = 1;
+  ctx.fillStyle = css("--soft");
+  ctx.beginPath(); corners.forEach((c, i) => { const p = P(c[0], 0, c[1]); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = line;
+  for (let i = 0; i <= NX; i++) { const a = P(i - 0.5, 0, z0), b = P(i - 0.5, 0, z1); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+  for (let j = 0; j <= NZ; j++) { const a = P(x0, 0, j - 0.5), b = P(x1, 0, j - 0.5); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+  ctx.font = "12px " + css("--font-mono"); ctx.fillStyle = muted; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  for (let v = 0; v <= yMax; v += 2) {
+    const h = ys(v), f = P(far[0], h, far[1]);
+    nb.forEach(c => { const p = P(c[0], h, c[1]); ctx.beginPath(); ctx.moveTo(f[0], f[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); });
+    const lab = P(nb[0][0], h, nb[0][1]);
+    ctx.fillText(v, lab[0] - 6, lab[1]);
+  }
+  const top = P(far[0], HMAX, far[1]), bot = P(far[0], 0, far[1]);
+  ctx.strokeStyle = muted; ctx.beginPath(); ctx.moveTo(bot[0], bot[1]); ctx.lineTo(top[0], top[1]); ctx.stroke();
+  // axis labels on the near edges
+  ctx.font = "600 13px " + css("--font-body"); ctx.fillStyle = ink; ctx.textAlign = "center";
+  const nearZ = proj((NX - 1) / 2, 0, z0)[2] < proj((NX - 1) / 2, 0, z1)[2] ? z0 - 0.55 : z1 + 0.55;
+  months.forEach((m, i) => { const p = P(i, 0, nearZ); ctx.fillText(monthLabel(m), p[0], p[1]); });
+  const nearX = proj(x0, 0, (NZ - 1) / 2)[2] < proj(x1, 0, (NZ - 1) / 2)[2] ? x0 - 0.6 : x1 + 0.6;
+  classNames.forEach((c, j) => { const p = P(nearX, 0, j); ctx.fillStyle = shade(CLASS_COLORS[c], 0.8); ctx.fillText(c, p[0], p[1]); });
+  ctx.fillStyle = muted; ctx.font = "12px " + css("--font-body");
+  ctx.fillText("מספר השאלות", top[0], top[1] - 14);
+  // bars
+  const bars = [];
+  months.forEach((m, i) => classNames.forEach((c, j) => bars.push({ i, j, v: grid[i][j], c, d: proj(i, 0, j)[2] })));
+  bars.sort((a, b) => b.d - a.d);
+  faces = [];
+  for (const bar of bars) {
+    if (!bar.v) continue;
+    const h = ys(bar.v), a = BAR / 2, x = bar.i, z = bar.j;
+    const v = (dx, y, dz) => [x + dx, y, z + dz];
+    const fs = [
+      { pts: [v(-a, 0, -a), v(a, 0, -a), v(a, h, -a), v(-a, h, -a)], f: 0.78 },
+      { pts: [v(-a, 0, a), v(a, 0, a), v(a, h, a), v(-a, h, a)], f: 0.78 },
+      { pts: [v(-a, 0, -a), v(-a, 0, a), v(-a, h, a), v(-a, h, -a)], f: 0.62 },
+      { pts: [v(a, 0, -a), v(a, 0, a), v(a, h, a), v(a, h, -a)], f: 0.62 },
+      { pts: [v(-a, h, -a), v(a, h, -a), v(a, h, a), v(-a, h, a)], f: 1.18, top: true },
+    ].map(fc => ({ ...fc, d: fc.pts.reduce((s, p) => s + proj(...p)[2], 0) / 4 }));
+    fs.sort((p, q) => q.d - p.d);
+    for (const fc of fs) {
+      const sp = fc.pts.map(p => P(...p));
+      ctx.beginPath(); sp.forEach((p, k) => k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();
+      ctx.fillStyle = shade(CLASS_COLORS[bar.c], fc.f); ctx.fill();
+      ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.stroke();
+      faces.push({ sp, bar });
+    }
+    if (showVals) {
+      const p = P(x, h, z); ctx.fillStyle = ink; ctx.font = "700 12px " + css("--font-mono"); ctx.textAlign = "center";
+      ctx.fillText(bar.v, p[0], p[1] - 10);
+    }
+  }
+}
+function inside(pt, poly) {
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+let drag = null;
+cv.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, yaw, pitch }; cv.setPointerCapture(e.pointerId); tip.style.display = "none"; });
+cv.addEventListener("pointerup", () => drag = null);
+cv.addEventListener("pointermove", e => {
+  const r = cv.getBoundingClientRect(), pt = [e.clientX - r.left, e.clientY - r.top];
+  if (drag) {
+    yaw = drag.yaw + (e.clientX - drag.x) * 0.01;
+    pitch = Math.max(0.12, Math.min(1.25, drag.pitch + (e.clientY - drag.y) * 0.006));
+    draw(); return;
+  }
+  const hit = [...faces].reverse().find(f => inside(pt, f.sp));
+  if (hit) {
+    const b = hit.bar;
+    tip.textContent = `${b.c} · ${monthLabel(months[b.i])}: ${b.v} השאלות`;
+    tip.style.left = pt[0] + "px"; tip.style.top = pt[1] + "px"; tip.style.display = "block";
+  } else tip.style.display = "none";
+});
+cv.addEventListener("pointerleave", () => tip.style.display = "none");
+function loop() { if (!spinning) return; yaw += 0.006; draw(); requestAnimationFrame(loop); }
+document.getElementById("spin").onclick = e => { spinning = !spinning; e.currentTarget.setAttribute("aria-pressed", spinning); if (spinning) loop(); };
+document.getElementById("vals").onclick = e => { showVals = !showVals; e.currentTarget.setAttribute("aria-pressed", showVals); draw(); };
+document.getElementById("resetView").onclick = () => { yaw = -0.62; pitch = 0.5; draw(); };
+window.addEventListener("resize", draw);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+draw();
+</script>
+</body>
+</html>

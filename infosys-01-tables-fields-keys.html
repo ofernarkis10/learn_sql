@@ -154,6 +154,18 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 .mini h3 { font-family: var(--font-mono); font-size: 22px; color: var(--accent); margin-bottom: 6px; text-align: left; }
 .qs { margin: 0; padding-right: 34px; display: flex; flex-direction: column; gap: 18px; font-size: 27px; line-height: 1.4; }
 
+/* fact vs dimension */
+.star { position: relative; width: 1100px; height: 420px; margin: 4px auto 0; direction: ltr; }
+.star svg { position: absolute; inset: 0; }
+.star svg line { stroke: var(--warm); stroke-width: 3; }
+.star .tc { position: absolute; min-width: 0; font-size: 20px; }
+.star .tc .h { font-size: 22px; padding: 6px 14px; }
+.star .tc .r { padding: 4px 14px; }
+.star .tc.fact { border-width: 3px; border-color: var(--warm); }
+.star .tc.fact .h { background: var(--warm); }
+.star .lbl { position: absolute; font-family: var(--font-body); font-size: 19px; font-weight: 700; color: var(--muted); direction: rtl; }
+.data.tight td { padding: 6px 14px; }
+
 .site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
 .site-back:hover,.site-back:focus-visible{text-decoration:underline}
 @media print{.site-back{display:none}}
@@ -185,7 +197,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 <section class="slide cover" id="s1"><div class="in">
 <div class="eyebrow">מקצוע התמחות · יסודות מערכות מידע</div>
 <h1>טבלאות, שדות ומפתחות<span>איך מסדרים נתונים כך שכל עובדה נשמרת פעם אחת</span></h1>
-<p class="lead">נתחיל מגיליון מבולגן של ספריית בית הספר, ונבנה ממנו בסיס נתונים מסודר: שלוש טבלאות, שדות עם סוג, מפתח ראשי לכל טבלה ומפתחות זרים שמחברים ביניהן.</p>
+<p class="lead">נתחיל מגיליון מבולגן של ספריית בית הספר, ונבנה ממנו בסיס נתונים מסודר: שלוש טבלאות, שדות עם סוג, מפתח ראשי לכל טבלה ומפתחות זרים שמחברים ביניהן — ובסוף נראה מה ההבדל בין טבלת עובדות לטבלת ממד.</p>
 <div class="facts">
   <div><b>טבלה</b><span>Table</span></div>
   <div><b>שדה</b><span>Field</span></div>
@@ -194,7 +206,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
   <div><b>מפתח זר</b><span>Foreign Key</span></div>
 </div>
 <div class="notes">מטרת השיעור: התלמידים יוכלו להגדיר טבלה, שדה, רשומה, מפתח ראשי ומפתח זר, ולפרק גיליון מבולגן לטבלאות. אחרי המצגת עובדים על דף העבודה ״מבלגן לטבלאות״. ההמשך הטבעי: ERD וסוגי קשרים (database-05-data-modeling.html).</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">1 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">1 / 22</span></div></section>
 
 <!-- 2 -->
 <section class="slide" id="s2"><div class="in">
@@ -209,7 +221,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 </table>
 <p class="lead">ארבע שורות בלבד, ובכל זאת יש כאן לפחות שש בעיות. התאים האדומים הם רמז. מצאו אותן לפני שעוברים לשקופית הבאה.</p>
 <div class="notes">לתת לכיתה 3–4 דקות בזוגות. שאלה מכוונת: ״נועה לוי בשורה 3 — זו אותה נועה?״ אין דרך לדעת. זה בדיוק הצורך במפתח ראשי. שאלה נוספת: ״הטלפון של נועה השתנה — בכמה מקומות צריך לתקן?״</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">2 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">2 / 22</span></div></section>
 
 <!-- 3 -->
 <section class="slide" id="s3"><div class="in">
@@ -225,7 +237,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 </div>
 <p class="note">כל הבעיות נובעות מאותה סיבה: בטבלה אחת מעורבבים שלושה ״דברים״ שונים — תלמידים, ספרים והשאלות.</p>
 <div class="notes">בעיה 6 נקראת ״אנומליית עדכון״. יש עוד שתיים: אי אפשר להוסיף ספר חדש לקטלוג לפני שמישהו השאיל אותו (אנומליית הוספה), ואם מוחקים את ההשאלה היחידה של דניאל — נעלם כל המידע עליו (אנומליית מחיקה).</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">3 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">3 / 22</span></div></section>
 
 <!-- 4 -->
 <section class="slide" id="s4"><div class="in">
@@ -245,7 +257,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 </div>
 <p class="note">ב־Northwind: <code>customers</code> ו־<code>products</code> הם ״דברים״, ו־<code>orders</code> הוא אירוע שמחבר לקוח, עובד וחברת משלוחים.</p>
 <div class="notes">טיפ למציאת ישויות בטקסט: שמות העצם בתיאור של הארגון הם מועמדים לטבלאות, והתארים והפרטים עליהם הם מועמדים לשדות. ״התלמיד משאיל ספר״ → תלמיד, ספר, השאלה.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">4 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">4 / 22</span></div></section>
 
 <!-- 5 -->
 <section class="slide" id="s5"><div class="in">
@@ -270,7 +282,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 </div>
 <p class="note">מספר השדות קבוע ונקבע בתכנון. מספר הרשומות משתנה כל הזמן — כל תלמיד חדש הוא רשומה חדשה.</p>
 <div class="notes">באקסל: שדה = עמודה, רשומה = שורה, שורת הכותרות = שמות השדות. ההבדל: בבסיס נתונים לכל שדה יש סוג קבוע, ואי אפשר לכתוב בו ״בערך 5״.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">5 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">5 / 22</span></div></section>
 
 <!-- 6 -->
 <section class="slide" id="s6"><div class="in">
@@ -286,7 +298,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 </table>
 <p class="note"><b>טלפון, מיקוד ותעודת זהות הם טקסט, לא מספר.</b> שומרים בהם אפסים מובילים (050), ואף אחד לא מחבר שני טלפונים. כלל אצבע: אם לא עושים עם זה חשבון — זה טקסט.</p>
 <div class="notes">הסוג הוא חלק מבדיקות השלמות: שדה תאריך לא יקבל ״אתמול״. ב־SQLite הבדיקה רופפת יותר מבמערכות אחרות, אבל בתכנון תמיד מגדירים סוג. ב־Northwind כל התאריכים בפורמט YYYY-MM-DD — זה מה שמאפשר למיין אותם.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">6 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">6 / 22</span></div></section>
 
 <!-- 7 -->
 <section class="slide" id="s7"><div class="in">
@@ -301,7 +313,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 </table>
 <p class="note">ערך נגזר מתיישן: הגיל ששמרנו היום יהיה שגוי בשנה הבאה, ותאריך הלידה נשאר נכון לתמיד.</p>
 <div class="notes">״אטומי״ הוא הדרישה של הצורה הנורמלית הראשונה (1NF), בלי להיכנס למונח עכשיו. כדאי לשאול: ״למה לפצל שם מלא?״ — כדי למיין לפי שם משפחה ולכתוב ״שלום נועה״ במכתב.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">7 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">7 / 22</span></div></section>
 
 <!-- 8 -->
 <section class="slide" id="s8"><div class="in">
@@ -326,7 +338,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 </div>
 <p class="note">ב־Northwind: <code>shipped_date</code> ריק בהזמנות שעוד לא נשלחו, ו־<code>region</code> ריק אצל רוב הלקוחות מחוץ לארה״ב.</p>
 <div class="notes">הטעות הנפוצה בשאילתות: WHERE return_date = NULL מחזיר אפס שורות. משווים ל־NULL רק עם IS NULL / IS NOT NULL. ב־COUNT(return_date) ערכי NULL לא נספרים.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">8 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">8 / 22</span></div></section>
 
 <!-- 9 -->
 <section class="slide" id="s9"><div class="in">
@@ -340,7 +352,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 </div>
 <p class="note">דוגמאות מהחיים: מספר תעודת זהות, מספר רישוי של רכב, מספר הזמנה בחשבונית, ברקוד של מוצר.</p>
 <div class="notes">לכל טבלה יש מפתח ראשי אחד בדיוק (שיכול להיות מורכב מכמה שדות). בתרשים מסמנים אותו בקו תחתון או במילה PK / בציור מפתח.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">9 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">9 / 22</span></div></section>
 
 <!-- 10 -->
 <section class="slide" id="s10"><div class="in">
@@ -360,7 +372,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
   <div class="card"><h3>מפתח מלאכותי <span class="en">Surrogate Key</span></h3><p>מספר רץ שבסיס הנתונים ממציא. אין לו משמעות, ולכן אין סיבה שישתנה.</p></div>
 </div>
 <div class="notes">למה לא ת״ז? פרטיות (שומרים אותו רק אם חייבים, ולא מפזרים אותו בכל טבלה כמפתח זר), תלמידים בלי ת״ז ישראלית, וטעויות הקלדה. ב־Northwind רוב המפתחות מלאכותיים (product_id), אבל customer_id הוא קוד טקסט כמו ALFKI.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">10 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">10 / 22</span></div></section>
 
 <!-- 11 -->
 <section class="slide" id="s11"><div class="in">
@@ -386,7 +398,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 </div>
 <p class="note">אפשר גם להוסיף מפתח מלאכותי <code>reg_id</code>. אז צריך להגדיר את הזוג כ־<code>UNIQUE</code>, אחרת הכפילות תיכנס.</p>
 <div class="notes">טבלת הרשמות היא ״טבלת קישור״ (junction) — היא מממשת קשר רבים־לרבים בין תלמידים לחוגים. סוגי הקשרים יידונו בשיעור על ERD.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">11 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">11 / 22</span></div></section>
 
 <!-- 12 -->
 <section class="slide" id="s12"><div class="in">
@@ -418,7 +430,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 </div>
 <p class="note">החץ יוצא מהמפתח הזר ומגיע למפתח הראשי. תלמיד אחד יכול להופיע בהרבה השאלות (1 ל־N), ולכן המפתח הזר, בניגוד למפתח הראשי, <b>יכול לחזור</b>.</p>
 <div class="notes">שם המפתח הזר בדרך כלל זהה לשם המפתח הראשי שהוא מצביע עליו — כך קל לראות את הקשר. חריג ב־Northwind: orders.ship_via מצביע על shippers.shipper_id.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">12 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">12 / 22</span></div></section>
 
 <!-- 13 -->
 <section class="slide" id="s13"><div class="in">
@@ -432,7 +444,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 </div>
 <p class="note">זה הפתרון לבעיה 6 מהגיליון: כל עובדה נשמרת פעם אחת, וכל השאר מצביעים עליה.</p>
 <div class="notes">בדף ״מה זה בסיס נתונים״ (database-04) יש ניסיון אמיתי לשבור FOREIGN KEY ב־SQLite והודעת השגיאה. אפשר להגדיר גם ON DELETE CASCADE — מחיקת התלמיד מוחקת את ההשאלות שלו — אבל זו החלטה עסקית ולא ברירת מחדל.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">13 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">13 / 22</span></div></section>
 
 <!-- 14 -->
 <section class="slide" id="s14"><div class="in">
@@ -449,7 +461,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 </table>
 <p class="note">שדה יכול להיות גם וגם: ב־<code>order_details</code> כל אחד מהשדות <code>order_id</code> ו־<code>product_id</code> הוא מפתח זר, ויחד הם המפתח הראשי.</p>
 <div class="notes">שאלה לכיתה: האם employees.reports_to ב־Northwind הוא מפתח זר? כן — הוא מצביע על employees.employee_id באותה טבלה (המנהל של העובד). זה קשר עצמי.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">14 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">14 / 22</span></div></section>
 
 <!-- 15 -->
 <section class="slide" id="s15"><div class="in">
@@ -466,7 +478,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 </table>
 <p class="note">כל <code>JOIN</code> שכתבתם ב־SQL הלך בדיוק בדרך הזאת: <code>ON orders.customer_id = customers.customer_id</code> — מפתח זר שווה למפתח ראשי.</p>
 <div class="notes">כדאי לפתוח לצד השקופית את ״מבנה הטבלאות של Northwind״ (database-02). שאלה: למה אין בטבלת orders את שם הלקוח? כי הוא כבר ב־customers, ו־customer_id מספיק.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">15 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">15 / 22</span></div></section>
 
 <!-- 16 -->
 <section class="slide" id="s16"><div class="in">
@@ -485,7 +497,7 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 </div>
 <p class="note">אלה בדיוק הצעדים של דף העבודה. בצעד 5 שואלים על כל שדה: ״אם הערך הזה משתנה — בכמה שורות צריך לתקן?״ התשובה הנכונה היא תמיד: באחת.</p>
 <div class="notes">צעד 1 הוא הקשה ביותר. לעזור בשאלה: ״מה קורה כאן?״ — הפועל (״משאיל״) הוא בדרך כלל טבלת האירוע, ושמות העצם סביבו הם הישויות.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">16 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">16 / 22</span></div></section>
 
 <!-- 17 -->
 <section class="slide" id="s17"><div class="in">
@@ -507,7 +519,48 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 </div>
 <p class="note">הוסתרו כאן הטלפון והמחבר כדי שהכול ייכנס, אבל הם שם: הטלפון פעם אחת לכל תלמיד ב־<code>students</code>, והמחבר פעם אחת לכל ספר ב־<code>books</code>. השם ״נועה לוי״ חוזר, אבל אלה שתי תלמידות — והמפתח מבדיל ביניהן.</p>
 <div class="notes">שאלות לכיתה: (1) מי מחזיקה עכשיו את ״1984״? — loan 2, student 1, נועה מיא2. (2) מה עשינו עם שני הטלפונים של דניאל? החלטה: שדה phone אחד (הראשי), או שדה phone2, או טבלת phones נפרדת אם מספר הטלפונים לא מוגבל. (3) אם לספרייה יש שני עותקים של אותו ספר — צריך טבלת copies. זה אתגר טוב לתלמידים חזקים.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">17 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">17 / 22</span></div></section>
+
+<!-- fact vs dimension 1 -->
+<section class="slide" id="fact"><div class="in">
+<div class="eyebrow">שני תפקידים של טבלה · Fact · Dimension</div>
+<h2>טבלת עובדות מול טבלת ממד</h2>
+<table class="data wide">
+<tr><th style="width:19%"></th><th style="width:40%">טבלת עובדות <span class="en">Fact</span></th><th>טבלת ממד <span class="en">Dimension</span></th></tr>
+<tr><td><b>מה היא שומרת</b></td><td><b>אירועים ומדידות</b> — ״מה קרה״: השאלה, מכירה, משחק</td><td><b>תיאור</b> — ״מי, מה, איפה, מתי״: תלמיד, ספר, לקוח, תאריך</td></tr>
+<tr><td><b>בספרייה</b></td><td><code>loans</code></td><td><code>students</code>, <code>books</code></td></tr>
+<tr><td><b>השדות</b></td><td>הרבה מפתחות זרים, ועוד מספרים למדידה: כמות, מחיר, ימי השאלה</td><td>מפתח ראשי, ועוד שדות תיאור (בעיקר טקסט): שם, כיתה, מחבר, קטגוריה</td></tr>
+<tr><td><b>מספר השורות</b></td><td>הרבה, וגדלה כל יום — כל אירוע הוא שורה</td><td>מעט יחסית, ומשתנה לאט</td></tr>
+<tr><td><b>בשאילתה</b></td><td>מה ש<b>סוכמים וסופרים</b>: <code>SUM</code>, <code>COUNT</code>, <code>AVG</code></td><td>מה ש<b>מקבצים ומסננים</b> לפיו: <code>GROUP BY</code>, <code>WHERE</code></td></tr>
+</table>
+<p class="note"><b>הגרעין</b> (Grain) של טבלת עובדות הוא התשובה לשאלה ״מה היא שורה אחת?״. ב־<code>loans</code>: השאלה אחת של ספר אחד לתלמיד אחד. מחליטים עליו ראשון, לפני שבוחרים שדות.</p>
+<div class="notes">מבחן מהיר לתלמידים: אם הטבלה עונה על ״כמה?״ — היא עובדות; אם היא עונה על ״לפי מה?״ — היא ממד. השאלה ״כמה ספרים השאילו בכל כיתה?״ = COUNT על loans (עובדות), GROUP BY class מ־students (ממד). אותם מפתחות ראשיים וזרים מהשקפים הקודמים הם מה שמחבר בין השתיים: טבלת העובדות מחזיקה את המפתחות הזרים, והממדים את המפתחות הראשיים.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">18 / 22</span></div></section>
+
+<!-- fact vs dimension 2 -->
+<section class="slide" id="star"><div class="in">
+<div class="eyebrow">מודל כוכב · Star Schema</div>
+<h2>הספרייה כמודל כוכב: עובדות במרכז, ממדים מסביב</h2>
+<div class="star">
+  <svg width="1100" height="420" viewBox="0 0 1100 420" aria-hidden="true">
+    <line x1="550" y1="250" x2="200" y2="250"/><line x1="550" y1="250" x2="900" y2="250"/>
+    <line x1="550" y1="250" x2="550" y2="60"/>
+  </svg>
+  <div class="tc" style="left:375px;top:0px;width:350px"><div class="h">dates</div>
+    <div class="r"><span><span class="tag pk">PK</span>date</span></div><div class="r"><span>month · weekday · school_year</span></div></div>
+  <div class="tc" style="left:0px;top:165px;width:310px"><div class="h">students</div>
+    <div class="r"><span><span class="tag pk">PK</span>student_id</span></div><div class="r"><span>first_name · last_name</span></div><div class="r"><span>class · grade</span></div><div class="r"><span>phone</span></div></div>
+  <div class="tc fact" style="left:385px;top:135px;width:330px"><div class="h">loans</div>
+    <div class="r"><span><span class="tag pk">PK</span>loan_id</span></div>
+    <div class="r"><span><span class="tag fk">FK</span>student_id</span></div><div class="r"><span><span class="tag fk">FK</span>book_id</span></div>
+    <div class="r"><span><span class="tag fk">FK</span>loan_date</span></div><div class="r"><span>return_date</span></div>
+    <div class="r"><span>days_out</span></div></div>
+  <div class="tc" style="left:790px;top:165px;width:310px"><div class="h">books</div>
+    <div class="r"><span><span class="tag pk">PK</span>book_id</span></div><div class="r"><span>title</span></div><div class="r"><span>author</span></div></div>
+</div>
+<p class="note"><b>שאלה:</b> ״כמה ספרים השאילה כל כיתה בכל חודש?״ = <code>COUNT</code> על העובדות (<code>loans</code>), וקיבוץ לפי שני ממדים: <code>class</code> מ־<code>students</code> ו־<code>month</code> מ־<code>dates</code>. <code>days_out</code> הוא מדד: כמה ימים הספר היה בחוץ.</p>
+<div class="notes">טבלת התאריכים היא ממד שלא היה בגיליון המקורי: מוסיפים אותה כדי לקבץ לפי חודש, יום בשבוע או שנת לימודים בלי לחשב כל פעם מתאריך ההשאלה. days_out מחושב מ־return_date פחות loan_date (ב־Power BI כעמודה מחושבת). אותו מבנה ב־Northwind: order_details/orders במרכז, ו־products, customers, employees, shippers ותאריכים מסביב — ההסבר המלא בדף ״מודל נתונים: מ־ERD ועד מודל כוכב״ (database-05-data-modeling.html). שאלה לכיתה: בליגת הכדורגל מדף העבודה — מה העובדות ומה הממדים? (שערים/משחקים = עובדות; שחקנים, קבוצות, תאריכים = ממדים).</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">19 / 22</span></div></section>
 
 <!-- 18 -->
 <section class="slide" id="s18"><div class="in">
@@ -541,13 +594,13 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 </div>
 <p class="note">סדר היצירה חשוב: קודם הטבלאות שמצביעים עליהן (<code>students</code>, <code>books</code>), ורק אחר כך <code>loans</code> שמצביעה עליהן.</p>
 <div class="notes">אפשר להריץ את זה ב־sqliteonline.com או ב־DB Browser for SQLite. ב־SQLite צריך להפעיל PRAGMA foreign_keys = ON; כדי שהבדיקה של המפתח הזר תפעל.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">18 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">20 / 22</span></div></section>
 
 <!-- 19 -->
 <section class="slide" id="s19"><div class="in">
 <div class="eyebrow">סיכום</div>
 <h2>מילון מושגים</h2>
-<table class="data wide">
+<table class="data wide tight">
 <tr><th style="width:20%">מושג</th><th style="width:20%">באנגלית</th><th>הגדרה</th></tr>
 <tr><td><b>ישות</b></td><td class="ltr">Entity</td><td>סוג של דבר או אירוע שהארגון שומר עליו מידע</td></tr>
 <tr><td><b>טבלה</b></td><td class="ltr">Table</td><td>אוסף הרשומות על ישות אחת</td></tr>
@@ -558,23 +611,26 @@ pre.sql .k { color: var(--accent); font-weight: 600; } pre.sql .c { color: var(-
 <tr><td><b>מפתח מורכב</b></td><td class="ltr">Composite Key</td><td>מפתח ראשי שבנוי מכמה שדות יחד</td></tr>
 <tr><td><b>מפתח זר</b></td><td class="ltr">Foreign Key</td><td>שדה שהערך שלו חייב להופיע כמפתח ראשי בטבלה אחרת</td></tr>
 <tr><td><b>שלמות הפניה</b></td><td class="ltr">Referential Integrity</td><td>כל מפתח זר מצביע על רשומה שקיימת</td></tr>
+<tr><td><b>טבלת עובדות</b></td><td class="ltr">Fact Table</td><td>אירועים ומדידות — מה שסוכמים (השאלות, מכירות)</td></tr>
+<tr><td><b>טבלת ממד</b></td><td class="ltr">Dimension Table</td><td>תיאור הישויות — מה שמקבצים לפיו (תלמידים, מוצרים)</td></tr>
 </table>
 <div class="notes">כדאי להדפיס את השקופית הזו (תצוגת ״מסמך״ → הדפסה) ולתת לתלמידים לצד דף העבודה.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">19 / 20</span></div></section>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">21 / 22</span></div></section>
 
 <!-- 20 -->
 <section class="slide" id="s20"><div class="in">
 <div class="eyebrow">בדיקה עצמית</div>
-<h2>חמש שאלות לסיום</h2>
+<h2>שש שאלות לסיום</h2>
 <ol class="qs">
   <li>בטבלת <code>products</code> יש 77 שורות ו־10 עמודות. כמה רשומות יש בה, וכמה שדות?</li>
   <li>למה שם המוצר לא מתאים להיות מפתח ראשי, גם אם היום כל השמות שונים?</li>
   <li>בטבלה <code>orders</code> הערך <code>customer_id = 'QUICK'</code> מופיע 28 פעמים. האם זה תקין? למה?</li>
   <li>בטבלת עובדים יש שדה ״גיל״. מה הבעיה, ובמה כדאי להחליף אותו?</li>
+  <li>בדוגמת הספרייה, איזו טבלה היא טבלת עובדות ואילו הן טבלאות ממד? איך יודעים?</li>
   <li>חנות שומרת בטבלה אחת: מספר הזמנה, שם לקוח, טלפון לקוח, שם מוצר, מחיר, כמות. לאילו טבלאות תפרקו אותה?</li>
 </ol>
-<div class="notes">תשובות: (1) 77 רשומות, 10 שדות. (2) שם יכול להשתנות (מיתוג מחדש) ועלול לחזור בעתיד; מפתח חייב להיות קבוע וייחודי לתמיד. (3) תקין — customer_id ב־orders הוא מפתח זר, ומפתח זר יכול לחזור: ללקוח QUICK-Stop יש 28 הזמנות. (4) ערך נגזר שמתיישן; שומרים birth_date. (5) customers, products, orders, order_items (מפתח מורכב order_id + product_id, עם quantity ומחיר בזמן ההזמנה) — בדיוק כמו Northwind.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">20 / 20</span></div></section>
+<div class="notes">תשובות: (1) 77 רשומות, 10 שדות. (2) שם יכול להשתנות (מיתוג מחדש) ועלול לחזור בעתיד; מפתח חייב להיות קבוע וייחודי לתמיד. (3) תקין — customer_id ב־orders הוא מפתח זר, ומפתח זר יכול לחזור: ללקוח QUICK-Stop יש 28 הזמנות. (4) ערך נגזר שמתיישן; שומרים birth_date. (5) loans היא עובדות — כל שורה היא אירוע, יש בה מפתחות זרים ותאריכים, והיא גדלה כל הזמן; students ו־books הן ממדים שמתארים מי ומה. (6) customers, products, orders, order_items (מפתח מורכב order_id + product_id, עם quantity ומחיר בזמן ההזמנה) — בדיוק כמו Northwind.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">22 / 22</span></div></section>
 
 </div></main>
 
