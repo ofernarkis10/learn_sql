@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מדריך ביצוע: איך עושים הערכה חלופית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 44px); display: flex; flex-direction: column; gap: 30px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(28px, 4vw, 42px); }
+h2 { font-size: 26px; color: var(--accent); }
+h3 { font-size: 20px; font-weight: 500; }
+p { margin: 0; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--font-mono); font-size: .86em; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+code { background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--mark); }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 3px double var(--line); padding-bottom: 20px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 75ch; }
+section { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
+ul, ol { margin: 0; padding-inline-start: 22px; }
+li { margin-block: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: right; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 700; }
+.tbl-wrap { overflow-x: auto; }
+td.num, th.num { direction: ltr; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { border-inline-start: 4px solid var(--brand-yellow); background: var(--warm-soft); padding: 10px 14px; border-radius: 6px; }
+.source { font-size: 14px; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.stat { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg); }
+.stat b { display: block; font-family: var(--font-display); font-size: 21px; color: var(--accent); }
+.stat span { font-size: 14px; color: var(--muted); }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; text-decoration: none; font-size: 15px; background: var(--paper); }
+.toc a:hover { background: var(--accent-soft); }
+.stages { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.stages > li { border: 1px solid var(--line); border-inline-start: 5px solid var(--accent-deco); border-radius: 8px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
+.stages .hd { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.stages .hd b { font-family: var(--font-display); font-size: 20px; }
+.hours { font-family: var(--font-display); font-weight: 700; font-size: 14px; background: var(--mark-bg); color: var(--mark-fg); border-radius: 99px; padding: 1px 11px; white-space: nowrap; }
+.what { font-size: 15.5px; }
+.check { background: var(--accent-soft); border-radius: 8px; padding: 8px 12px; font-size: 15.5px; }
+.check b { color: var(--mark); }
+.links { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.links li { margin: 0; }
+.links a { display: inline-flex; gap: 8px; align-items: baseline; font-weight: 700; text-decoration: none; }
+.links a:hover, .links a:focus-visible { text-decoration: underline; }
+.links span { color: var(--muted); font-weight: 400; font-size: 15px; }
+.checklist { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; }
+.checklist li { margin: 0; padding-inline-start: 26px; position: relative; }
+.checklist li::before { content: "✓"; position: absolute; inset-inline-start: 4px; color: var(--ok); font-weight: 700; }
+@media (max-width: 760px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .checklist { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: #fff; }
+  .sheet { border: 0; padding: 0; }
+  .toc { display: none; }
+}
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media print{.site-back{display:none}}
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#curriculum">→ חזרה לנושא: תוכניות לימודים</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="brand-strip"></div>
+    <div class="eyebrow">מגמת מידע ונתונים · הערכה חלופית · כיתה י׳ · שאלון 784283</div>
+    <h1>מדריך ביצוע: איך עושים הערכה חלופית</h1>
+    <p class="lead">הערכה חלופית היא עבודת החקר של כיתה י׳ — 30% מציון הבגרות במקצוע המוביל. המדריך הזה מרכז את ההוראות של פיקוח המגמה והמחוון הרשמי, ומתרגם אותם לשלבי ביצוע: מה עושים לפני שמתחילים, איך מתקדמים שלב־שלב, מה נמדד בכל שלב, ומה מוריד ציון. כתוב למורה שמנהל את הפרויקט — וגם כמדריך שלבי לתלמידים.</p>
+  </header>
+
+  <nav class="toc" aria-label="תוכן המסמך">
+    <a href="#what">מה זה ולמה</a>
+    <a href="#prepare">לפני שמתחילים</a>
+    <a href="#timeline">לוח זמנים</a>
+    <a href="#steps">ששת השלבים</a>
+    <a href="#rubric">המחוון</a>
+    <a href="#ai">AI בפרויקט</a>
+    <a href="#rules">כללים</a>
+    <a href="#drops">מה מוריד ציון</a>
+    <a href="#checklist">רשימת בדיקה</a>
+    <a href="#docs">קישורים</a>
+  </nav>
+
+  <section id="what">
+    <h2>מה זה ולמה</h2>
+    <div class="stats">
+      <div class="stat"><b>30%</b><span>מהציון הסופי במקצוע המוביל (5 יח״ל)</span></div>
+      <div class="stat"><b>784283</b><span>סמל השאלון — מוזמן מאגף הבחינות</span></div>
+      <div class="stat"><b>200 × 6</b><span>מינימום קובץ הנתונים: שורות ועמודות</span></div>
+      <div class="stat"><b>4 גרפים</b><span>מסוגים שונים, סביב שאלת חקר אחת</span></div>
+    </div>
+    <p>בניגוד למבחן — כאן לומדים דרך עשייה. הפיקוח מתאר זאת כ״למידה עתירת חשיבה״: שאילת שאלות, תכנון שלבי הפתרון, ניסוח השערה, ניתוח, סינתזה של מידע מכמה מקורות, הסקת מסקנות וכתיבת טיעון מנומק — בלמידה פעילה, שיתופית ועם הכלים של המאה ה־21, כולל AI.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>מטרות הלימוד, לפי הפיקוח</th><th>איך זה נראה בפרויקט</th></tr>
+      <tr><td>יישום שיטות מחקר שונות תוך שימוש בכלי AI</td><td>חיפוש וחקירת נושא עם AI, עם אימות והצלבה — ומתועד</td></tr>
+      <tr><td>שימוש במקורות מידע ומאגרי נתונים פתוחים (למ״ס, מוסדות ציבור, עמותות)</td><td>איתור מסד נתונים אמיתי, או איסוף ועריכה של נתונים ממקורות מהימנים</td></tr>
+      <tr><td>שימוש בייצוג מידע (ויזואליזציה)</td><td>הנגשה ויזואלית מתקדמת: גרפים, אינפוגרפיקה, מצגת או תוצר דומה</td></tr>
+    </table></div>
+    <p class="note"><b>ארבעה עקרונות מנחים:</b> ההערכה החלופית היא 30% מהמקצוע המוביל; המשימות אמורות להיות <b>מציאותיות</b> כדי למקסם תועלת; ככל שהתלמידים מעורבים בקביעת שאלת החקר ובתכנון הפתרון — העניין והרלוונטיות גדלים; וחייבת להיות <b>הלימה</b> בין נושא הפרויקט לבין תכני המקצוע המוביל.</p>
+  </section>
+
+  <section id="prepare">
+    <h2>לפני שמתחילים</h2>
+    <p>ניהול התהליך הוא באחריות מנהל בית הספר ורכז המגמה. ארבעה דברים שצריך לטפל בהם כבר בתחילת כיתה י׳:</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>מה</th><th>מי</th><th>מתי ולמה</th></tr>
+      <tr><td>אישור נושא העבודה</td><td>נציג הפיקוח</td><td>בשלב התכנון בתחילת כיתה י׳ — כדי לוודא התאמה לדרישות. פרויקט ייחודי אחר מקבל אישור מראש בלבד</td></tr>
+      <tr><td>שמירת תיעוד</td><td>המורה והרכז</td><td>במשך כל השנה: ציוני הגשות ביניים, עבודות וטיוטות של כל השלבים</td></tr>
+      <tr><td>הקצאת שעות הוראה</td><td>בית הספר</td><td>בתכנית התלת־שנתית, לפי חוזר מנכ״ל. מכסת השעות של כיתה י׳ כוללת שעות ייעודיות לעבודה</td></tr>
+      <tr><td>הזמנת שאלון 784283</td><td>בית הספר</td><td>באגף הבחינות, בתאריך שמתפרסם על ידו</td></tr>
+    </table></div>
+    <ul>
+      <li><b>להראות דוגמאות:</b> השלב של בחירת הנושא עלול להיות מאתגר — כדאי להציג עבודות קיימות (ראו קישורים בסוף) או להציע כיוונים.</li>
+      <li><b>להיעזר במנטור:</b> אם יש מנטור מהתעשייה שמלווה את הכיתה, לשלב אותו בשלבים הראשונים של הכנת העבודה.</li>
+      <li><b>לתכנן את ההצגה:</b> לקבוע מראש את מועד ההצגה וההגשה, ולתאם השתתפות של הנהלה, מנטור וגורמים נוספים.</li>
+    </ul>
+  </section>
+
+  <section id="timeline">
+    <h2>לוח זמנים מומלץ</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>מתי</th><th>מה קורה</th></tr>
+      <tr><td>תחילת כיתה י׳</td><td>אישור נושא העבודה אצל נציג הפיקוח; היכרות עם הדוגמאות; ולוח זמנים שמסתכל על כל השנה</td></tr>
+      <tr><td>אחרי חנוכה</td><td>״התנעת״ העבודות — המועד המומלץ של הפיקוח: מספיק זמן עבודה מצד אחד, וידע בסיסי מצד שני</td></tr>
+      <tr><td>מההתנעה ואילך</td><td>שעות כתיבה ייעודיות בכיתה, במסגרת השיעורים ובליווי המורה; הגשות ביניים שמתועדות; מנטור בשלביו הראשונים</td></tr>
+      <tr><td>לקראת סוף השנה</td><td>תכנון ההצגה וההגשה, ותאום ההשתתפות של ההנהלה והמנטור</td></tr>
+      <tr><td>לפני סיום הלימודים בכיתה י׳</td><td>הגשת העבודה; בדיקה על ידי מורי המגמה לפי המחוון</td></tr>
+      <tr><td>בתום שנת הלימודים</td><td>בדיקה מדגמית של העבודות על ידי הפיקוח</td></tr>
+    </table></div>
+    <p>חלוקת השעות המומלצת של הפיקוח לנושא ההערכה החלופית — 90 שעות (3 ש״ש):</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>נושא</th><th class="num">שעות</th></tr>
+      <tr><td>כוחה של ויזואליזציה</td><td class="num">20</td></tr>
+      <tr><td>דרכים להצגת נתונים</td><td class="num">20</td></tr>
+      <tr><td>דרכים להעברת מסר</td><td class="num">20</td></tr>
+      <tr><td>בניית מצגת — פרזנטציה</td><td class="num">20</td></tr>
+      <tr><td>עבודה עם מסדי נתונים ומאגרי מידע</td><td class="num">10</td></tr>
+    </table></div>
+    <p class="source">לנוחות ההשוואה: מסמך תוכנית הלימודים הרשמי מחלק את אותן 90 שעות אחרת (פרויקט מלווה 30, מאגרי מידע 15, שאלת חקר 5, הצגת נתונים 20, מצגת 10, העברת מסר 5, הכנת סוכן GEM 5). שתי החלוקות מתארות את אותה שנה — בחרו אחת ועקבו אחריה.</p>
+  </section>
+
+  <section id="steps">
+    <h2>ששת השלבים — איך מבצעים בפועל</h2>
+    <p>השלבים מסודרים לפי משקלי המחוון, ועבור כל שלב: מה עושים, ומה נבדק.</p>
+    <ul class="stages">
+      <li>
+        <div class="hd"><b>1. בחירת נושא, חקר ואיסוף מידע</b><span class="hours">20% מהציון</span></div>
+        <p class="what">בוחרים נושא שנובע משאלה אמיתית — וכבר בשלב הזה עובדים עם AI: חיפוש מידע, היכרות עם התחום, וחקירת הנושא. במקביל מאמתים כל עובדה במקורות אמינים, מצליבים עם מקורות חיצוניים (למשל NotebookLM), ומתקנים הטיות ואי־דיוקים שמתגלים. כל השיחה עם הבינה נשמרת ומתועדת.</p>
+        <div class="check"><b>מה נבדק:</b> היכרות עם הנושא, חיפוש עם AI, אימות במקורות אמינים, שמירת השיחה המלאה וקישור תקין, תיקון הטיות, הצלבה, דיאלוג מתפתח, שימוש ב״מעגל הזהב״ (למה / איך / מה) ובהנדסת פרומפטים.</div>
+      </li>
+      <li>
+        <div class="hd"><b>2. איתור או יצירת קובץ הנתונים</b><span class="hours">5% מהציון</span></div>
+        <p class="what">קובץ אקסל אחד — מאגר שאותר במקור מהימן (למ״ס, data.gov.il, שקיפות בחינוך, מאגר של מוסד ציבורי), או קובץ שנבנה מאיסוף נתונים. גם קובץ שנוצר בעזרה של AI כשר — בתנאי שהוא אמיתי, נבדק ותועד.</p>
+        <div class="check"><b>מה נבדק:</b> גודל הקובץ — לפחות 200 שורות ו־6 עמודות. קובץ קטן מהנדרש מוריד את הציון בשלב זה.</div>
+      </li>
+      <li>
+        <div class="hd"><b>3. ניסוח שאלת החקר</b><span class="hours">5% מהציון</span></div>
+        <p class="what">שאלה אחת, פתוחה, שבאמת אפשר לענות עליה מתוך הנתונים — ושהתשובה שלה מעניינת מישהו. זה השלב שבו מעורבות התלמיד בבחירת השאלה משליכה ישירות על העניין שלו בהמשך.</p>
+        <div class="check"><b>מה נבדק:</b> שאלה ברורה, שניתנת למענה מתוך הנתונים. מה לא: שאלה סגורה עם ״האם״, שאלה שרק בודקת קשר בין שני ערכים, או שאלה שאי אפשר לענות עליה מהקובץ.</div>
+      </li>
+      <li>
+        <div class="hd"><b>4. ניתוח הממצאים</b><span class="hours">25% מהציון</span></div>
+        <p class="what">הלב של העבודה: ארבעה גרפים מסוגים שונים שעונים על שאלת החקר, כל אחד מזווית אחרת — עם כותרות, קנה מידה מתאים, מקרא והמללה. מנהלים שיח עם הבינה על משמעות הגרפים, ובוחרים מה לכלול ומה לא.</p>
+        <div class="check"><b>מה נבדק:</b> 4 גרפים מסוגים שונים, כותרות וקנה מידה, המללה והסבר של הנתונים, ותיעוד השיח עם הבינה — כולל חשיבה ביקורתית על התוצר.</div>
+      </li>
+      <li>
+        <div class="hd"><b>5. סינתזה ויצירתיות</b><span class="hours">20% מהציון</span></div>
+        <p class="what">לא מספיק לדווח מה ראו — מה זה אומר? המסקנות והתובנות נגזרות מהממצאים, וכוללות ערך מוסף אנושי: תובנה מקורית, הסבר לחריגות בנתונים, ושילוב בין מה שהמחשב עיבד לבין שיקול דעת אנושי. גם כאן מתעדים את השיח עם הבינה על המסקנות.</p>
+        <div class="check"><b>מה נבדק:</b> מסקנות ותובנות מתוך הממצאים, תיעוד השיח עליהן, חשיבה ביקורתית, וערך מוסף אנושי — סינתזה אמיתית, לא חזרה על המובן מאליו.</div>
+      </li>
+      <li>
+        <div class="hd"><b>6. התוצר הויזואלי (Storytelling)</b><span class="hours">25% מהציון</span></div>
+        <p class="what">הדרך שבה התובנות מגיעות לקהל: אינפוגרפיקה, מצגת, פוסטר או אפילו חדר בריחה — מעוצב, ברור, שמספר סיפור נתונים: גיבור, אתגר ופתרון. התוצר מחבר בין הגרפים למסקנות וכולל המלצות מעשיות.</p>
+        <div class="check"><b>מה נבדק:</b> תוצר מעוצב, סיפור נתונים ברור, חיבור בין הגרפים למסקנות, והמלצות מעשיות שנובעות לוגית מהניתוח. אפשר ליצור אותו בכלי בינה (כמו Canva).</div>
+      </li>
+      <li>
+        <div class="hd"><b>7. רפלקציה, אתיקה ועבודת צוות</b><span class="hours">שלב רשות</span></div>
+        <p class="what">דו״ח רפלקציה: כנה ומפורט, מתאר את התהליך האישי והקבוצתי, שקוף לגבי השימוש ב־AI (מתי סייע ומתי הטעה), מתייחס להיבטים אתיים — ומבהיר את חלוקת התפקידים בצוות.</p>
+        <div class="check"><b>מה נבדק:</b> עומק הרפלקציה, שקיפות מלאה לגבי ה־AI, התייחסות אתית, וחלוקת תפקידים ברורה בצוות.</div>
+      </li>
+    </ul>
+    <p class="note"><b>סדר העבודה מומלץ גם בפרויקט המלווה:</b> התוכנית הרשמית ממליצה שהשלבים יבוצעו תחילה <b>ללא AI</b>, ובהמשך — עם AI וחשיבה ביקורתית. כך התלמידים מכירים את העבודה לפני שהם מוסרים אותה לכלי.</p>
+  </section>
+
+  <section id="rubric">
+    <h2>המחוון: איך נראה הציון</h2>
+    <p>הציון נקבע לפי המחוון הרשמי של משרד החינוך (שאלון 784283). ששת השלבים מסתכמים ל־100%, ולכל שלב ארבע רמות ביצוע: <b>מצוין</b> (100–90), <b>טוב</b> (89–75), <b>טעון שיפור</b> (74–60) ו־<b>לא מספק</b> (59–0).</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>השלב</th><th class="num">משקל</th><th>במילים של המחוון</th></tr>
+      <tr><td>איסוף מידע וחקר הנושא וחשיבה ביקורתית</td><td class="num">20%</td><td>היכרות עם הנושא, חיפוש AI, אימות והצלבה, תיעוד השיחה, תיקון הטיות, פרומפטים ו״מעגל הזהב״</td></tr>
+      <tr><td>איתור או יצירת קובץ נתונים</td><td class="num">5%</td><td>קובץ אקסל של לפחות 200 שורות ו־6 עמודות</td></tr>
+      <tr><td>ניסוח שאלת חקר</td><td class="num">5%</td><td>שאלה ברורה, פתוחה, שניתנת למענה מהנתונים</td></tr>
+      <tr><td>ניתוח ממצאים</td><td class="num">25%</td><td>4 גרפים מסוגים שונים, כותרות וקנה מידה, המללה, תיעוד השיח עם הבינה וחשיבה ביקורתית</td></tr>
+      <tr><td>סינתזה ויצירתיות</td><td class="num">20%</td><td>מסקנות, ערך מוסף אנושי, ושילוב בין עיבוד מחשב לשיקול דעת</td></tr>
+      <tr><td>תוצר ויזואלי (Storytelling)</td><td class="num">25%</td><td>תוצר מעוצב שמספר סיפור נתונים וכולל המלצות מעשיות</td></tr>
+    </table></div>
+    <p class="source">המחוון המלא, עם הנוסח המלא של כל רמת ביצוע, נמצא בקישורים למטה (עברית וערבית). מומלץ למסור לתלמידים את המחוון כבר בתחילת העבודה — הוא בדיוק ״מה צריך לקרות״.</p>
+  </section>
+
+  <section id="ai">
+    <h2>AI בפרויקט: מה מותר, מה נדרש</h2>
+    <p>שימוש בכלי AI הוא חלק רשמי מהפרויקט — לא רק מותר אלא נדרש, כמעט בכל שלב. התנאי הוא שהתהליך יישאר של התלמיד: מתעדים, מאמתים, ובוחרים ביקורתית.</p>
+    <ul>
+      <li><b>לשמור ולשתף את השיחה המלאה</b> עם הבינה — עם קישור תקין. בלי זה, השלב לא נבדק.</li>
+      <li><b>לאמת הכול:</b> לבדוק עובדות מול מקורות אמינים, להצליב, ולתקן הטיות ואי־דיוקים — ולתעד את התיקון.</li>
+      <li><b>לנהל דיאלוג:</b> הנדסת פרומפטים, ״מעגל הזהב״, והעמקה — לא הסתפקות בתשובה הראשונה.</li>
+      <li><b>החשיבה נשארת אנושית:</b> הגרפים, המסקנות והתובנות — עם ערך מוסף של התלמיד.</li>
+    </ul>
+    <p class="note"><b>מה מוריד ציון:</b> הסתמכות על הבינה ללא בדיקה מספקת, מסמך אימות דל או כללי, גרפים שה־AI יצר בלי חשיבה ביקורתית עליהם — ותשובה בלי קישור לשיחה. פירוט מלא של הקריטריונים: ב<a href="curriculum-02-grade10.html">תכנית הלימודים בכיתה י׳</a>.</p>
+  </section>
+
+  <section id="rules">
+    <h2>כללים</h2>
+    <ul>
+      <li><b>עבודה בזוגות:</b> אפשר. הפרויקט מוגש כפרויקט אחד — תוך הדגשת חלקו של כל תלמיד — וכל תלמיד נבחן בנפרד על כל חלקי הפרויקט.</li>
+      <li><b>פרויקט ייחודי אחר:</b> רק לאחר אישור נציגי הפיקוח של המגמה.</li>
+      <li><b>אין אישור רטרואקטיבי</b> על מידע שלא דווח בזמן.</li>
+      <li><b>דיווח לפיקוח:</b> על כל שינוי בהוראת המקצוע — דיווח מלא.</li>
+      <li><b>תיעוד:</b> לשמור לאורך כל השנה ציוני הגשות ביניים, עבודות וטיוטות של כל שלבי העבודה.</li>
+      <li><b>בדיקה מדגמית:</b> בתום שנת הלימודים הפיקוח בודק מדגם של העבודות.</li>
+    </ul>
+  </section>
+
+  <section id="drops">
+    <h2>מה מוריד ציון — טעויות נפוצות</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>במקום</th><th>מה קורה ברמת הביצוע הנמוכה</th></tr>
+      <tr><td>שאלת חקר</td><td>שאלה סגורה עם ״האם״, שאלה שרק בודקת קשר בין שני ערכים, או שאלה שאין עליה מענה מהנתונים</td></tr>
+      <tr><td>קובץ נתונים</td><td>קטן מהנדרש — לא מספיק שורות או עמודות</td></tr>
+      <tr><td>ניתוח</td><td>פחות מארבעה גרפים, בלי כותרות, בלי המללה, ובלי תיעוד של חשיבה ביקורתית</td></tr>
+      <tr><td>מסקנות</td><td>חזרה על המובן מאליו, בלי ערך מוסף אנושי — ולא ברור מה החלק האנושי מול חלק המכונה</td></tr>
+      <tr><td>תוצר</td><td>עמוס או לא ברור, קשה להבין את הסיפור, חסרות המלצות — או לא הוגש תוצר</td></tr>
+      <tr><td>שימוש ב־AI</td><td>הסתמכות ללא בדיקה, אימות דל, או לא הוגש קישור לשיחה</td></tr>
+    </table></div>
+  </section>
+
+  <section id="checklist">
+    <h2>רשימת בדיקה לפני ההגשה</h2>
+    <ul class="checklist">
+      <li>הנושא אושר על ידי נציג הפיקוח</li>
+      <li>קובץ הנתונים: 200 שורות לפחות, 6 עמודות לפחות</li>
+      <li>שאלת חקר אחת, פתוחה, שניתנת למענה מהנתונים</li>
+      <li>ארבעה גרפים מסוגים שונים — עם כותרות וקנה מידה</li>
+      <li>המללה והסבר לכל גרף, לא רק תמונה</li>
+      <li>מסקנות עם ערך מוסף אנושי</li>
+      <li>תוצר ויזואלי ברור שמספר סיפור</li>
+      <li>המלצות מעשיות שנקשרות לניתוח</li>
+      <li>קישור תקין לכל השיחות עם ה־AI</li>
+      <li>תיעוד האימות וההצלבה של הנתונים</li>
+      <li>כל שלבי העבודה והטיוטות נשמרו</li>
+      <li>ההגשה — לפני סיום הלימודים בכיתה י׳</li>
+    </ul>
+    <p class="note"><b>לזוגות:</b> לוודא שחלקו של כל תלמיד מסומן בפרויקט — כל תלמיד נבחן על הכול.</p>
+  </section>
+
+  <section id="docs">
+    <h2>קישורים ומסמכים</h2>
+    <ul class="links">
+      <li><a href="https://pop.education.gov.il/tchumey_daat/data-analysis/high-school/teaching-data-analysis/alternative-assessment/" target="_blank" rel="noopener">עמוד ההערכה החלופית באתר המגמה</a> <span>המקור הרשמי: מטרות, עקרונות, הגדרת הפרויקט, הנחיות הפיקוח והשעות</span></li>
+      <li><a href="https://meyda.education.gov.il/files/Pop/0files/data-analysis/2025/784283.docx" target="_blank" rel="noopener">המחוון לשאלון 784283</a> <span>ששת השלבים, המשקלים ורמות הביצוע (Word)</span> · <a href="https://meyda.education.gov.il/files/Pop/0files/data-analysis/2025/arabic.docx" target="_blank" rel="noopener">ערבית</a></li>
+      <li><a href="https://pop.education.gov.il/tchumey_daat/data-analysis/high-school/teaching-data-analysis/alternative-assessment/" target="_blank" rel="noopener">דוגמאות לעבודות תלמידים</a> <span>חמישה פרויקטים מהשטח: מזג אוויר וחקלאות, מרכז בוגרים, חדרי בריחה, סרטוני טיקטוק ופריסת אנטנות</span></li>
+      <li><a href="https://meyda.education.gov.il/files/Pop/0files/data-analysis/2026/leading-curriculum-2026.pdf" target="_blank" rel="noopener">תכנית הלימודים הרשמית, תשפ״ז</a> <span>הפרק של ההערכה החלופית, 90 השעות והפרויקט המלווה (PDF)</span></li>
+      <li><a href="curriculum-02-grade10.html">תכנית הלימודים בכיתה י׳</a> <span>ההקשר המלא: הפרקים, השעות, המחוון ותיבת ה־AI</span></li>
+      <li><a href="curriculum-03-grade10-concepts.html">מפתח מושגים לכיתה י׳</a> <span>המושגים שמאחורי שלבי הפרויקט, עם רעיונות הוראה</span></li>
+      <li><a href="project-02-datasets.html">מאגרי נתונים לדוגמה</a> <span>רעיונות למקורות נתונים ולנושאים, לפי רמות קושי</span></li>
+    </ul>
+    <p class="source">המדריך מבוסס על עמוד ההערכה החלופית ועל המחוון הרשמי של משרד החינוך (שאלון 784283, תשפ״ו), כפי שפורסמו באתר המגמה. סעיפי ״מה נבדק״ ו״מה מוריד ציון״ הם תרגום של רמות הביצוע שבחוון. כשיש עדכון רשמי — הוא מתפרסם בעמוד ההערכה החלופית.</p>
+  </section>
+
+</div>
+</div>
+</body>
+</html>
