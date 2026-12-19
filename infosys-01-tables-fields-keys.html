@@ -202,7 +202,7 @@ span.fly.dup { background: var(--warm); }
 <div class="bar" dir="rtl">
   <div class="bar-in">
     <a class="site-back" href="index.html#infosys">→ חזרה לנושא: מערכות מידע</a>
-    <div class="brand">טבלאות, שדות ומפתחות <span>· יסודות מערכות מידע · כיתה י״א</span></div>
+    <div class="brand">טבלאות, שדות ומפתחות <span>· יסודות מערכות מידע · כיתה י״א · שיעור 2</span></div>
     <div class="spacer"></div>
     <span id="fs-slot"></span>
     <button type="button" class="btn" id="prev">→ הקודם</button>
@@ -222,7 +222,7 @@ span.fly.dup { background: var(--warm); }
 <section class="slide cover" id="s1"><div class="in">
 <div class="eyebrow">מקצוע התמחות · יסודות מערכות מידע</div>
 <h1>טבלאות, שדות ומפתחות<span>איך מסדרים נתונים כך שכל עובדה נשמרת פעם אחת</span></h1>
-<p class="lead">נתחיל מגיליון מבולגן של ספריית בית הספר, ונבנה ממנו בסיס נתונים מסודר: שלוש טבלאות, שדות עם סוג, מפתח ראשי לכל טבלה ומפתחות זרים שמחברים ביניהן — ובסוף נראה מה ההבדל בין טבלת עובדות לטבלת ממד.</p>
+<p class="lead">בשיעור הקודם חילקנו ביד גיליון מבולגן לטבלאות. עכשיו ניתן שמות פורמליים למה שעשינו: טבלה, שדה, רשומה, מפתח ראשי ומפתח זר — נגדיר לכל שדה סוג נתונים, נלמד את חמשת הצעדים הפורמליים, ובסוף נראה מה ההבדל בין טבלת עובדות לטבלת ממד.</p>
 <div class="facts">
   <div><b>טבלה</b><span>Table</span></div>
   <div><b>שדה</b><span>Field</span></div>
@@ -230,45 +230,8 @@ span.fly.dup { background: var(--warm); }
   <div><b>מפתח ראשי</b><span>Primary Key</span></div>
   <div><b>מפתח זר</b><span>Foreign Key</span></div>
 </div>
-<div class="notes">מטרת השיעור: התלמידים יוכלו להגדיר טבלה, שדה, רשומה, מפתח ראשי ומפתח זר, ולפרק גיליון מבולגן לטבלאות. אחרי המצגת עובדים על דף העבודה ״מחלקים את הנתונים לטבלאות״ — שאלה 1 היא אותה ספרנית ואותה אנימציה, מוצגת עם פתרון מלא — ומי שרוצה אתגר ממשיך ל״מבלגן לטבלאות״. ההמשך הטבעי: ERD וסוגי קשרים (database-05-data-modeling.html).</div>
+<div class="notes">זה השיעור השני: אחרי שבשיעור הראשון (infosys-01a) חילקנו גיליון לטבלאות ביד, כאן נותנים שמות פורמליים למה שעשינו. מטרת השיעור: התלמידים יוכלו להגדיר טבלה, שדה, רשומה, מפתח ראשי ומפתח זר, ולבצע את חמשת הצעדים באופן פורמלי. דפי העבודה: ״מחלקים את הנתונים לטבלאות״ (העבודה הידנית) ו״מבלגן לטבלאות״ (האתגר). ההמשך הטבעי: ERD וסוגי קשרים (database-05-data-modeling.html).</div>
 </div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">1 / 22</span></div></section>
-
-<!-- 2 -->
-<section class="slide" id="s2"><div class="in">
-<div class="eyebrow">נקודת פתיחה</div>
-<h2>הגיליון של הספרנית: מה לא בסדר כאן?</h2>
-<table class="data wide messy" style="font-size:19px">
-<tr><th>תאריך השאלה</th><th>תלמיד</th><th>כיתה</th><th>טלפון</th><th>ספר</th><th>מחבר</th><th>הוחזר</th></tr>
-<tr><td class="ltr">01/09/2026</td><td>נועה לוי</td><td>יא2</td><td class="ltr">050-1234567</td><td>הנסיך הקטן</td><td>אנטואן דה סנט־אכזופרי</td><td class="ltr">15/09/2026</td></tr>
-<tr><td class="ltr">03/09/2026</td><td>נועה לוי</td><td class="bad">י״א 2</td><td class="ltr bad">0501234567</td><td>1984</td><td>ג׳ורג׳ אורוול</td><td class="bad"></td></tr>
-<tr><td class="ltr">08/09/2026</td><td>נועה לוי</td><td>יא1</td><td class="ltr">052-9998877</td><td>חסמבה</td><td>יגאל מוסינזון</td><td class="bad"></td></tr>
-<tr><td class="ltr">16/09/2026</td><td>דניאל כהן</td><td>יא1</td><td class="ltr bad">052-7654321, 054-1112233</td><td>הנסיך הקטן</td><td class="bad">סנט־אכזופרי</td><td class="ltr">30/09/2026</td></tr>
-<tr><td class="ltr">18/09/2026</td><td>מאיה פרץ</td><td>יב1</td><td class="ltr">054-3334455</td><td>הארי פוטר</td><td>ג׳יי קיי רולינג</td><td class="ltr">02/10/2026</td></tr>
-<tr><td class="ltr">22/09/2026</td><td>דניאל כהן</td><td>יא1</td><td class="ltr">052-7654321</td><td>הארי פוטר</td><td class="bad">ג.ק. רולינג</td><td class="bad"></td></tr>
-<tr><td class="ltr">25/09/2026</td><td>מאיה פרץ</td><td>יב1</td><td class="ltr bad">0543334455</td><td>1984</td><td>ג׳ורג׳ אורוול</td><td class="ltr">09/10/2026</td></tr>
-<tr><td class="ltr">02/10/2026</td><td>נועה לוי</td><td>יא2</td><td class="ltr">050-1234567</td><td>חסמבה</td><td>יגאל מוסינזון</td><td class="bad"></td></tr>
-<tr><td class="ltr">10/10/2026</td><td>איתי בכר</td><td>יב3</td><td class="ltr">058-4445566</td><td>הנסיך הקטן</td><td>אנטואן דה סנט־אכזופרי</td><td class="ltr">24/10/2026</td></tr>
-<tr><td class="ltr">15/10/2026</td><td>מאיה פרץ</td><td>יב1</td><td class="ltr">054-3334455</td><td>חסמבה</td><td>יגאל מוסינזון</td><td class="bad"></td></tr>
-</table>
-<p class="lead">עשר שורות בלבד, ובכל זאת יש כאן לפחות שש בעיות. התאים האדומים הם רמז. מצאו אותן לפני שעוברים לשקופית הבאה.</p>
-<div class="notes">לתת לכיתה 3–4 דקות בזוגות. שאלה מכוונת: ״נועה לוי בשורה 3 — זו אותה נועה?״ אין דרך לדעת. זה בדיוק הצורך במפתח ראשי. שאלה נוספת: ״הטלפון של נועה השתנה — בכמה מקומות צריך לתקן?״</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">2 / 22</span></div></section>
-
-<!-- 3 -->
-<section class="slide" id="s3"><div class="in">
-<div class="eyebrow">נקודת פתיחה</div>
-<h2>שש בעיות בגיליון אחד</h2>
-<div class="cards c3">
-  <div class="card bad"><h3>1. אותו מידע חוזר</h3><p>השם, הכיתה והטלפון של נועה נכתבים מחדש בכל השאלה. ״הנסיך הקטן״ והמחבר שלו מופיעים פעמיים.</p></div>
-  <div class="card bad"><h3>2. אותו דבר, שני כתיבים</h3><p>״יא2״ ו־״י״א 2״, ״050-1234567״ ו־״0501234567״, ״אנטואן דה סנט־אכזופרי״ ו־״סנט־אכזופרי״. מחשב רואה כאן ערכים שונים.</p></div>
-  <div class="card bad"><h3>3. שני ערכים בתא אחד</h3><p>לדניאל שני טלפונים באותו תא. אי אפשר לחפש, למיין או לסנן לפי אחד מהם.</p></div>
-  <div class="card bad"><h3>4. אין דרך לזהות שורה</h3><p>יש שתי ״נועה לוי״ בכיתות שונות. האם זו אותה תלמידה שעברה כיתה, או שתי תלמידות?</p></div>
-  <div class="card bad"><h3>5. תא ריק — מה הוא אומר?</h3><p>״הוחזר״ ריק: עוד לא הוחזר? שכחו לכתוב? הספר אבד?</p></div>
-  <div class="card bad"><h3>6. שינוי אחד, הרבה תיקונים</h3><p>אם נועה מחליפה טלפון, צריך לתקן בכל השורות שלה. מספיק לפספס אחת, והנתונים סותרים את עצמם.</p></div>
-</div>
-<p class="note">כל הבעיות נובעות מאותה סיבה: בטבלה אחת מעורבבים שלושה ״דברים״ שונים — תלמידים, ספרים והשאלות.</p>
-<div class="notes">בעיה 6 נקראת ״אנומליית עדכון״. יש עוד שתיים: אי אפשר להוסיף ספר חדש לקטלוג לפני שמישהו השאיל אותו (אנומליית הוספה), ואם מוחקים את ההשאלה היחידה של דניאל — נעלם כל המידע עליו (אנומליית מחיקה).</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">3 / 22</span></div></section>
 
 <!-- 4 -->
 <section class="slide" id="s4"><div class="in">
@@ -289,134 +252,6 @@ span.fly.dup { background: var(--warm); }
 <p class="note">ב־Northwind: <code>customers</code> ו־<code>products</code> הם ״דברים״, ו־<code>orders</code> הוא אירוע שמחבר לקוח, עובד וחברת משלוחים.</p>
 <div class="notes">טיפ למציאת ישויות בטקסט: שמות העצם בתיאור של הארגון הם מועמדים לטבלאות, והתארים והפרטים עליהם הם מועמדים לשדות. ״התלמיד משאיל ספר״ → תלמיד, ספר, השאלה.</div>
 </div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">4 / 22</span></div></section>
-
-<!-- intro: what we are about to see -->
-<section class="slide" id="s-intro"><div class="in">
-<div class="eyebrow">איך נראית החלוקה · לפני המושגים</div>
-<h2>קודם רואים איך מחלקים — ורק אחר כך לומדים את המילים</h2>
-<div class="two">
-  <div class="text">
-    <p>בשקפים הבאים נראה את הגיליון של הספרנית — עשר שורות של השאלות — <b>בתנועה</b>: כל ערך עובר מהגיליון למקום שלו, עד שנוצרות שלוש טבלאות מסודרות.</p>
-    <p>עדיין לא צריך לדעת מה זה מפתח ראשי או מפתח זר. מספיק לשים לב לדבר אחד: <b>מה שחוזר על עצמו לא מועתק שוב</b>. ברגע שנועה לוי כבר קיימת, כותבים רק את המספר שלה.</p>
-    <p>בסוף רואים את התוצאה: 10 שורות נעשות 5 תלמידים, 4 ספרים ועשר השאלות. רק אז נכנסים למושגים — טבלה, שדה, רשומה ומפתחות — שמאפשרים לדבר על מה שראיתם.</p>
-  </div>
-  <div class="cards">
-    <div class="card ok"><h3>כל עובדה נשמרת פעם אחת</h3><p>הטלפון של נועה כתוב פעם אחת, ולא מחדש בכל השאלה. אין כפילות, ואין שתי גרסאות סותרות.</p></div>
-    <div class="card ok"><h3>תיקון אחד במקום אחד</h3><p>נועה מחליפה טלפון? משנים שורה אחת — וכל ההשאלות שלה ״רואות״ את המספר החדש.</p></div>
-    <div class="card ok"><h3>קל לענות על שאלות</h3><p>מי לא החזיר ספר? כמה ספרים השאילה כל כיתה? עם טבלאות מסודרות זה עניין של כמה שורות.</p></div>
-  </div>
-</div>
-<p class="note">החוק של החלוקה: עוברים על כל שורה ושואלים ״מי? מה? מה קרה?״ — תלמיד, ספר והשאלה. כל ״דבר״ מקבל טבלה משלו, וההשאלה מחברת ביניהם במספרים.</p>
-<div class="notes">האנימציה הבאה היא בדיוק שאלה 1 בדף העבודה ״מחלקים את הנתונים לטבלאות״, עם אותם נתונים. כדאי להריץ שורה־שורה (״שורה הבאה״) ולשאול לפני כל שורה: ״לאן הערך הזה ילך?״ — ואחרי שורה 2: ״למה לא העתקנו שוב את נועה לוי?״. מי שרוצה לראות הכול מהר ילחץ ״פתרון מלא״.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">5 / 24</span></div></section>
-
-<!-- 16b: normalization movement animation -->
-<section class="slide" id="s-move"><div class="in" style="padding:44px 88px 36px;gap:14px">
-<div class="eyebrow">אופן הפתרון · אותו דבר כמו בשאלה 1 בדף העבודה</div>
-<h2>מהלך הפתרון: הערכים נודדים מהגיליון לטבלאות</h2>
-<div class="mv-stage">
-  <div class="mv-src">
-    <div class="mv-title">הגיליון של הספרנית <span>— 10 שורות</span></div>
-    <table class="mv" id="mvBig">
-      <tr><th>loan_date</th><th>תלמיד</th><th>כיתה</th><th>טלפון</th><th>ספר</th><th>מחבר</th><th>return_date</th></tr>
-      <tr><td data-fly="ln:0:3" data-val="2026-09-01">01/09/2026</td><td class="he" data-fly="st:0:1">נועה לוי</td><td class="he" data-fly="st:0:2">יא2</td><td data-fly="st:0:3">050-1234567</td><td class="he" data-fly="bk:0:1">הנסיך הקטן</td><td class="he" data-fly="bk:0:2">אנטואן דה סנט־אכזופרי</td><td data-fly="ln:0:4" data-val="2026-09-15">15/09/2026</td></tr>
-      <tr><td data-fly="ln:1:3" data-val="2026-09-03">03/09/2026</td><td class="he" data-fly="st:0:1" data-dup="1">נועה לוי</td><td class="he" data-fly="st:0:2" data-dup="1">י״א 2</td><td data-fly="st:0:3" data-dup="1">0501234567</td><td class="he" data-fly="bk:1:1">1984</td><td class="he" data-fly="bk:1:2">ג׳ורג׳ אורוול</td><td data-fly="ln:1:4" data-null="1"></td></tr>
-      <tr><td data-fly="ln:2:3" data-val="2026-09-08">08/09/2026</td><td class="he" data-fly="st:1:1">נועה לוי</td><td class="he" data-fly="st:1:2">יא1</td><td data-fly="st:1:3">052-9998877</td><td class="he" data-fly="bk:2:1">חסמבה</td><td class="he" data-fly="bk:2:2">יגאל מוסינזון</td><td data-fly="ln:2:4" data-null="1"></td></tr>
-      <tr><td data-fly="ln:3:3" data-val="2026-09-16">16/09/2026</td><td class="he" data-fly="st:2:1">דניאל כהן</td><td class="he" data-fly="st:2:2">יא1</td><td data-fly="st:2:3" data-val="052-7654321">052-7654321, 054-1112233</td><td class="he" data-fly="bk:0:1" data-dup="1">הנסיך הקטן</td><td class="he" data-fly="bk:0:2" data-dup="1">סנט־אכזופרי</td><td data-fly="ln:3:4" data-val="2026-09-30">30/09/2026</td></tr>
-      <tr><td data-fly="ln:4:3" data-val="2026-09-18">18/09/2026</td><td class="he" data-fly="st:3:1">מאיה פרץ</td><td class="he" data-fly="st:3:2">יב1</td><td data-fly="st:3:3">054-3334455</td><td class="he" data-fly="bk:3:1">הארי פוטר</td><td class="he" data-fly="bk:3:2">ג׳יי קיי רולינג</td><td data-fly="ln:4:4" data-val="2026-10-02">02/10/2026</td></tr>
-      <tr><td data-fly="ln:5:3" data-val="2026-09-22">22/09/2026</td><td class="he" data-fly="st:2:1" data-dup="1">דניאל כהן</td><td class="he" data-fly="st:2:2" data-dup="1">יא1</td><td data-fly="st:2:3" data-dup="1">052-7654321</td><td class="he" data-fly="bk:3:1" data-dup="1">הארי פוטר</td><td class="he" data-fly="bk:3:2" data-dup="1">ג.ק. רולינג</td><td data-fly="ln:5:4" data-null="1"></td></tr>
-      <tr><td data-fly="ln:6:3" data-val="2026-09-25">25/09/2026</td><td class="he" data-fly="st:3:1" data-dup="1">מאיה פרץ</td><td class="he" data-fly="st:3:2" data-dup="1">יב1</td><td data-fly="st:3:3" data-dup="1">0543334455</td><td class="he" data-fly="bk:1:1" data-dup="1">1984</td><td class="he" data-fly="bk:1:2" data-dup="1">ג׳ורג׳ אורוול</td><td data-fly="ln:6:4" data-val="2026-10-09">09/10/2026</td></tr>
-      <tr><td data-fly="ln:7:3" data-val="2026-10-02">02/10/2026</td><td class="he" data-fly="st:0:1" data-dup="1">נועה לוי</td><td class="he" data-fly="st:0:2" data-dup="1">יא2</td><td data-fly="st:0:3" data-dup="1">050-1234567</td><td class="he" data-fly="bk:2:1" data-dup="1">חסמבה</td><td class="he" data-fly="bk:2:2" data-dup="1">יגאל מוסינזון</td><td data-fly="ln:7:4" data-null="1"></td></tr>
-      <tr><td data-fly="ln:8:3" data-val="2026-10-10">10/10/2026</td><td class="he" data-fly="st:4:1">איתי בכר</td><td class="he" data-fly="st:4:2">יב3</td><td data-fly="st:4:3">058-4445566</td><td class="he" data-fly="bk:0:1" data-dup="1">הנסיך הקטן</td><td class="he" data-fly="bk:0:2" data-dup="1">אנטואן דה סנט־אכזופרי</td><td data-fly="ln:8:4" data-val="2026-10-24">24/10/2026</td></tr>
-      <tr><td data-fly="ln:9:3" data-val="2026-10-15">15/10/2026</td><td class="he" data-fly="st:3:1" data-dup="1">מאיה פרץ</td><td class="he" data-fly="st:3:2" data-dup="1">יב1</td><td data-fly="st:3:3" data-dup="1">054-3334455</td><td class="he" data-fly="bk:2:1" data-dup="1">חסמבה</td><td class="he" data-fly="bk:2:2" data-dup="1">יגאל מוסינזון</td><td data-fly="ln:9:4" data-null="1"></td></tr>
-    </table>
-  </div>
-  <div class="mv-dst">
-    <div class="mv-top">
-      <div>
-        <div class="mv-title">students</div>
-        <table class="mv" id="mvStudents">
-          <tr><th>student_id</th><th>name</th><th>class</th><th>phone</th></tr>
-          <tr><td class="dim">1</td><td></td><td></td><td></td></tr>
-          <tr><td class="dim">2</td><td></td><td></td><td></td></tr>
-          <tr><td class="dim">3</td><td></td><td></td><td></td></tr>
-          <tr><td class="dim">4</td><td></td><td></td><td></td></tr>
-          <tr><td class="dim">5</td><td></td><td></td><td></td></tr>
-        </table>
-      </div>
-      <div>
-        <div class="mv-title">books</div>
-        <table class="mv" id="mvBooks">
-          <tr><th>book_id</th><th>title</th><th>author</th></tr>
-          <tr><td class="dim">1</td><td></td><td></td></tr>
-          <tr><td class="dim">2</td><td></td><td></td></tr>
-          <tr><td class="dim">3</td><td></td><td></td></tr>
-          <tr><td class="dim">4</td><td></td><td></td></tr>
-        </table>
-      </div>
-    </div>
-    <div>
-      <div class="mv-title">loans <span>— שורה לכל שורה בגיליון</span></div>
-      <table class="mv" id="mvLoans">
-        <tr><th>loan_id</th><th>student_id</th><th>book_id</th><th>loan_date</th><th>return_date</th></tr>
-        <tr><td class="dim">1</td><td class="dim" data-idfrom="st:0"></td><td class="dim" data-idfrom="bk:0"></td><td></td><td></td></tr>
-        <tr><td class="dim">2</td><td class="dim" data-idfrom="st:0"></td><td class="dim" data-idfrom="bk:1"></td><td></td><td></td></tr>
-        <tr><td class="dim">3</td><td class="dim" data-idfrom="st:1"></td><td class="dim" data-idfrom="bk:2"></td><td></td><td></td></tr>
-        <tr><td class="dim">4</td><td class="dim" data-idfrom="st:2"></td><td class="dim" data-idfrom="bk:0"></td><td></td><td></td></tr>
-        <tr><td class="dim">5</td><td class="dim" data-idfrom="st:3"></td><td class="dim" data-idfrom="bk:3"></td><td></td><td></td></tr>
-        <tr><td class="dim">6</td><td class="dim" data-idfrom="st:2"></td><td class="dim" data-idfrom="bk:3"></td><td></td><td></td></tr>
-        <tr><td class="dim">7</td><td class="dim" data-idfrom="st:3"></td><td class="dim" data-idfrom="bk:1"></td><td></td><td></td></tr>
-        <tr><td class="dim">8</td><td class="dim" data-idfrom="st:0"></td><td class="dim" data-idfrom="bk:2"></td><td></td><td></td></tr>
-        <tr><td class="dim">9</td><td class="dim" data-idfrom="st:4"></td><td class="dim" data-idfrom="bk:0"></td><td></td><td></td></tr>
-        <tr><td class="dim">10</td><td class="dim" data-idfrom="st:3"></td><td class="dim" data-idfrom="bk:2"></td><td></td><td></td></tr>
-      </table>
-    </div>
-  </div>
-</div>
-<div class="mv-controls">
-  <button type="button" class="btn" id="mvPlay">▶ נגן</button>
-  <button type="button" class="btn" id="mvNext">שורה הבאה ←</button>
-  <button type="button" class="btn" id="mvReset">↺ אפס</button>
-  <button type="button" class="btn" id="mvAll">פתרון מלא</button>
-  <div class="mv-cap" id="mvCap">לחצו ״נגן״: כל ערך עובר מהגיליון למקום שלו, וערך שכבר קיים — רק מסמנים את המספר שלו.</div>
-</div>
-<div class="notes">זו בדיוק השיטה של שאלה 1 בדף העבודה ״מחלקים את הנתונים לטבלאות״. שווה לעצור אחרי שורה 2 ולשאול: ״למה הערכים של נועה לא הועתקו שוב?״ (כי הם כבר קיימים — וכותבים רק את student_id). אחרי שורה 4: ״מה קרה לשני הטלפונים של דניאל?״ (הראשון נשמר, השני — החלטה: phone2 או טבלת phones). כפתור ״פתרון מלא״ משלים את הכול בבת אחת, ו״אפס״ מאפשר להריץ שוב.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">16 / 22</span></div></section>
-
-<!-- 17 -->
-<section class="slide" id="s17"><div class="in">
-<div class="eyebrow">התוצאה</div>
-<h2>הגיליון של הספרנית — אחרי הסידור</h2>
-<div class="mini">
-  <div><h3>students</h3>
-    <table class="data" style="font-size:17px"><tr><th>student_id</th><th>name</th><th>class</th><th>phone</th></tr>
-    <tr><td>1</td><td>נועה לוי</td><td>יא2</td><td class="ltr">050-1234567</td></tr>
-    <tr><td>2</td><td>נועה לוי</td><td>יא1</td><td class="ltr">052-9998877</td></tr>
-    <tr><td>3</td><td>דניאל כהן</td><td>יא1</td><td class="ltr">052-7654321</td></tr>
-    <tr><td>4</td><td>מאיה פרץ</td><td>יב1</td><td class="ltr">054-3334455</td></tr>
-    <tr><td>5</td><td>איתי בכר</td><td>יב3</td><td class="ltr">058-4445566</td></tr></table></div>
-  <div><h3>books</h3>
-    <table class="data" style="font-size:17px"><tr><th>book_id</th><th>title</th><th>author</th></tr>
-    <tr><td>1</td><td>הנסיך הקטן</td><td>אנטואן דה סנט־אכזופרי</td></tr>
-    <tr><td>2</td><td>1984</td><td>ג׳ורג׳ אורוול</td></tr>
-    <tr><td>3</td><td>חסמבה</td><td>יגאל מוסינזון</td></tr>
-    <tr><td>4</td><td>הארי פוטר</td><td>ג׳יי קיי רולינג</td></tr></table></div>
-  <div><h3>loans</h3>
-    <table class="data" style="font-size:17px"><tr><th>loan_id</th><th>student_id</th><th>book_id</th><th>loan_date</th><th>return_date</th></tr>
-    <tr><td>1</td><td>1</td><td>1</td><td class="ltr">2026-09-01</td><td class="ltr">2026-09-15</td></tr>
-    <tr><td>2</td><td>1</td><td>2</td><td class="ltr">2026-09-03</td><td class="null">NULL</td></tr>
-    <tr><td>3</td><td>2</td><td>3</td><td class="ltr">2026-09-08</td><td class="null">NULL</td></tr>
-    <tr><td>4</td><td>3</td><td>1</td><td class="ltr">2026-09-16</td><td class="ltr">2026-09-30</td></tr>
-    <tr><td>5</td><td>4</td><td>4</td><td class="ltr">2026-09-18</td><td class="ltr">2026-10-02</td></tr>
-    <tr><td>6</td><td>3</td><td>4</td><td class="ltr">2026-09-22</td><td class="null">NULL</td></tr>
-    <tr><td>7</td><td>4</td><td>2</td><td class="ltr">2026-09-25</td><td class="ltr">2026-10-09</td></tr>
-    <tr><td>8</td><td>1</td><td>3</td><td class="ltr">2026-10-02</td><td class="null">NULL</td></tr>
-    <tr><td>9</td><td>5</td><td>1</td><td class="ltr">2026-10-10</td><td class="ltr">2026-10-24</td></tr>
-    <tr><td>10</td><td>4</td><td>3</td><td class="ltr">2026-10-15</td><td class="null">NULL</td></tr></table></div>
-</div>
-<p class="note">עשר שורות בגיליון נעשו 5 תלמידים, 4 ספרים ועשר השאלות. המספרים בטבלת <code>loans</code> הם בדיוק מה שנדד בשקופית הקודמת: שם התלמידה הוחלף ב־<code>student_id</code>, שם הספר ב־<code>book_id</code>, והכתיבים המבולגנים (״י״א 2״, ״0501234567״, ״ג.ק. רולינג״) התאחדו לכתיב אחד. שני הטלפונים של דניאל: נשמר המספר הראשי — ואם חייבים את שניהם, מוסיפים שדה או טבלת <code>phones</code>.</p>
-<div class="notes">שאלות לכיתה: (1) מי מחזיקה עכשיו את ״1984״? — loan 2, student 1, נועה מיא2. (2) מה עשינו עם שני הטלפונים של דניאל? החלטה: שדה phone אחד (הראשי), או שדה phone2, או טבלת phones נפרדת אם מספר הטלפונים לא מוגבל. (3) אם לספרייה יש שני עותקים של אותו ספר — צריך טבלת copies. זה אתגר טוב לתלמידים חזקים.</div>
-</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">17 / 22</span></div></section>
 
 <!-- 5 -->
 <section class="slide" id="s5"><div class="in">
@@ -601,7 +436,7 @@ span.fly.dup { background: var(--warm); }
   <div class="card bad"><h3>מחיקה — נדחית</h3><p>מחיקת תלמידה 1 כשיש לה השאלות. אחרת יישארו השאלות ״יתומות״ שלא ידוע של מי הן.</p></div>
   <div class="card ok"><h3>עדכון — במקום אחד</h3><p>נועה מחליפה טלפון: משנים שורה אחת ב־<code>students</code>, וכל ההשאלות שלה ״רואות״ את המספר החדש.</p></div>
 </div>
-<p class="note">זה הפתרון לבעיה 6 מהגיליון: כל עובדה נשמרת פעם אחת, וכל השאר מצביעים עליה.</p>
+<p class="note">זה הפתרון לבעיה 6 מהגיליון של השיעור הקודם: כל עובדה נשמרת פעם אחת, וכל השאר מצביעים עליה.</p>
 <div class="notes">בדף ״מה זה בסיס נתונים״ (database-04) יש ניסיון אמיתי לשבור FOREIGN KEY ב־SQLite והודעת השגיאה. אפשר להגדיר גם ON DELETE CASCADE — מחיקת התלמיד מוחקת את ההשאלות שלו — אבל זו החלטה עסקית ולא ברירת מחדל.</div>
 </div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">13 / 22</span></div></section>
 
@@ -655,7 +490,7 @@ span.fly.dup { background: var(--warm); }
   <div class="step"><div class="n">5</div><h3>בדיקה</h3><p>כל עובדה נשמרת פעם אחת? אחידו כתיבים, מחקו כפילויות וערכים נגזרים.</p><p><b>״יא2״ אחד, ״סנט־אכזופרי״ אחד</b></p></div>
 </div>
 <p class="note">אלה בדיוק הצעדים של דף העבודה. בצעד 5 שואלים על כל שדה: ״אם הערך הזה משתנה — בכמה שורות צריך לתקן?״ התשובה הנכונה היא תמיד: באחת.</p>
-<div class="notes">את החלוקה כבר ראיתם בפועל, בשקפים 5–7 — אלה הצעדים שמובילים אליה. צעד 1 הוא הקשה ביותר. לעזור בשאלה: ״מה קורה כאן?״ — הפועל (״משאיל״) הוא בדרך כלל טבלת האירוע, ושמות העצם סביבו הם הישויות.</div>
+<div class="notes">את החלוקה כבר עשיתם ביד בשיעור הקודם — אלה הצעדים הפורמליים שמובילים אליה. צעד 1 הוא הקשה ביותר. לעזור בשאלה: ״מה קורה כאן?״ — הפועל (״משאיל״) הוא בדרך כלל טבלת האירוע, ושמות העצם סביבו הם הישויות.</div>
 </div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">16 / 22</span></div></section>
 
 <!-- fact vs dimension 1 -->

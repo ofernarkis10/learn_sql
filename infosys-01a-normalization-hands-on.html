@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מגיליון מבולגן לטבלאות — עבודה ידנית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a 1600x900 slide stage scaled to the window (presentation), or all slides stacked (document). RTL. */
+:root {
+  --bg: #E9EDF2; --page: #FCFCFD; --ink: #172033; --muted: #556074; --line: #D6DBE3; --soft: #E4E9F1;
+  --accent: #2457C5; --warm: #A34E16; --warm-soft: #F6E8DD; --ok: #2E7D4F; --ok-soft: #E2F3EA; --bad: #B3261E; --bad-soft: #FBE4E2;
+  --deep: #14213D; --deep-ink: #E9EEF8;
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1017; --page: #161D29; --ink: #E7EBF2; --muted: #9AA5B8; --line: #2B3546; --soft: #1F2836;
+    --accent: #84A9FF; --warm: #F0A46F; --warm-soft: #3A2A1E; --ok: #7FD3A0; --ok-soft: #163A2B; --bad: #FF9A90; --bad-soft: #3D1F1C;
+    --deep: #0E1626; --deep-ink: #E7EBF2; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1017; --page: #161D29; --ink: #E7EBF2; --muted: #9AA5B8; --line: #2B3546; --soft: #1F2836;
+  --accent: #84A9FF; --warm: #F0A46F; --warm-soft: #3A2A1E; --ok: #7FD3A0; --ok-soft: #163A2B; --bad: #FF9A90; --bad-soft: #3D1F1C;
+  --deep: #0E1626; --deep-ink: #E7EBF2; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); display: flex; flex-direction: column; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--page); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: .84em; background: var(--soft); padding: 1px 7px; border-radius: 5px; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+
+/* bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--page); border-bottom: 1px solid var(--line);
+  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar-in { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; max-width: 1600px; margin: 0 auto; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+.brand span { font-weight: 400; color: var(--muted); }
+.spacer { flex: 1; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: none; padding: 6px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--page); }
+.btn { border: 1px solid var(--line); background: var(--page); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+.btn:disabled { opacity: .4; cursor: default; }
+.where { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 64px; text-align: center; }
+.notes-btn[aria-pressed="true"] { background: var(--soft); }
+
+/* stage */
+main { flex: 1; min-height: 0; position: relative; }
+.deck { position: absolute; inset: 0; }
+.slide { width: 1600px; height: 900px; background: var(--page); position: absolute; top: 0; left: 0; transform-origin: 0 0; overflow: hidden; display: none; direction: rtl; border-radius: 6px; box-shadow: 0 6px 30px rgba(20, 33, 61, .12); }
+.slide.on { display: block; }
+.slide > .in { position: absolute; inset: 0; padding: 60px 88px 88px; display: flex; flex-direction: column; gap: 24px; }
+.foot { position: absolute; left: 88px; right: 88px; bottom: 30px; display: flex; justify-content: space-between; font-size: 18px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.notes { display: none; }
+body.shownotes .slide .notes { display: block; position: absolute; left: 88px; right: 88px; bottom: 64px; background: var(--soft); border-radius: 10px; padding: 12px 18px; font-size: 20px; line-height: 1.45; color: var(--ink); box-shadow: 0 4px 18px rgba(0,0,0,.15); z-index: 3; }
+body.doc main { overflow-y: auto; }
+body.doc .deck { position: relative; inset: auto; padding-block: 24px 48px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+body.doc .slot { position: relative; flex: none; }
+body.doc .slide { display: block; }
+
+/* type */
+.eyebrow { font-size: 20px; font-weight: 700; letter-spacing: .08em; color: var(--accent); }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+h1 { font-size: 92px; line-height: 1.05; font-weight: 700; letter-spacing: -1px; }
+h1 span { display: block; font-weight: 400; font-size: 56px; color: #9CB8FF; margin-top: 12px; }
+h2 { font-size: 50px; line-height: 1.15; font-weight: 700; }
+h3 { font-size: 28px; line-height: 1.25; font-weight: 700; }
+p { margin: 0; font-size: 26px; line-height: 1.5; }
+.lead { font-size: 30px; color: var(--muted); max-width: 1250px; line-height: 1.45; }
+.note { font-size: 23px; color: var(--muted); border-right: 4px solid var(--warm); padding-right: 16px; margin-top: auto; line-height: 1.45; }
+.en { font-family: var(--font-mono); font-size: .7em; color: var(--muted); font-weight: 400; direction: ltr; unicode-bidi: isolate; }
+
+/* cover */
+.slide.cover { background: var(--deep); color: var(--deep-ink); }
+.slide.cover .in { justify-content: center; gap: 34px; padding: 96px 120px; }
+.slide.cover .eyebrow { color: #F0A46F; }
+.slide.cover .lead { color: #B8C4DA; }
+.facts { display: flex; gap: 56px; margin-top: 18px; }
+.facts div { display: flex; flex-direction: column; border-top: 2px solid rgba(255, 255, 255, .25); padding-top: 14px; min-width: 190px; }
+.facts b { font-family: var(--font-display); font-size: 40px; line-height: 1.1; }
+.facts span { font-size: 22px; color: #B8C4DA; margin-top: 6px; }
+
+/* layouts */
+.two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: start; }
+.two.even { grid-template-columns: 1fr 1fr; }
+.text { display: flex; flex-direction: column; gap: 18px; }
+.cards { display: grid; gap: 18px; }
+.cards.c2 { grid-template-columns: 1fr 1fr; } .cards.c3 { grid-template-columns: repeat(3, 1fr); } .cards.c4 { grid-template-columns: repeat(4, 1fr); }
+.card { background: var(--soft); border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card p { font-size: 22px; color: var(--muted); line-height: 1.4; }
+.card.ok { background: var(--ok-soft); } .card.ok h3 { color: var(--ok); }
+.card.bad { background: var(--bad-soft); } .card.bad h3 { color: var(--bad); }
+.n { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--page); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 24px; flex: none; }
+
+/* data tables */
+table { border-collapse: collapse; }
+.data { font-size: 23px; align-self: start; }
+.data.wide { width: 100%; }
+.data th { text-align: right; font-size: 19px; font-weight: 700; color: var(--muted); padding: 8px 14px; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+.data td { padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.35; }
+.data td.ltr, .data th.ltr { direction: ltr; text-align: left; font-family: var(--font-mono); font-size: .86em; }
+.data td.bad { background: var(--bad-soft); color: var(--bad); font-weight: 600; }
+.data td.null { color: var(--muted); font-family: var(--font-mono); font-style: italic; }
+.data .y { color: var(--ok); font-weight: 700; } .data .x { color: var(--bad); font-weight: 700; } .data .m { color: var(--warm); font-weight: 700; }
+.data.messy td { font-size: 22px; }
+
+/* flow */
+.flow { display: flex; align-items: stretch; gap: 10px; }
+.step { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 20px 18px; display: flex; flex-direction: column; gap: 10px; background: var(--page); }
+.step p { font-size: 21px; color: var(--muted); line-height: 1.4; }
+.arr { align-self: center; font-size: 34px; color: var(--muted); }
+.mini { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 26px; align-items: start; }
+.mini .data { font-size: 20px; width: 100%; }
+.mini .data td, .mini .data th { white-space: nowrap; text-align: right; }
+.mini .data th { font-family: var(--font-body); font-size: 16px; }
+.mini .data td { padding: 7px 10px; }
+.mini h3 { font-family: var(--font-display); font-size: 22px; color: var(--accent); margin-bottom: 6px; }
+
+/* normalization movement animation */
+.mv-stage { display:flex; gap:20px; align-items:flex-start; }
+.mv-src { width:700px; flex:none; }
+.mv-dst { flex:1; min-width:0; display:flex; flex-direction:column; gap:12px; }
+.mv-top { display:flex; gap:14px; align-items:flex-start; }
+.mv-top > div { flex:1; min-width:0; }
+.mv-title { font-family:var(--font-display); font-size:19px; font-weight:700; color:var(--accent); margin:0 0 4px; }
+.mv-title span { font-family:var(--font-body); font-size:15px; color:var(--muted); font-weight:400; }
+table.mv { width:100%; border-collapse:collapse; direction:rtl; }
+table.mv th { font-family:var(--font-body); font-size:13px; font-weight:700; color:var(--muted); text-align:right; padding:3px 7px; border-bottom:2px solid var(--ink); white-space:nowrap; }
+table.mv td { padding:3px 7px; border-bottom:1px solid var(--line); white-space:nowrap; text-align:right; font-family:var(--font-body); font-size:13.5px; height:26px; }
+table.mv td.num { font-family:var(--font-mono); font-size:12.5px; }
+table.mv td.dim { opacity:.32; transition:opacity .45s ease; }
+table.mv td.filled { animation: mvfill .55s ease; }
+table.mv tr.flash td { animation: mvflash .75s ease; }
+table.mv td.hl, table.mv th.hl { background:var(--warm-soft); }
+@keyframes mvfill { from { background: var(--ok-soft); } to { background: transparent; } }
+@keyframes mvflash { 0% { background: var(--ok-soft); } 100% { background: transparent; } }
+span.fly { position:absolute; z-index:6; background:var(--accent); color:var(--page); font-family:var(--font-body); font-size:15px; font-weight:700; padding:3px 11px; border-radius:7px; white-space:nowrap; pointer-events:none; box-shadow:0 6px 18px rgba(20,33,61,.25); }
+span.fly.dup { background: var(--warm); }
+.mv-controls { display:flex; gap:10px; align-items:center; }
+.mv-controls .btn { font-size:16px; padding:7px 16px; border:1px solid var(--line); background:var(--page); border-radius:8px; cursor:pointer; }
+.mv-controls .btn[aria-pressed="true"] { background:var(--accent); color:var(--page); border-color:var(--accent); }
+.mv-cap { font-size:19px; color:var(--muted); flex:1; line-height:1.35; }
+
+/* classification cards */
+.cl-dst { flex:1; min-width:0; display:flex; flex-direction:column; gap:12px; }
+.cl-card { border:2px solid var(--accent); border-radius:12px; overflow:hidden; background:var(--page); }
+.cl-card .cl-h { background:var(--accent); color:var(--page); font-family:var(--font-display); font-weight:700; font-size:20px; padding:6px 14px; }
+.cl-card .cl-body { display:flex; flex-wrap:wrap; gap:8px; padding:12px 14px; min-height:58px; }
+.cl-f { font-family:var(--font-body); font-size:17px; font-weight:600; border:1.5px solid var(--line); border-radius:8px; padding:4px 12px; background:var(--soft); opacity:0; transform:translateY(5px); transition:opacity .35s ease, transform .35s ease; }
+.cl-f.on { opacity:1; transform:none; }
+.cl-f.idf { border-color:var(--warm); background:var(--warm-soft); color:var(--warm); }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+@media print{.site-back{display:none}}
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="bar" dir="rtl">
+  <div class="bar-in">
+    <a class="site-back" href="index.html#infosys">→ חזרה לנושא: מערכות מידע</a>
+    <div class="brand">מגיליון מבולגן לטבלאות <span>· יסודות מערכות מידע · כיתה י״א · שיעור 1</span></div>
+    <div class="spacer"></div>
+    <span id="fs-slot"></span>
+    <button type="button" class="btn" id="prev">→ הקודם</button>
+    <div class="where" id="where"></div>
+    <button type="button" class="btn" id="next">הבא ←</button>
+    <button type="button" class="btn notes-btn" id="notes" aria-pressed="false">הערות למורה</button>
+    <div class="seg" role="group" aria-label="תצוגה">
+      <button type="button" id="v-slides" aria-pressed="true">מצגת</button>
+      <button type="button" id="v-doc" aria-pressed="false">מסמך</button>
+    </div>
+  </div>
+</div>
+
+<main><div class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide cover" id="s1"><div class="in">
+<div class="eyebrow">מקצוע התמחות · יסודות מערכות מידע · שיעור 1</div>
+<h1>מגיליון מבולגן לטבלאות<span>עבודה ידנית: מחלקים נתונים לטבלאות, בלי שמות פורמליים</span></h1>
+<p class="lead">נתחיל מגיליון מבולגן של ספריית בית הספר, נבין מה לא בסדר בו, ונחלק אותו ביד לשלוש טבלאות מסודרות. בשיעור הבא ניתן שמות פורמליים למה שעשינו.</p>
+<div class="facts">
+  <div><b>תלמיד</b><span>מי</span></div>
+  <div><b>ספר</b><span>מה</span></div>
+  <div><b>השאלה</b><span>מה קרה</span></div>
+</div>
+<div class="notes">זה השיעור הראשון: עובדים ביד, בלי מושגים פורמליים. המטרה: התלמידים יראו שנתונים הם לא ״קובץ״ אחד, אלא כמה ״דברים״ שחוזרים על עצמם — ושאפשר לפרק אותם לטבלאות. בסוף השיעור פותרים את דף העבודה ״מחלקים את הנתונים לטבלאות״ (infosys-05). בשיעור השני (infosys-01) נותנים שמות פורמליים: טבלה, שדה, רשומה, מפתחות.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">1 / 8</span></div></section>
+
+<!-- 2 -->
+<section class="slide" id="s2"><div class="in">
+<div class="eyebrow">נקודת פתיחה</div>
+<h2>הגיליון של הספרנית: מה לא בסדר כאן?</h2>
+<table class="data wide messy" style="font-size:19px">
+<tr><th>תאריך השאלה</th><th>תלמיד</th><th>כיתה</th><th>טלפון</th><th>ספר</th><th>מחבר</th><th>הוחזר</th></tr>
+<tr><td class="ltr">01/09/2026</td><td>נועה לוי</td><td>יא2</td><td class="ltr">050-1234567</td><td>הנסיך הקטן</td><td>אנטואן דה סנט־אכזופרי</td><td class="ltr">15/09/2026</td></tr>
+<tr><td class="ltr">03/09/2026</td><td>נועה לוי</td><td class="bad">י״א 2</td><td class="ltr bad">0501234567</td><td>1984</td><td>ג׳ורג׳ אורוול</td><td class="bad"></td></tr>
+<tr><td class="ltr">08/09/2026</td><td>נועה לוי</td><td>יא1</td><td class="ltr">052-9998877</td><td>חסמבה</td><td>יגאל מוסינזון</td><td class="bad"></td></tr>
+<tr><td class="ltr">16/09/2026</td><td>דניאל כהן</td><td>יא1</td><td class="ltr bad">052-7654321, 054-1112233</td><td>הנסיך הקטן</td><td class="bad">סנט־אכזופרי</td><td class="ltr">30/09/2026</td></tr>
+<tr><td class="ltr">18/09/2026</td><td>מאיה פרץ</td><td>יב1</td><td class="ltr">054-3334455</td><td>הארי פוטר</td><td>ג׳יי קיי רולינג</td><td class="ltr">02/10/2026</td></tr>
+<tr><td class="ltr">22/09/2026</td><td>דניאל כהן</td><td>יא1</td><td class="ltr">052-7654321</td><td>הארי פוטר</td><td class="bad">ג.ק. רולינג</td><td class="bad"></td></tr>
+<tr><td class="ltr">25/09/2026</td><td>מאיה פרץ</td><td>יב1</td><td class="ltr bad">0543334455</td><td>1984</td><td>ג׳ורג׳ אורוול</td><td class="ltr">09/10/2026</td></tr>
+<tr><td class="ltr">02/10/2026</td><td>נועה לוי</td><td>יא2</td><td class="ltr">050-1234567</td><td>חסמבה</td><td>יגאל מוסינזון</td><td class="bad"></td></tr>
+<tr><td class="ltr">10/10/2026</td><td>איתי בכר</td><td>יב3</td><td class="ltr">058-4445566</td><td>הנסיך הקטן</td><td>אנטואן דה סנט־אכזופרי</td><td class="ltr">24/10/2026</td></tr>
+<tr><td class="ltr">15/10/2026</td><td>מאיה פרץ</td><td>יב1</td><td class="ltr">054-3334455</td><td>חסמבה</td><td>יגאל מוסינזון</td><td class="bad"></td></tr>
+</table>
+<p class="lead">עשר שורות בלבד, ובכל זאת יש כאן לפחות שש בעיות. התאים האדומים הם רמז. מצאו אותן לפני שעוברים לשקופית הבאה.</p>
+<div class="notes">לתת לכיתה 3–4 דקות בזוגות. שאלה מכוונת: ״נועה לוי בשורה 3 — זו אותה נועה?״ אין דרך לדעת. זה בדיוק הצורך במספר לכל תלמיד. שאלה נוספת: ״הטלפון של נועה השתנה — בכמה מקומות צריך לתקן?״</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">2 / 8</span></div></section>
+
+<!-- 3 -->
+<section class="slide" id="s3"><div class="in">
+<div class="eyebrow">נקודת פתיחה</div>
+<h2>שש בעיות בגיליון אחד</h2>
+<div class="cards c3">
+  <div class="card bad"><h3>1. אותו מידע חוזר</h3><p>השם, הכיתה והטלפון של נועה נכתבים מחדש בכל השאלה. ״הנסיך הקטן״ והמחבר שלו מופיעים פעמיים.</p></div>
+  <div class="card bad"><h3>2. אותו דבר, שני כתיבים</h3><p>״יא2״ ו־״י״א 2״, ״050-1234567״ ו־״0501234567״, ״אנטואן דה סנט־אכזופרי״ ו־״סנט־אכזופרי״. מחשב רואה כאן ערכים שונים.</p></div>
+  <div class="card bad"><h3>3. שני ערכים בתא אחד</h3><p>לדניאל שני טלפונים באותו תא. אי אפשר לחפש, למיין או לסנן לפי אחד מהם.</p></div>
+  <div class="card bad"><h3>4. אין דרך לזהות שורה</h3><p>יש שתי ״נועה לוי״ בכיתות שונות. האם זו אותה תלמידה שעברה כיתה, או שתי תלמידות?</p></div>
+  <div class="card bad"><h3>5. תא ריק — מה הוא אומר?</h3><p>״הוחזר״ ריק: עוד לא הוחזר? שכחו לכתוב? הספר אבד?</p></div>
+  <div class="card bad"><h3>6. שינוי אחד, הרבה תיקונים</h3><p>אם נועה מחליפה טלפון, צריך לתקן בכל השורות שלה. מספיק לפספס אחת, והנתונים סותרים את עצמם.</p></div>
+</div>
+<p class="note">כל הבעיות נובעות מאותה סיבה: בטבלה אחת מעורבבים שלושה ״דברים״ שונים — תלמידים, ספרים והשאלות.</p>
+<div class="notes">בעיה 6 נקראת ״אנומליית עדכון״. יש עוד שתיים: אי אפשר להוסיף ספר חדש לקטלוג לפני שמישהו השאיל אותו (אנומליית הוספה), ואם מוחקים את ההשאלה היחידה של דניאל — נעלם כל המידע עליו (אנומליית מחיקה). בשיעור הזה לא נותנים לזה שם — רק מבינים את הבעיה.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">3 / 8</span></div></section>
+
+<!-- 4 -->
+<section class="slide" id="s-intro"><div class="in">
+<div class="eyebrow">איך נראית החלוקה · לפני המושגים</div>
+<h2>קודם רואים איך מחלקים — ורק אחר כך לומדים את המילים</h2>
+<div class="two">
+  <div class="text">
+    <p>בשקפים הבאים נראה את הגיליון של הספרנית — עשר שורות של השאלות — <b>בתנועה</b>: קודם עוברים על העמודות ובוחרים אילו טבלאות לבנות, ואז כל ערך עובר מהגיליון למקום שלו.</p>
+    <p>עדיין לא צריך לדעת מה זה מפתח ראשי או מפתח זר. מספיק לשים לב לדבר אחד: <b>מה שחוזר על עצמו לא מועתק שוב</b>. ברגע שנועה לוי כבר קיימת, כותבים רק את המספר שלה.</p>
+    <p>בסוף רואים את התוצאה: 10 שורות נעשות 5 תלמידים, 4 ספרים ועשר השאלות. רק בשיעור הבא נותנים שמות פורמליים — טבלה, שדה, רשומה ומפתחות.</p>
+  </div>
+  <div class="cards">
+    <div class="card ok"><h3>כל עובדה נשמרת פעם אחת</h3><p>הטלפון של נועה כתוב פעם אחת, ולא מחדש בכל השאלה. אין כפילות, ואין שתי גרסאות סותרות.</p></div>
+    <div class="card ok"><h3>תיקון אחד במקום אחד</h3><p>נועה מחליפה טלפון? משנים שורה אחת — וכל ההשאלות שלה ״רואות״ את המספר החדש.</p></div>
+    <div class="card ok"><h3>קל לענות על שאלות</h3><p>מי לא החזיר ספר? כמה ספרים השאילה כל כיתה? עם טבלאות מסודרות זה עניין של כמה שורות.</p></div>
+  </div>
+</div>
+<p class="note">החוק של החלוקה: עוברים על כל שורה ושואלים ״מי? מה? מה קרה?״ — תלמיד, ספר והשאלה. כל ״דבר״ מקבל טבלה משלו, וההשאלה מחברת ביניהם במספרים.</p>
+<div class="notes">שקפי האנימציה הבאים הם בדיוק שאלה 1 בדף העבודה ״מחלקים את הנתונים לטבלאות״, עם אותם נתונים. כדאי להריץ שלב־שלב (״שלב הבא״) ולשאול לפני כל שלב: ״לאן הערך הזה ילך?״ — ואחרי שורה 2: ״למה לא העתקנו שוב את נועה לוי?״. מי שרוצה לראות הכול מהר ילחץ ״פתרון מלא״.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">4 / 8</span></div></section>
+
+<!-- 5: classification animation -->
+<section class="slide" id="s-classify"><div class="in" style="padding:44px 88px 36px;gap:14px">
+<div class="eyebrow">שלב 1 · לפני שמעבירים ערכים</div>
+<h2>אילו טבלאות צריך לבנות? עוברים על השדות ובוחרים</h2>
+<div class="mv-stage">
+  <div class="mv-src">
+    <div class="mv-title">הגיליון של הספרנית <span>— מצביעים על כל עמודה</span></div>
+    <table class="mv" id="clBig">
+      <tr><th class="c1">תאריך השאלה</th><th class="c2">תלמיד</th><th class="c3">כיתה</th><th class="c4">טלפון</th><th class="c5">ספר</th><th class="c6">מחבר</th><th class="c7">הוחזר</th></tr>
+      <tr><td class="c1 num">01/09/2026</td><td class="c2">נועה לוי</td><td class="c3">יא2</td><td class="c4 num">050-1234567</td><td class="c5">הנסיך הקטן</td><td class="c6">אנטואן דה סנט־אכזופרי</td><td class="c7 num">15/09/2026</td></tr>
+      <tr><td class="c1 num">03/09/2026</td><td class="c2">נועה לוי</td><td class="c3">י״א 2</td><td class="c4 num">0501234567</td><td class="c5">1984</td><td class="c6">ג׳ורג׳ אורוול</td><td class="c7"></td></tr>
+      <tr><td class="c1 num">08/09/2026</td><td class="c2">נועה לוי</td><td class="c3">יא1</td><td class="c4 num">052-9998877</td><td class="c5">חסמבה</td><td class="c6">יגאל מוסינזון</td><td class="c7"></td></tr>
+      <tr><td class="c1 num">16/09/2026</td><td class="c2">דניאל כהן</td><td class="c3">יא1</td><td class="c4 num">052-7654321, 054-1112233</td><td class="c5">הנסיך הקטן</td><td class="c6">סנט־אכזופרי</td><td class="c7 num">30/09/2026</td></tr>
+      <tr><td class="c1 num">18/09/2026</td><td class="c2">מאיה פרץ</td><td class="c3">יב1</td><td class="c4 num">054-3334455</td><td class="c5">הארי פוטר</td><td class="c6">ג׳יי קיי רולינג</td><td class="c7 num">02/10/2026</td></tr>
+      <tr><td class="c1 num">22/09/2026</td><td class="c2">דניאל כהן</td><td class="c3">יא1</td><td class="c4 num">052-7654321</td><td class="c5">הארי פוטר</td><td class="c6">ג.ק. רולינג</td><td class="c7"></td></tr>
+      <tr><td class="c1 num">25/09/2026</td><td class="c2">מאיה פרץ</td><td class="c3">יב1</td><td class="c4 num">0543334455</td><td class="c5">1984</td><td class="c6">ג׳ורג׳ אורוול</td><td class="c7 num">09/10/2026</td></tr>
+      <tr><td class="c1 num">02/10/2026</td><td class="c2">נועה לוי</td><td class="c3">יא2</td><td class="c4 num">050-1234567</td><td class="c5">חסמבה</td><td class="c6">יגאל מוסינזון</td><td class="c7"></td></tr>
+      <tr><td class="c1 num">10/10/2026</td><td class="c2">איתי בכר</td><td class="c3">יב3</td><td class="c4 num">058-4445566</td><td class="c5">הנסיך הקטן</td><td class="c6">אנטואן דה סנט־אכזופרי</td><td class="c7 num">24/10/2026</td></tr>
+      <tr><td class="c1 num">15/10/2026</td><td class="c2">מאיה פרץ</td><td class="c3">יב1</td><td class="c4 num">054-3334455</td><td class="c5">חסמבה</td><td class="c6">יגאל מוסינזון</td><td class="c7"></td></tr>
+    </table>
+  </div>
+  <div class="cl-dst">
+    <div class="cl-card"><div class="cl-h">תלמידים</div><div class="cl-body">
+      <div class="cl-f idf" data-slot="st:0">מספר תלמיד</div>
+      <div class="cl-f" data-slot="st:1">שם</div>
+      <div class="cl-f" data-slot="st:2">כיתה</div>
+      <div class="cl-f" data-slot="st:3">טלפון</div>
+    </div></div>
+    <div class="cl-card"><div class="cl-h">ספרים</div><div class="cl-body">
+      <div class="cl-f idf" data-slot="bk:0">מספר ספר</div>
+      <div class="cl-f" data-slot="bk:1">שם הספר</div>
+      <div class="cl-f" data-slot="bk:2">מחבר</div>
+    </div></div>
+    <div class="cl-card"><div class="cl-h">השאלות</div><div class="cl-body">
+      <div class="cl-f idf" data-slot="ln:0">מספר השאלה</div>
+      <div class="cl-f idf" data-slot="ln:1">מספר תלמיד</div>
+      <div class="cl-f idf" data-slot="ln:2">מספר ספר</div>
+      <div class="cl-f" data-slot="ln:3">תאריך השאלה</div>
+      <div class="cl-f" data-slot="ln:4">תאריך החזרה</div>
+    </div></div>
+  </div>
+</div>
+<div class="mv-controls">
+  <button type="button" class="btn" id="clPlay">▶ נגן</button>
+  <button type="button" class="btn" id="clNext">שלב הבא ←</button>
+  <button type="button" class="btn" id="clReset">↺ אפס</button>
+  <button type="button" class="btn" id="clAll">פתרון מלא</button>
+  <div class="mv-cap" id="clCap">לחצו ״נגן״: עוברים על עמודות הגיליון, ולכל עמודה בוחרים לאיזו טבלה היא שייכת.</div>
+</div>
+<div class="notes">זה השלב הראשון של העבודה הידנית: לפני שמעבירים ערכים, מחליטים מהן הטבלאות. שאלה לכיתה: ״עמודת ״מחבר״ — של מי היא, של הספר או של ההשאלה?״ (של הספר). בסוף השלב האחרון מוסיפים את המספרים — לכל טבלה מספר משלה, ובטבלת ההשאלות גם המספרים שמקשרים לתלמיד ולספר.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">5 / 8</span></div></section>
+
+<!-- 6: values movement animation -->
+<section class="slide" id="s-move"><div class="in" style="padding:44px 88px 36px;gap:14px">
+<div class="eyebrow">שלב 2 · מעבירים את הערכים</div>
+<h2>מהלך הפתרון: הערכים נודדים מהגיליון לטבלאות</h2>
+<div class="mv-stage">
+  <div class="mv-src">
+    <div class="mv-title">הגיליון של הספרנית <span>— 10 שורות</span></div>
+    <table class="mv" id="mvBig">
+      <tr><th>תאריך השאלה</th><th>תלמיד</th><th>כיתה</th><th>טלפון</th><th>ספר</th><th>מחבר</th><th>הוחזר</th></tr>
+      <tr><td class="num" data-fly="ln:0:3" data-val="2026-09-01">01/09/2026</td><td data-fly="st:0:1">נועה לוי</td><td data-fly="st:0:2">יא2</td><td class="num" data-fly="st:0:3">050-1234567</td><td data-fly="bk:0:1">הנסיך הקטן</td><td data-fly="bk:0:2">אנטואן דה סנט־אכזופרי</td><td class="num" data-fly="ln:0:4" data-val="2026-09-15">15/09/2026</td></tr>
+      <tr><td class="num" data-fly="ln:1:3" data-val="2026-09-03">03/09/2026</td><td data-fly="st:0:1" data-dup="1">נועה לוי</td><td data-fly="st:0:2" data-dup="1">י״א 2</td><td class="num" data-fly="st:0:3" data-dup="1">0501234567</td><td data-fly="bk:1:1">1984</td><td data-fly="bk:1:2">ג׳ורג׳ אורוול</td><td class="num" data-fly="ln:1:4" data-null="1"></td></tr>
+      <tr><td class="num" data-fly="ln:2:3" data-val="2026-09-08">08/09/2026</td><td data-fly="st:1:1">נועה לוי</td><td data-fly="st:1:2">יא1</td><td class="num" data-fly="st:1:3">052-9998877</td><td data-fly="bk:2:1">חסמבה</td><td data-fly="bk:2:2">יגאל מוסינזון</td><td class="num" data-fly="ln:2:4" data-null="1"></td></tr>
+      <tr><td class="num" data-fly="ln:3:3" data-val="2026-09-16">16/09/2026</td><td data-fly="st:2:1">דניאל כהן</td><td data-fly="st:2:2">יא1</td><td class="num" data-fly="st:2:3" data-val="052-7654321">052-7654321, 054-1112233</td><td data-fly="bk:0:1" data-dup="1">הנסיך הקטן</td><td data-fly="bk:0:2" data-dup="1">סנט־אכזופרי</td><td class="num" data-fly="ln:3:4" data-val="2026-09-30">30/09/2026</td></tr>
+      <tr><td class="num" data-fly="ln:4:3" data-val="2026-09-18">18/09/2026</td><td data-fly="st:3:1">מאיה פרץ</td><td data-fly="st:3:2">יב1</td><td class="num" data-fly="st:3:3">054-3334455</td><td data-fly="bk:3:1">הארי פוטר</td><td data-fly="bk:3:2">ג׳יי קיי רולינג</td><td class="num" data-fly="ln:4:4" data-val="2026-10-02">02/10/2026</td></tr>
+      <tr><td class="num" data-fly="ln:5:3" data-val="2026-09-22">22/09/2026</td><td data-fly="st:2:1" data-dup="1">דניאל כהן</td><td data-fly="st:2:2" data-dup="1">יא1</td><td class="num" data-fly="st:2:3" data-dup="1">052-7654321</td><td data-fly="bk:3:1" data-dup="1">הארי פוטר</td><td data-fly="bk:3:2" data-dup="1">ג.ק. רולינג</td><td class="num" data-fly="ln:5:4" data-null="1"></td></tr>
+      <tr><td class="num" data-fly="ln:6:3" data-val="2026-09-25">25/09/2026</td><td data-fly="st:3:1" data-dup="1">מאיה פרץ</td><td data-fly="st:3:2" data-dup="1">יב1</td><td class="num" data-fly="st:3:3" data-dup="1">0543334455</td><td data-fly="bk:1:1" data-dup="1">1984</td><td data-fly="bk:1:2" data-dup="1">ג׳ורג׳ אורוול</td><td class="num" data-fly="ln:6:4" data-val="2026-10-09">09/10/2026</td></tr>
+      <tr><td class="num" data-fly="ln:7:3" data-val="2026-10-02">02/10/2026</td><td data-fly="st:0:1" data-dup="1">נועה לוי</td><td data-fly="st:0:2" data-dup="1">יא2</td><td class="num" data-fly="st:0:3" data-dup="1">050-1234567</td><td data-fly="bk:2:1" data-dup="1">חסמבה</td><td data-fly="bk:2:2" data-dup="1">יגאל מוסינזון</td><td class="num" data-fly="ln:7:4" data-null="1"></td></tr>
+      <tr><td class="num" data-fly="ln:8:3" data-val="2026-10-10">10/10/2026</td><td data-fly="st:4:1">איתי בכר</td><td data-fly="st:4:2">יב3</td><td class="num" data-fly="st:4:3">058-4445566</td><td data-fly="bk:0:1" data-dup="1">הנסיך הקטן</td><td data-fly="bk:0:2" data-dup="1">אנטואן דה סנט־אכזופרי</td><td class="num" data-fly="ln:8:4" data-val="2026-10-24">24/10/2026</td></tr>
+      <tr><td class="num" data-fly="ln:9:3" data-val="2026-10-15">15/10/2026</td><td data-fly="st:3:1" data-dup="1">מאיה פרץ</td><td data-fly="st:3:2" data-dup="1">יב1</td><td class="num" data-fly="st:3:3" data-dup="1">054-3334455</td><td data-fly="bk:2:1" data-dup="1">חסמבה</td><td data-fly="bk:2:2" data-dup="1">יגאל מוסינזון</td><td class="num" data-fly="ln:9:4" data-null="1"></td></tr>
+    </table>
+  </div>
+  <div class="mv-dst">
+    <div class="mv-top">
+      <div>
+        <div class="mv-title">תלמידים</div>
+        <table class="mv" id="mvStudents">
+          <tr><th>מספר תלמיד</th><th>שם</th><th>כיתה</th><th>טלפון</th></tr>
+          <tr><td class="num dim">1</td><td></td><td></td><td></td></tr>
+          <tr><td class="num dim">2</td><td></td><td></td><td></td></tr>
+          <tr><td class="num dim">3</td><td></td><td></td><td></td></tr>
+          <tr><td class="num dim">4</td><td></td><td></td><td></td></tr>
+          <tr><td class="num dim">5</td><td></td><td></td><td></td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="mv-title">ספרים</div>
+        <table class="mv" id="mvBooks">
+          <tr><th>מספר ספר</th><th>שם הספר</th><th>מחבר</th></tr>
+          <tr><td class="num dim">1</td><td></td><td></td></tr>
+          <tr><td class="num dim">2</td><td></td><td></td></tr>
+          <tr><td class="num dim">3</td><td></td><td></td></tr>
+          <tr><td class="num dim">4</td><td></td><td></td></tr>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="mv-title">השאלות <span>— שורה לכל שורה בגיליון</span></div>
+      <table class="mv" id="mvLoans">
+        <tr><th>מספר השאלה</th><th>מספר תלמיד</th><th>מספר ספר</th><th>תאריך השאלה</th><th>תאריך החזרה</th></tr>
+        <tr><td class="num dim">1</td><td class="num dim" data-idfrom="st:0"></td><td class="num dim" data-idfrom="bk:0"></td><td></td><td></td></tr>
+        <tr><td class="num dim">2</td><td class="num dim" data-idfrom="st:0"></td><td class="num dim" data-idfrom="bk:1"></td><td></td><td></td></tr>
+        <tr><td class="num dim">3</td><td class="num dim" data-idfrom="st:1"></td><td class="num dim" data-idfrom="bk:2"></td><td></td><td></td></tr>
+        <tr><td class="num dim">4</td><td class="num dim" data-idfrom="st:2"></td><td class="num dim" data-idfrom="bk:0"></td><td></td><td></td></tr>
+        <tr><td class="num dim">5</td><td class="num dim" data-idfrom="st:3"></td><td class="num dim" data-idfrom="bk:3"></td><td></td><td></td></tr>
+        <tr><td class="num dim">6</td><td class="num dim" data-idfrom="st:2"></td><td class="num dim" data-idfrom="bk:3"></td><td></td><td></td></tr>
+        <tr><td class="num dim">7</td><td class="num dim" data-idfrom="st:3"></td><td class="num dim" data-idfrom="bk:1"></td><td></td><td></td></tr>
+        <tr><td class="num dim">8</td><td class="num dim" data-idfrom="st:0"></td><td class="num dim" data-idfrom="bk:2"></td><td></td><td></td></tr>
+        <tr><td class="num dim">9</td><td class="num dim" data-idfrom="st:4"></td><td class="num dim" data-idfrom="bk:0"></td><td></td><td></td></tr>
+        <tr><td class="num dim">10</td><td class="num dim" data-idfrom="st:3"></td><td class="num dim" data-idfrom="bk:2"></td><td></td><td></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="mv-controls">
+  <button type="button" class="btn" id="mvPlay">▶ נגן</button>
+  <button type="button" class="btn" id="mvNext">שורה הבאה ←</button>
+  <button type="button" class="btn" id="mvReset">↺ אפס</button>
+  <button type="button" class="btn" id="mvAll">פתרון מלא</button>
+  <div class="mv-cap" id="mvCap">לחצו ״נגן״: כל ערך עובר מהגיליון למקום שלו, וערך שכבר קיים — רק מסמנים את המספר שלו.</div>
+</div>
+<div class="notes">זו בדיוק השיטה של שאלה 1 בדף העבודה ״מחלקים את הנתונים לטבלאות״. שווה לעצור אחרי שורה 2 ולשאול: ״למה הערכים של נועה לא הועתקו שוב?״ (כי הם כבר קיימים — וכותבים רק את המספר שלה). אחרי שורה 4: ״מה קרה לשני הטלפונים של דניאל?״ (הראשון נשמר, השני — החלטה: שדה נוסף או טבלת טלפונים). כפתור ״פתרון מלא״ משלים את הכול בבת אחת, ו״אפס״ מאפשר להריץ שוב.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">6 / 8</span></div></section>
+
+<!-- 7: result -->
+<section class="slide" id="s-result"><div class="in">
+<div class="eyebrow">התוצאה</div>
+<h2>הגיליון של הספרנית — אחרי הסידור</h2>
+<div class="mini">
+  <div><h3>תלמידים</h3>
+    <table class="data" style="font-size:17px"><tr><th>מספר תלמיד</th><th>שם</th><th>כיתה</th><th>טלפון</th></tr>
+    <tr><td>1</td><td>נועה לוי</td><td>יא2</td><td class="ltr">050-1234567</td></tr>
+    <tr><td>2</td><td>נועה לוי</td><td>יא1</td><td class="ltr">052-9998877</td></tr>
+    <tr><td>3</td><td>דניאל כהן</td><td>יא1</td><td class="ltr">052-7654321</td></tr>
+    <tr><td>4</td><td>מאיה פרץ</td><td>יב1</td><td class="ltr">054-3334455</td></tr>
+    <tr><td>5</td><td>איתי בכר</td><td>יב3</td><td class="ltr">058-4445566</td></tr></table></div>
+  <div><h3>ספרים</h3>
+    <table class="data" style="font-size:17px"><tr><th>מספר ספר</th><th>שם הספר</th><th>מחבר</th></tr>
+    <tr><td>1</td><td>הנסיך הקטן</td><td>אנטואן דה סנט־אכזופרי</td></tr>
+    <tr><td>2</td><td>1984</td><td>ג׳ורג׳ אורוול</td></tr>
+    <tr><td>3</td><td>חסמבה</td><td>יגאל מוסינזון</td></tr>
+    <tr><td>4</td><td>הארי פוטר</td><td>ג׳יי קיי רולינג</td></tr></table></div>
+  <div><h3>השאלות</h3>
+    <table class="data" style="font-size:17px"><tr><th>מספר השאלה</th><th>מספר תלמיד</th><th>מספר ספר</th><th>תאריך השאלה</th><th>תאריך החזרה</th></tr>
+    <tr><td>1</td><td>1</td><td>1</td><td class="ltr">2026-09-01</td><td class="ltr">2026-09-15</td></tr>
+    <tr><td>2</td><td>1</td><td>2</td><td class="ltr">2026-09-03</td><td class="null"></td></tr>
+    <tr><td>3</td><td>2</td><td>3</td><td class="ltr">2026-09-08</td><td class="null"></td></tr>
+    <tr><td>4</td><td>3</td><td>1</td><td class="ltr">2026-09-16</td><td class="ltr">2026-09-30</td></tr>
+    <tr><td>5</td><td>4</td><td>4</td><td class="ltr">2026-09-18</td><td class="ltr">2026-10-02</td></tr>
+    <tr><td>6</td><td>3</td><td>4</td><td class="ltr">2026-09-22</td><td class="null"></td></tr>
+    <tr><td>7</td><td>4</td><td>2</td><td class="ltr">2026-09-25</td><td class="ltr">2026-10-09</td></tr>
+    <tr><td>8</td><td>1</td><td>3</td><td class="ltr">2026-10-02</td><td class="null"></td></tr>
+    <tr><td>9</td><td>5</td><td>1</td><td class="ltr">2026-10-10</td><td class="ltr">2026-10-24</td></tr>
+    <tr><td>10</td><td>4</td><td>3</td><td class="ltr">2026-10-15</td><td class="null"></td></tr></table></div>
+</div>
+<p class="note">עשר שורות בגיליון נעשו 5 תלמידים, 4 ספרים ועשר השאלות. המספרים בטבלת ההשאלות הם בדיוק מה שנדד בשקופית הקודמת: שם התלמידה הוחלף במספר תלמיד, שם הספר במספר ספר, והכתיבים המבולגנים (״י״א 2״, ״0501234567״, ״ג.ק. רולינג״) התאחדו לכתיב אחד. שני הטלפונים של דניאל: נשמר המספר הראשי — ואם חייבים את שניהם, מוסיפים שדה או טבלת טלפונים.</p>
+<div class="notes">שאלות לכיתה: (1) מי מחזיקה עכשיו את ״1984״? — השאלה 2, תלמידה 1, נועה מיא2. (2) מה עשינו עם שני הטלפונים של דניאל? החלטה: שדה ״טלפון שני״, או טבלת טלפונים נפרדת. (3) אם לספרייה יש שני עותקים של אותו ספר — צריך טבלת עותקים. זה אתגר טוב לתלמידים חזקים.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">7 / 8</span></div></section>
+
+<!-- 8: your turn -->
+<section class="slide" id="s-your-turn"><div class="in">
+<div class="eyebrow">סיכום השיעור · ועכשיו תורכם</div>
+<h2>שלושה צעדים — וזה כל מה שצריך לעבודה ידנית</h2>
+<div class="flow">
+  <div class="step"><div class="n">1</div><h3>מסמנים מה חוזר</h3><p>עוברים שורה־שורה ומסמנים אילו ערכים כבר נכתבו קודם: שם תלמיד, שם ספר. אלה לא מועתקים שוב.</p></div>
+  <div class="arr">←</div>
+  <div class="step"><div class="n">2</div><h3>ממלאים את טבלאות ה״מי״ וה״מה״</h3><p>לכל ערך חדש — שורה חדשה, עם מספר רץ משלו. זה המספר שבו משתמשים בהמשך.</p></div>
+  <div class="arr">←</div>
+  <div class="step"><div class="n">3</div><h3>ממלאים את טבלת האירוע</h3><p>שורה לכל שורה בגיליון. במקום שמות — המספרים שקבעתם, ומוסיפים רק את מה ששייך לאירוע: תאריכים, כמויות.</p></div>
+</div>
+<div class="cards c2">
+  <div class="card"><h3>עכשיו תורכם</h3><p>פתרו את דף העבודה ״מחלקים את הנתונים לטבלאות״: שאלה 1 היא הספרנית עם פתרון, ואחריה ארבעה תרגילים — הקפיטריה, החוגים, הפיצרייה וליגת הכדורגל.</p></div>
+  <div class="card"><h3>בשיעור הבא</h3><p>ניתן שמות פורמליים למה שעשינו: טבלה, שדה, רשומה, מפתח ראשי ומפתח זר — ונראה איך מגדירים את הטבלאות ב־SQL.</p></div>
+</div>
+<div class="notes">שלושת הצעדים כאן הם בדיוק מה שעשינו באנימציות: שלב 1 (סיווג השדות) ושלבים 2–3 (העברת הערכים). מי שסיים את דף העבודה ורוצה אתגר — ממשיך לדף ״מבלגן לטבלאות״ (infosys-02). בשיעור הבא (infosys-01) אותם נתונים מקבלים שמות פורמליים: students, books, loans, student_id, loan_date.</div>
+</div><div class="foot"><span>יסודות מערכות מידע</span><span dir="ltr">8 / 8</span></div></section>
+
+</div></main>
+
+<script>
+const deck = document.getElementById("deck");
+const slides = [...deck.querySelectorAll(".slide")];
+const main = document.querySelector("main");
+let cur = 0;
+const W = 1600, H = 900;
+slides.forEach((el, i) => { const f = el.querySelector(".foot span[dir]"); if (f) f.textContent = `${i + 1} / ${slides.length}`; });
+function layout() {
+  const doc = document.body.classList.contains("doc");
+  if (doc) {
+    const s = Math.min(1, (main.clientWidth - 32) / W);
+    slides.forEach(el => {
+      let slot = el.parentElement.classList.contains("slot") ? el.parentElement : null;
+      if (!slot) { slot = document.createElement("div"); slot.className = "slot"; el.before(slot); slot.appendChild(el); }
+      slot.style.width = W * s + "px"; slot.style.height = H * s + "px";
+      el.style.transform = `scale(${s})`;
+    });
+  } else {
+    slides.forEach(el => { if (el.parentElement.classList.contains("slot")) { const slot = el.parentElement; slot.before(el); slot.remove(); } });
+    const pad = 24;
+    const s = Math.min((main.clientWidth - pad * 2) / W, (main.clientHeight - pad * 2) / H);
+    const x = (main.clientWidth - W * s) / 2, y = (main.clientHeight - H * s) / 2;
+    slides.forEach(el => el.style.transform = `translate(${x}px, ${y}px) scale(${s})`);
+  }
+}
+function show(i, scroll) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((el, k) => el.classList.toggle("on", k === cur));
+  document.getElementById("where").textContent = `${cur + 1} / ${slides.length}`;
+  document.getElementById("prev").disabled = cur === 0;
+  document.getElementById("next").disabled = cur === slides.length - 1;
+  if (document.body.classList.contains("doc") && scroll) slides[cur].scrollIntoView({ block: "start" });
+  const id = slides[cur].id;
+  if (window.__mvOnShow) window.__mvOnShow(id);
+  try { if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id); } catch (e) {}
+}
+function setView(v) {
+  document.body.classList.toggle("doc", v === "doc");
+  document.getElementById("v-slides").setAttribute("aria-pressed", v === "slides");
+  document.getElementById("v-doc").setAttribute("aria-pressed", v === "doc");
+  try { localStorage.setItem("normdeck-view", v); } catch (e) {}
+  layout(); show(cur, true);
+}
+document.getElementById("prev").onclick = () => show(cur - 1);
+document.getElementById("next").onclick = () => show(cur + 1);
+document.getElementById("v-slides").onclick = () => setView("slides");
+document.getElementById("v-doc").onclick = () => setView("doc");
+document.getElementById("notes").onclick = e => { const on = document.body.classList.toggle("shownotes"); e.currentTarget.setAttribute("aria-pressed", on); };
+document.addEventListener("keydown", e => {
+  if (document.body.classList.contains("doc")) return;
+  if (e.target.closest("button") && (e.key === " " || e.key === "Enter")) return;
+  if (["ArrowLeft", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  else if (["ArrowRight", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  else if (["Home"].includes(e.key)) show(0);
+  else if (["End"].includes(e.key)) show(slides.length - 1);
+});
+window.addEventListener("resize", layout);
+window.addEventListener("hashchange", () => { const k = slides.findIndex(s => s.id === location.hash.slice(1)); if (k >= 0 && k !== cur) show(k, true); });
+let view = "slides";
+try { view = localStorage.getItem("normdeck-view") || "slides"; } catch (e) {}
+const start = slides.findIndex(s => s.id === location.hash.slice(1));
+if (start > 0) cur = start;
+setView(view === "doc" ? "doc" : "slides");
+
+/* shared fly helper */
+function makeFly(slide, reduceMQ) {
+  return function fly(text, fromEl, toEl, dup) {
+    return new Promise(res => {
+      const land = () => {
+        if (dup) {
+          const tr = toEl.closest("tr");
+          if (tr) { tr.classList.remove("flash"); void tr.offsetWidth; tr.classList.add("flash"); }
+        } else {
+          toEl.textContent = text;
+          toEl.classList.add("filled");
+          if (toEl.parentElement) toEl.parentElement.querySelectorAll("td.dim").forEach(x => x.classList.remove("dim"));
+        }
+        res();
+      };
+      if (instant || reduceMQ.matches || !fromEl) { land(); return; }
+      const sr = slide.getBoundingClientRect();
+      const scale = (sr.width / 1600) || 1;
+      const fr = fromEl.getBoundingClientRect(), tr2 = toEl.getBoundingClientRect();
+      const chip = document.createElement("span");
+      chip.className = "fly" + (dup ? " dup" : "");
+      chip.textContent = text;
+      chip.style.left = (fr.left - sr.left) / scale + "px";
+      chip.style.top = (fr.top - sr.top) / scale + "px";
+      slide.appendChild(chip);
+      const dx = (tr2.left - fr.left) / scale, dy = (tr2.top - fr.top) / scale;
+      const anim = chip.animate(
+        [{ transform: "translate(0,0)", opacity: 1 }, { transform: `translate(${dx}px, ${dy}px)`, opacity: dup ? 0.25 : 1 }],
+        { duration: 430, easing: "cubic-bezier(.25,.75,.3,1)", fill: "forwards" }
+      );
+      anim.onfinish = () => { chip.remove(); land(); };
+      anim.oncancel = () => { chip.remove(); land(); };
+    });
+  };
+}
+let instant = false;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* classification animation (slide #s-classify) */
+(function () {
+  const slide = document.getElementById("s-classify");
+  if (!slide) return;
+  const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const fly = makeFly(slide, reduceMQ);
+  const cap = document.getElementById("clCap");
+  const capDefault = cap.textContent;
+  const doneText = "אלה שלוש הטבלאות שבונים: תלמידים, ספרים והשאלות — ולכל אחת מספר משלה.";
+  const steps = [
+    { col: 2, slot: "st:1", cap: "עמודת ״תלמיד״ — פרט של תלמידה → טבלת תלמידים, שדה ״שם״." },
+    { col: 3, slot: "st:2", cap: "עמודת ״כיתה״ — גם היא פרט של תלמידה → טבלת תלמידים." },
+    { col: 4, slot: "st:3", cap: "עמודת ״טלפון״ — פרט של תלמידה → טבלת תלמידים." },
+    { col: 5, slot: "bk:1", cap: "עמודת ״ספר״ — פרט של ספר → טבלת ספרים, שדה ״שם הספר״." },
+    { col: 6, slot: "bk:2", cap: "עמודת ״מחבר״ — פרט של ספר → טבלת ספרים." },
+    { col: 1, slot: "ln:3", cap: "עמודת ״תאריך השאלה״ — פרט של ההשאלה → טבלת השאלות." },
+    { col: 7, slot: "ln:4", cap: "עמודת ״הוחזר״ — פרט של ההשאלה → טבלת השאלות, שדה ״תאריך החזרה״." },
+    { ids: true, cap: "ולכל טבלה מוסיפים מספר משלה — ובטבלת ההשאלות גם המספרים שמקשרים לתלמיד ולספר." }
+  ];
+  let step = 0, playing = false, autoPlayed = false;
+  function slotEl(key) { return slide.querySelector(`[data-slot="${key}"]`); }
+  function highlight(col) {
+    slide.querySelectorAll("#clBig .hl").forEach(el => el.classList.remove("hl"));
+    if (col) slide.querySelectorAll("#clBig .c" + col).forEach(el => el.classList.add("hl"));
+  }
+  async function playStep(i) {
+    const s = steps[i];
+    cap.textContent = s.cap;
+    if (s.ids) {
+      highlight(0);
+      for (const el of slide.querySelectorAll(".cl-f.idf")) {
+        el.classList.add("on");
+        if (!instant && !reduceMQ.matches) await sleep(160);
+      }
+      return;
+    }
+    highlight(s.col);
+    const head = slide.querySelector(`#clBig th.c${s.col}`);
+    const target = slotEl(s.slot);
+    if (!instant && !reduceMQ.matches) await sleep(220);
+    await fly(head.textContent.trim(), head, target, false);
+    target.classList.add("on");
+    if (!instant && !reduceMQ.matches) await sleep(180);
+  }
+  function resetBoard() {
+    highlight(0);
+    slide.querySelectorAll(".cl-f").forEach(el => el.classList.remove("on"));
+    step = 0;
+    cap.textContent = capDefault;
+  }
+  const playBtn = document.getElementById("clPlay");
+  async function playAll() {
+    if (playing) return;
+    if (step >= steps.length) resetBoard();
+    playing = true;
+    playBtn.textContent = "⏸ עצור";
+    playBtn.setAttribute("aria-pressed", "true");
+    while (playing && step < steps.length) {
+      await playStep(step++);
+      if (playing && !instant && !reduceMQ.matches) await sleep(260);
+    }
+    playing = false;
+    playBtn.textContent = "▶ נגן";
+    playBtn.setAttribute("aria-pressed", "false");
+    if (step >= steps.length) cap.textContent = doneText;
+  }
+  playBtn.onclick = () => { if (playing) playing = false; else playAll(); };
+  document.getElementById("clNext").onclick = async () => { if (playing || step >= steps.length) return; await playStep(step++); if (step >= steps.length) cap.textContent = doneText; };
+  document.getElementById("clReset").onclick = () => { playing = false; resetBoard(); };
+  document.getElementById("clAll").onclick = () => {
+    playing = false;
+    resetBoard();
+    instant = true;
+    (async () => {
+      for (let i = 0; i < steps.length; i++) await playStep(i);
+      instant = false;
+      step = steps.length;
+      cap.textContent = doneText;
+    })();
+  };
+  const prevHook = window.__mvOnShow;
+  window.__mvOnShow = id => {
+    if (prevHook) prevHook(id);
+    if (id === "s-classify" && !autoPlayed && step === 0) {
+      autoPlayed = true;
+      setTimeout(() => { if (!playing && step === 0) playAll(); }, 700);
+    }
+  };
+  if (location.hash.slice(1) === "s-classify") window.__mvOnShow("s-classify");
+})();
+
+/* values movement animation (slide #s-move) */
+(function () {
+  const slide = document.getElementById("s-move");
+  if (!slide) return;
+  const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const fly = makeFly(slide, reduceMQ);
+  const cap = document.getElementById("mvCap");
+  const capDefault = cap.textContent;
+  const doneText = "זהו: 10 שורות גולמיות הפכו ל־5 תלמידים, 4 ספרים ועשר השאלות — וכל עובדה נשמרת פעם אחת.";
+  const tables = { st: "#mvStudents", bk: "#mvBooks", ln: "#mvLoans" };
+  const rows = [...slide.querySelectorAll("#mvBig tr")].slice(1);
+  const capText = [
+    "שורה 1: כל ערך הולך למקום שלו — תלמיד, ספר והשאלה.",
+    "שורה 2: נועה לוי כבר קיימת — לא מעתיקים שוב, רק כותבים את המספר שלה.",
+    "שורה 3: עוד נועה לוי — טלפון וכיתה שונים, ולכן תלמידה חדשה.",
+    "שורה 4: הספר כבר קיים; שני הטלפונים של דניאל — נשאיר את הראשי.",
+    "שורה 5: תלמידה חדשה וספר חדש.",
+    "שורה 6: הכול כבר מוכר — נשארים עם המספרים.",
+    "שורה 7: מאיה כבר קיימת, וגם הספר 1984.",
+    "שורה 8: רק תאריכים חדשים — והספר עוד לא הוחזר.",
+    "שורה 9: תלמיד חדש, ספר מוכר.",
+    "שורה 10: אחרונה — ועכשיו טבלת ההשאלות מלאה."
+  ];
+  let row = 0, playing = false, autoPlayed = false;
+  function cellAt(sel, r, c) { return slide.querySelector(sel + " tr:nth-child(" + (r + 2) + ") td:nth-child(" + (c + 1) + ")"); }
+  async function playRow(i) {
+    const src = rows[i];
+    cap.textContent = capText[i] || capDefault;
+    for (const cell of src.querySelectorAll("[data-fly]")) {
+      const p = cell.dataset.fly.split(":");
+      const dest = cellAt(tables[p[0]], +p[1], +p[2]);
+      if (!dest) continue;
+      if (!instant && !reduceMQ.matches) await sleep(80);
+      if (cell.dataset.null) {
+        dest.textContent = "";
+        dest.classList.add("filled");
+        if (dest.parentElement) dest.parentElement.querySelectorAll("td.dim").forEach(x => x.classList.remove("dim"));
+        continue;
+      }
+      const val = cell.dataset.val || cell.textContent.trim();
+      await fly(val, cell, dest, cell.dataset.dup === "1");
+      if (!instant && !reduceMQ.matches) await sleep(90);
+    }
+    const lnRow = slide.querySelectorAll("#mvLoans tr")[i + 1];
+    for (const td of lnRow.querySelectorAll("[data-idfrom]")) {
+      const p = td.dataset.idfrom.split(":");
+      const fromEl = cellAt(tables[p[0]], +p[1], 0);
+      if (!instant && !reduceMQ.matches) await sleep(80);
+      await fly(fromEl ? fromEl.textContent.trim() : "", fromEl, td, false);
+      if (!instant && !reduceMQ.matches) await sleep(90);
+    }
+  }
+  function resetBoard() {
+    slide.querySelectorAll("#mvStudents tr, #mvBooks tr, #mvLoans tr").forEach(tr => {
+      const tds = [...tr.children].filter(el => el.tagName === "TD");
+      tds.forEach((td, c) => {
+        td.classList.remove("filled", "flash");
+        if (c === 0) td.classList.add("dim");
+        else if (td.dataset.idfrom) { td.textContent = ""; td.classList.add("dim"); }
+        else td.textContent = "";
+      });
+    });
+    row = 0;
+    cap.textContent = capDefault;
+  }
+  const playBtn = document.getElementById("mvPlay");
+  async function playAll() {
+    if (playing) return;
+    if (row >= rows.length) resetBoard();
+    playing = true;
+    playBtn.textContent = "⏸ עצור";
+    playBtn.setAttribute("aria-pressed", "true");
+    while (playing && row < rows.length) {
+      await playRow(row++);
+      if (playing && !instant && !reduceMQ.matches) await sleep(240);
+    }
+    playing = false;
+    playBtn.textContent = "▶ נגן";
+    playBtn.setAttribute("aria-pressed", "false");
+    if (row >= rows.length) cap.textContent = doneText;
+  }
+  playBtn.onclick = () => { if (playing) playing = false; else playAll(); };
+  document.getElementById("mvNext").onclick = async () => { if (playing || row >= rows.length) return; await playRow(row++); if (row >= rows.length) cap.textContent = doneText; };
+  document.getElementById("mvReset").onclick = () => { playing = false; resetBoard(); };
+  document.getElementById("mvAll").onclick = () => {
+    playing = false;
+    resetBoard();
+    instant = true;
+    (async () => {
+      for (let i = 0; i < rows.length; i++) await playRow(i);
+      instant = false;
+      row = rows.length;
+      cap.textContent = doneText;
+    })();
+  };
+  const prevHook = window.__mvOnShow;
+  window.__mvOnShow = id => {
+    if (prevHook) prevHook(id);
+    if (id === "s-move" && !autoPlayed && row === 0) {
+      autoPlayed = true;
+      setTimeout(() => { if (!playing && row === 0) playAll(); }, 700);
+    }
+  };
+  if (location.hash.slice(1) === "s-move") window.__mvOnShow("s-move");
+})();
+</script>
+</body>
+</html>
