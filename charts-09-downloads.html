@@ -101,19 +101,18 @@ details.box summary { cursor:pointer; font-size:19px; }
     <div class="files">
       <a class="file" href="powerbi/Road_Accidents.pbix" download><b>Road_Accidents.pbix</b><i>Power BI · כ־1.0 MB</i><span>הדשבורד המלא: המודל, 10 המדדים ו־8 הדפים, עם הנתונים כבר בפנים. בצבעי המגמה (ערכת הנושא והרקע של המגמה). פותחים בלחיצה כפולה וצופים בדפים, בלי להוריד שום דבר נוסף. נשמר ב־Power BI Desktop של נובמבר 2026, ולכן צריך גרסה עדכנית.</span></a>
     </div>
-    <p class="watch"><b>שימו לב:</b> הקובץ כבר מכיל את הנתונים. כדי לרענן אותו (Refresh) צריך גם את קובצי הנתונים (סעיף 3), ולשנות את הפרמטר <bdi dir="ltr">DataFolder</bdi> לתיקייה שלכם: <bdi dir="ltr">Home ← Transform data ← Edit parameters</bdi>.</p>
+    <p class="watch"><b>שימו לב:</b> הקובץ כבר מכיל את הנתונים. בלחיצה על <bdi dir="ltr">Refresh</bdi> הוא מוריד מחדש את קובצי הנתונים מהאתר, ולכן הרענון עובד בכל מחשב שמחובר לאינטרנט, גם מחוץ לבית הספר. בפעם הראשונה Power BI עשוי לשאול איך להתחבר לאתר: בוחרים <bdi dir="ltr">Anonymous</bdi> ← <bdi dir="ltr">Connect</bdi>. אם הוא שואל על רמת פרטיות (Privacy levels), בוחרים <bdi dir="ltr">Public</bdi>.</p>
   </section>
 
   <section class="box">
     <h2>2. פרויקט Power BI לגרסאות ישנות (ZIP)</h2>
     <div class="files">
-      <a class="file" href="powerbi/road-accidents.zip" download><b>road-accidents.zip</b><i>ZIP · כ־31 KB</i><span>אותו דשבורד כפרויקט Power BI (<bdi dir="ltr">.pbip</bdi>): תיקייה של קובצי טקסט שמתארים את המודל ואת הדוח, בפורמט שגם גרסאות ישנות של Power BI Desktop קוראות. אין בו נתונים: הנתונים נטענים מקובצי סעיף 3.</span></a>
+      <a class="file" href="powerbi/road-accidents.zip" download><b>road-accidents.zip</b><i>ZIP · כ־31 KB</i><span>אותו דשבורד כפרויקט Power BI (<bdi dir="ltr">.pbip</bdi>): תיקייה של קובצי טקסט שמתארים את המודל ואת הדוח, בפורמט שגם גרסאות ישנות של Power BI Desktop קוראות. הנתונים נטענים מהאתר, ולכן אין צורך בקובצי נתונים.</span></a>
     </div>
     <ol>
-      <li>מחלצים את <bdi dir="ltr">road-accidents.zip</bdi> ואת <bdi dir="ltr">road-accidents-data.zip</bdi> (סעיף 3).</li>
+      <li>מחלצים את <bdi dir="ltr">road-accidents.zip</bdi> לכל תיקייה.</li>
       <li>פותחים את <bdi dir="ltr">road-accidents/Road_Accidents.pbip</bdi> ב־Power BI Desktop. בגרסאות ישנות צריך קודם להפעיל את <bdi dir="ltr">File ← Options ← Preview features ← Power BI Project (.pbip) save option</bdi>.</li>
-      <li><bdi dir="ltr">Home ← Transform data ← Edit parameters</bdi>, וב־<bdi dir="ltr">DataFolder</bdi> כותבים את הנתיב של התיקייה <bdi dir="ltr">road-accidents-data</bdi> אצלכם, למשל <bdi dir="ltr">C:\road-accidents-data</bdi>.</li>
-      <li>לוחצים <bdi dir="ltr">Refresh</bdi>. בדף "בדיקת המודל" צריך לראות 49,941 תאונות, 25.9% חמורות ו־3.4% קטלניות.</li>
+      <li>לוחצים <bdi dir="ltr">Refresh</bdi>. הנתונים נטענים מהאתר (צריך חיבור לאינטרנט). אם Power BI שואל איך להתחבר, בוחרים <bdi dir="ltr">Anonymous</bdi>, ואם הוא שואל על רמת פרטיות, בוחרים <bdi dir="ltr">Public</bdi>. בדף "בדיקת המודל" צריך לראות 49,941 תאונות, 25.9% חמורות ו־3.4% קטלניות.</li>
       <li>שומרים בעזרת <bdi dir="ltr">File ← Save As</bdi> כקובץ <bdi dir="ltr">.pbix</bdi>, ולא חזרה לתיקיית הפרויקט: גרסה חדשה עלולה להמיר אותו לפורמט שגרסאות ישנות לא קוראות.</li>
     </ol>
   </section>
@@ -123,6 +122,7 @@ details.box summary { cursor:pointer; font-size:19px; }
     <div class="files">
       <a class="file" href="powerbi/road-accidents-data.zip" download><b>road-accidents-data.zip</b><i>ZIP · כ־1.9 MB</i><span>כל קובצי הנתונים, במבנה התיקיות שהדשבורד מצפה לו: קובצי התאונות 2020 עד 2024 ומילון הקודים של הלמ"ס, קובץ היישובים, המדד החברתי־כלכלי ומדד הפריפריאליות, ומספר כלי הרכב והנסועה לפי שנה.</span></a>
     </div>
+    <p>הקבצים המוכנים (סעיפים 1 ו־2) טוענים את הנתונים ישירות מהאתר. הקובץ הזה מיועד למי שבונה את הדשבורד בעצמו לפי ההוראות, מתיקייה במחשב.</p>
     <table class="t">
       <tr><th>קובץ</th><th>מה יש בו</th></tr>
       <tr><td class="c">sources/cbs-accidents-puf-2020-2024/accidents_2020…2024.csv</td><td>תאונות הדרכים עם נפגעים, קובץ לכל שנה (הלמ"ס). 49,941 תאונות.</td></tr>
