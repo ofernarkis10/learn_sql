@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מדריך למורה: פרויקט לדוגמה מכירות רכב, שלבים 1 עד 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  /* fallback colours, overridden by brand.css when it is next to the page */
+  --brand-blue:#25AAE2; --brand-yellow:#FFCA08; --brand-navy:#0D4062; --brand-petrol:#0B617C;
+  --bg:#F3F7FA; --paper:#FFFFFF; --ink:#0D2A3D; --muted:#5C5A5B; --line:#D3E2EC;
+  --accent:#0B6FA4; --accent-soft:#E3F3FB; --accent-deco:#25AAE2; --mark:#8C6400;
+  --mark-bg:#FFCA08; --mark-fg:#0D2A3D; --warm-soft:#FFF4CC; --ok:#1F7A55; --ok-soft:#E2F3EA;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 44px); display: flex; flex-direction: column; gap: 32px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(28px, 4vw, 42px); }
+h2 { font-size: 26px; color: var(--accent); }
+h3 { font-size: 20px; font-weight: 500; }
+p { margin: 0; }
+a { color: var(--accent); }
+ul, ol { margin: 0; padding-inline-start: 22px; }
+code { font-family: var(--font-mono); font-size: .86em; background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--mark); }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 3px double var(--line); padding-bottom: 20px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 75ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; text-decoration: none; font-size: 15px; background: var(--paper); }
+.toc a:hover { background: var(--accent-soft); }
+
+.client { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: start; border: 2px solid var(--accent-deco); border-radius: 10px; padding: 18px 22px; background: var(--accent-soft); }
+.avatar { width: 120px; height: 120px; border-radius: 50%; background: var(--brand-navy); color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-size: 40px; font-weight: 700; }
+.client blockquote { margin: 8px 0 0; padding: 12px 16px; background: var(--paper); border-inline-start: 4px solid var(--brand-yellow); border-radius: 6px; font-size: 18px; }
+
+.form { display: grid; grid-template-columns: 230px 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.form > div { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.form > div:nth-last-child(-n+2) { border-bottom: 0; }
+.form .k { background: var(--accent-soft); font-weight: 700; }
+.form .sec { grid-column: 1 / -1; background: var(--brand-navy); color: #fff; font-family: var(--font-display); font-weight: 700; }
+
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: right; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 700; }
+td.n { direction: ltr; text-align: left; font-variant-numeric: tabular-nums; }
+.tbl-wrap { overflow-x: auto; }
+
+.map-box { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--bg); }
+.map-box svg { width: 100%; height: auto; display: block; direction: ltr; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-inline-end: 6px; vertical-align: -1px; }
+
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.opt { border: 1px solid var(--line); border-top: 5px solid var(--accent-deco); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.opt h3 { font-size: 19px; }
+.groups { display: flex; flex-wrap: wrap; gap: 6px; }
+.groups span { background: var(--accent-soft); border-radius: 6px; padding: 2px 10px; font-size: 15px; }
+.groups span b { color: var(--accent); }
+.pc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 15px; }
+.pc div { background: var(--bg); border-radius: 6px; padding: 8px 10px; }
+.pc .lbl { font-weight: 700; font-size: 13px; letter-spacing: .04em; }
+.pc .plus .lbl { color: var(--ok); } .pc .minus .lbl { color: var(--mark); }
+
+.task { border: 2px dashed var(--brand-yellow); border-radius: 10px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.task h3 { font-weight: 700; }
+.note { border-inline-start: 4px solid var(--brand-yellow); background: var(--warm-soft); padding: 10px 14px; border-radius: 6px; }
+
+.road { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
+.road li { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; position: relative; counter-increment: s; }
+.road li::before { content: counter(s); position: absolute; top: 10px; left: 12px; font-family: var(--font-display); font-weight: 700; background: var(--mark-bg); color: var(--mark-fg); border-radius: 99px; padding: 0 9px; font-size: 14px; }
+.road li.now { border: 2px solid var(--accent-deco); background: var(--accent-soft); }
+.road b { font-family: var(--font-display); display: block; font-size: 17px; margin-bottom: 4px; padding-left: 34px; }
+.road span { color: var(--muted); font-size: 15px; }
+.road em { display: block; font-style: normal; font-size: 13.5px; color: var(--mark); margin-top: 6px; font-weight: 600; }
+
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; }
+.download { display: inline-flex; align-items: center; gap: 8px; background: var(--brand-navy); color: #fff; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px; }
+.download.alt { background: var(--paper); color: var(--accent); border: 2px solid var(--accent-deco); }
+.download:hover { filter: brightness(1.15); }
+details.teacher { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; background: var(--bg); }
+details.teacher summary { font-weight: 700; cursor: pointer; color: var(--accent); }
+details.teacher[open] summary { margin-bottom: 10px; }
+.source { font-size: 14px; color: var(--muted); }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media (max-width: 760px) {
+  .client { grid-template-columns: 1fr; } .avatar { width: 72px; height: 72px; font-size: 26px; }
+  .form { grid-template-columns: 1fr; } .options, .pc { grid-template-columns: 1fr; }
+  .road { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: #fff; } .sheet { border: 0; padding: 0; }
+  .toc, .downloads, .site-back { display: none; }
+  details.teacher { display: none; }
+}
+
+.meta { font-size: 15px; color: var(--muted); background: var(--bg); border-radius: 6px; padding: 6px 12px; }
+.cardlist { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cardlist > div { border: 1px solid var(--line); border-top: 4px solid var(--accent-deco); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.cardlist h3 { font-size: 18px; font-weight: 700; }
+.cardlist p { font-size: 15.5px; }
+ol.flow { display: flex; flex-direction: column; gap: 6px; }
+section h3 { font-weight: 700; color: var(--ink); margin-top: 6px; }
+table.key { font-size: 13.5px; }
+td.n { white-space: nowrap; }
+@media (max-width: 760px) { .cardlist { grid-template-columns: 1fr; } }
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#teacher">→ חזרה לנושא: הנחיות למורה</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="eyebrow">מגמת מידע ונתונים · פרויקט לדוגמה: מכירות רכב · למורה</div>
+    <h1>מדריך למורה: שלבים 1 עד 3</h1>
+    <p class="lead">המסמך מלווה את שלושת השלבים הראשונים של הפרויקט לדוגמה: מסמך הפתיחה, היכרות עם הנתונים, וטבלאות הממד. לכל שלב: המטרות, מהלך השיעור, תשובות צפויות, טעויות נפוצות. דפי התלמידים לא כוללים הנחיות למורה. הכול נמצא כאן.</p>
+    <nav class="toc">
+      <a href="#before">לפני שמתחילים</a><a href="#data">על הנתונים</a><a href="#s1">שלב 1</a><a href="#s2">שלב 2</a><a href="#s3">שלב 3</a><a href="#gemini">כשמשהו לא עובד ב־Gemini</a>
+    </nav>
+  </header>
+
+  <section id="before">
+    <h2>לפני שמתחילים</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>מה</th><th>למה</th></tr>
+      <tr><td>לנסות את ההוראות בעצמכם עם חשבון תלמיד: לפתוח את Gemini, לצרף גיליון מ־Drive, ולשתף קישור לשיחה</td><td>ההרשאות של חשבונות בית הספר קובעות מה עובד. פעולה שלא עובדת: לעדכן את ההוראות לפני השיעור.</td></tr>
+      <tr><td>לוודא שהקישור לקובץ הראשי בדף שיעור 1 נפתח ומוריד את הקובץ</td><td>התלמידים מורידים ידנית. קישור שבור עוצר את כל הכיתה.</td></tr>
+      <tr><td>להסביר את ארבעת כללי העבודה (<a href="project-03-stages.html#rules">בדף השלבים</a>): עבודה אישית, Gemini, הורדה ידנית, שמירת קישורים לשיחות</td><td>אלה ההרגלים שילוו את כל הפרויקט, והם גם מה שהבוחן יראה בתיקייה.</td></tr>
+      <tr><td>להכין ולשתף את התיקייה המשותפת ב־Drive, לפי <a href="teacher-00-drive-setup.html">הגדרת התיקייה המשותפת</a></td><td>דפי התלמידים לא מסבירים איפה נמצאת תיקיית הפרויקט ובאיזו תיקייה עובדים. המבנה, ההרשאות ובדיקת ההתקדמות מוסברים במסמך למורה, ואת המיקום אומרים לתלמידים בכיתה.</td></tr>
+    </table></div>
+    <p class="note"><b>שני מסלולים מקבילים:</b> הכיתה מתחלקת לשתי קבוצות. קבוצה אחת עובדת על מכירות רכב, והשנייה על פשיעה ביישובים, באותו קצב ובאותם שלבים (<a href="project-03-stages.html">שלבי הפרויקט</a>). המסמך הזה מלווה את מסלול הרכבים. את מסלול הפשיעה מלווה <a href="crime-teacher-01-02.html">מדריך נפרד לשלבים 1 ו־2</a>. כל ההנחיות למורה מרוכזות ברשימה <a href="index.html#teacher">הנחיות למורה</a>.</p>
+  </section>
+
+  <section id="data">
+    <h2>מה המורה צריך לדעת על הנתונים</h2>
+    <div class="cardlist">
+      <div><h3>הקובץ הראשי כנראה סינתטי</h3><p>הקובץ מוכר מ־Kaggle בשם "Car Sales Report". הסימנים העיקריים: ב־22% מהשורות ההכנסה היא בדיוק $13,500, וההכנסה החציונית היא $735,000; העמודה Engine זהה ב־100% לעמודה Transmission; 17.5% מהמכירות הן של מותגים שנסגרו לפני 2020; אותו שם פרטי רשום פעם כגבר ופעם כאישה; וההתפלגויות כמעט זהות בכל הערים.</p></div>
+      <div><h3>ההחלטה: ממשיכים ומציגים בגלוי</h3><p>התלמידים מגלים את הסימנים בעצמם בשלב 2, מחליטים מה לעשות איתם בשלב 5 (טיוב), ורואים בשלב 7 (הצעת הפרויקט) שהסעיף "נתונים אמיתיים, לא סינתטיים" בצ'ק־ליסט לא מתקיים. המסר: בדוגמה לומדים את השלבים, וכל מגבלה של הנתונים נכתבת בגלוי.</p></div>
+      <div><h3>מה כן אפשר לראות בנתונים</h3><p>ב־Scottsdale רק 6.8% Hardtop, לעומת 12% עד 17% בשאר הערים, וזה הבדל מובהק. באחוז רכבי היוקרה (28.3% עד 30.1%) ובמחיר הממוצע ($27,833 עד $28,342) כמעט אין הבדל בין הערים.</p></div>
+      <div><h3>מתאם שנראה בינוני ואין מאחוריו כלום</h3><p>מקדם המתאם בין ההכנסה החציונית בעיר לאחוז רכבי היוקרה הוא 0.52. אבל הוא מחושב על 7 נקודות, וכל הערכים בטווח של 1.7 נקודות אחוז. זו דוגמה טובה לשלב 8 (מדדים וגרפים).</p></div>
+      <div><h3>המדדים הכלכליים אמיתיים</h3><p>מסקר ACS של לשכת המפקד האמריקאית, אומדני 5 שנים 2020–2024, ברמת העיר. הערים זוהו לפי המיקודים בעמודה <code>Dealer_No</code>.</p></div>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>שלב 1: מסמך הפתיחה ובניית האזורים</h2>
+    <p class="meta">דף התלמיד: <a href="cars-01-project-brief.html">שיעור 1</a> · זמן מומלץ: שני שיעורים · תוצר: מסמך פתיחה, תיקיית פרויקט, החלטה על חלוקה לאזורים</p>
+    <h3>המטרות</h3>
+    <ul>
+      <li>להבין שפרויקט מתחיל בלקוח ובהחלטות שלו, לא בקובץ.</li>
+      <li>לתרגם בקשה בשפת הלקוח למטרה אנליטית (ספציפית, ניתנת למענה, מובילה לפעולה).</li>
+      <li>להבין שקבוצות כמו "אזורים" הן החלטה של האנליסט, ושצריך לנמק אותה.</li>
+    </ul>
+    <h3>מהלך מומלץ</h3>
+    <ol class="flow">
+      <li><b>פתיחה (5 דק'):</b> קוראים את הציטוט של מייקל. שאלה לכיתה: "מה הוא באמת מבקש?"</li>
+      <li><b>משימה 0 (15 דק'):</b> פותחים את תיקיית הדוגמה, מורידים ידנית ומעלים את הקובץ, ופותחים טבלת מקורות. לעבור בין התלמידים ולבדוק שהמבנה זהה אצל כולם.</li>
+      <li><b>מסמך הפתיחה (15 דק'):</b> עוברים על הטופס יחד, שורה אחר שורה. להדגיש את המעבר מ"הבעיה בלשון הלקוח" ל"ההחלטות שיקבל" ול"מטרה האנליטית".</li>
+      <li><b>משימה 1 (10 דק'):</b> לבד, במסמך ב־Drive.</li>
+      <li><b>הסניפים והדיון על האזורים (שיעור שני):</b> קבוצות של 3 עד 4 תלמידים, כל קבוצה מקבלת חלוקה אחת (או מציעה משלה), מציגה, והכיתה מצביעה.</li>
+    </ol>
+    <h3>תשובות צפויות למשימה 1</h3>
+    <ul>
+      <li><b>משפט אחד:</b> "מייקל רוצה לדעת מה נמכר בכל אזור, באיזה מחיר, מתי ולמי, ואם ההבדלים קשורים למאפיינים הכלכליים של הערים, כדי להתאים לכל אזור מלאי וקמפיין."</li>
+      <li><b>שלוש החלטות ונתונים:</b> תמהיל המלאי (סוג מרכב, יצרן); עיתוי המלאי והפרסום (תאריך המכירה); קהל הקמפיין (מגדר והכנסה של הלקוחות). תשובה חזקה מחברת גם את הקובץ התומך: הכנסה חציונית בעיר.</li>
+      <li><b>שאלות טובות למייקל:</b> מה נחשב "סניף": העיר בעמודה <code>Dealer_Region</code> או הסוכנות שמכרה? האם הקובץ כולל רכבים משומשים? כמה אזורים הוא רוצה, ומי ינהל אותם? האם יש לו נתוני מלאי, ולא רק מכירות?</li>
+    </ul>
+    <h3>הנחיית הדיון על האזורים</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>חלוקה</th><th>טיעון חזק בעד</th><th>טיעון חזק נגד</th><th>שאלה מנחה</th></tr>
+      <tr><td>א. אזורים רשמיים</td><td>חלוקה מוכרת ולא שרירותית</td><td>Middletown לבד; Austin ו־Greenville שונות מאוד</td><td>"מה מנהל אזור צריך: סניפים קרובים או סניפים דומים?"</td></tr>
+      <tr><td>ב. רמת הכנסה</td><td>קשור ישירות לשאלה "האם עשירים קונים אחרת"</td><td>גבולות שרירותיים; Greenville לבד</td><td>"איפה הייתם שמים את הגבול, ולמה דווקא שם?"</td></tr>
+      <tr><td>ג. גודל העיר</td><td>עיר גדולה מול עיר קטנה הם שווקים שונים</td><td>Austin לבד; הסניף משרת גם את הסביבה</td><td>"האם גודל העיר מספר משהו על הלקוחות של הסניף?"</td></tr>
+      <tr><td>ד. תלות ברכב</td><td>הכי קרוב לשאלה על רכבים</td><td>מבוסס על נתון אחד, ונתוני העבודה מהבית הושפעו מהקורונה</td><td>"האם הנתון הזה יהיה נכון גם בעוד שלוש שנים?"</td></tr>
+    </table></div>
+    <ul>
+      <li><b>ההמלצה:</b> לבחור בכיתה את חלוקה א (האזורים הרשמיים) כחלוקה הראשית, ולהשאיר את חלוקה ב (רמת הכנסה) כחלופה לשאלה על ההכנסה. כך שלב 3 מכניס את חלוקה א לטבלת הערים, ושלב 6 מוסיף את חלוקה ב, ומראה לתלמידים שטבלת ממד יכולה להחזיק כמה קיבוצים.</li>
+      <li><b>הנקודה החשובה:</b> כל חלוקה טובה אם היא מנומקת ומתאימה לשאלה. התלמידים צריכים לצאת עם ההבנה ש"איך לקבץ" היא החלטה שנכתבת בעבודה, עם נימוק.</li>
+      <li><b>מה רואים בנתונים לפי חלוקה א:</b> מספר המכירות: ב־Midwest יש 6,951, ב־Northeast יש 3,128, ב־South יש 7,263 וב־West יש 6,564. ב־West רק 9.3% Hardtop, לעומת 12% עד 15% באזורים האחרים, וזה בגלל Scottsdale. לא כדאי לחשוף את זה בשלב 1. זה ממצא ששייך לשלב 8.</li>
+    </ul>
+    <h3>מה בודקים בתוצר</h3>
+    <ul>
+      <li>תיקייה במבנה הנכון, קובץ המקור בתיקייה 2 ושורה בטבלת המקורות.</li>
+      <li>במסמך הפתיחה: משפט שמסכם את הבקשה של מייקל, שלוש החלטות עם הנתון שמתאים לכל אחת, ושאלה טובה ללקוח.</li>
+    </ul>
+  </section>
+
+  <section id="s2">
+    <h2>שלב 2: היכרות עם הנתונים וטבלת METADATA</h2>
+    <p class="meta">דף התלמיד: <a href="cars-02-data-overview.html">שיעור 2</a> · זמן מומלץ: שני שיעורים · תוצר: גיליון METADATA ופסקה "מה גילינו על הנתונים"</p>
+    <h3>המטרות</h3>
+    <ul>
+      <li>לדעת מה מייצגת שורה אחת, ולבדוק את זה בנוסחה.</li>
+      <li>להבחין בין סוג נתון (איך הערך שמור) לבין סוג משתנה (מה הוא מייצג).</li>
+      <li>להשתמש ב־Gemini לטיוטה, ולבדוק אותו בנוסחאות. זו המיומנות החשובה ביותר בשלב הזה.</li>
+      <li>לחשוד בנתונים: למצוא דברים לא הגיוניים ולבדוק כל חשד בנוסחה.</li>
+    </ul>
+    <h3>מהלך מומלץ</h3>
+    <ol class="flow">
+      <li><b>שיעור ראשון:</b> שלבים 1 עד 5 (עותק לעבודה, מבט ראשון בלי Gemini, מה זו שורה, טיוטה של Gemini, נוסחאות). לוודא שכולם עובדים על העותק ולא על המקור.</li>
+      <li><b>שיעור שני:</b> שלב 6 (בדיקת Gemini), החשדות בזוגות או בקבוצות (כל קבוצה שלושה חשדות ומציגה לכיתה), שלב 7, ודיון מסכם על השאלה "האם הנתונים אמיתיים?".</li>
+    </ol>
+    <h3>טעויות צפויות של Gemini</h3>
+    <ul>
+      <li><code>Dealer_No</code>: יתואר כ"מספר סוכנות". בפועל זה מיקוד אמריקאי (ZIP+4). אפשר לגלות את זה רק בחיפוש של המיקוד.</li>
+      <li><code>Model</code>: עלול להיות מסווג כ"תאריך" בגלל דגמי Saab שהפכו לתאריכים.</li>
+      <li><code>Phone</code>: עלול להיות מסווג כ"כמותי" כי הוא מספר. זו הזדמנות להסביר שמספר שלא מחשבים איתו אינו משתנה כמותי.</li>
+      <li><code>Annual Income</code>: Gemini עלול לחשב ממוצע או חציון בעצמו ולתת מספר לא מדויק. לכן המספרים בעמודות E עד H מחושבים רק בנוסחאות.</li>
+    </ul>
+    <h3>טבלת ה־METADATA המלאה</h3>
+    <div class="tbl-wrap"><table class="key">
+      <tr><th>עמודה</th><th>משמעות</th><th>נתון</th><th>משתנה</th><th>שונים</th><th>חסרים</th><th>מינ' / נפוץ</th><th>מקס'</th><th>הערות</th></tr>
+      <tr><td>Car_id</td><td>מזהה המכירה</td><td>טקסט</td><td>מזהה</td><td class="n">23,906</td><td class="n">0</td><td>C_CND_000001</td><td>C_CND_023906</td><td>ייחודי: שורה = מכירה אחת</td></tr>
+      <tr><td>Date</td><td>תאריך המכירה</td><td>תאריך</td><td>זמן</td><td class="n">612</td><td class="n">0</td><td>2.1.2020</td><td>31.12.2021</td><td>שנתיים מלאות</td></tr>
+      <tr><td>Customer Name</td><td>שם פרטי של הלקוח</td><td>טקסט</td><td>קטגוריאלי</td><td class="n">3,021</td><td class="n">1</td><td>Thomas</td><td></td><td>שם פרטי בלבד; לא תואם למגדר</td></tr>
+      <tr><td>Gender</td><td>מגדר הלקוח</td><td>טקסט</td><td>קטגוריאלי</td><td class="n">2</td><td class="n">0</td><td>Male (78.6%)</td><td></td><td>Emma: 74 גברים, 16 נשים</td></tr>
+      <tr><td>Annual Income</td><td>הכנסה שנתית ($)</td><td>מספר</td><td>כמותי</td><td class="n">2,508</td><td class="n">0</td><td class="n">10,080</td><td class="n">11,200,000</td><td>5,273 פעמים בדיוק 13,500 (22.1%); 7,681 מעל מיליון (32.1%); חציון 735,000</td></tr>
+      <tr><td>Dealer_Name</td><td>הסוכנות שמכרה</td><td>טקסט</td><td>קטגוריאלי</td><td class="n">28</td><td class="n">0</td><td>Progressive Shippers…</td><td></td><td>סוכנות מוכרת בכמה ערים</td></tr>
+      <tr><td>Company</td><td>יצרן</td><td>טקסט</td><td>קטגוריאלי</td><td class="n">30</td><td class="n">0</td><td>Chevrolet</td><td></td><td>"Mercedes-B" קטוע; 6 מותגים שנסגרו: 4,194 מכירות (17.5%)</td></tr>
+      <tr><td>Model</td><td>דגם</td><td>טקסט</td><td>קטגוריאלי</td><td class="n">154</td><td class="n">0</td><td>Diamante</td><td></td><td>210 מכירות Saab: הדגמים 9-3 ו־9-5 הפכו לתאריכים 3 בספטמבר ו־5 בספטמבר</td></tr>
+      <tr><td>Engine</td><td>סוג מנוע</td><td>טקסט</td><td>קטגוריאלי</td><td class="n">2</td><td class="n">0</td><td>Double Overhead Camshaft</td><td></td><td>תו "Â" (קידוד); זהה ב־100% ל־Transmission</td></tr>
+      <tr><td>Transmission</td><td>תיבת הילוכים</td><td>טקסט</td><td>קטגוריאלי</td><td class="n">2</td><td class="n">0</td><td>Auto (52.6%)</td><td></td><td>אותו מידע כמו Engine</td></tr>
+      <tr><td>Color</td><td>צבע</td><td>טקסט</td><td>קטגוריאלי</td><td class="n">3</td><td class="n">0</td><td>Pale White (47.1%)</td><td></td><td>רק 3 צבעים</td></tr>
+      <tr><td>Price ($)</td><td>מחיר המכירה</td><td>מספר</td><td>כמותי</td><td class="n">870</td><td class="n">0</td><td class="n">1,200</td><td class="n">85,800</td><td>ממוצע 28,090, חציון 23,000; 6 מכירות מתחת ל־5,000</td></tr>
+      <tr><td>Dealer_No </td><td>מיקוד הסוכנות (ZIP+4)</td><td>טקסט</td><td>קטגוריאלי</td><td class="n">7</td><td class="n">0</td><td>85257-3102</td><td></td><td>רווח בסוף שם העמודה; בכ־20% מהמכירות המיקוד שייך לעיר אחרת מ־Dealer_Region</td></tr>
+      <tr><td>Body Style</td><td>סוג מרכב</td><td>טקסט</td><td>קטגוריאלי</td><td class="n">5</td><td class="n">0</td><td>SUV (26.7%)</td><td></td><td></td></tr>
+      <tr><td>Phone</td><td>טלפון הלקוח</td><td>מספר</td><td>מזהה</td><td class="n">23,804</td><td class="n">0</td><td class="n">6,000,101</td><td class="n">8,999,579</td><td>מידע אישי שלא נחוץ: למחוק בטיוב</td></tr>
+      <tr><td>Dealer_Region</td><td>העיר של הסניף</td><td>טקסט</td><td>קטגוריאלי</td><td class="n">7</td><td class="n">0</td><td>Austin (17.3%)</td><td></td><td>עובר לטבלת הערים, עם קוד העיר של לשכת המפקד</td></tr>
+    </table></div>
+    <h3>התשובות לחשדות</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>#</th><th>החשד</th><th>מה הנוסחה מראה</th><th>המסקנה</th></tr>
+      <tr><td class="n">1</td><td>Dealer_No</td><td>מיקוד של 7 ערים. בכ־20% מהמכירות המיקוד שייך לעיר אחרת מ־Dealer_Region</td><td>שאלה למייקל: מה נחשב סניף. בשלב 3 הסניף הוא העיר ב־Dealer_Region (טבלת הערים), והמיקוד עובר לטבלת הסוכנויות</td></tr>
+      <tr><td class="n">2</td><td>הכנסה שנתית</td><td>5,273 פעמים בדיוק 13,500; 7,681 לקוחות מעל מיליון; מחיר חציוני $23,000</td><td>העמודה לא אמינה. כנראה ערך ברירת מחדל וערכים מומצאים</td></tr>
+      <tr><td class="n">3</td><td>מנוע ותיבה</td><td>שתי הנוסחאות מחזירות 0</td><td>שתי עמודות עם אותו מידע. אחת מיותרת</td></tr>
+      <tr><td class="n">4</td><td>תו מוזר</td><td>"Double<span>Â</span> Overhead Camshaft"</td><td>בעיית קידוד: רווח מיוחד שנשמר בקידוד אחר</td></tr>
+      <tr><td class="n">5</td><td>דגם שהוא תאריך</td><td>210 מכירות של Saab</td><td>הדגמים 9-3 ו־9-5 הומרו אוטומטית לתאריכים 3 בספטמבר ו־5 בספטמבר</td></tr>
+      <tr><td class="n">6</td><td>שם ומגדר</td><td>Emma: 74 גברים ו־16 נשים; Thomas: 74 גברים ו־18 נשים</td><td>המגדר לא קשור לשם. כנראה הוגרל</td></tr>
+      <tr><td class="n">7</td><td>מותגים שנסגרו</td><td>4,194 מכירות (17.5%)</td><td>Plymouth (2001), Oldsmobile (2004), Pontiac ו־Saturn (2010), Mercury ו־Saab (2011). אפשר לטעון "רכב משומש", אבל המחירים והכמויות לא מתאימים</td></tr>
+      <tr><td class="n">8</td><td>טלפון</td><td>23,804 מספרים שונים</td><td>מידע אישי שלא נחוץ לשום שאלה. מוחקים בשלב 5</td></tr>
+      <tr><td class="n">9</td><td>Sheet2</td><td>עמודה אחת של 4,764 תאריכים</td><td>שארית של עבודה קודמת. לא חלק מהנתונים</td></tr>
+    </table></div>
+    <h3>הדיון המסכם</h3>
+    <ul>
+      <li><b>המסקנה הצפויה:</b> הסימנים יחד מצביעים על נתונים סינתטיים. אף סימן לבד לא מוכיח את זה. הצירוף שלהם כן.</li>
+      <li><b>שאלה לדיון:</b> מה עדיין אפשר ללמוד מקובץ כזה? את השלבים, הנוסחאות והכלים. לא מסקנות על שוק הרכב.</li>
+    </ul>
+    <h3>מה בודקים בתוצר</h3>
+    <ul>
+      <li>גיליון METADATA עם כל 16 העמודות, ובעמודות E עד H נוסחאות ולא מספרים מוקלדים.</li>
+      <li>לפחות שלושה תיקונים של Gemini מסומנים בצהוב, עם הסבר.</li>
+      <li>לפחות חמישה חשדות בעמודה I, וכל אחד נבדק בנוסחה.</li>
+      <li>קישורים לשיחות עם Gemini בתיקיית התיעוד.</li>
+    </ul>
+  </section>
+
+  <section id="s3">
+    <h2>שלב 3: טבלאות ממד וקודים</h2>
+    <p class="meta">דף התלמיד: <a href="cars-03-dimension-tables.html">שיעור 3</a> · זמן מומלץ: שני שיעורים · תוצר: גיבוי, שבע טבלאות ממד עם קודים, גיליון מכירות עם קודים בלבד, ERD</p>
+    <p>המדריך לשלב הזה משותף לשני המסלולים, כמו המדריך לשלב 4: <a href="teacher-03-dimension-tables.html">מדריך למורה: שלב 3, טבלאות ממד וקודים</a>. יש בו את המטרות, המהלך, טבלאות הממד המלאות עם הקודים, קובץ פתרון ותקלות נפוצות.</p>
+    <p>מה עבר משלב 3 לשלבים אחרים: רמת ההכנסה (חלוקה ב מהדיון בשלב 1) נבנית בשלב 6, יחד עם קובץ מדדי הערים. טבלת הציר לפי אזור עוברת לשלב 8. התשובות לפי אזור נשארות: Midwest 6,951 · Northeast 3,128 · South 7,263 · West 6,564 מכירות.</p>
+  </section>
+
+  <section id="gemini">
+    <h2>כשמשהו לא עובד ב־Gemini</h2>
+    <ul>
+      <li><b>אין אפשרות לצרף קובץ מ־Drive:</b> להוריד את הגיליון כ־CSV ולהעלות לשיחה, או להעתיק את 50 השורות הראשונות לשיחה. את הנוסחאות ממשיכים לכתוב בגיליון.</li>
+      <li><b>Gemini עונה על חלק מהעמודות בלבד:</b> לבקש בשני חלקים: עמודות 1 עד 8, ואחר כך 9 עד 16.</li>
+      <li><b>אין אפשרות לשתף קישור לשיחה:</b> לשמור צילום מסך או להעתיק את השיחה למסמך בתיקיית התיעוד.</li>
+      <li><b>Gemini נותן מספרים שלא תואמים לנוסחה:</b> זו לא תקלה, זה בדיוק מה שהשיעור מלמד. הנוסחה קובעת.</li>
+    </ul>
+    <p class="note">פעולה שלא עובדת אצלכם עם חשבונות בית הספר: כדאי לתעד אותה, כדי לעדכן את דפי התלמידים לפני השיעור הבא.</p>
+  </section>
+
+</div>
+</div>
+</body>
+</html>

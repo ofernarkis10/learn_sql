@@ -1,0 +1,31 @@
+Company,Brand_Name,Origin_Country,Segment,Active_Brand_2021
+Acura,Acura,Japan,Luxury,1
+Audi,Audi,Germany,Luxury,1
+BMW,BMW,Germany,Luxury,1
+Buick,Buick,USA,Mainstream,1
+Cadillac,Cadillac,USA,Luxury,1
+Chevrolet,Chevrolet,USA,Mainstream,1
+Chrysler,Chrysler,USA,Mainstream,1
+Dodge,Dodge,USA,Mainstream,1
+Ford,Ford,USA,Mainstream,1
+Honda,Honda,Japan,Mainstream,1
+Hyundai,Hyundai,South Korea,Mainstream,1
+Infiniti,Infiniti,Japan,Luxury,1
+Jaguar,Jaguar,United Kingdom,Luxury,1
+Jeep,Jeep,USA,Mainstream,1
+Lexus,Lexus,Japan,Luxury,1
+Lincoln,Lincoln,USA,Luxury,1
+Mercedes-B,Mercedes-Benz,Germany,Luxury,1
+Mercury,Mercury,USA,Mainstream,0
+Mitsubishi,Mitsubishi,Japan,Mainstream,1
+Nissan,Nissan,Japan,Mainstream,1
+Oldsmobile,Oldsmobile,USA,Mainstream,0
+Plymouth,Plymouth,USA,Mainstream,0
+Pontiac,Pontiac,USA,Mainstream,0
+Porsche,Porsche,Germany,Luxury,1
+Saab,Saab,Sweden,Luxury,0
+Saturn,Saturn,USA,Mainstream,0
+Subaru,Subaru,Japan,Mainstream,1
+Toyota,Toyota,Japan,Mainstream,1
+Volkswagen,Volkswagen,Germany,Mainstream,1
+Volvo,Volvo,Sweden,Luxury,1

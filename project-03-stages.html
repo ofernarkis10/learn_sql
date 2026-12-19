@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שלבי הכנת הפרויקט: שני מסלולים מקבילים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&display=swap">
+<style>
+:root {
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --brand-blue:#25AAE2; --brand-yellow:#FFCA08; --brand-navy:#0D4062;
+  --bg:#F3F7FA; --paper:#FFFFFF; --ink:#0D2A3D; --muted:#5C5A5B; --line:#D3E2EC;
+  --accent:#0B6FA4; --accent-soft:#E3F3FB; --accent-deco:#25AAE2; --mark:#8C6400;
+  --mark-bg:#FFCA08; --mark-fg:#0D2A3D; --warm-soft:#FFF4CC; --ok:#1F7A55; --ok-soft:#E2F3EA;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 40px); display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(28px, 4vw, 40px); }
+h2 { font-size: 24px; color: var(--accent); }
+p { margin: 0; }
+a { color: var(--accent); }
+ul { margin: 0; padding-inline-start: 20px; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--mark); }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 3px double var(--line); padding-bottom: 20px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 80ch; }
+.note { border-inline-start: 4px solid var(--brand-yellow); background: var(--warm-soft); padding: 10px 14px; border-radius: 6px; }
+
+.lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.lists > div { border: 1px solid var(--line); border-top: 5px solid var(--accent-deco); border-radius: 8px; padding: 12px 14px; }
+.lists > div.car { border-top-color: var(--brand-navy); }
+.lists > div.crime { border-top-color: var(--brand-yellow); }
+.lists b { font-family: var(--font-display); display: block; font-size: 18px; margin-bottom: 4px; }
+.lists span { color: var(--muted); font-size: 15px; }
+
+.head-row, .stage-row { display: grid; grid-template-columns: 220px repeat(2, minmax(0, 1fr)); gap: 0; }
+.head-row > div { font-family: var(--font-display); font-weight: 700; padding: 10px 12px; background: var(--brand-navy); color: #fff; font-size: 15px; }
+.head-row > div:first-child { border-start-start-radius: 8px; } .head-row > div:last-child { border-start-end-radius: 8px; }
+.stage-row { border: 1px solid var(--line); border-top: 0; }
+.stage-row > div { padding: 12px; border-inline-start: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; font-size: 15.5px; min-width: 0; }
+.stage-row > div:first-child { border-inline-start: 0; background: var(--accent-soft); }
+.stage-row .no { font-family: var(--font-display); font-weight: 700; background: var(--mark-bg); color: var(--mark-fg); border-radius: 99px; padding: 0 10px; width: fit-content; font-size: 14px; }
+.stage-row .st { font-family: var(--font-display); font-weight: 700; font-size: 17px; }
+.stage-row .out { font-size: 14px; color: var(--mark); font-weight: 600; }
+.doc { font-weight: 700; }
+.badge { display: inline-block; font-size: 12.5px; font-weight: 700; border-radius: 99px; padding: 0 8px; width: fit-content; }
+.badge.ready { background: var(--ok-soft); color: var(--ok); }
+.badge.plan { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.badge.reuse { background: var(--warm-soft); color: var(--mark); }
+.uses { font-size: 14px; color: var(--muted); }
+.uses a { white-space: nowrap; }
+.desc { color: var(--ink); }
+.cell-label { display: none; font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rules > div { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+.rules h3 { font-size: 18px; }
+.tree { font-family: Consolas, "Courier New", monospace; font-size: 14.5px; background: var(--bg); border-radius: 6px; padding: 10px 12px; white-space: pre; overflow-x: auto; line-height: 1.7; }
+@media (max-width: 900px) { .rules { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+  .lists { grid-template-columns: 1fr; }
+  .head-row { display: none; }
+  .stage-row { grid-template-columns: 1fr; border-top: 1px solid var(--line); border-radius: 8px; margin-bottom: 12px; }
+  .stage-row > div { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .cell-label { display: block; }
+}
+@media print { body { background: #fff; } .sheet { border: 0; padding: 0; } .site-back { display: none; } }
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#project">→ חזרה לנושא: פרויקט גמר</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="eyebrow">מגמת מידע ונתונים · פרויקט מקצוע ההתמחות</div>
+    <h1>שלבי הכנת הפרויקט: שני מסלולים מקבילים</h1>
+    <p class="lead">הפרויקט נבנה בעשרה שלבים, ובסוף כל שלב יש תוצר שנכנס לפרויקט. הכיתה מתחלקת לשתי קבוצות, וכל קבוצה בונה פרויקט לדוגמה אחר. שתי הקבוצות מתקדמות באותו קצב: שיעור 1 בשני המסלולים עוסק באותו שלב, וכך גם שיעור 2 וכל השאר.</p>
+  </header>
+
+  <section>
+    <div class="lists">
+      <div class="car"><b>מסלול א: מכירות רכב</b><span>מייקל, מנהל מכירות של רשת עם שבעה סניפים בארה"ב, רוצה לדעת מה נמכר בכל אזור ולמה. קובץ מכירות + מדדים כלכליים של הערים.</span></div>
+      <div class="crime"><b>מסלול ב: פשיעה ביישובים</b><span>שירה, מנהלת אגף הביטחון בעיריית חדרה, רוצה לדעת אם הפשיעה בעיר גבוהה ביחס לערים דומות, באילו עבירות, ומה לעשות. נתוני המשטרה + מספר התושבים + מספר השוטרים.</span></div>
+      <div><b>דפי תלמיד והנחיות למורה</b><span>לכל מסלול רשימה משלו באתר, עם דף לכל שיעור. ההנחיות למורה, עם התשובות, נמצאות ברשימה נפרדת: <a href="index.html#teacher">הנחיות למורה</a>. דפי התלמידים לא כוללים הנחיות למורה.</span></div>
+    </div>
+    <p class="note">השלבים מתאימים ל<a href="project-04-official-guidelines.html">הנחיות הרשמיות</a>, לדרישות של <a href="project-01-proposal-guide.html">דף ההנחיה</a> (לקוח, שני קבצים, 5 שאלות חקר, דשבורד) ולפרקים של המסמך המלווה (רקע, תיעוד מסד הנתונים, טיוב, ניתוח, סיכום), כמו ב<a href="charts-08-project-document.html">מסמך המלווה לדוגמה של תאונות הדרכים</a>. בעמודה הראשונה מופיע גם החומר הקיים באתר שקשור לכל שלב.</p>
+  </section>
+
+
+  <section id="rules">
+    <h2>כללי העבודה בפרויקט</h2>
+    <div class="rules">
+      <div><h3>עבודה אישית</h3><p>כל תלמיד עובד לבד על הפרויקט לדוגמה של הקבוצה שלו, בתיקיית פרויקט משלו.</p></div>
+      <div><h3>עובדים עם Gemini</h3><p>את רוב העבודה עושים בעזרת Gemini של Google: הסברים, רעיונות, נוסחאות, בדיקות וניסוח. Gemini לא מחליט במקומכם: כל מספר שהוא נותן בודקים בנוסחה בגיליון, וכל החלטה כותבים במילים שלכם.</p></div>
+      <div><h3>מורידים קבצים ידנית</h3><p>בכל שלב שבו צריך קובץ מאתר חיצוני, ההוראות נותנות קישור לאתר. אתם נכנסים לאתר, מורידים את הקובץ בעצמכם ומעלים אותו לתיקיית הפרויקט. לא מבקשים מ־Gemini להוריד קבצים. את הקובץ המקורי לא משנים אף פעם: עובדים על עותק.</p></div>
+      <div><h3>שומרים את השיחות</h3><p>בסוף כל שיחה עם Gemini שומרים קישור לשיחה (שיתוף) בקובץ התיעוד, עם שורה אחת: על מה הייתה השיחה ובאיזה שלב. השיחות הן התיעוד של תהליך העבודה.</p></div>
+    </div>
+    <h3>תיקיית הפרויקט ב־Google Drive</h3>
+    <p>כל תלמיד עובד בתיקיית פרויקט ב־Google Drive, וכל קובץ של העבודה נשמר בה.</p>
+    <div class="tree">פרויקט לדוגמה - מכירות רכב  /  פרויקט לדוגמה - פשיעה ביישובים
+├── 1 מסמכים        מסמך הפתיחה, טופס ההצעה, העבודה הכתובה
+├── 2 נתוני מקור    הקבצים בדיוק כפי שהורדו, בלי שום שינוי
+├── 3 נתונים לעבודה  גיליונות Google Sheets שעליהם עובדים
+├── 4 דשבורד        קובץ Power BI
+└── 5 תיעוד         טבלת מקורות, יומן טיוב, קישורים לשיחות Gemini</div>
+    <p class="note">ההוראות בשיעורים כתובות לפי הכלים האלה. אם פעולה מסוימת לא עובדת ב־Gemini או ב־Drive, ההוראות יתוקנו לפי מה שקורה בפועל.</p>
+  </section>
+
+  <section>
+    <h2>עשרת השלבים</h2>
+    <div>
+      <div class="head-row"><div>השלב והתוצר</div><div>מסלול א: מכירות רכב</div><div>מסלול ב: פשיעה ביישובים</div></div>
+
+      <div class="stage-row">
+        <div><span class="no">1</span><span class="st">מסמך הפתיחה</span><span class="out">תוצר: מסמך פתיחה</span>
+          <span class="uses">חומר קשור באתר: <a href="analyst-06-organization-need.html">הארגון והצורך</a> · <a href="analyst-12-request.html">להבין את הבקשה</a> · <a href="analyst-01-guide.html">5W1H ו־SMART</a></span></div>
+        <div><span class="cell-label">מסלול א: מכירות רכב</span><a class="doc" href="cars-01-project-brief.html">שיעור 1: מסמך הפתיחה ובניית האזורים</a><span class="badge ready">מוכן</span><span class="desc">מייקל רוס, מפת שבעת הסניפים, ודיון: איך מקבצים סניפים לאזורים.</span></div>
+        <div><span class="cell-label">מסלול ב: פשיעה</span><a class="doc" href="crime-01-project-brief.html">שיעור 1: מסמך הפתיחה ועם מי משווים</a><span class="badge ready">מוכן</span><span class="desc">שירה, עיריית חדרה: האם הפשיעה אצלנו גבוהה? ספירה מול שיעור לכל 1,000 תושבים, ודיון: מה זו "עיר דומה".</span></div>
+      </div>
+
+      <div class="stage-row">
+        <div><span class="no">2</span><span class="st">היכרות עם הנתונים</span><span class="out">תוצר: טבלת METADATA</span>
+          <span class="uses">חומר קשור באתר: <a href="analyst-16-data.html">להכיר את הנתונים</a> · <a href="analyst-18-terms.html">מושגי יסוד</a> · <a href="charts-08-project-document.html">METADATA לדוגמה</a></span></div>
+        <div><span class="cell-label">מסלול א: מכירות רכב</span><a class="doc" href="cars-02-data-overview.html">שיעור 2: 16 העמודות של קובץ המכירות</a><span class="badge ready">מוכן</span><span class="desc">כאן התלמידים מגלים שהקובץ חשוד כסינתטי: הכנסות של $13,500 בדיוק, מנוע שזהה לתיבת ההילוכים, מותגים שנסגרו.</span></div>
+        <div><span class="cell-label">מסלול ב: פשיעה</span><a class="doc" href="crime-02-data-overview.html">שיעור 2: 19 העמודות של קובץ 2025</a><span class="badge ready">מוכן</span><span class="desc">ייבוא קובץ 2025 ל־Google Sheets, ואז מגלים ששורה היא עבירה ולא תיק (398,606 שורות, 282,129 תיקים), ש־13.5% מהעבירות בלי יישוב, ומה אין בקובץ.</span></div>
+      </div>
+
+      <div class="stage-row">
+        <div><span class="no">3</span><span class="st">טבלאות ממד וקודים</span><span class="out">תוצר: טבלאות ממד (DIM) וטבלת עובדות עם קודים</span>
+          <span class="uses">חומר קשור באתר: <a href="infosys-01-tables-fields-keys.html">טבלאות, שדות ומפתחות</a> · <a href="database-05-data-modeling.html">מודל כוכב</a></span></div>
+        <div><span class="cell-label">מסלול א: מכירות רכב</span><a class="doc" href="cars-03-dimension-tables.html">שיעור 3: טבלאות ממד וקודים</a><span class="badge ready">מוכן</span><span class="desc">גיבוי, ואז עם Gemini: שבע טבלאות ממד (ערים עם קוד לשכת המפקד, ארצות עם קוד ISO, מותגים, דגמים ועוד), ובגיליון המכירות הטקסט מוחלף בקודים.</span></div>
+        <div><span class="cell-label">מסלול ב: פשיעה</span><a class="doc" href="crime-03-dimension-tables.html">שיעור 3: טבלאות ממד וקודים, שנה אחר שנה</a><span class="badge ready">מוכן</span><span class="desc">כל שנה בקובץ Google Sheets משלה. ארבע טבלאות ממד עם הקודים הרשמיים (יישובים עם קבוצת ההשוואה, תחנות, סוגי עבירות, אזורים), וקובצי הנתונים נשארים עם קודים בלבד.</span></div>
+      </div>
+
+      <div class="stage-row">
+        <div><span class="no">4</span><span class="st">טעינה ל־Power BI</span><span class="out">תוצר: קובץ Power BI</span>
+          <span class="uses">חומר קשור באתר: <a href="powerbi-01-intro.html">Power BI לתלמידים</a> · <a href="charts-06-powerbi-build.html">בניית הדשבורד לדוגמה</a></span></div>
+        <div><span class="cell-label">מסלול א: מכירות רכב</span><a class="doc" href="cars-04-load-powerbi.html">שיעור 4: טעינת הנתונים אל Power BI</a><span class="badge ready">מוכן</span><span class="desc">גיליון המכירות ושבע טבלאות הממד מ־Google Sheets, ובדיקה בפרופיל העמודה מול טבלת ה־METADATA.</span></div>
+        <div><span class="cell-label">מסלול ב: פשיעה</span><a class="doc" href="crime-04-load-powerbi.html">שיעור 4: טעינת נתוני הפשיעה אל Power BI</a><span class="badge ready">מוכן</span><span class="desc">שלושת קובצי השנים המקודדים מתיקייה אחת, ארבע טבלאות הממד מ־Google Sheets, ויותר ממיליון שורות שנבדקות בפרופיל העמודה.</span></div>
+      </div>
+
+      <div class="stage-row">
+        <div><span class="no">5</span><span class="st">טיוב ב־Power Query</span><span class="out">תוצר: שאילתה מטויבת ויומן טיוב</span>
+          <span class="uses">חומר קשור באתר: <a href="infosys-02-messy-data-worksheet.html">מבלגן לטבלאות</a> · <a href="charts-03-weather.html">אמינות הדיווחים</a></span></div>
+        <div><span class="cell-label">מסלול א: מכירות רכב</span><span class="doc">שיעור 5: מה עושים עם הכנסה של $13,500?</span><span class="badge plan">בהכנה</span><span class="desc">קידוד שבור ב־Engine, עמודה כפולה, מספרי טלפון (פרטיות), מיקוד של סוכנות שלא תואם לסניף.</span></div>
+        <div><span class="cell-label">מסלול ב: פשיעה</span><span class="doc">שיעור 5: מיליוני שורות ויישובים חסרים</span><span class="badge plan">בהכנה</span><span class="desc">קידוד Windows‑1255, יישוב ריק במועצות אזוריות, שנה שלא הסתיימה, "תחנת " בשמות, יישובים קטנים.</span></div>
+      </div>
+
+      <div class="stage-row">
+        <div><span class="no">6</span><span class="st">הקובץ התומך והמודל</span><span class="out">תוצר: קובץ תומך וקשרים במודל</span>
+          <span class="uses">חומר קשור באתר: <a href="project-01-proposal-guide.html">דף ההנחיה</a> · <a href="project-02-datasets.html">מאגרי נתונים</a> · <a href="lessons-01-foreign-keys.html">מפתחות זרים</a></span></div>
+        <div><span class="cell-label">מסלול א: מכירות רכב</span><span class="doc">שיעור 6: מדדים כלכליים מלשכת המפקד</span><span class="badge plan">בהכנה</span><span class="desc">הכנסה, גיל, השכלה ונסיעה לעבודה לכל עיר (ACS). המפתח: קוד העיר של לשכת המפקד, שכבר נמצא בטבלת הערים. 100% מהמכירות מתחברות.</span></div>
+        <div><span class="cell-label">מסלול ב: פשיעה</span><span class="doc">שיעור 6: תושבים ושוטרים</span><span class="badge reuse">מבוסס על חומר קיים</span><span class="desc">מספר התושבים בכל יישוב מרשות האוכלוסין (מפתח: סמל יישוב, שהוא <code>YeshuvKod</code> בטבלת היישובים), ומצבת השוטרים בכל תחנה מהכנסת (מפתח: שם התחנה). לפי שלבים 5 עד 7 במצגת הקיימת, אחרי התאמה ל־Gemini ול־Google Drive.</span></div>
+      </div>
+
+      <div class="stage-row">
+        <div><span class="no">7</span><span class="st">הצעת הפרויקט</span><span class="out">תוצר: טופס הצעה וצ'ק־ליסט</span>
+          <span class="uses">חומר קשור באתר: <a href="project-01-proposal-guide.html">טופס וצ'ק־ליסט</a> · <a href="charts-04-example-proposal.html">הצעה לדוגמה</a> · <a href="analyst-14-question.html">לנסח את השאלה</a></span></div>
+        <div><span class="cell-label">מסלול א: מכירות רכב</span><span class="doc">שיעור 7: ההצעה של פרויקט הרכבים</span><span class="badge plan">בהכנה</span><span class="desc">כולל מה לא עובר בצ'ק־ליסט (נתונים חשודים כסינתטיים) ואיך מציגים את זה בכנות.</span></div>
+        <div><span class="cell-label">מסלול ב: פשיעה</span><span class="doc">שיעור 7: ההצעה של פרויקט הפשיעה</span><span class="badge plan">בהכנה</span><span class="desc">שאלות על שיעור הפשיעה ל־1,000 תושבים, סוגי העבירות, השינוי בין השנים והשוטרים.</span></div>
+      </div>
+
+      <div class="stage-row">
+        <div><span class="no">8</span><span class="st">מדדים וגרפים</span><span class="out">תוצר: גרפים וממצאים</span>
+          <span class="uses">חומר קשור באתר: <a href="charts-01-accidents.html">שאלה אחת, הרבה גרפים</a> · <a href="analysis-03-research-charts.html">שאלות מחקר עם גרפים</a> · <a href="statistics-01-measures-regression.html">רגרסיה</a></span></div>
+        <div><span class="cell-label">מסלול א: מכירות רכב</span><span class="doc">שיעור 8: מה נמכר באיזה אזור</span><span class="badge plan">בהכנה</span><span class="desc">כולל מתאם של 0.52 על שבע ערים בלבד: למה מתאם כזה לא מוכיח כלום.</span></div>
+        <div><span class="cell-label">מסלול ב: פשיעה</span><span class="doc">שיעור 8: מחפשים קשרים</span><span class="badge reuse">מבוסס על חומר קיים</span><span class="desc">ארבע שאלות הרגרסיה מחלק ה במצגת: שוטרים, גודל העיר, רכוש מול אלימות, והשינוי בין השנים.</span></div>
+      </div>
+
+      <div class="stage-row">
+        <div><span class="no">9</span><span class="st">הדשבורד</span><span class="out">תוצר: קובץ Power BI</span>
+          <span class="uses">חומר קשור באתר: <a href="powerbi-01-intro.html">Power BI לתלמידים</a> · <a href="charts-06-powerbi-build.html">בניית הדשבורד לדוגמה</a></span></div>
+        <div><span class="cell-label">מסלול א: מכירות רכב</span><span class="doc">שיעור 9: הדשבורד של מייקל</span><span class="badge plan">בהכנה</span><span class="desc">מסנן לפי אזור ושנה, ודף לכל שאלה.</span></div>
+        <div><span class="cell-label">מסלול ב: פשיעה</span><span class="doc">שיעור 9: הדשבורד של שירה</span><span class="badge plan">בהכנה</span><span class="desc">העיר מול קבוצת הערים הדומות, לפי שנה וקבוצת עבירה.</span></div>
+      </div>
+
+      <div class="stage-row">
+        <div><span class="no">10</span><span class="st">מסקנות ומסמך מלווה</span><span class="out">תוצר: מסמך מלווה</span>
+          <span class="uses">חומר קשור באתר: <a href="charts-08-project-document.html">מסמך מלווה לדוגמה</a> · <a href="charts-05-vehicles-data-decision.html">תיעוד דיון</a> · <a href="תיעוד פרויקט עם AI.html">תיעוד עבודה עם AI</a></span></div>
+        <div><span class="cell-label">מסלול א: מכירות רכב</span><span class="doc">שיעור 10: מה ממליצים למייקל</span><span class="badge plan">בהכנה</span><span class="desc">ומה אי אפשר להמליץ, כשהנתונים חשודים כסינתטיים.</span></div>
+        <div><span class="cell-label">מסלול ב: פשיעה</span><span class="doc">שיעור 10: מה ממליצים לשירה</span><span class="badge plan">בהכנה</span><span class="desc">עבירות מדווחות בלבד, סיבתיות הפוכה, מבקרים ויוממים.</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ההנחיות הרשמיות לפרויקט הגמר, אחת אחת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&display=swap">
+<style>
+:root {
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --brand-blue:#25AAE2; --brand-yellow:#FFCA08; --brand-navy:#0D4062;
+  --bg:#F3F7FA; --paper:#FFFFFF; --ink:#0D2A3D; --muted:#5C5A5B; --line:#D3E2EC;
+  --accent:#0B6FA4; --accent-soft:#E3F3FB; --accent-deco:#25AAE2; --mark:#8C6400;
+  --mark-bg:#FFCA08; --mark-fg:#0D2A3D; --warm-soft:#FFF4CC; --ok:#1F7A55; --ok-soft:#E2F3EA;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 44px); display: flex; flex-direction: column; gap: 30px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(28px, 4vw, 40px); }
+h2 { font-size: 25px; color: var(--accent); }
+h3 { font-size: 18.5px; }
+p { margin: 0; }
+a { color: var(--accent); }
+ul { margin: 0; padding-inline-start: 20px; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--mark); }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 3px double var(--line); padding-bottom: 20px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 78ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; text-decoration: none; font-size: 15px; background: var(--paper); }
+.toc a:hover { background: var(--accent-soft); }
+.note { border-inline-start: 4px solid var(--brand-yellow); background: var(--warm-soft); padding: 10px 14px; border-radius: 6px; }
+
+.rule { border: 1px solid var(--line); border-inline-start: 5px solid var(--accent-deco); border-radius: 8px; padding: 14px 18px; display: grid; grid-template-columns: 52px 1fr; gap: 6px 14px; scroll-margin-top: 12px; }
+.rule > :not(.n) { grid-column: 2; }
+.rule .n { grid-column: 1; grid-row: 1; font-family: var(--font-display); font-weight: 700; font-size: 15px; background: var(--mark-bg); color: var(--mark-fg); border-radius: 99px; height: 28px; display: grid; place-items: center; }
+.rule .says { color: var(--ink); }
+.rule .means { background: var(--bg); border-radius: 6px; padding: 8px 12px; font-size: 16px; }
+.rule .means b:first-child { color: var(--ok); }
+.rule .stage { font-size: 14px; color: var(--muted); }
+.rule.site { border-inline-start-color: var(--brand-yellow); }
+
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: right; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 700; }
+td.n { text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
+.tbl-wrap { overflow-x: auto; }
+.source { font-size: 14px; color: var(--muted); }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media (max-width: 700px) { .rule { grid-template-columns: 1fr; } .rule > :not(.n) { grid-column: 1; } .rule .n { grid-row: auto; width: 44px; } }
+@media print { body { background: #fff; } .sheet { border: 0; padding: 0; } .toc, .site-back { display: none; } .rule { break-inside: avoid; } }
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#project">→ חזרה לנושא: פרויקט גמר</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="eyebrow">מגמת מידע ונתונים · מקצוע התמחות: ניתוח נתונים · פרויקט גמר (שאלון 785589)</div>
+    <h1>ההנחיות הרשמיות לפרויקט הגמר, אחת אחת</h1>
+    <p class="lead">משרד החינוך מפרסם באתר המגמה את "הנחיות לביצוע פרויקט הגמר". כאן כל הנחיה רשומה בנפרד. לכל הנחיה מופיעים מה כתוב בה, מה זה אומר בפועל, ובאיזה שלב של הפרויקט היא נכנסת לעבודה.</p>
+    <nav class="toc">
+      <a href="#who">מי רשאי להגיש</a><a href="#proposal">הצעת המחקר</a><a href="#written">העבודה הכתובה</a><a href="#format">עיצוב העבודה</a>
+      <a href="#dashboard">הדשבורד</a><a href="#defense">ההגנה</a><a href="#grade">הציון</a><a href="#pairs">זוגות</a><a href="#ai">AI</a>
+      <a href="#dates">לוח הזמנים</a><a href="#site">מה מוסיף דף ההנחיה שלנו</a><a href="#map">מיפוי לשלבים</a>
+    </nav>
+    <p class="note">המקור: <a href="https://pop.education.gov.il/tchumey_daat/data-analysis/high-school/teaching-data-analysis/final-project-guidelines/">הנחיות לביצוע פרויקט הגמר, מקצוע התמחות</a>, באתר המגמה של משרד החינוך, כפי שנקרא ב־17 בדצמבר 2026, לשנת תשפ"ז. הנוסח כאן הוא הסבר במילים שלנו, לא ציטוט. לעמוד מצורפים גם שלושה קבצים: מחוון העבודה הכתובה, מחוון הבחינה המעשית וטבלת אבני דרך. כשיש ספק, הנוסח הרשמי והמחוונים קובעים.</p>
+  </header>
+
+  <section>
+    <h2>מה הפרויקט, בשתי שורות</h2>
+    <p>פרויקט של 5 יחידות לימוד שמטרתו מודל לקבלת החלטות שמבוסס על ניתוח נתונים. החל מתשפ"ז רוב העבודה עוברת לכלי BI (Power BI או Tableau), והעבודה הכתובה מצטמצמת לתיעוד של התהליך. יש שלושה שלבים: הצעת מחקר בכיתה י"א, עבודת חקר (עבודה כתובה ודשבורד) בכיתה י"ב, והגנה בעל פה ביוני של כיתה י"ב.</p>
+  </section>
+
+  <section id="who">
+    <h2>מי רשאי להגיש</h2>
+    <div class="rule"><span class="n">1</span>
+      <h3>תנאי סף</h3>
+      <p class="says">נוכחות סדירה והשלמת הדרישות של כיתות י' וי"א, כולל ההערכה החלופית בכיתה י' ובחינת הבגרות במקצוע המוביל בכיתה י"א.</p>
+      <p class="means"><b>בפועל:</b> תלמיד שלא סיים את המקצוע המוביל לא מגיע לפרויקט הגמר.</p></div>
+    <div class="rule"><span class="n">2</span>
+      <h3>בלי הצעה מאושרת אין פרויקט</h3>
+      <p class="says">הצעת המחקר חייבת לקבל אישור של הפיקוח. תלמיד שאין לו הצעה מאושרת לא יכול להגיש פרויקט גמר.</p>
+      <p class="means"><b>בפועל:</b> ההצעה היא לא טיוטה. זה שער כניסה, והוא נסגר בסוף אפריל של כיתה י"א.</p>
+      <p class="stage">שלב בפרויקט: 6, הצעת הפרויקט</p></div>
+  </section>
+
+  <section id="proposal">
+    <h2>הצעת המחקר (כיתה י"א)</h2>
+    <div class="rule"><span class="n">3</span>
+      <h3>מועד</h3>
+      <p class="says">ההצעה מוגשת בכיתה י"א, עד סוף אפריל.</p>
+      <p class="means"><b>בפועל:</b> כל שלבי 1 עד 6 של הפרויקט צריכים להיות מוכנים, לפחות בטיוטה, לפני סוף אפריל.</p>
+      <p class="stage">שלבים 1 עד 6</p></div>
+    <div class="rule"><span class="n">4</span>
+      <h3>הלקוח (פרסונה) הוא הלב של ההצעה</h3>
+      <p class="says">בהצעה מגדירים לקוח, ולפי ההנחיות זה הגרעין של ההצעה כולה.</p>
+      <p class="means"><b>בפועל:</b> לקוח עם שם ותפקיד בארגון מסוים. כל שאר ההצעה נגזרת ממה שהלקוח צריך. "לנתח את תאונות הדרכים" זה נושא, לא לקוח.</p>
+      <p class="stage">שלב 1, מסמך הפתיחה · דוגמה: <a href="cars-01-project-brief.html">מייקל, מנהל המכירות</a></p></div>
+    <div class="rule"><span class="n">5</span>
+      <h3>מטרה אנליטית בשלושה תנאים</h3>
+      <p class="says">המטרה האנליטית צריכה להיות ספציפית, ניתנת למענה מתוך נתוני הקבצים, ומובילה למסקנות אופרטיביות.</p>
+      <p class="means"><b>בפועל:</b> שלוש בדיקות למטרה: האם היא על פעילות מוגדרת של הלקוח? האם יש בקבצים את הנתונים לענות עליה? האם התשובה תגיד ללקוח מה לעשות?</p>
+      <p class="stage">שלב 1</p></div>
+    <div class="rule"><span class="n">6</span>
+      <h3>שני קבצי נתונים משלימים</h3>
+      <p class="says">צריך שני קבצים שמשלימים זה את זה ומאפשרים הצלבת מידע, ושמאפשרים לענות על 5 שאלות חקר לכל תלמיד, עם 3 עד 4 גרפים לכל שאלה.</p>
+      <p class="means"><b>בפועל:</b> קובץ ראשי וקובץ תומך עם מפתח משותף, שבזכותו אפשר לשאול שאלה שאי אפשר לשאול על קובץ אחד לבד.</p>
+      <p class="stage">שלבים 2 עד 4</p></div>
+    <div class="rule"><span class="n">7</span>
+      <h3>מה עוד בהצעה</h3>
+      <p class="says">פרטים מזהים, הגדרת הלקוח, המטרה האנליטית וקישור למאגר הנתונים.</p>
+      <p class="means"><b>בפועל:</b> הקישור למאגר הוא חלק מההצעה. צריך לדעת מאיפה הורדתם את הנתונים ולשמור את הקישור כבר מהיום הראשון.</p>
+      <p class="stage">שלב 6 · טופס ההצעה ב<a href="project-01-proposal-guide.html">דף ההנחיה</a></p></div>
+    <div class="rule"><span class="n">8</span>
+      <h3>נושאים מגוונים</h3>
+      <p class="says">הנושאים צריכים להיות מגוונים, בלי חפיפה בין קבוצות. חריגה רק באישור הפיקוח.</p>
+      <p class="means"><b>בפועל:</b> בכיתה אחת לא יהיו שני פרויקטים על אותו נושא. כדאי לרשום את הנושאים בכיתה מוקדם.</p></div>
+  </section>
+
+  <section id="written">
+    <h2>העבודה הכתובה (כיתה י"ב)</h2>
+    <div class="rule"><span class="n">9</span>
+      <h3>היקף, פורמט והגשה</h3>
+      <p class="says">כעשרה עמודים, בקובץ PDF, שמועלה לשילובית עד 2.5.2027. בעבודה צריך קישור לקובץ האקסל ולתיקיית Drive פתוחה לצפייה.</p>
+      <p class="means"><b>בפועל:</b> עשרה עמודים זה קצר. העבודה מתעדת את התהליך, והניתוח עצמו נמצא בדשבורד.</p>
+      <p class="stage">שלב 9 · דוגמה: <a href="charts-08-project-document.html">המסמך המלווה של תאונות הדרכים</a></p></div>
+    <div class="rule"><span class="n">10</span>
+      <h3>שער</h3>
+      <p class="says">בשער: המטרה האנליטית, שם התלמיד, תאריך, לוגו, שם המגמה ושם בית הספר.</p>
+      <p class="means"><b>בפועל:</b> המטרה האנליטית כתובה כבר בשער, לא רק השם של הפרויקט.</p></div>
+    <div class="rule"><span class="n">11</span>
+      <h3>פרק 1: רקע והגדרת המטרה (עד חצי עמוד)</h3>
+      <p class="says">הלקוח (שם ותפקיד), רקע קצר על התחום של הלקוח, המטרה האנליטית ומטרת המחקר.</p>
+      <p class="means"><b>בפועל:</b> זה מסמך הפתיחה, מקוצר לחצי עמוד.</p>
+      <p class="stage">שלב 1</p></div>
+    <div class="rule"><span class="n">12</span>
+      <h3>פרק 2: תיעוד מסד הנתונים</h3>
+      <p class="says">מקורות הנתונים, המבנה (מספר שורות ועמודות) ותרשים ERD. METADATA לכל עמודה: שם, משמעות וסוג משתנה. ל־4 עד 5 עמודות מרכזיות: גרף של התפלגות הערכים <b>לפני</b> הטיוב, ותיאור של הערכים החריגים.</p>
+      <p class="means"><b>בפועל:</b> שלושה תוצרים: טבלת METADATA מלאה, ERD של הקבצים והחיבור ביניהם, וגרפי התפלגות שמראים איך הנתונים נראו לפני הניקוי.</p>
+      <p class="stage">שלבים 2, 3 ו־4</p></div>
+    <div class="rule"><span class="n">13</span>
+      <h3>פרק 3: טיוב והכנת הנתונים</h3>
+      <p class="says">אילו בדיקות נעשו ואיך טופלו השגיאות. אילו חישובים, עמודות מחושבות ומדדים משמשים בדשבורד.</p>
+      <p class="means"><b>בפועל:</b> לכל בעיה: מה נבדק, מה נמצא, מה הוחלט ולמה. אחר כך רשימת העמודות המחושבות והמדדים, עם ההגדרה של כל אחד.</p>
+      <p class="stage">שלב 5, ובשלב 8 המדדים</p></div>
+    <div class="rule"><span class="n">14</span>
+      <h3>פרק 4: תקציר הניתוח</h3>
+      <p class="says">רשימת שאלות החקר שנענו בדשבורד, ולכל שאלה פסקה קצרה: מה המסקנות ומה המשמעות שלהן ללקוח.</p>
+      <p class="means"><b>בפועל:</b> לא מעתיקים את הגרפים לעבודה. כותבים מה הם הראו ומה הלקוח צריך לעשות עם זה.</p>
+      <p class="stage">שלב 7</p></div>
+    <div class="rule"><span class="n">15</span>
+      <h3>פרק 5: סיכום</h3>
+      <p class="says">תשובה למטרה האנליטית והמסקנות העיקריות.</p>
+      <p class="means"><b>בפועל:</b> חוזרים למטרה מפרק 1 ועונים עליה ישירות.</p>
+      <p class="stage">שלב 9</p></div>
+    <div class="rule"><span class="n">16</span>
+      <h3>פרק מקורות</h3>
+      <p class="says">לפחות 3 מקורות עדכניים ומהימנים. לכל מקור: קישור, ואיפה ואיך הוא שימש בעבודה. אין חובה לכתוב לפי APA.</p>
+      <p class="means"><b>בפועל:</b> לא מספיק לרשום קישור. צריך לכתוב ליד כל מקור לאיזה חלק בעבודה הוא תרם.</p></div>
+  </section>
+
+  <section id="format">
+    <h2>עיצוב העבודה הכתובה</h2>
+    <div class="rule"><span class="n">17</span>
+      <h3>כללי עיצוב</h3>
+      <p class="says">גופן David בגודל 12, מרווח שורות 1.5, טקסט מיושר לשני הצדדים ולא ממורכז, פסקאות רציפות, תוכן עניינים אוטומטי, כל פרק בעמוד חדש, ומספרי עמודים במרכז התחתון החל מהעמוד השני (לא בשער).</p>
+      <p class="means"><b>בפועל:</b> את תוכן העניינים בונים מכותרות של Word, לא מקלידים ידנית.</p></div>
+  </section>
+
+  <section id="dashboard">
+    <h2>הדשבורד</h2>
+    <div class="rule"><span class="n">18</span>
+      <h3>כלי</h3>
+      <p class="says">הדשבורד נבנה ב־Power BI או ב־Tableau.</p>
+      <p class="means"><b>בפועל:</b> באתר שלנו עובדים ב־Power BI.</p>
+      <p class="stage">שלב 8 · <a href="powerbi-01-intro.html">Power BI לתלמידים</a></p></div>
+    <div class="rule"><span class="n">19</span>
+      <h3>שמונה גיליונות לפחות</h3>
+      <p class="says">2 גיליונות כלליים (נושא ופרטי התלמיד; הלקוח והמטרה האנליטית), 5 גיליונות של שאלות חקר, וגיליון סיכום של המענה למטרה האנליטית. בהגנה מותר להחליף את הגיליונות הכלליים ואת גיליון הסיכום ב־3 שקפים במצגת נפרדת.</p>
+      <p class="means"><b>בפועל:</b> חמשת גיליונות השאלות הם החובה שאין לה תחליף.</p>
+      <p class="stage">שלב 8</p></div>
+    <div class="rule"><span class="n">20</span>
+      <h3>מה יש בכל גיליון של שאלה</h3>
+      <p class="says">השאלה עצמה, 3 עד 4 גרפים שעונים עליה ביחד, ולפחות מסנן רלוונטי אחד.</p>
+      <p class="means"><b>בפועל:</b> כל גרף מראה זווית אחרת של אותה שאלה. גרף שחוזר בצבע אחר לא נחשב גרף נוסף.</p>
+      <p class="stage">שלבים 6 עד 8</p></div>
+    <div class="rule"><span class="n">21</span>
+      <h3>דרישות טכניות</h3>
+      <p class="says">לפחות 3 מדדים (Measures) ולפחות טבלת ממד (DIM) אחת.</p>
+      <p class="means"><b>בפועל:</b> הקובץ התומך, או טבלה שבונים כמו טבלת האזורים, משמש בדרך כלל כטבלת הממד.</p>
+      <p class="stage">שלבים 3 ו־8</p></div>
+    <div class="rule"><span class="n">22</span>
+      <h3>חמש שאלות לכל תלמיד</h3>
+      <p class="says">כל תלמיד עונה על 5 שאלות חקר.</p>
+      <p class="means"><b>בפועל:</b> גם בזוג (ראו הנחיה 29).</p></div>
+  </section>
+
+  <section id="defense">
+    <h2>ההגנה (בחינה מעשית)</h2>
+    <div class="rule"><span class="n">23</span>
+      <h3>מתי ומול מי</h3>
+      <p class="says">בחינה בעל פה ביוני של כיתה י"ב, מול בוחן חיצוני שמשרד החינוך ממנה.</p>
+      <p class="means"><b>בפועל:</b> הבוחן משחק את הלקוח. מציגים לו את הדשבורד כמו שמציגים ללקוח אמיתי.</p></div>
+    <div class="rule"><span class="n">24</span>
+      <h3>שלושה חלקים בציון</h3>
+      <p class="says">(1) הדשבורד ומערכת הדוחות; (2) הצגת הדשבורד, שנבדקת לפי רמת הניתוח, רמת הוויזואליזציה, העברת המסר וה־Storytelling; (3) תשובות לשאלות הבוחן על התוכן ועל תהליך העבודה.</p>
+      <p class="means"><b>בפועל:</b> צריך גם לדעת להסביר את התהליך: למה בחרתם את הקבצים, איך טייבתם, ולמה הגרף הזה ולא אחר. כאן העבודה הכתובה ויומן הטיוב עוזרים.</p></div>
+    <div class="rule"><span class="n">25</span>
+      <h3>תיקייה לבוחן, שבועיים לפני</h3>
+      <p class="says">לפחות שבועיים לפני הבחינה שולחים לבוחן קישור לתיקיית Drive. התיקייה הראשית נקראת בשם בית הספר והיישוב, ולכל פרויקט יש תת־תיקייה בשם המלא של התלמיד או התלמידים. בתת־התיקייה: ה־PDF שהועלה לשילובית, קובצי האקסל, הדשבורד (גיליונות השאלות חובה, העיצוב הסופי לא חובה), וההצעה המאושרת. לבוחן צריכה להיות הרשאת צפייה בכולם.</p>
+      <p class="means"><b>בפועל:</b> שומרים את כל קובצי הפרויקט בתיקייה אחת מתחילת העבודה. לפני ההגנה מוודאים ששם התיקייה הוא השם המלא של התלמידים, ושיש בה כל מה שהבוחן צריך.</p></div>
+  </section>
+
+  <section id="grade">
+    <h2>הציון</h2>
+    <div class="rule"><span class="n">26</span>
+      <h3>חצי מורה, חצי בוחן</h3>
+      <p class="says">הציון הסופי: 50% ציון הגשה של המורה ו־50% ציון הבוחן החיצוני. ציון הבוחן מורכב מ־20% עבודה כתובה ו־80% דשבורד ובחינה מעשית.</p>
+      <p class="means"><b>בפועל:</b> רוב ציון הבוחן נקבע ביום ההגנה.</p></div>
+    <div class="rule"><span class="n">27</span>
+      <h3>ציון ההגשה של המורה</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>רכיב</th><th>תשפ"ז</th><th>תשפ"ח</th></tr>
+        <tr><td>SQL</td><td>15%</td><td>30%</td></tr>
+        <tr><td>תלמידאות</td><td>10%</td><td>10%</td></tr>
+        <tr><td>עבודה כתובה</td><td>25%</td><td>15%</td></tr>
+        <tr><td>דשבורד ובחינה מעשית</td><td>50%</td><td>45%</td></tr>
+      </table></div>
+      <p class="means"><b>בפועל:</b> ה־SQL נכנס לציון דרך המורה. בתשפ"ח המשקל שלו מוכפל, וה־SQL של המחזור הזה נלמד כבר בכיתה י"א בתשפ"ז.</p></div>
+    <div class="rule"><span class="n">28</span>
+      <h3>מועד הזנת הציונים</h3>
+      <p class="says">ציוני ההגשה מועלים לפחות 48 שעות לפני בחינת הבגרות.</p>
+      <p class="means"><b>בפועל:</b> המורה צריך לסיים לבדוק לפני ההגנה, לא אחריה.</p></div>
+  </section>
+
+  <section id="pairs">
+    <h2>עבודה בזוגות</h2>
+    <div class="rule"><span class="n">29</span>
+      <h3>זוג: 8 שאלות, 5 לכל אחד</h3>
+      <p class="says">אפשר לעבוד לבד או בזוג. העבודה של כל תלמיד אישית גם בזוג. בזוג מנסחים 8 שאלות חקר: 3 של כל תלמיד ו־2 משותפות, כך שכל אחד עונה על 5. כל תלמיד מזמין בוחן חיצוני בנפרד בשילובית.</p>
+      <p class="means"><b>אצלנו:</b> פרויקט הבגרות נעשה בזוגות. בזוג הלקוח והקבצים משותפים, וכל תלמיד צריך להסביר בהגנה את כל מה שהוצג.</p></div>
+  </section>
+
+  <section id="ai">
+    <h2>בינה מלאכותית</h2>
+    <div class="rule"><span class="n">30</span>
+      <h3>AI בכל שלב</h3>
+      <p class="says">התלמידים משתמשים בכלי AI בכל שלבי העבודה, והמורה אחראי לכך שהשימוש יהיה מושכל.</p>
+      <p class="means"><b>אצלנו:</b> עובדים עם Gemini של Google. בהנחיות לפרויקט הגמר אין דרישה מפורטת לתיעוד השיחות, בניגוד להערכה החלופית בכיתה י'. אצלנו שומרים קישור לכל שיחה בתיקיית התיעוד, כי בהגנה שואלים על תהליך העבודה. את קובצי הנתונים מורידים ידנית, לא דרך Gemini.</p></div>
+  </section>
+
+  <section id="dates">
+    <h2>לוח הזמנים</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>מתי</th><th>מה</th><th>שלבים בפרויקט</th></tr>
+      <tr><td>כיתה י"א, עד אמצע השנה</td><td>מסיימים את כל נושאי התוכן הרלוונטיים</td><td></td></tr>
+      <tr><td>כיתה י"א, עד סוף אפריל</td><td>מגישים את הצעת המחקר</td><td class="n">1–6</td></tr>
+      <tr><td>י"ב, ספטמבר–אוקטובר</td><td>לימוד Power BI או Tableau</td><td></td></tr>
+      <tr><td>י"ב, אוקטובר–נובמבר</td><td>פרק 1 (לקוח ומטרה) ופרק 2 (מסד הנתונים, METADATA, ERD)</td><td class="n">1–4</td></tr>
+      <tr><td>י"ב, נובמבר</td><td>הזמנת בוחן חיצוני בשילובית, לכל תלמיד בנפרד</td><td></td></tr>
+      <tr><td>י"ב, נובמבר–דצמבר</td><td>פרק 3 (טיוב) וניסוח 5 שאלות החקר</td><td class="n">5–6</td></tr>
+      <tr><td>י"ב, דצמבר–פברואר</td><td>עבודה על הדשבורד ומענה על השאלות; סיום פרק 4</td><td class="n">7–8</td></tr>
+      <tr><td>י"ב, מרץ</td><td>סיום העבודה הכתובה; בית הספר מקבל שיבוץ בוחן וקובע מועד</td><td class="n">9</td></tr>
+      <tr><td>י"ב, אפריל–יוני</td><td>סיום הדשבורד; העלאת ה־PDF לשילובית עד 2.5.2027; בחינה מקדימה אצל המורה</td><td class="n">8–9</td></tr>
+      <tr><td>י"ב, מאי–יוני</td><td>הזנת ציוני ההגשה, לפחות 48 שעות לפני הבחינה</td><td></td></tr>
+      <tr><td>י"ב, יוני</td><td>ההגנה מול הבוחן החיצוני</td><td></td></tr>
+    </table></div>
+  </section>
+
+  <section id="site">
+    <h2>מה מוסיף דף ההנחיה שלנו, ולא כתוב בהנחיות הרשמיות</h2>
+    <p>ההנחיות הרשמיות לא קובעות כמה שורות ועמודות צריכות להיות בקבצים, מאילו מקורות הם צריכים לבוא, ואם מותר להשתמש בנתונים סינתטיים. את הכללים האלה מוסיף <a href="project-01-proposal-guide.html">דף ההנחיה של המגמה בבית הספר</a>, כדי שהקבצים יאפשרו את מה שההנחיות הרשמיות כן דורשות: 5 שאלות עם 3 עד 4 גרפים לכל אחת והצלבה בין שני קבצים.</p>
+    <div class="rule site"><span class="n">א</span>
+      <h3>גודל הקובץ הראשי</h3>
+      <p class="says">לפחות 500 שורות ו־10 עמודות, עם שדות כמותיים וקטגוריאליים ושדה זמן.</p>
+      <p class="means"><b>למה:</b> בלי מספיק עמודות אין מאיפה לבנות 5 שאלות שונות. בלי שדה זמן אי אפשר לבדוק בדשבורד אם משהו השתנה.</p></div>
+    <div class="rule site"><span class="n">ב</span>
+      <h3>הקובץ התומך ממקור אחר</h3>
+      <p class="says">בדרך כלל מגוף או מאתר אחר, מוסיף לפחות משתנה אחד חדש, ויש לו מפתח משותף.</p>
+      <p class="means"><b>למה:</b> זו הדרך לוודא ש"הצלבת מידע" היא באמת הצלבה, ולא אותו מידע פעמיים.</p></div>
+    <div class="rule site"><span class="n">ג</span>
+      <h3>אין נתונים סינתטיים</h3>
+      <p class="says">רק מקורות מהימנים שאפשר להסביר מי אסף אותם, מתי ואיך. אסור להשתמש בנתונים שהומצאו או שנוצרו ב־AI.</p>
+      <p class="means"><b>למה:</b> הפרויקט ממליץ ללקוח מה לעשות. המלצה על נתונים מומצאים לא שווה כלום. זו גם הסיבה שבדוגמת הרכבים אנחנו עוצרים ובודקים את הקובץ בשיעור 2.</p></div>
+    <p class="note">בהערכה החלופית בכיתה י' (שאלון 784283) הדרישה שונה: קובץ אחד של לפחות 200 שורות ו־6 עמודות, ושאלת חקר אחת עם 4 גרפים. אל תערבבו בין שני הפרויקטים. הפירוט נמצא ב<a href="curriculum-06-alt-assessment-guide.html">מדריך ההערכה החלופית</a>.</p>
+  </section>
+
+  <section id="map">
+    <h2>איפה כל הנחיה נכנסת בתשעת השלבים</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>שלב</th><th>הנחיות</th><th>מה נכנס לעבודה הכתובה</th></tr>
+      <tr><td>1. מסמך הפתיחה</td><td>4, 5</td><td>שער ופרק 1</td></tr>
+      <tr><td>2. היכרות עם הנתונים</td><td>12</td><td>פרק 2: METADATA והתפלגות לפני הטיוב</td></tr>
+      <tr><td>3. טבלאות ממד</td><td>21</td><td>פרק 2: ERD</td></tr>
+      <tr><td>4. הקובץ התומך והחיבור</td><td>6, 12</td><td>פרק 2: מקורות ומבנה</td></tr>
+      <tr><td>5. טיוב הנתונים</td><td>13</td><td>פרק 3</td></tr>
+      <tr><td>6. הצעת הפרויקט</td><td>2, 3, 7, 8, 22, 29</td><td>(ההצעה מוגשת בנפרד, בכיתה י"א)</td></tr>
+      <tr><td>7. ניתוח וגרפים</td><td>14, 20</td><td>פרק 4</td></tr>
+      <tr><td>8. הדשבורד</td><td>18 עד 21</td><td>פרק 3: עמודות מחושבות ומדדים</td></tr>
+      <tr><td>9. מסקנות ומסמך מלווה</td><td>9 עד 17, 23 עד 25</td><td>פרק 5 ומקורות; הכנה להגנה</td></tr>
+    </table></div>
+    <p class="source">תשעת השלבים, עם מדריך ושתי דוגמאות לכל שלב: <a href="project-03-stages.html">שלבי הכנת הפרויקט</a>.</p>
+  </section>
+
+</div>
+</div>
+</body>
+</html>

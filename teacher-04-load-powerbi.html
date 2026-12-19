@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מדריך למורה: שלב 4, טעינת הנתונים אל Power BI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  /* fallback colours, overridden by brand.css when it is next to the page */
+  --brand-blue:#25AAE2; --brand-yellow:#FFCA08; --brand-navy:#0D4062; --brand-petrol:#0B617C;
+  --bg:#F3F7FA; --paper:#FFFFFF; --ink:#0D2A3D; --muted:#5C5A5B; --line:#D3E2EC;
+  --accent:#0B6FA4; --accent-soft:#E3F3FB; --accent-deco:#25AAE2; --mark:#8C6400;
+  --mark-bg:#FFCA08; --mark-fg:#0D2A3D; --warm-soft:#FFF4CC; --ok:#1F7A55; --ok-soft:#E2F3EA;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 44px); display: flex; flex-direction: column; gap: 32px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(28px, 4vw, 42px); }
+h2 { font-size: 26px; color: var(--accent); }
+h3 { font-size: 20px; font-weight: 500; }
+p { margin: 0; }
+a { color: var(--accent); }
+ul, ol { margin: 0; padding-inline-start: 22px; }
+code { font-family: var(--font-mono); font-size: .86em; background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--mark); }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 3px double var(--line); padding-bottom: 20px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 75ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; text-decoration: none; font-size: 15px; background: var(--paper); }
+.toc a:hover { background: var(--accent-soft); }
+
+.client { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: start; border: 2px solid var(--accent-deco); border-radius: 10px; padding: 18px 22px; background: var(--accent-soft); }
+.avatar { width: 120px; height: 120px; border-radius: 50%; background: var(--brand-navy); color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-size: 40px; font-weight: 700; }
+.client blockquote { margin: 8px 0 0; padding: 12px 16px; background: var(--paper); border-inline-start: 4px solid var(--brand-yellow); border-radius: 6px; font-size: 18px; }
+
+.form { display: grid; grid-template-columns: 230px 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.form > div { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.form > div:nth-last-child(-n+2) { border-bottom: 0; }
+.form .k { background: var(--accent-soft); font-weight: 700; }
+.form .sec { grid-column: 1 / -1; background: var(--brand-navy); color: #fff; font-family: var(--font-display); font-weight: 700; }
+
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: right; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 700; }
+td.n { direction: ltr; text-align: left; font-variant-numeric: tabular-nums; }
+.tbl-wrap { overflow-x: auto; }
+
+.map-box { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--bg); }
+.map-box svg { width: 100%; height: auto; display: block; direction: ltr; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-inline-end: 6px; vertical-align: -1px; }
+
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.opt { border: 1px solid var(--line); border-top: 5px solid var(--accent-deco); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.opt h3 { font-size: 19px; }
+.groups { display: flex; flex-wrap: wrap; gap: 6px; }
+.groups span { background: var(--accent-soft); border-radius: 6px; padding: 2px 10px; font-size: 15px; }
+.groups span b { color: var(--accent); }
+.pc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 15px; }
+.pc div { background: var(--bg); border-radius: 6px; padding: 8px 10px; }
+.pc .lbl { font-weight: 700; font-size: 13px; letter-spacing: .04em; }
+.pc .plus .lbl { color: var(--ok); } .pc .minus .lbl { color: var(--mark); }
+
+.task { border: 2px dashed var(--brand-yellow); border-radius: 10px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.task h3 { font-weight: 700; }
+.note { border-inline-start: 4px solid var(--brand-yellow); background: var(--warm-soft); padding: 10px 14px; border-radius: 6px; }
+
+.road { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
+.road li { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; position: relative; counter-increment: s; }
+.road li::before { content: counter(s); position: absolute; top: 10px; left: 12px; font-family: var(--font-display); font-weight: 700; background: var(--mark-bg); color: var(--mark-fg); border-radius: 99px; padding: 0 9px; font-size: 14px; }
+.road li.now { border: 2px solid var(--accent-deco); background: var(--accent-soft); }
+.road b { font-family: var(--font-display); display: block; font-size: 17px; margin-bottom: 4px; padding-left: 34px; }
+.road span { color: var(--muted); font-size: 15px; }
+.road em { display: block; font-style: normal; font-size: 13.5px; color: var(--mark); margin-top: 6px; font-weight: 600; }
+
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; }
+.download { display: inline-flex; align-items: center; gap: 8px; background: var(--brand-navy); color: #fff; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px; }
+.download.alt { background: var(--paper); color: var(--accent); border: 2px solid var(--accent-deco); }
+.download:hover { filter: brightness(1.15); }
+details.teacher { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; background: var(--bg); }
+details.teacher summary { font-weight: 700; cursor: pointer; color: var(--accent); }
+details.teacher[open] summary { margin-bottom: 10px; }
+.source { font-size: 14px; color: var(--muted); }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media (max-width: 760px) {
+  .client { grid-template-columns: 1fr; } .avatar { width: 72px; height: 72px; font-size: 26px; }
+  .form { grid-template-columns: 1fr; } .options, .pc { grid-template-columns: 1fr; }
+  .road { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: #fff; } .sheet { border: 0; padding: 0; }
+  .toc, .downloads, .site-back { display: none; }
+  details.teacher { display: none; }
+}
+
+.meta { font-size: 15px; color: var(--muted); background: var(--bg); border-radius: 6px; padding: 6px 12px; }
+.cardlist { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cardlist > div { border: 1px solid var(--line); border-top: 4px solid var(--accent-deco); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.cardlist h3 { font-size: 18px; font-weight: 700; }
+.cardlist p { font-size: 15.5px; }
+ol.flow { display: flex; flex-direction: column; gap: 6px; }
+section h3 { font-weight: 700; color: var(--ink); margin-top: 6px; }
+table.key { font-size: 13.5px; }
+td.n { white-space: nowrap; }
+@media (max-width: 760px) { .cardlist { grid-template-columns: 1fr; } }
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#teacher">→ חזרה לנושא: הנחיות למורה</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="eyebrow">מגמת מידע ונתונים · פרויקטים לדוגמה · למורה</div>
+    <h1>מדריך למורה: שלב 4, טעינת הנתונים אל Power BI</h1>
+    <p class="lead">המדריך מלווה את שיעור 4 בשני המסלולים: <a href="cars-04-load-powerbi.html">מכירות רכב</a> ו<a href="crime-04-load-powerbi.html">פשיעה ביישובים</a>. בשני המסלולים המטרה זהה: להביא את הנתונים מתיקיית ה־Drive אל Power BI, לבדוק שהגיע בדיוק מה שצריך, ולרשום את הבעיות בלי לתקן אותן. בשני המסלולים הנתונים כבר מקודדים מ<a href="teacher-03-dimension-tables.html">שלב 3</a>. ההבדל הוא בגודל: ברכבים קובץ Google Sheets אחד עם שמונה גיליונות, ובפשיעה שלושה קובצי CSV שנטענים מתיקייה, ועוד קובץ Google Sheets של טבלאות ממד.</p>
+    <nav class="toc">
+      <a href="#before">לפני השיעור</a><a href="#goals">מטרות</a><a href="#flow">מהלך</a><a href="#cars">תשובות: רכבים</a><a href="#crime">תשובות: פשיעה</a><a href="#problems">תקלות נפוצות</a><a href="#check">מה בודקים</a>
+    </nav>
+  </header>
+
+  <section id="before">
+    <h2>לפני השיעור</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>מה</th><th>למה</th></tr>
+      <tr><td>לבדוק שבמחשבי הכיתה מותקן Power BI Desktop, ובאיזו שפה</td><td>ההוראות כתובות עם שמות הכפתורים בעברית ובאנגלית, אבל המיקום של הכפתורים יכול להשתנות בין גרסאות.</td></tr>
+      <tr><td>לבדוק אם Google Drive for desktop מותקן (כונן <code>G:</code>)</td><td>זה קובע אם התלמידים עובדים בדרך א או בדרך ב. אם הוא מותקן, התלמידים צריכים קודם להוסיף קיצור דרך לתיקייה המשותפת ב"האחסון שלי", אחרת היא לא מופיעה בכונן. בדף התלמיד ההוראה כתובה בניסוח כללי, בלי שם התיקייה. כדאי גם לסמן את התיקייה האישית <b>זמינה במצב לא מקוון</b> (קליק ימני ← Offline access), כדי ש־Power BI לא יחכה להורדה של כל קובץ.</td></tr>
+      <tr><td>לנסות בעצמכם את החיבור ל־Google Sheets מתוך Power BI עם חשבון בית הספר</td><td>אם ההתחברות חסומה, התלמידים עוברים ישר לחלופה: הורדת הגיליון כ־Excel.</td></tr>
+      <tr><td>במסלול הפשיעה: לטעון בעצמכם את שלושת הקבצים במחשב כיתה ולמדוד זמן</td><td>אחרי שלב 3 הקבצים קטנים בהרבה (7 עמודות), ולכן הטעינה מהירה יותר. אם היא עדיין לוקחת יותר מ־10 דקות, כדאי שהתלמידים יתחילו מקובץ אחד (2025) ויוסיפו את השאר בבית או בתחילת השיעור הבא.</td></tr>
+    </table></div>
+  </section>
+
+  <section id="goals">
+    <h2>מטרות</h2>
+    <ul>
+      <li>להבין למה הפרויקט עובר ל־Power BI: דשבורד, שלבים שנשמרים, מקור שלא משתנה, ורענון.</li>
+      <li>לטעון נתונים בלי לטעון זבל: רק הגיליון הנכון, רק הקבצים הנכונים.</li>
+      <li>להשתמש בפרופיל העמודה כדי לבדוק את הנתונים, ולהשוות למה שנמצא בשלב 2.</li>
+      <li>להפריד בין <b>טעינה</b> לבין <b>טיוב</b>: בשלב הזה רק רושמים בעיות. זה מה שמאפשר בשלב 5 לתעד כל תיקון בנפרד.</li>
+    </ul>
+  </section>
+
+  <section id="flow">
+    <h2>מהלך מומלץ</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>חלק</th><th>מכירות רכב</th><th>פשיעה</th></tr>
+      <tr><td>פתיחה (5 דק')</td><td colspan="2">"למה Power BI?": ארבעת הכרטיסים בראש הדף. בפשיעה להדגיש את הגודל: יותר ממיליון שורות, שלא נכנסות לגיליון אחד.</td></tr>
+      <tr><td>הכנה (10 דק')</td><td>בחירת דרך א או ב, יצירת קובץ pbix ושמירה</td><td>בדיקה שבתיקייה <b>עבירות</b> יש שלושה קבצים בדיוק, יצירת קובץ pbix</td></tr>
+      <tr><td>טעינה (15 דק')</td><td>Google Sheets ← <b>מכירות</b> ושבע טבלאות הממד (בלי METADATA) ← שינוי צורה</td><td>תיקייה ← שלב ושנה צורה</td></tr>
+      <tr><td>בדיקה (15 דק')</td><td>פרופיל עמודה, השוואה ל־METADATA</td><td>פרופיל עמודה (איטי בנתונים גדולים: אפשר להתחיל בזמן שהוא מחושב)</td></tr>
+      <tr><td>השלמה</td><td>בדיקת טבלאות הממד: שורות, קוד ייחודי, סוג הקוד. סגור והחל, רענון</td><td>טעינת ארבע טבלאות הממד מ־Google Sheets ובדיקתן, סגור והחל, רענון</td></tr>
+      <tr><td>תיעוד (5 דק')</td><td colspan="2">יומן טיוב חדש עם הבעיות שנמצאו, עמודה חדשה בטבלת המקורות</td></tr>
+    </table></div>
+  </section>
+
+  <section id="cars">
+    <h2>תשובות צפויות: מכירות רכב</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>בדיקה</th><th>התשובה</th></tr>
+      <tr><td>שאילתות</td><td>שמונה: <b>מכירות</b>, <b>ערים</b>, <b>ארצות</b>, <b>מותגים</b>, <b>דגמים</b>, <b>סוכנויות</b>, <b>צבעים</b>, <b>מרכבים</b></td></tr>
+      <tr><td>שורות</td><td>23,906, וכולן ייחודיות ב־<code>Car_id</code></td></tr>
+      <tr><td>עמודות</td><td>14. ייתכן שהמחבר של Google Sheets מביא את הכותרות כשורה ראשונה, ואז צריך <b>השתמש בשורה הראשונה ככותרות</b></td></tr>
+      <tr><td>שלבים שנוספו לבד</td><td>מקור, ניווט, כותרות מקודמות, שינוי סוג</td></tr>
+      <tr><td>סוג של <code>City_Code</code></td><td>סביר ש־Power BI זיהה אותו כמספר שלם, ואז <code>0947290</code> הפך ל־<code>947290</code> ו־<code>0465000</code> ל־<code>465000</code>. זה קורה גם בטבלת <b>ערים</b>, ולכן הקשר עדיין יעבוד, אבל הקוד לא יתאים לקובץ מדדי הערים בשלב 6. מתקנים בשלב 5: סוג טקסט בשתי הטבלאות</td></tr>
+      <tr><td>סוגים אחרים</td><td><code>Date</code>: תאריך ושעה · <code>Annual Income</code>, <code>Price ($)</code>, <code>Phone</code> ושאר הקודים: מספר שלם · <code>Country_Code</code>: טקסט · כל השאר: טקסט</td></tr>
+      <tr><td>איכות</td><td>ערך ריק אחד ב־<code>Customer Name</code>. בעמודות הקוד 100% תקין</td></tr>
+      <tr><td>התפלגות ההכנסה</td><td>עמודה בולטת מאוד בערך 13,500 (5,273 שורות)</td></tr>
+      <tr><td>טבלאות הממד</td><td>ערים 7 · ארצות 6 · מותגים 30 · דגמים 155 · סוכנויות 28 · צבעים 3 · מרכבים 5. בכל אחת מספר הערכים הייחודיים בעמודת הקוד שווה למספר השורות</td></tr>
+      <tr><td>דגמי Saab</td><td>בעמודה <code>Model</code> מופיע תאריך (Power BI מציג אותו כטקסט של תאריך ושעה), ובעמודה <code>Model_Name</code> מופיעים 9-3 ו־9-5</td></tr>
+      <tr><td>קשרים שנוצרו לבד</td><td>סביר ש־Power BI יצר קשרים לפי שמות עמודות זהים: חמישה מטבלת המכירות, ועוד דגמים ← מותגים ← ארצות. בשלב 6 בודקים אותם מול ה־ERD ובונים את מה שחסר</td></tr>
+    </table></div>
+  </section>
+
+  <section id="crime">
+    <h2>תשובות צפויות: פשיעה</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>בדיקה</th><th>התשובה</th></tr>
+      <tr><td>שנים</td><td>2023, 2024, 2025 בלבד</td></tr>
+      <tr><td>שורות</td><td>1,221,928 בסך הכול: 424,109 ב־2023, 399,213 ב־2024, 398,606 ב־2025 (לפי האתר בדצמבר 2026. אם המשטרה עדכנה את הקבצים, המספרים יכולים להשתנות מעט)</td></tr>
+      <tr><td>עמודות</td><td>8: <code>Source.Name</code> ועוד שבע העמודות מהקבצים</td></tr>
+      <tr><td>קידוד</td><td>UTF-8, כי Google Sheets מוריד קובצי CSV ב־UTF-8. אין עברית בקבצים, ולכן בעיית הקידוד של הקבצים המקוריים לא קיימת כאן</td></tr>
+      <tr><td>ערכים ריקים</td><td><code>YeshuvKod</code>: כ־14% ריקים (171,443 שורות בשלוש השנים), בעיקר עבירות במועצות אזוריות. ב־<code>StatisticAreaKod</code> האחוז הריק גבוה יותר: גם ביישובים יש עבירות בלי אזור</td></tr>
+      <tr><td>סוגים</td><td><code>Year</code> ועמודות הקוד: מספר שלם. <code>Quarter</code>: טקסט (Q1 עד Q4). <code>FictiveIDNumber</code>: טקסט</td></tr>
+      <tr><td>טבלאות הממד</td><td>יישובים כ־240 · תחנות כ־90 · סוגי עבירות כ־150 · אזורים סטטיסטיים כ־1,717. כדאי לבדוק שסוג הקוד בטבלאות הממד זהה לסוג בטבלה <b>עבירות</b></td></tr>
+      <tr><td>קבוצות שאינן עבירות</td><td>בטבלה <b>סוגי עבירות</b>: "שגיאת הזנה" (קוד קבוצה ‎-1) ו"סעיפי הגדרה" (1300). ב־2025: 781 ו־715 שורות בטבלת העבירות</td></tr>
+      <tr><td>גודל הקובץ</td><td>קטן בהרבה מאשר עם 19 העמודות המקוריות. אחרי הקיבוץ בשלב 5 הוא יקטן עוד</td></tr>
+    </table></div>
+  </section>
+
+  <section id="problems">
+    <h2>תקלות נפוצות</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>התקלה</th><th>מה עושים</th></tr>
+      <tr><td>תלמיד לחץ <b>טען</b> במקום <b>שינוי צורה</b></td><td>לא נורא: <b>בית</b> ← <b>שינוי צורה של נתונים</b> פותח את Power Query גם אחרי הטעינה.</td></tr>
+      <tr><td>נטען גם הגיליון <b>METADATA</b> (רכבים)</td><td>בחלונית השאילתות: קליק ימני ← <b>מחק</b>.</td></tr>
+      <tr><td>שאילתה בשם "עבירות (2)" (פשיעה)</td><td>גיליון בקובץ טבלאות הממד נקרא <b>עבירות</b> במקום <b>סוגי עבירות</b>. לשנות את שם השאילתה, ולתקן את שם הגיליון.</td></tr>
+      <tr><td>שגיאה בשילוב הקבצים (פשיעה)</td><td>כמעט תמיד יש בתיקייה <b>עבירות</b> קובץ נוסף: קובץ שהורד פעמיים, קובץ של גיליון אחר, או קובץ מערכת. או שאחד הקבצים לא עבר את שלב 3 ועדיין יש בו 19 עמודות. משאירים בתיקייה שלושה קבצים בלבד ומרעננים.</td></tr>
+      <tr><td>החיבור ל־Google Sheets חסום</td><td>החלופה שבדף התלמיד: להוריד את הגיליון כ־Excel לתיקייה <b>3 נתונים לעבודה</b> ולטעון ממנו.</td></tr>
+      <tr><td>התיקייה המשותפת לא מופיעה בכונן <code>G:</code></td><td>חסר קיצור דרך: ב־Drive, קליק ימני על התיקייה המשותפת ← ארגון ← הוספת קיצור דרך ← האחסון שלי.</td></tr>
+      <tr><td>"הקובץ לא נמצא" ברענון</td><td>התיקייה הועברה, או שהתלמיד עובד במחשב אחר. <b>הגדרות מקור נתונים</b> ← שינוי מקור. בדרך ב: להקפיד על אותו נתיב בכל מחשב.</td></tr>
+      <tr><td>הטעינה איטית מאוד (פשיעה)</td><td>להשאיר זמנית בתיקייה רק את קובץ 2025, לסיים את השיעור, ולהחזיר את שאר הקבצים לפני שלב 5. בכונן Google Drive: לסמן את התיקייה כזמינה במצב לא מקוון.</td></tr>
+    </table></div>
+  </section>
+
+  <section id="check">
+    <h2>מה בודקים בתוצר</h2>
+    <ul>
+      <li>קובץ pbix בתיקייה <b>4 דשבורד</b>, עם שאילתות בשמות ברורים: <b>מכירות</b> ושבע טבלאות ממד / <b>עבירות</b> וארבע טבלאות ממד.</li>
+      <li>מספר השורות נכון בכל הטבלאות, ואין גיליונות או קבצים מיותרים.</li>
+      <li>לא בוצע אף תיקון מעבר לשלבים ש־Power BI הוסיף לבד.</li>
+      <li>יומן טיוב קיים, ובו לפחות חמש בעיות שנמצאו בפרופיל העמודה, עם "איך גילינו" ו"כמה שורות".</li>
+      <li>בטבלת המקורות יש את העמודה "איך נטען ל־Power BI".</li>
+    </ul>
+  </section>
+
+</div>
+</div>
+</body>
+</html>

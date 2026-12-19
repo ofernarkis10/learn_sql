@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מדריך למורה: פשיעה ביישובים, שלבים 1 ו־2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  /* fallback colours, overridden by brand.css when it is next to the page */
+  --brand-blue:#25AAE2; --brand-yellow:#FFCA08; --brand-navy:#0D4062; --brand-petrol:#0B617C;
+  --bg:#F3F7FA; --paper:#FFFFFF; --ink:#0D2A3D; --muted:#5C5A5B; --line:#D3E2EC;
+  --accent:#0B6FA4; --accent-soft:#E3F3FB; --accent-deco:#25AAE2; --mark:#8C6400;
+  --mark-bg:#FFCA08; --mark-fg:#0D2A3D; --warm-soft:#FFF4CC; --ok:#1F7A55; --ok-soft:#E2F3EA;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 44px); display: flex; flex-direction: column; gap: 32px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(28px, 4vw, 42px); }
+h2 { font-size: 26px; color: var(--accent); }
+h3 { font-size: 20px; font-weight: 500; }
+p { margin: 0; }
+a { color: var(--accent); }
+ul, ol { margin: 0; padding-inline-start: 22px; }
+code { font-family: var(--font-mono); font-size: .86em; background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--mark); }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 3px double var(--line); padding-bottom: 20px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 75ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; text-decoration: none; font-size: 15px; background: var(--paper); }
+.toc a:hover { background: var(--accent-soft); }
+
+.client { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: start; border: 2px solid var(--accent-deco); border-radius: 10px; padding: 18px 22px; background: var(--accent-soft); }
+.avatar { width: 120px; height: 120px; border-radius: 50%; background: var(--brand-navy); color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-size: 40px; font-weight: 700; }
+.client blockquote { margin: 8px 0 0; padding: 12px 16px; background: var(--paper); border-inline-start: 4px solid var(--brand-yellow); border-radius: 6px; font-size: 18px; }
+
+.form { display: grid; grid-template-columns: 230px 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.form > div { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.form > div:nth-last-child(-n+2) { border-bottom: 0; }
+.form .k { background: var(--accent-soft); font-weight: 700; }
+.form .sec { grid-column: 1 / -1; background: var(--brand-navy); color: #fff; font-family: var(--font-display); font-weight: 700; }
+
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: right; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 700; }
+td.n { direction: ltr; text-align: left; font-variant-numeric: tabular-nums; }
+.tbl-wrap { overflow-x: auto; }
+
+.map-box { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--bg); }
+.map-box svg { width: 100%; height: auto; display: block; direction: ltr; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-inline-end: 6px; vertical-align: -1px; }
+
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.opt { border: 1px solid var(--line); border-top: 5px solid var(--accent-deco); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.opt h3 { font-size: 19px; }
+.groups { display: flex; flex-wrap: wrap; gap: 6px; }
+.groups span { background: var(--accent-soft); border-radius: 6px; padding: 2px 10px; font-size: 15px; }
+.groups span b { color: var(--accent); }
+.pc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 15px; }
+.pc div { background: var(--bg); border-radius: 6px; padding: 8px 10px; }
+.pc .lbl { font-weight: 700; font-size: 13px; letter-spacing: .04em; }
+.pc .plus .lbl { color: var(--ok); } .pc .minus .lbl { color: var(--mark); }
+
+.task { border: 2px dashed var(--brand-yellow); border-radius: 10px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.task h3 { font-weight: 700; }
+.note { border-inline-start: 4px solid var(--brand-yellow); background: var(--warm-soft); padding: 10px 14px; border-radius: 6px; }
+
+.road { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
+.road li { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; position: relative; counter-increment: s; }
+.road li::before { content: counter(s); position: absolute; top: 10px; left: 12px; font-family: var(--font-display); font-weight: 700; background: var(--mark-bg); color: var(--mark-fg); border-radius: 99px; padding: 0 9px; font-size: 14px; }
+.road li.now { border: 2px solid var(--accent-deco); background: var(--accent-soft); }
+.road b { font-family: var(--font-display); display: block; font-size: 17px; margin-bottom: 4px; padding-left: 34px; }
+.road span { color: var(--muted); font-size: 15px; }
+.road em { display: block; font-style: normal; font-size: 13.5px; color: var(--mark); margin-top: 6px; font-weight: 600; }
+
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; }
+.download { display: inline-flex; align-items: center; gap: 8px; background: var(--brand-navy); color: #fff; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px; }
+.download.alt { background: var(--paper); color: var(--accent); border: 2px solid var(--accent-deco); }
+.download:hover { filter: brightness(1.15); }
+details.teacher { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; background: var(--bg); }
+details.teacher summary { font-weight: 700; cursor: pointer; color: var(--accent); }
+details.teacher[open] summary { margin-bottom: 10px; }
+.source { font-size: 14px; color: var(--muted); }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media (max-width: 760px) {
+  .client { grid-template-columns: 1fr; } .avatar { width: 72px; height: 72px; font-size: 26px; }
+  .form { grid-template-columns: 1fr; } .options, .pc { grid-template-columns: 1fr; }
+  .road { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: #fff; } .sheet { border: 0; padding: 0; }
+  .toc, .downloads, .site-back { display: none; }
+  details.teacher { display: none; }
+}
+
+.meta { font-size: 15px; color: var(--muted); background: var(--bg); border-radius: 6px; padding: 6px 12px; }
+.cardlist { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cardlist > div { border: 1px solid var(--line); border-top: 4px solid var(--accent-deco); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.cardlist h3 { font-size: 18px; font-weight: 700; }
+.cardlist p { font-size: 15.5px; }
+ol.flow { display: flex; flex-direction: column; gap: 6px; }
+section h3 { font-weight: 700; color: var(--ink); margin-top: 6px; }
+table.key { font-size: 13.5px; }
+td.n { white-space: nowrap; }
+@media (max-width: 760px) { .cardlist { grid-template-columns: 1fr; } }
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#teacher">→ חזרה לנושא: הנחיות למורה</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="eyebrow">מגמת מידע ונתונים · פרויקט לדוגמה: פשיעה ביישובים · למורה</div>
+    <h1>מדריך למורה: פשיעה ביישובים, שלבים 1 ו־2</h1>
+    <p class="lead">המסמך מלווה את שני השלבים הראשונים במסלול הפשיעה: מסמך הפתיחה והיכרות עם הנתונים. לכל שלב: המטרות, מהלך השיעור, תשובות צפויות ומה בודקים בתוצר. את שלב 3 מלווה <a href="teacher-03-dimension-tables.html">המדריך המשותף לשני המסלולים</a>. דפי התלמידים לא כוללים הנחיות למורה.</p>
+    <nav class="toc">
+      <a href="#before">לפני שמתחילים</a><a href="#data">על הנתונים</a><a href="#s1">שלב 1</a><a href="#s2">שלב 2</a><a href="#gemini">כשמשהו לא עובד</a>
+    </nav>
+  </header>
+
+  <section id="before">
+    <h2>לפני שמתחילים</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>מה</th><th>למה</th></tr>
+      <tr><td>להכין ולשתף את התיקייה המשותפת ב־Drive, לפי <a href="teacher-00-drive-setup.html">הגדרת התיקייה המשותפת</a></td><td>דפי התלמידים לא אומרים איפה נמצאת תיקיית הפרויקט. את המיקום אומרים בכיתה.</td></tr>
+      <tr><td>להוריד בעצמכם את קובץ 2025 מ־<a href="https://data.gov.il/dataset/crime_records_data">דף המאגר</a>, להעלות אותו ל־Drive עם חשבון תלמיד, ולייבא אותו ל־Google Sheets</td><td>הקובץ שוקל כ־76MB. ההעלאה והייבוא לוקחים כמה דקות, ואם משהו נחסם בחשבונות בית הספר, עדיף לדעת לפני השיעור. בדקו גם שהעברית נקראת אחרי הייבוא: ב־Google Sheets אי אפשר לבחור קידוד.</td></tr>
+      <tr><td>לנסות את שיחת Gemini עם 20 שורות מודבקות</td><td>את הקובץ כולו אי אפשר לצרף לשיחה: הוא גדול מדי. בדף התלמיד ההוראה היא להדביק שורת כותרות ועוד 20 שורות.</td></tr>
+      <tr><td>להסביר את כללי העבודה (<a href="project-03-stages.html#rules">בדף השלבים</a>): עבודה אישית, Gemini, הורדה ידנית, שמירת קישורים לשיחות</td><td>אלה ההרגלים שילוו את כל הפרויקט.</td></tr>
+    </table></div>
+  </section>
+
+  <section id="data">
+    <h2>מה המורה צריך לדעת על הנתונים</h2>
+    <div class="cardlist">
+      <div><h3>נתונים אמיתיים ורשמיים</h3><p>משטרת ישראל מפרסמת ב־data.gov.il קובץ לכל שנה. המספרים במסמך נבדקו בדצמבר 2026. המשטרה מעדכנת את הקבצים, ולכן אצל התלמידים המספרים יכולים להיות שונים מעט.</p></div>
+      <div><h3>שורה היא עבירה, לא תיק</h3><p>ב־2025 יש 398,606 שורות, אבל רק 282,129 מספרי תיק שונים: בממוצע 1.4 עבירות בתיק. כל הספירות בפרויקט (גם בטבלה של שיעור 1) הן של שורות, כלומר עבירות. זו החלטה, וצריך לכתוב אותה בעבודה.</p></div>
+      <div><h3>רק פשיעה שדווחה</h3><p>יש בקובץ רק עבירות שנפתח עליהן תיק. עבירות שלא דווחו לא נמצאות בו, ועבירות שהמשטרה מגלה בעצמה (סמים, נשק) תלויות בכמה היא מחפשת. עיר עם יותר אכיפה יכולה להיראות "פושעת" יותר. זה מופיע בדיון של שיעור 1, וכדאי לחזור אליו.</p></div>
+      <div><h3>13.5% בלי יישוב</h3><p>ב־53,880 שורות (2025) אין יישוב. רובן במועצות אזוריות, בשטחים ("ישוב פלסטיני") או ב"מקום אחר". לשאלה של שירה, השוואה בין ערים, זה כמעט לא משנה, אבל צריך לכתוב את זה.</p></div>
+      <div><h3>הקובץ התומך: רשות האוכלוסין</h3><p>מספר התושבים מגיע ממרשם האוכלוסין, לא מאומדני הלמ"ס. המרשם כולל גם תושבים שגרים בחו"ל, ולכן המספרים גבוהים מעט. התלמידים מורידים אותו רק בשלב 6.</p></div>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>שלב 1: מסמך הפתיחה ועם מי משווים</h2>
+    <p class="meta">דף התלמיד: <a href="crime-01-project-brief.html">שיעור 1</a> · זמן מומלץ: שני שיעורים · תוצר: תיקיית פרויקט, מסמך פתיחה, גיליון ערים להשוואה, החלטה על קבוצת השוואה</p>
+    <h3>המטרות</h3>
+    <ul>
+      <li>להבין שפרויקט מתחיל בלקוחה ובהחלטות שלה, לא בקובץ.</li>
+      <li>לתרגם בקשה בשפת הלקוחה למטרה אנליטית.</li>
+      <li>להבין למה משווים <b>שיעור</b> (לכל 1,000 תושבים) ולא <b>ספירה</b>.</li>
+      <li>להבין ש"עיר דומה" היא החלטה של האנליסט, ושצריך לנמק אותה.</li>
+    </ul>
+    <h3>מהלך מומלץ</h3>
+    <ol class="flow">
+      <li><b>פתיחה (5 דק'):</b> קוראים את הציטוט של שירה. שאלה לכיתה: "מה המילה החשובה ביותר במה שהיא אמרה?" (התשובה: "לעומת מה").</li>
+      <li><b>משימה 0 (15 דק'):</b> תיקיית פרויקט, הורדה והעלאה של קובץ 2025, טבלת מקורות. ההעלאה איטית: כדאי להתחיל בה, ולעבור למסמך הפתיחה בזמן שהיא רצה.</li>
+      <li><b>מסמך הפתיחה (15 דק'):</b> עוברים על הטופס יחד. להדגיש את המעבר מ"הבעיה בלשון הלקוחה" ל"ההחלטות" ול"מטרה האנליטית".</li>
+      <li><b>משימה 1 (10 דק'):</b> לבד, במסמך ב־Drive.</li>
+      <li><b>משימה 2 (10 דק'):</b> ספירה מול שיעור. לעצור אחרי המיון ולשאול את הכיתה מה השתנה.</li>
+      <li><b>הדיון ומשימה 3 (שיעור שני):</b> קבוצות של 3 עד 4, כל קבוצה מקבלת הגדרה אחת או מציעה משלה, מציגה, והכיתה בוחרת.</li>
+    </ol>
+    <h3>תשובות צפויות</h3>
+    <ul>
+      <li><b>משפט אחד:</b> "שירה רוצה לדעת אם שיעור הפשיעה בחדרה גבוה מזה של ערים דומות, באילו סוגי עבירות, ואם הוא עולה או יורד, כדי להחליט על התקציב ועל מה לבקש מהמשטרה."</li>
+      <li><b>החלטות ונתונים:</b> חלוקת התקציב (קבוצת עבירה: רכוש לעומת אלימות); המיקוד (סוג עבירה, ואזור בתוך העיר); הבקשה מהמשטרה (שיעור פשיעה לעומת ערים דומות, ומספר שוטרים לכל 1,000 תושבים).</li>
+      <li><b>שאלות טובות לשירה:</b> מה נחשב בעיניה "פשיעה": גם עבירות תנועה? מה חשוב לה יותר, מספר העבירות או מספר התיקים? האם לעירייה יש נתונים משלה, למשל איפה יש מצלמות? עם אילו ערים משווים אותה היום בדיונים במועצה?</li>
+    </ul>
+    <h3>משימה 2: התשובות</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>עיר</th><th>עבירות ב־2025</th><th>לכל 1,000 תושבים</th><th>דירוג לפי ספירה</th><th>דירוג לפי שיעור</th></tr>
+      <tr><td>לוד</td><td class="n">4,772</td><td class="n">46.8</td><td class="n">2</td><td class="n">1</td></tr>
+      <tr><td><b>חדרה</b></td><td class="n">4,388</td><td class="n">37.8</td><td class="n">3</td><td class="n">2</td></tr>
+      <tr><td>הרצליה</td><td class="n">3,963</td><td class="n">30.7</td><td class="n">4</td><td class="n">3</td></tr>
+      <tr><td>נתניה</td><td class="n">8,908</td><td class="n">30.7</td><td class="n">1</td><td class="n">4</td></tr>
+      <tr><td>כפר סבא</td><td class="n">3,372</td><td class="n">30.1</td><td class="n">5</td><td class="n">5</td></tr>
+      <tr><td>אור עקיבא</td><td class="n">849</td><td class="n">29.7</td><td class="n">10</td><td class="n">6</td></tr>
+      <tr><td>פרדס חנה-כרכור</td><td class="n">1,439</td><td class="n">27.8</td><td class="n">8</td><td class="n">7</td></tr>
+      <tr><td>חריש</td><td class="n">898</td><td class="n">21.0</td><td class="n">9</td><td class="n">8</td></tr>
+      <tr><td>רעננה</td><td class="n">1,936</td><td class="n">18.9</td><td class="n">6</td><td class="n">9</td></tr>
+      <tr><td>מודיעין-מכבים-רעות</td><td class="n">1,893</td><td class="n">16.9</td><td class="n">7</td><td class="n">10</td></tr>
+    </table></div>
+    <ul>
+      <li><b>מה משתנה:</b> נתניה יורדת מהמקום הראשון למקום הרביעי, ושיעור הפשיעה בה כמעט זהה לזה של הרצליה. חדרה עולה למקום השני, ואור עקיבא, הקטנה ביותר, עולה מהמקום האחרון לשישי.</li>
+      <li><b>למה שיעור:</b> בעיר גדולה יש יותר אנשים, ולכן יותר עבירות. רק שיעור מאפשר להשוות ערים בגדלים שונים.</li>
+      <li><b>זהירות:</b> בחדרה 37.8 לעומת 30 בערים דומות נראה הבדל גדול, אבל זו שנה אחת, ספירה של שורות ולא של תיקים, ורק פשיעה שדווחה. בשלבים הבאים בודקים אם ההבדל קבוע ובאילו עבירות הוא נמצא.</li>
+    </ul>
+    <h3>הנחיית הדיון: עם מי משווים?</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>הגדרה</th><th>טיעון חזק בעד</th><th>טיעון חזק נגד</th><th>שאלה מנחה</th></tr>
+      <tr><td>א. גודל דומה</td><td>אותו "היקף" של עיר, קל להסביר לחברי המועצה</td><td>לוד ומודיעין באותו גודל, ושונות מאוד</td><td>"מה עוד, חוץ מהגודל, משפיע על הפשיעה בעיר?"</td></tr>
+      <tr><td>ב. ערים שכנות</td><td>אותו אזור, לפעמים אותה תחנה</td><td>הבדלי גודל עצומים</td><td>"אם לחדרה ולפרדס חנה יש אותה תחנה, מה זה אומר על ההשוואה?"</td></tr>
+      <tr><td>ג. אותו מחוז</td><td>הגדרה רשמית שכבר בקובץ</td><td>מחוז חוף כולל ערים גדולות וקטנות מאוד</td><td>"האם שירה יכולה להשפיע על משהו ברמת המחוז?"</td></tr>
+      <tr><td>ד. דירוג של כל הערים</td><td>לא צריך לבחור, רואים את כל התמונה</td><td>משווים לערים בלי קשר לחדרה</td><td>"מה שירה תעשה עם המידע שהיא במקום ה־30 מתוך 100?"</td></tr>
+    </table></div>
+    <ul>
+      <li><b>ההמלצה:</b> לבחור כקבוצה הראשית את הערים בגודל דומה מהטבלה (הרצליה, כפר סבא, מודיעין-מכבים-רעות, רעננה, לוד), ולהשאיר את הערים השכנות כחלופה. בשלב 3 ההחלטה הופכת לעמודה <code>Compare_Group</code> בטבלת היישובים.</li>
+      <li><b>שווה להעלות:</b> לוד היא חריגה בקבוצה. מה עדיף, להוציא אותה, או להשאיר ולציין? אין תשובה אחת נכונה, והמטרה היא שההחלטה תהיה מנומקת וכתובה.</li>
+    </ul>
+    <h3>מה בודקים בתוצר</h3>
+    <ul>
+      <li>תיקיית פרויקט עם חמש תיקיות המשנה, וקובץ 2025 בתיקייה <b>2 נתוני מקור</b>.</li>
+      <li>טבלת מקורות עם שורה לקובץ, כולל תאריך העדכון באתר.</li>
+      <li>מסמך פתיחה עם תשובות למשימה 1 במילים של התלמיד, והמשפט על שיעור מול ספירה.</li>
+      <li>גיליון <b>ערים להשוואה</b> עם עמודת שיעור בנוסחה, ממוין.</li>
+      <li>תיעוד של קבוצת ההשוואה שנבחרה והנימוק.</li>
+    </ul>
+  </section>
+
+  <section id="s2">
+    <h2>שלב 2: היכרות עם הנתונים</h2>
+    <p class="meta">דף התלמיד: <a href="crime-02-data-overview.html">שיעור 2</a> · זמן מומלץ: שני שיעורים · תוצר: קובץ <b>עבירות 2025 - עבודה</b> עם גיליון METADATA, פסקת "מה גילינו על הנתונים"</p>
+    <h3>המטרות</h3>
+    <ul>
+      <li>לברר מה מייצגת שורה אחת, ולהבין שהתשובה קובעת מה סופרים.</li>
+      <li>לבנות טבלת METADATA לפי ההנחיות, ולהשלים אותה במספרים מחושבים.</li>
+      <li>לבדוק את Gemini: הוא ראה רק 20 שורות, וכל מה שהוא אומר נבדק בנוסחה על כל הקובץ.</li>
+      <li>לזהות בעיות בנתונים אמיתיים, ומה אי אפשר לדעת מהם.</li>
+    </ul>
+    <h3>מהלך מומלץ</h3>
+    <ol class="flow">
+      <li><b>ייבוא (15 דק'):</b> שלבים 1 ו־2. הייבוא איטי: בזמן שהוא רץ, מבט ראשון בקובץ המקור בתצוגה המקדימה של Drive.</li>
+      <li><b>מה זו שורה (15 דק'):</b> שלב 4. רגע חשוב: כש־COUNTA ו־COUNTUNIQUE לא שווים. לבקש מהתלמידים לסנן תיק אחד ולהסביר מה רואים.</li>
+      <li><b>METADATA (25 דק'):</b> שלבים 5 עד 7. כדאי לחלק: כל תלמיד ממלא את הנוסחאות לכל העמודות, אבל בכיתה דנים רק בזוגות של קוד ושם ובעמודות המוזרות.</li>
+      <li><b>חשדות (שיעור שני):</b> תשעה חשדות, ואחריהם Gemini כבלש שני.</li>
+      <li><b>סיכום (10 דק'):</b> פסקת "מה גילינו", ומקבעים את METADATA כערכים.</li>
+    </ol>
+    <h3>מפתח ה־METADATA (2025)</h3>
+    <div class="tbl-wrap"><table class="key">
+      <tr><th>עמודה</th><th>משמעות</th><th>סוג נתון</th><th>סוג משתנה</th><th>ערכים שונים</th><th>חסרים</th></tr>
+      <tr><td><code>FictiveIDNumber</code></td><td>מספר תיק מוצפן</td><td>טקסט</td><td>מזהה של תיק, לא של שורה</td><td class="n">282,129</td><td class="n">0</td></tr>
+      <tr><td><code>Year</code></td><td>שנה</td><td>מספר</td><td>זמן</td><td class="n">1</td><td class="n">0</td></tr>
+      <tr><td><code>Quarter</code></td><td>רבעון</td><td>טקסט</td><td>זמן</td><td class="n">4</td><td class="n">0</td></tr>
+      <tr><td><code>YeshuvKod</code> / <code>Yeshuv</code></td><td>סמל היישוב (למ"ס) ושם היישוב</td><td>מספר (קוד) / טקסט</td><td>קטגוריאלי</td><td class="n">236</td><td class="n">53,880</td></tr>
+      <tr><td><code>PoliceDistrictKod</code> / <code>PoliceDistrict</code></td><td>מחוז משטרה</td><td>מספר (קוד) / טקסט</td><td>קטגוריאלי</td><td class="n">8</td><td>מעט</td></tr>
+      <tr><td><code>PoliceMerhavKod</code> / <code>PoliceMerhav</code></td><td>מרחב משטרה (בתוך מחוז)</td><td>מספר (קוד) / טקסט</td><td>קטגוריאלי</td><td class="n">23</td><td>מעט</td></tr>
+      <tr><td><code>PoliceStationKod</code> / <code>PoliceStation</code></td><td>תחנת משטרה (בתוך מרחב)</td><td>מספר (קוד) / טקסט</td><td>קטגוריאלי</td><td class="n">כ־90</td><td class="n">1,403</td></tr>
+      <tr><td><code>municipalKod</code> / <code>municipalName</code></td><td>מועצה אזורית, ליישובים שאין להם רשות משלהם</td><td>מספר (קוד) / טקסט</td><td>קטגוריאלי</td><td class="n">55 קודים</td><td class="n">341,688 (שם)</td></tr>
+      <tr><td><code>StatisticAreaKod</code> / <code>StatisticArea</code></td><td>אזור סטטיסטי בתוך יישוב</td><td>מספר (קוד) / טקסט</td><td>קטגוריאלי</td><td class="n">1,670</td><td class="n">153,381</td></tr>
+      <tr><td><code>StatisticGroupKod</code> / <code>StatisticGroup</code></td><td>קבוצת עבירה</td><td>מספר (קוד) / טקסט</td><td>קטגוריאלי</td><td class="n">15</td><td class="n">0</td></tr>
+      <tr><td><code>StatisticTypeKod</code> / <code>StatisticType</code></td><td>סוג עבירה (בתוך קבוצה)</td><td>מספר (קוד) / טקסט</td><td>קטגוריאלי</td><td class="n">133</td><td class="n">0</td></tr>
+    </table></div>
+    <p class="source">מספרי הערכים השונים חושבו מממשק data.gov.il, שאינו תמיד עקבי. ייתכן הבדל קטן מול הנוסחאות של התלמידים. בכל זוג, מספר הקודים ומספר השמות צריכים להיות שווים, חוץ מעמודות המועצה האזורית: שם יש קוד (40) עם שני שמות, ושלושה שמות בלי קוד.</p>
+    <h3>החשדות: התשובות</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>#</th><th>החשד</th><th>התשובה</th><th>מה עושים (שלב)</th></tr>
+      <tr><td class="n">1</td><td>עבירות בלי יישוב</td><td>53,880 שורות, 13.5%. ב־<code>municipalName</code>: מועצות אזוריות, "ישוב פלסטיני", "מקום אחר", "חסר מעמד מוניציפלי"</td><td>מסננים בשלב 5 ורושמים ביומן</td></tr>
+      <tr><td class="n">2</td><td>קבוצות שאינן עבירות</td><td>"שגיאת הזנה" 781 שורות, "סעיפי הגדרה" 715</td><td>מסננים בשלב 5</td></tr>
+      <tr><td class="n">3</td><td>"כל הארץ"</td><td>64 שורות. גם התחנה והמרחב "כל הארץ", ואין יישוב. בדוגמאות: עבירות ביטחון ועבירות אלימות, ובחלקן כתוב "ישוב פלסטיני"</td><td>יוצאות עם הסינון של חשד 1</td></tr>
+      <tr><td class="n">4</td><td>בלי אזור סטטיסטי</td><td>153,381 שורות, 38.5%. מהן 53,880 גם בלי יישוב, ו־99,501 עם יישוב ובלי אזור</td><td>הגבלה לשאלה "איפה בתוך העיר": נכתבת בהצעה ובמסמך המלווה</td></tr>
+      <tr><td class="n">5</td><td>עמודות כמעט ריקות</td><td><code>municipalName</code> ריקה ב־341,688 שורות (85.7%): לערים יש עירייה, ולכן אין להן מועצה אזורית</td><td>נמחקות בשלב 3</td></tr>
+      <tr><td class="n">6</td><td>שני כתיבים</td><td>"תחנת קריית אתא מחוז חוף" ליישוב "קרית אתא". ובחדרה: "תחנת חדרה מחוז חוף". השם של התחנה כולל תחילית וסיומת</td><td>מחברים לפי קוד (שלב 3). בשלב 6 מנקים את שם התחנה כדי להתאים לטבלת השוטרים</td></tr>
+      <tr><td class="n">7</td><td>סוגריים הפוכים</td><td>שני סוגי עבירה: "(תקיפה (למעט עובדי ציבור" ו"(עבירות אמל"ח (אמצעי לחימה", יחד 50,144 שורות. כנראה בעיה של כיווניות טקסט (עברית מימין לשמאל) בייצוא</td><td>מתקנים את השם בטבלת סוגי העבירות (שלב 3 או 5)</td></tr>
+      <tr><td class="n">8</td><td>עבירות תנועה</td><td>3,903 שורות בלבד. רוב עבירות התנועה הן דוחות, ולא תיקי פשיעה, ולכן הן לא כאן</td><td>החלטה: להשאיר או לסנן. ההמלצה: לסנן, ולכתוב למה</td></tr>
+      <tr><td class="n">9</td><td>מה אין בקובץ</td><td>אי אפשר לענות על "באיזו שעה" או "באיזה יום בשבוע", ולא על גיל החשודים או הנפגעים. ויש רק פשיעה שדווחה ונפתח עליה תיק</td><td>נכתב בפסקת "מה גילינו" ובמסמך המלווה</td></tr>
+    </table></div>
+    <h3>נקודות להדגשה</h3>
+    <ul>
+      <li>ההבדל בין 398,606 שורות ל־282,129 תיקים הוא ההחלטה הכי חשובה של השיעור. אפשר לספור כל אחד מהם, אבל צריך לבחור ולכתוב. בפרויקט לדוגמה סופרים שורות (עבירות), כמו בטבלה של שיעור 1.</li>
+      <li>בניגוד למסלול הרכבים, כאן הנתונים אמיתיים. הבעיות כאן הן "חורים" ומגבלות של המקור, לא סימנים לנתונים מומצאים. כדאי להשוות בין המסלולים בסוף השלב, כששתי הקבוצות מציגות.</li>
+      <li>שלב 10 (קיבוע כערכים) חשוב: בשלב 3 נמחקות עמודות מהגיליון <b>נתונים</b>, וטבלת METADATA בלי קיבוע תתמלא בשגיאות <code>#REF!</code>.</li>
+    </ul>
+    <h3>מה בודקים בתוצר</h3>
+    <ul>
+      <li>קובץ <b>עבירות 2025 - עבודה</b> בתיקייה <b>3 נתונים לעבודה</b>, עם גיליון <b>נתונים</b> של 398,606 שורות (או המספר העדכני).</li>
+      <li>גיליון METADATA עם 19 שורות, כל העמודות מלאות, תיקונים מסומנים בצהוב עם הסבר, והכול שמור כערכים.</li>
+      <li>לפחות חמישה חשדות בעמודה I, כל אחד עם מספר שנבדק בנוסחה.</li>
+      <li>פסקת "מה גילינו על הנתונים" במסמך הפתיחה, עם ההחלטה מה סופרים.</li>
+      <li>קישור לשיחה עם Gemini בתיקייה <b>5 תיעוד</b>.</li>
+    </ul>
+  </section>
+
+  <section id="gemini">
+    <h2>כשמשהו לא עובד</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>התקלה</th><th>מה עושים</th></tr>
+      <tr><td>Gemini לא מצליח לקרוא את הקובץ, או עונה על חלק ממנו</td><td>הקובץ גדול מדי. רק להדביק כותרות ועוד 20 שורות, כמו בדף התלמיד.</td></tr>
+      <tr><td>Gemini אומר ש־<code>FictiveIDNumber</code> הוא מזהה ייחודי של שורה</td><td>זו הטעות הצפויה ביותר, כי ב־20 השורות הראשונות כנראה אין כפילויות. זה בדיוק מה ששלב 4 בודק.</td></tr>
+      <tr><td>Gemini כותב שעמודות הקוד הן "כמותיות"</td><td>שאלה לכיתה: מה המשמעות של ממוצע של סמלי יישובים?</td></tr>
+      <tr><td>הנוסחה של הערך הנפוץ מחזירה שגיאה</td><td>בדרך כלל האות בתוך ה־<code>QUERY</code> לא שונתה יחד עם הטווח. האות במחרוזת צריכה להיות האות של העמודה.</td></tr>
+      <tr><td>הגיליון איטי מאוד</td><td>לסגור לשוניות אחרות בדפדפן. לא לכתוב נוסחאות עם טווחים פתוחים כמו <code>A:A</code> במקום אחד עם הרבה נוסחאות. אם צריך, לכתוב את הנוסחאות בבית.</td></tr>
+    </table></div>
+  </section>
+
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>פרויקט לדוגמה: פשיעה ביישובים · שיעור 1: מסמך הפתיחה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  /* fallback colours, overridden by brand.css when it is next to the page */
+  --brand-blue:#25AAE2; --brand-yellow:#FFCA08; --brand-navy:#0D4062; --brand-petrol:#0B617C;
+  --bg:#F3F7FA; --paper:#FFFFFF; --ink:#0D2A3D; --muted:#5C5A5B; --line:#D3E2EC;
+  --accent:#0B6FA4; --accent-soft:#E3F3FB; --accent-deco:#25AAE2; --mark:#8C6400;
+  --mark-bg:#FFCA08; --mark-fg:#0D2A3D; --warm-soft:#FFF4CC; --ok:#1F7A55; --ok-soft:#E2F3EA;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 44px); display: flex; flex-direction: column; gap: 32px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(28px, 4vw, 42px); }
+h2 { font-size: 26px; color: var(--accent); }
+h3 { font-size: 20px; font-weight: 500; }
+p { margin: 0; }
+a { color: var(--accent); }
+ul, ol { margin: 0; padding-inline-start: 22px; }
+code { font-family: var(--font-mono); font-size: .86em; background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--mark); }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 3px double var(--line); padding-bottom: 20px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 75ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; text-decoration: none; font-size: 15px; background: var(--paper); }
+.toc a:hover { background: var(--accent-soft); }
+
+.client { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: start; border: 2px solid var(--accent-deco); border-radius: 10px; padding: 18px 22px; background: var(--accent-soft); }
+.avatar { width: 120px; height: 120px; border-radius: 50%; background: var(--brand-navy); color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-size: 40px; font-weight: 700; }
+.client blockquote { margin: 8px 0 0; padding: 12px 16px; background: var(--paper); border-inline-start: 4px solid var(--brand-yellow); border-radius: 6px; font-size: 18px; }
+
+.form { display: grid; grid-template-columns: 230px 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.form > div { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.form > div:nth-last-child(-n+2) { border-bottom: 0; }
+.form .k { background: var(--accent-soft); font-weight: 700; }
+.form .sec { grid-column: 1 / -1; background: var(--brand-navy); color: #fff; font-family: var(--font-display); font-weight: 700; }
+
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: right; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 700; }
+td.n { direction: ltr; text-align: left; font-variant-numeric: tabular-nums; }
+.tbl-wrap { overflow-x: auto; }
+
+.map-box { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--bg); }
+.map-box svg { width: 100%; height: auto; display: block; direction: ltr; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-inline-end: 6px; vertical-align: -1px; }
+
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.opt { border: 1px solid var(--line); border-top: 5px solid var(--accent-deco); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.opt h3 { font-size: 19px; }
+.groups { display: flex; flex-wrap: wrap; gap: 6px; }
+.groups span { background: var(--accent-soft); border-radius: 6px; padding: 2px 10px; font-size: 15px; }
+.groups span b { color: var(--accent); }
+.pc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 15px; }
+.pc div { background: var(--bg); border-radius: 6px; padding: 8px 10px; }
+.pc .lbl { font-weight: 700; font-size: 13px; letter-spacing: .04em; }
+.pc .plus .lbl { color: var(--ok); } .pc .minus .lbl { color: var(--mark); }
+
+.task { border: 2px dashed var(--brand-yellow); border-radius: 10px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.task h3 { font-weight: 700; }
+.note { border-inline-start: 4px solid var(--brand-yellow); background: var(--warm-soft); padding: 10px 14px; border-radius: 6px; }
+
+.road { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
+.road li { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; position: relative; counter-increment: s; }
+.road li::before { content: counter(s); position: absolute; top: 10px; left: 12px; font-family: var(--font-display); font-weight: 700; background: var(--mark-bg); color: var(--mark-fg); border-radius: 99px; padding: 0 9px; font-size: 14px; }
+.road li.now { border: 2px solid var(--accent-deco); background: var(--accent-soft); }
+.road b { font-family: var(--font-display); display: block; font-size: 17px; margin-bottom: 4px; padding-left: 34px; }
+.road span { color: var(--muted); font-size: 15px; }
+.road em { display: block; font-style: normal; font-size: 13.5px; color: var(--mark); margin-top: 6px; font-weight: 600; }
+
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; }
+.download { display: inline-flex; align-items: center; gap: 8px; background: var(--brand-navy); color: #fff; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px; }
+.download.alt { background: var(--paper); color: var(--accent); border: 2px solid var(--accent-deco); }
+.download:hover { filter: brightness(1.15); }
+details.teacher { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; background: var(--bg); }
+details.teacher summary { font-weight: 700; cursor: pointer; color: var(--accent); }
+details.teacher[open] summary { margin-bottom: 10px; }
+.source { font-size: 14px; color: var(--muted); }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media (max-width: 760px) {
+  .client { grid-template-columns: 1fr; } .avatar { width: 72px; height: 72px; font-size: 26px; }
+  .form { grid-template-columns: 1fr; } .options, .pc { grid-template-columns: 1fr; }
+  .road { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: #fff; } .sheet { border: 0; padding: 0; }
+  .toc, .downloads, .site-back { display: none; }
+  details.teacher { display: none; }
+}
+.formula { direction: ltr; text-align: left; display: block; background: var(--brand-navy); color: #E8F2F8; padding: 8px 12px; border-radius: 6px; margin: 8px 0; white-space: pre-wrap; word-break: break-all; font-family: var(--font-mono); font-size: 14px; }
+tr.me td { background: var(--warm-soft); }
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#crime">→ חזרה לנושא: פרויקט לדוגמה - פשיעה ביישובים</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="eyebrow">מגמת מידע ונתונים · פרויקט לדוגמה שבונים יחד · שיעור 1 מתוך 10</div>
+    <h1>פשיעה בעיר שלנו לעומת ערים דומות: מסמך הפתיחה</h1>
+    <p class="lead">בסדרת השיעורים הזו נבנה יחד פרויקט שלם, מהשיחה הראשונה עם הלקוחה ועד הדשבורד והמסמך המלווה. השלב הראשון: להבין מה הלקוחה רוצה, לפני שפותחים את קובץ הנתונים.</p>
+    <nav class="toc">
+      <a href="#client">הלקוחה</a><a href="#brief">מסמך הפתיחה</a><a href="#cities">העיר והערים סביבה</a>
+      <a href="#groups">דיון: עם מי משווים?</a><a href="#tasks">משימות</a><a href="#road">מפת הדרכים</a><a href="#files">קבצים</a>
+    </nav>
+  </header>
+
+  <section id="client">
+    <h2>הלקוחה</h2>
+    <div class="client">
+      <div class="avatar" aria-hidden="true">ש"ל</div>
+      <div>
+        <h3><b>שירה לוי</b>, מנהלת אגף הביטחון והשיטור העירוני בעיריית חדרה (דמות לדוגמה)</h3>
+        <p>שירה אחראית על תקציב הביטחון של העירייה: פקחים ושיטור עירוני, מצלמות אבטחה, תאורה ברחובות ותוכניות לבני נוער. היא גם זו שנפגשת עם מפקד תחנת המשטרה ומבקשת ממנו תגבורת.</p>
+        <blockquote>"כל שנה מישהו במועצת העיר אומר שהפשיעה אצלנו גבוהה, ומישהו אחר אומר שהיא בסדר. אני לא יודעת מי צודק, כי אני לא יודעת <b>לעומת מה</b>. אני רוצה להשוות את חדרה לערים שדומות לה, ולדעת באילו סוגי עבירות אנחנו גבוהים יותר, האם המצב משתפר או מחמיר, ואיפה כדאי להשקיע את התקציב: עוד פקחים, עוד מצלמות, או תוכניות לנוער. ואם יש לי טענה מבוססת, אני רוצה לבקש מהמשטרה עוד שוטרים."</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="brief">
+    <h2>מסמך הפתיחה</h2>
+    <p>מסמך הפתיחה נכתב <b>לפני</b> שמתחילים לנתח. הוא מתרגם את מה שהלקוחה אמרה בשפה שלה לבקשה שאפשר לענות עליה בנתונים. בסוף הפרויקט חוזרים אליו ובודקים: האם עניתי על מה שביקשו ממני?</p>
+    <div class="form">
+      <div class="sec">הלקוחה והצורך</div>
+      <div class="k">לקוחה, תפקיד וארגון</div><div>שירה לוי, מנהלת אגף הביטחון והשיטור העירוני, עיריית חדרה</div>
+      <div class="k">הפעילות שרוצים לנתח</div><div>הפשיעה המדווחת בחדרה בשנים 2023 עד 2025, בהשוואה לערים דומות</div>
+      <div class="k">הבעיה בלשון הלקוחה</div><div>"אני לא יודעת אם הפשיעה אצלנו גבוהה, כי אני לא יודעת לעומת מה."</div>
+      <div class="k">ההחלטות שהלקוחה תקבל</div><div>
+        <ul>
+          <li>איך לחלק את תקציב הביטחון: שיטור עירוני, מצלמות ותאורה, או תוכניות מניעה לנוער</li>
+          <li>על אילו סוגי עבירות להתמקד</li>
+          <li>האם לבקש מהמשטרה תגבורת, ועם אילו נתונים להגיע לפגישה</li>
+        </ul></div>
+
+      <div class="sec">המטרה האנליטית</div>
+      <div class="k">המטרה</div><div>להשוות את שיעור הפשיעה בחדרה (עבירות לכל 1,000 תושבים) לקבוצה של ערים דומות, לפי סוגי עבירות ולאורך שלוש שנים, ולבדוק אם ההבדלים קשורים לגודל העיר ולמספר השוטרים, כדי להמליץ לשירה במה להשקיע ומה לבקש מהמשטרה.</div>
+      <div class="k">איך נדע שהצלחנו?</div><div>שירה תוכל לפתוח דשבורד, לבחור סוג עבירה ושנה, ולראות איפה חדרה עומדת לעומת הערים הדומות, עם הסבר שמבוסס על נתונים.</div>
+
+      <div class="sec">הנתונים שיש לנו</div>
+      <div class="k">קובץ ראשי</div><div><b>נתוני פשיעה</b> של משטרת ישראל, באתר data.gov.il: רשומה לכל עבירה בתיק פשיעה. קובץ לכל שנה, בערך 400,000 שורות בשנה, 19 עמודות.</div>
+      <div class="k">מה יש בו</div><div>שנה ורבעון · <b>היישוב</b> וסמל היישוב · מחוז, מרחב ו<b>תחנת משטרה</b> · אזור סטטיסטי בתוך העיר · <b>קבוצת עבירה</b> (למשל עבירות רכוש) ו<b>סוג עבירה</b> (למשל התפרצות לבית)</div>
+      <div class="k">מה חסר בו</div><div>שום דבר על <b>הערים עצמן</b>: כמה תושבים יש בכל עיר, וכמה שוטרים משרתים אותה. בלי מספר התושבים אי אפשר להשוות עיר גדולה לעיר קטנה. בשביל זה צריך <b>קובץ תומך</b>, ממקור אחר.</div>
+      <div class="k">קובץ תומך (מתוכנן)</div><div>מספר התושבים בכל יישוב, מרשות האוכלוסין וההגירה. בהמשך גם מספר השוטרים בכל תחנה, ממסמך של מרכז המחקר והמידע של הכנסת. את החיבור נבנה ונבדק בשיעור 6.</div>
+
+      <div class="sec">שאלות ראשונות (טיוטה)</div>
+      <div class="k">כמה?</div><div>כמה עבירות יש בחדרה לכל 1,000 תושבים, לעומת הערים הדומות?</div>
+      <div class="k">מה?</div><div>באילו קבוצות וסוגי עבירות חדרה גבוהה יותר, ובאילו נמוכה יותר?</div>
+      <div class="k">מתי?</div><div>האם המצב משתפר או מחמיר בין 2023 ל־2025? באילו רבעונים יש יותר עבירות?</div>
+      <div class="k">איפה?</div><div>באילו אזורים בתוך העיר מרוכזות העבירות?</div>
+      <div class="k">למה?</div><div>האם בערים עם יותר שוטרים לכל 1,000 תושבים יש פחות עבירות? האם גודל העיר קשור לשיעור הפשיעה?</div>
+    </div>
+    <p class="note">אלה שאלות טיוטה. בשיעור 7 נלטש אותן ל־5 שאלות חקר מסודרות, ונבדוק שכל אחת מובילה להחלטה של שירה.</p>
+  </section>
+
+  <section id="cities">
+    <h2>חדרה והערים שסביבה</h2>
+    <p>"גבוה" או "נמוך" זה תמיד לעומת משהו. בטבלה: חדרה, ערים בגודל דומה, וערים שכנות. מספר התושבים מגיע מהקובץ התומך המתוכנן, ומספר העבירות מהקובץ הראשי.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>עיר</th><th>תושבים</th><th>עבירות ב־2025</th><th>למה היא בטבלה</th></tr>
+      <tr class="me"><td><b>חדרה</b></td><td class="n">116,156</td><td class="n">4,388</td><td>העיר של הלקוחה</td></tr>
+      <tr><td>הרצליה</td><td class="n">129,116</td><td class="n">3,963</td><td>גודל דומה</td></tr>
+      <tr><td>כפר סבא</td><td class="n">112,002</td><td class="n">3,372</td><td>גודל דומה</td></tr>
+      <tr><td>מודיעין-מכבים-רעות</td><td class="n">112,130</td><td class="n">1,893</td><td>גודל דומה</td></tr>
+      <tr><td>רעננה</td><td class="n">102,677</td><td class="n">1,936</td><td>גודל דומה</td></tr>
+      <tr><td>לוד</td><td class="n">102,048</td><td class="n">4,772</td><td>גודל דומה</td></tr>
+      <tr><td>נתניה</td><td class="n">290,323</td><td class="n">8,908</td><td>עיר שכנה</td></tr>
+      <tr><td>פרדס חנה-כרכור</td><td class="n">51,765</td><td class="n">1,439</td><td>עיר שכנה</td></tr>
+      <tr><td>אור עקיבא</td><td class="n">28,630</td><td class="n">849</td><td>עיר שכנה</td></tr>
+      <tr><td>חריש</td><td class="n">42,774</td><td class="n">898</td><td>עיר שכנה</td></tr>
+    </table></div>
+    <p class="source">מקורות: נתוני פשיעה, משטרת ישראל (data.gov.il), עבירות שהיישוב שלהן רשום, 2025. תושבים בישראל לפי יישובים, רשות האוכלוסין וההגירה (data.gov.il), עדכון דצמבר 2026.</p>
+    <p class="note"><b>לפני שממשיכים:</b> בנתניה יש הכי הרבה עבירות בטבלה. האם זה אומר שבנתניה הכי מסוכן? מה צריך לחשב כדי להשוות באמת? (זו משימה 2.)</p>
+  </section>
+
+  <section id="groups">
+    <h2>דיון: עם מי משווים את חדרה?</h2>
+    <p>שירה ביקשה "ערים דומות", אבל בקובץ אין עמודה כזו. <b>אנחנו</b> צריכים להחליט מה זה "דומה", ואין תשובה אחת נכונה: הקבוצה צריכה להתאים לשאלה של הלקוחה. הנה ארבע אפשרויות. לכל אחת יש יתרונות וחסרונות.</p>
+    <div class="options">
+      <div class="opt">
+        <h3>א. ערים בגודל דומה</h3>
+        <div class="groups"><span><b>למשל:</b> כל הערים עם 90,000 עד 150,000 תושבים</span></div>
+        <div class="pc"><div class="plus"><div class="lbl">בעד</div>בעיר בגודל דומה יש בערך אותו מספר אנשים, עסקים ורחובות. קל להסביר.</div>
+        <div class="minus"><div class="lbl">נגד</div>ערים באותו גודל יכולות להיות שונות מאוד באופי, במיקום ובאוכלוסייה. איפה בדיוק שמים את הגבול?</div></div>
+      </div>
+      <div class="opt">
+        <h3>ב. ערים שכנות</h3>
+        <div class="groups"><span><b>למשל:</b> נתניה, פרדס חנה-כרכור, אור עקיבא, חריש</span></div>
+        <div class="pc"><div class="plus"><div class="lbl">בעד</div>אותו אזור, ולפעמים אותה תחנת משטרה. עבריינים לא עוצרים בגבול העיר.</div>
+        <div class="minus"><div class="lbl">נגד</div>הגדלים שונים מאוד: נתניה גדולה פי 2.5 מחדרה, ואור עקיבא קטנה פי 4.</div></div>
+      </div>
+      <div class="opt">
+        <h3>ג. אותו מחוז משטרה</h3>
+        <div class="groups"><span><b>למשל:</b> כל הערים במחוז של חדרה</span></div>
+        <div class="pc"><div class="plus"><div class="lbl">בעד</div>הגדרה רשמית שכבר נמצאת בקובץ הראשי. אותה מדיניות משטרתית.</div>
+        <div class="minus"><div class="lbl">נגד</div>במחוז יש ערים גדולות וקטנות מאוד. ההשוואה עלולה להיות לא הוגנת.</div></div>
+      </div>
+      <div class="opt">
+        <h3>ד. כל הערים, ודירוג</h3>
+        <div class="groups"><span><b>למשל:</b> כל היישובים עם 20,000 תושבים ומעלה</span></div>
+        <div class="pc"><div class="plus"><div class="lbl">בעד</div>לא צריך לבחור: רואים איפה חדרה עומדת מתוך כולן.</div>
+        <div class="minus"><div class="lbl">נגד</div>משווים בין ערים שאין ביניהן שום קשר. קשה להסיק מזה מה לעשות.</div></div>
+      </div>
+    </div>
+    <p class="note"><b>שלושה דברים שכדאי לזכור בדיון:</b> (1) אי אפשר להשוות מספר עבירות בין ערים בגדלים שונים. צריך <b>שיעור</b>: עבירות לכל 1,000 תושבים. (2) בנתונים יש רק עבירות שדווחו למשטרה ונפתח עליהן תיק. עיר עם יותר שוטרים יכולה להיראות "פושעת" יותר רק כי שם תופסים יותר. (3) לעיר מגיעים גם אנשים שלא גרים בה: עובדים, קונים ומבלים. העבירות שלהם נספרות בעיר, אבל הם לא נספרים בתושבים.</p>
+  </section>
+
+  <section id="tasks">
+    <h2>משימות לשיעור</h2>
+    <div class="task">
+      <h3>משימה 0: פותחים את תיקיית הפרויקט</h3>
+      <ol>
+        <li>היכנסו ל־<a href="https://drive.google.com">Google Drive</a> עם חשבון בית הספר.</li>
+        <li>צרו תיקייה חדשה בשם <b>פרויקט לדוגמה - פשיעה ביישובים</b>, ובתוכה חמש תיקיות: <b>1 מסמכים</b>, <b>2 נתוני מקור</b>, <b>3 נתונים לעבודה</b>, <b>4 דשבורד</b>, <b>5 תיעוד</b>. זו תיקיית הפרויקט, וכל העבודה נשמרת בה.</li>
+        <li>היכנסו לדף המאגר <a href="https://data.gov.il/dataset/crime_records_data">נתוני פשיעה</a> של משטרת ישראל באתר data.gov.il. הורידו ידנית את הקובץ <b>"פירוט של תיקי פשיעה לפי אזור, רבעון וסוגי עבירות ב2025"</b> (CSV), והעלו אותו לתיקייה <b>2 נתוני מקור</b> שבתיקיית הפרויקט. זה קובץ גדול, וההעלאה יכולה לקחת כמה דקות. את קובצי 2023 ו־2024 נוריד בשיעור 3.</li>
+        <li>בתיקייה <b>5 תיעוד</b> צרו גיליון Google Sheets בשם <b>טבלת מקורות</b>, עם הכותרות: קובץ, מקור (קישור), מי אסף את הנתונים, תאריך העדכון באתר, תאריך ההורדה, הערות. מלאו שורה לקובץ שהורדתם. את תאריך העדכון מעתיקים מדף המאגר.</li>
+      </ol>
+    </div>
+    <div class="task">
+      <h3>משימה 1: הבנת הלקוחה</h3>
+      <p>כתבו את התשובות במסמך Google Docs בשם <b>מסמך פתיחה</b> בתיקייה <b>1 מסמכים</b>. אפשר להיעזר ב־Gemini כדי לבדוק את הניסוח, אבל התשובות צריכות להיות שלכם.</p>
+      <ol>
+        <li>כתבו במשפט אחד, במילים שלכם, מה שירה רוצה לדעת.</li>
+        <li>אילו שלוש החלטות שירה תוכל לקבל בעזרת הפרויקט? לכל החלטה, איזה נתון יעזור לה?</li>
+        <li>הציעו שאלה אחת נוספת שהייתם שואלים את שירה בפגישה הבאה, לפני שמתחילים לעבוד.</li>
+      </ol>
+    </div>
+    <div class="task">
+      <h3>משימה 2: ספירה מול שיעור</h3>
+      <ol>
+        <li>בתיקייה <b>3 נתונים לעבודה</b> צרו גיליון Google Sheets בשם <b>ערים להשוואה</b>, והעתיקו אליו את הטבלה של חדרה והערים שסביבה (עיר, תושבים, עבירות ב־2025).</li>
+        <li>הוסיפו עמודה <b>עבירות לכל 1,000 תושבים</b>. בשורה 2:
+          <div class="formula">=C2/B2*1000</div>
+          ומשכו עד סוף הטבלה.</li>
+        <li>מיינו את הטבלה לפי העמודה החדשה. מה השתנה לעומת המיון לפי מספר העבירות? איפה חדרה עכשיו?</li>
+        <li>כתבו במסמך הפתיחה משפט אחד: למה שירה צריכה שיעור ולא ספירה?</li>
+      </ol>
+    </div>
+    <div class="task">
+      <h3>משימה 3: עם מי משווים? (בקבוצות)</h3>
+      <ol>
+        <li>בחרו אחת מארבע האפשרויות, או הציעו הגדרה משלכם ל"עיר דומה".</li>
+        <li>כתבו: מה ההגדרה, אילו ערים נכנסות לקבוצה, ולמה.</li>
+        <li>כתבו שתי שאלות של שירה שהקבוצה שלכם עוזרת לענות עליהן, ושאלה אחת שהיא לא עוזרת לענות עליה.</li>
+        <li>הציגו לכיתה. בסוף הדיון נבחר יחד הגדרה אחת לפרויקט (ואפשר להשאיר עוד אחת כחלופה).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="road">
+    <h2>מפת הדרכים: השלבים של הפרויקט</h2>
+    <p>אלה השלבים שנעבור בפרויקט לדוגמה. בסוף כל שלב יהיה לכם תוצר שנכנס לפרויקט.</p>
+    <ol class="road">
+      <li class="now"><b>מסמך הפתיחה</b><span>הלקוחה, הבעיה, ההחלטות והמטרה. דיון: עם מי משווים.</span><em>תוצר: מסמך פתיחה</em></li>
+      <li><b>היכרות עם הנתונים</b><span>מה יש בכל עמודה, סוגי הנתונים, ערכים, טווחים ורשומה לדוגמה.</span><em>תוצר: טבלת METADATA</em></li>
+      <li><b>טבלאות ממד וקודים</b><span>שנה אחר שנה, עם Gemini: יישובים (עם קבוצת הערים הדומות), תחנות, סוגי עבירות ואזורים. בקובצי הנתונים נשארים רק הקודים.</span><em>תוצר: טבלאות ממד ו־ERD</em></li>
+      <li><b>טעינה ל־Power BI</b><span>שלושת קובצי השנים נטענים מתיקייה, יחד עם טבלאות הממד, ובודקים שהגיע בדיוק מה שצריך.</span><em>תוצר: קובץ Power BI</em></li>
+      <li><b>טיוב הנתונים</b><span>כל בעיה הופכת לשלב ב־Power Query, עם החלטה ותיעוד ביומן הטיוב.</span><em>תוצר: יומן טיוב</em></li>
+      <li><b>הקובץ התומך והמודל</b><span>מספר התושבים ומספר השוטרים, מחוברים לטבלאות הממד, והקשרים בין הטבלאות.</span><em>תוצר: מודל נתונים</em></li>
+      <li><b>הצעת הפרויקט</b><span>5 שאלות חקר, גרפים מתוכננים לכל שאלה וצ'ק־ליסט.</span><em>תוצר: הצעת פרויקט</em></li>
+      <li><b>מדדים וגרפים</b><span>עבירות לכל 1,000 תושבים ומדדים נוספים, ומענה על כל שאלה ב־3 עד 4 גרפים.</span><em>תוצר: גרפים וממצאים</em></li>
+      <li><b>הדשבורד</b><span>8 דפים לפחות, עם מסנן לפי שנה וקבוצת עבירה.</span><em>תוצר: דשבורד</em></li>
+      <li><b>מסקנות ומסמך מלווה</b><span>חזרה למסמך הפתיחה: מה ממליצים לשירה, ומה לא ניתן לדעת מהנתונים.</span><em>תוצר: מסמך מלווה</em></li>
+    </ol>
+  </section>
+
+  <section id="files">
+    <h2>קבצים</h2>
+    <div class="downloads">
+      <a class="download" href="https://data.gov.il/dataset/crime_records_data">נתוני פשיעה: דף המאגר ב־data.gov.il</a>
+      <a class="download alt" href="https://data.gov.il/dataset/residents_in_israel_by_communities_and_age_groups">תושבים לפי יישובים: דף המאגר</a>
+    </div>
+    <p class="source">את הקבצים מורידים ידנית מדפי המאגרים ומעלים לתיקיית הפרויקט ב־Drive. בשיעור הזה מספיק קובץ הפשיעה של 2025. את קובצי 2023 ו־2024 נוריד בשיעור 3. את קובץ התושבים נוריד בשיעור 6.</p>
+  </section>
+
+</div>
+</div>
+</body>
+</html>

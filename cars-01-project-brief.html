@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>פרויקט לדוגמה: מכירות רכב לפי אזורים · שיעור 1: מסמך הפתיחה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  /* fallback colours, overridden by brand.css when it is next to the page */
+  --brand-blue:#25AAE2; --brand-yellow:#FFCA08; --brand-navy:#0D4062; --brand-petrol:#0B617C;
+  --bg:#F3F7FA; --paper:#FFFFFF; --ink:#0D2A3D; --muted:#5C5A5B; --line:#D3E2EC;
+  --accent:#0B6FA4; --accent-soft:#E3F3FB; --accent-deco:#25AAE2; --mark:#8C6400;
+  --mark-bg:#FFCA08; --mark-fg:#0D2A3D; --warm-soft:#FFF4CC; --ok:#1F7A55; --ok-soft:#E2F3EA;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 44px); display: flex; flex-direction: column; gap: 32px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(28px, 4vw, 42px); }
+h2 { font-size: 26px; color: var(--accent); }
+h3 { font-size: 20px; font-weight: 500; }
+p { margin: 0; }
+a { color: var(--accent); }
+ul, ol { margin: 0; padding-inline-start: 22px; }
+code { font-family: var(--font-mono); font-size: .86em; background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--mark); }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 3px double var(--line); padding-bottom: 20px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 75ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; text-decoration: none; font-size: 15px; background: var(--paper); }
+.toc a:hover { background: var(--accent-soft); }
+
+.client { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: start; border: 2px solid var(--accent-deco); border-radius: 10px; padding: 18px 22px; background: var(--accent-soft); }
+.avatar { width: 120px; height: 120px; border-radius: 50%; background: var(--brand-navy); color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-size: 40px; font-weight: 700; }
+.client blockquote { margin: 8px 0 0; padding: 12px 16px; background: var(--paper); border-inline-start: 4px solid var(--brand-yellow); border-radius: 6px; font-size: 18px; }
+
+.form { display: grid; grid-template-columns: 230px 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.form > div { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.form > div:nth-last-child(-n+2) { border-bottom: 0; }
+.form .k { background: var(--accent-soft); font-weight: 700; }
+.form .sec { grid-column: 1 / -1; background: var(--brand-navy); color: #fff; font-family: var(--font-display); font-weight: 700; }
+
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: right; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 700; }
+td.n { direction: ltr; text-align: left; font-variant-numeric: tabular-nums; }
+.tbl-wrap { overflow-x: auto; }
+
+.map-box { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--bg); }
+.map-box svg { width: 100%; height: auto; display: block; direction: ltr; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-inline-end: 6px; vertical-align: -1px; }
+
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.opt { border: 1px solid var(--line); border-top: 5px solid var(--accent-deco); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.opt h3 { font-size: 19px; }
+.groups { display: flex; flex-wrap: wrap; gap: 6px; }
+.groups span { background: var(--accent-soft); border-radius: 6px; padding: 2px 10px; font-size: 15px; }
+.groups span b { color: var(--accent); }
+.pc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 15px; }
+.pc div { background: var(--bg); border-radius: 6px; padding: 8px 10px; }
+.pc .lbl { font-weight: 700; font-size: 13px; letter-spacing: .04em; }
+.pc .plus .lbl { color: var(--ok); } .pc .minus .lbl { color: var(--mark); }
+
+.task { border: 2px dashed var(--brand-yellow); border-radius: 10px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.task h3 { font-weight: 700; }
+.note { border-inline-start: 4px solid var(--brand-yellow); background: var(--warm-soft); padding: 10px 14px; border-radius: 6px; }
+
+.road { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
+.road li { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; position: relative; counter-increment: s; }
+.road li::before { content: counter(s); position: absolute; top: 10px; left: 12px; font-family: var(--font-display); font-weight: 700; background: var(--mark-bg); color: var(--mark-fg); border-radius: 99px; padding: 0 9px; font-size: 14px; }
+.road li.now { border: 2px solid var(--accent-deco); background: var(--accent-soft); }
+.road b { font-family: var(--font-display); display: block; font-size: 17px; margin-bottom: 4px; padding-left: 34px; }
+.road span { color: var(--muted); font-size: 15px; }
+.road em { display: block; font-style: normal; font-size: 13.5px; color: var(--mark); margin-top: 6px; font-weight: 600; }
+
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; }
+.download { display: inline-flex; align-items: center; gap: 8px; background: var(--brand-navy); color: #fff; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px; }
+.download.alt { background: var(--paper); color: var(--accent); border: 2px solid var(--accent-deco); }
+.download:hover { filter: brightness(1.15); }
+details.teacher { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; background: var(--bg); }
+details.teacher summary { font-weight: 700; cursor: pointer; color: var(--accent); }
+details.teacher[open] summary { margin-bottom: 10px; }
+.source { font-size: 14px; color: var(--muted); }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media (max-width: 760px) {
+  .client { grid-template-columns: 1fr; } .avatar { width: 72px; height: 72px; font-size: 26px; }
+  .form { grid-template-columns: 1fr; } .options, .pc { grid-template-columns: 1fr; }
+  .road { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: #fff; } .sheet { border: 0; padding: 0; }
+  .toc, .downloads, .site-back { display: none; }
+  details.teacher { display: none; }
+}
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#cars">→ חזרה לנושא: פרויקט לדוגמה - מכירות רכב</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="eyebrow">מגמת מידע ונתונים · פרויקט לדוגמה שבונים יחד · שיעור 1 מתוך 10</div>
+    <h1>מכירות רכב לפי אזורים בארצות הברית: מסמך הפתיחה</h1>
+    <p class="lead">בסדרת השיעורים הזו נבנה יחד פרויקט שלם, מהשיחה הראשונה עם הלקוח ועד הדשבורד והמסמך המלווה. השלב הראשון: להבין מה הלקוח רוצה, לפני שפותחים את קובץ הנתונים.</p>
+    <nav class="toc">
+      <a href="#client">הלקוח</a><a href="#brief">מסמך הפתיחה</a><a href="#branches">הסניפים</a>
+      <a href="#regions">דיון: איך בונים אזורים?</a><a href="#tasks">משימות</a><a href="#road">מפת הדרכים</a><a href="#files">קבצים</a>
+    </nav>
+  </header>
+
+  <section id="client">
+    <h2>הלקוח</h2>
+    <div class="client">
+      <div class="avatar" aria-hidden="true">MR</div>
+      <div>
+        <h3><b>מייקל רוס</b>, מנהל המכירות של רשת סוכנויות הרכב Liberty Auto Group (דמות לדוגמה)</h3>
+        <p>לרשת שבעה סניפים בשבע ערים בארצות הברית, מאריזונה ועד קונטיקט. כל סניף מוכר רכבים של הרבה יצרנים: חדשים, משומשים ומשאיות קלות. מייקל אחראי על יעדי המכירות, על חלוקת המלאי בין הסניפים ועל תקציב השיווק.</p>
+        <blockquote>"אני מקבל כל חודש דוח עם מספר המכירות בכל סניף, וזהו. אני לא יודע <b>מה</b> נמכר <b>איפה</b>. אני שולח לכל הסניפים את אותו תמהיל של רכבים ואת אותו קמפיין, ויש לי תחושה שזה לא נכון. אני רוצה לחלק את הרשת לכמה אזורים, ולדעת לכל אזור: מה הלקוחות שם קונים, באיזה מחיר, ומתי. ואם אפשר, גם להבין <b>למה</b>: האם זה קשור לכסף שיש לאנשים באזור, לגודל העיר או לאורח החיים שם."</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="brief">
+    <h2>מסמך הפתיחה</h2>
+    <p>מסמך הפתיחה נכתב <b>לפני</b> שמתחילים לנתח. הוא מתרגם את מה שהלקוח אמר בשפה שלו לבקשה שאפשר לענות עליה בנתונים. בסוף הפרויקט חוזרים אליו ובודקים: האם עניתי על מה שביקשו ממני?</p>
+    <div class="form">
+      <div class="sec">הלקוח והצורך</div>
+      <div class="k">לקוח, תפקיד וארגון</div><div>מייקל רוס, מנהל המכירות, רשת Liberty Auto Group (שבעה סניפים בארה"ב)</div>
+      <div class="k">הפעילות שרוצים לנתח</div><div>מכירות הרכבים ברשת בשנים 2020 ו־2021</div>
+      <div class="k">הבעיה בלשון הלקוח</div><div>"אני שולח לכל הסניפים אותו מלאי ואותו קמפיין, ולא יודע מה נמכר איפה."</div>
+      <div class="k">ההחלטות שהלקוח יקבל</div><div>
+        <ul>
+          <li>איזה תמהיל רכבים (סוג מרכב, יצרן, רמת מחיר) לשלוח לכל אזור</li>
+          <li>באילו חודשים להגדיל מלאי ותקציב פרסום בכל אזור</li>
+          <li>לאיזה קהל לכוון את הקמפיין בכל אזור</li>
+        </ul></div>
+
+      <div class="sec">המטרה האנליטית</div>
+      <div class="k">המטרה</div><div>לחלק את שבעת הסניפים לאזורים, לתאר לכל אזור את דפוס המכירות שלו (מה, באיזה מחיר, מתי ולמי), ולבדוק אם ההבדלים בין האזורים קשורים למאפיינים הכלכליים של הערים שבהן נמצאים הסניפים.</div>
+      <div class="k">איך נדע שהצלחנו?</div><div>מייקל יוכל לפתוח דשבורד, לבחור אזור, ולראות מה כדאי לשלוח אליו ומתי, עם הסבר שמבוסס על נתונים.</div>
+
+      <div class="sec">הנתונים שיש לנו</div>
+      <div class="k">קובץ ראשי</div><div><b>Car Sales Data</b>: רשומה לכל רכב שנמכר. <b>23,906 מכירות</b>, 16 עמודות, מ־2 בינואר 2020 עד 31 בדצמבר 2021.</div>
+      <div class="k">מה יש בו</div><div>תאריך · פרטי הלקוח (שם, מגדר, הכנסה שנתית) · הסוכנות שמכרה והמיקוד שלה · <b>העיר של הסניף</b> (<code>Dealer_Region</code>) · יצרן ודגם · מנוע ותיבת הילוכים · צבע · <b>סוג מרכב</b> (SUV, סדאן, האצ'בק…) · <b>מחיר</b></div>
+      <div class="k">מה חסר בו</div><div>שום דבר על <b>הערים עצמן</b>: כמה אנשים גרים שם, כמה הם מרוויחים, כמה מהם נוסעים לעבודה ברכב. כדי לענות על ה"למה" של מייקל צריך <b>קובץ תומך</b>, ממקור אחר.</div>
+      <div class="k">קובץ תומך (מתוכנן)</div><div>מדדים כלכליים וחברתיים לכל עיר, מסקר הקהילה האמריקאי (ACS) של לשכת המפקד של ארה"ב. את החיבור בין הקבצים נבנה ונבדק בשיעור 6.</div>
+
+      <div class="sec">שאלות ראשונות (טיוטה)</div>
+      <div class="k">מה?</div><div>אילו סוגי מרכב ויצרנים נמכרים יותר בכל אזור?</div>
+      <div class="k">כמה?</div><div>האם המחיר הממוצע ואחוז רכבי היוקרה שונים בין האזורים?</div>
+      <div class="k">מתי?</div><div>באילו חודשים יש שיא מכירות, והאם זה אותו דבר בכל אזור?</div>
+      <div class="k">מי?</div><div>מי הלקוחות בכל אזור (מגדר, הכנסה), ומה כל קבוצה קונה?</div>
+      <div class="k">למה?</div><div>האם אזורים עשירים יותר, או ערים שבהן יותר אנשים נוסעים ברכב לעבודה, קונים רכבים אחרים?</div>
+    </div>
+    <p class="note">אלה שאלות טיוטה. בשיעור 7 נלטש אותן ל־5 שאלות חקר מסודרות, ונבדוק שכל אחת מובילה להחלטה של מייקל.</p>
+  </section>
+
+  <section id="branches">
+    <h2>שבעת הסניפים</h2>
+    <p>כך נראים הסניפים על המפה. מספר המכירות בא מהקובץ הראשי, ושאר הנתונים מהקובץ התומך שנכין בהמשך. כבר עכשיו אפשר לראות שהערים שונות מאוד זו מזו.</p>
+    <div class="map-box">
+      <svg viewBox="0 0 600 310" role="img" aria-label="מפה סכמטית של ארצות הברית עם שבעת הסניפים">
+        <polygon points="13.0,19.2 22.0,45.6 18.0,96 36.0,146.4 54.0,186.0 89.0,210.0 113.0,207.6 150,224.4 178.0,224.4 195.0,218.4 215.0,244.8 230,252 246.0,242.4 265.0,270.0 286.0,289.2 288.0,266.4 313.0,247.2 360,249.6 370,237.6 410,243.6 430,252 433.0,270.0 443.0,297.6 459.0,290.4 454.0,259.2 446.0,231.6 468.0,201.6 505.0,177.6 500,156 520,114.0 560,100.8 554.0,87.6 558.0,75.6 590,62.4 582.0,34.8 568.0,31.2 545.0,60 513.0,60 494.0,76.8 468.0,79.2 470,86.4 436.0,99.6 429.0,92.4 436.0,84 414.0,49.2 380,24 364.0,24 308.0,12 13.0,12" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+        <g font-family="Assistant, Arial, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">
+          <circle cx="533.5" cy="101.3" r="8" fill="#0D4062"/><text x="533.5" y="128" text-anchor="middle">Middletown, CT</text>
+          <circle cx="376.8" cy="98.9" r="8" fill="#25AAE2"/><text x="388" y="113">Aurora, IL</text>
+          <circle cx="369.8" cy="87.8" r="8" fill="#25AAE2"/><text x="358" y="80" text-anchor="end">Janesville, WI</text>
+          <circle cx="282.6" cy="236.8" r="10" fill="#E0A800"/><text x="270" y="241" text-anchor="end">Austin, TX</text>
+          <circle cx="349.4" cy="199.1" r="8" fill="#E0A800"/><text x="361" y="204">Greenville, MS</text>
+          <circle cx="69" cy="45.1" r="8" fill="#1F7A55"/><text x="82" y="50">Pasco, WA</text>
+          <circle cx="140.7" cy="198.1" r="8" fill="#1F7A55"/><text x="153" y="203">Scottsdale, AZ</text>
+        </g>
+      </svg>
+      <div class="legend"><span><i style="background:#0D4062"></i>Northeast</span><span><i style="background:#25AAE2"></i>Midwest</span><span><i style="background:#E0A800"></i>South</span><span><i style="background:#1F7A55"></i>West</span><span>· הצבעים: האזורים הרשמיים של לשכת המפקד (אפשרות א בדיון למטה)</span></div>
+    </div>
+    <div class="tbl-wrap"><table>
+      <tr><th>סניף (עיר)</th><th>מדינה</th><th>מכירות</th><th>% מהמכירות</th><th>תושבים</th><th>הכנסה חציונית למשק בית ($)</th><th>גיל חציוני</th><th>% נוסעים לעבודה לבד ברכב</th><th>% עובדים מהבית</th></tr>
+      <tr><td>Austin</td><td>Texas</td><td class="n">4,135</td><td class="n">17.3%</td><td class="n">979,539</td><td class="n">93,658</td><td class="n">34.7</td><td class="n">56.0</td><td class="n">30.7</td></tr>
+      <tr><td>Janesville</td><td>Wisconsin</td><td class="n">3,821</td><td class="n">16.0%</td><td class="n">66,030</td><td class="n">73,446</td><td class="n">40.7</td><td class="n">80.0</td><td class="n">9.5</td></tr>
+      <tr><td>Scottsdale</td><td>Arizona</td><td class="n">3,433</td><td class="n">14.4%</td><td class="n">243,821</td><td class="n">110,886</td><td class="n">49.0</td><td class="n">61.0</td><td class="n">31.1</td></tr>
+      <tr><td>Pasco</td><td>Washington</td><td class="n">3,131</td><td class="n">13.1%</td><td class="n">79,575</td><td class="n">85,586</td><td class="n">30.3</td><td class="n">77.1</td><td class="n">7.7</td></tr>
+      <tr><td>Aurora</td><td>Illinois</td><td class="n">3,130</td><td class="n">13.1%</td><td class="n">179,898</td><td class="n">93,633</td><td class="n">35.2</td><td class="n">67.0</td><td class="n">16.1</td></tr>
+      <tr><td>Middletown</td><td>Connecticut</td><td class="n">3,128</td><td class="n">13.1%</td><td class="n">47,958</td><td class="n">79,438</td><td class="n">38.1</td><td class="n">68.7</td><td class="n">14.1</td></tr>
+      <tr><td>Greenville</td><td>Mississippi</td><td class="n">3,128</td><td class="n">13.1%</td><td class="n">28,166</td><td class="n">40,083</td><td class="n">37.8</td><td class="n">84.2</td><td class="n">3.5</td></tr>
+    </table></div>
+    <p class="source">מקור המדדים: U.S. Census Bureau, American Community Survey, אומדני 5 שנים 2020–2024, ברמת העיר (Place), דרך Census Reporter.</p>
+  </section>
+
+  <section id="regions">
+    <h2>דיון: איך בונים אזורים משבעה סניפים?</h2>
+    <p>מייקל ביקש "אזורים", אבל בקובץ אין עמודה כזו. יש רק את העיר של כל סניף. <b>אנחנו</b> צריכים להחליט איך לקבץ את הסניפים, ואין תשובה אחת נכונה: החלוקה צריכה להתאים לשאלה של הלקוח. הנה ארבע אפשרויות. לכל אחת יש יתרונות וחסרונות.</p>
+    <div class="options">
+      <div class="opt">
+        <h3>א. לפי האזורים הרשמיים של ארה"ב</h3>
+        <div class="groups"><span><b>Northeast:</b> Middletown</span><span><b>Midwest:</b> Aurora, Janesville</span><span><b>South:</b> Austin, Greenville</span><span><b>West:</b> Pasco, Scottsdale</span></div>
+        <div class="pc"><div class="plus"><div class="lbl">בעד</div>חלוקה רשמית ומוכרת, לא המצאנו אותה. קל להסביר.</div>
+        <div class="minus"><div class="lbl">נגד</div>Middletown לבדה באזור. Austin ו־Greenville באותו אזור, אבל ההכנסה ב־Austin גבוהה פי 2.3.</div></div>
+      </div>
+      <div class="opt">
+        <h3>ב. לפי רמת ההכנסה בעיר</h3>
+        <div class="groups"><span><b>גבוהה:</b> Scottsdale, Austin, Aurora</span><span><b>בינונית:</b> Pasco, Middletown, Janesville</span><span><b>נמוכה:</b> Greenville</span></div>
+        <div class="pc"><div class="plus"><div class="lbl">בעד</div>קשור ישירות לכוח הקנייה, ולשאלה "האם עשירים קונים רכב יקר יותר".</div>
+        <div class="minus"><div class="lbl">נגד</div>הגבולות בין הקבוצות שרירותיים. סניפים רחוקים מאוד באותו "אזור", וקשה לתת להם מנהל אזור אחד.</div></div>
+      </div>
+      <div class="opt">
+        <h3>ג. לפי גודל העיר</h3>
+        <div class="groups"><span><b>עיר גדולה:</b> Austin</span><span><b>עיר בינונית:</b> Scottsdale, Aurora</span><span><b>עיר קטנה:</b> Pasco, Janesville, Middletown, Greenville</span></div>
+        <div class="pc"><div class="plus"><div class="lbl">בעד</div>בעיר גדולה יש יותר תחבורה ציבורית ותחרות, ובעיר קטנה הרכב הכרחי.</div>
+        <div class="minus"><div class="lbl">נגד</div>הסניף עצמו משרת גם את הסביבה, לא רק את העיר. Austin לבדה בקבוצה.</div></div>
+      </div>
+      <div class="opt">
+        <h3>ד. לפי אורח החיים: תלות ברכב</h3>
+        <div class="groups"><span><b>הרבה עבודה מהבית:</b> Austin, Scottsdale</span><span><b>מעורב:</b> Aurora, Middletown</span><span><b>תלות גבוהה ברכב:</b> Greenville, Janesville, Pasco</span></div>
+        <div class="pc"><div class="plus"><div class="lbl">בעד</div>קשור ישירות לרכב: מי שנוסע כל יום לעבודה צריך רכב אחר ממי שעובד מהבית.</div>
+        <div class="minus"><div class="lbl">נגד</div>מבוסס על נתון אחד. נתוני עבודה מהבית ב־2020–2024 הושפעו מאוד מהקורונה.</div></div>
+      </div>
+    </div>
+    <p class="note"><b>שלושה דברים שכדאי לזכור בדיון:</b> (1) אזור עם סניף אחד הוא בעצם סניף, ואי אפשר לראות בו הבדלים בתוך האזור. עדיף לפחות שני סניפים בכל אזור. (2) יש לנו רק שבע ערים. כל קשר שנמצא בין מדד כלכלי לבין המכירות יתבסס על שבע נקודות בלבד, ולכן צריך להיזהר במסקנות. (3) בקובץ יש גם מיקוד של הסוכנות שמכרה (<code>Dealer_No</code>), ובכחמישית מהמכירות הוא שייך לעיר אחרת מהסניף. שאלה למייקל: מה נחשב "הסניף" של מכירה? נחזור לזה בשיעור 2.</p>
+  </section>
+
+  <section id="tasks">
+    <h2>משימות לשיעור</h2>
+    <div class="task">
+      <h3>משימה 0: פותחים את תיקיית הפרויקט</h3>
+      <ol>
+        <li>היכנסו ל־<a href="https://drive.google.com">Google Drive</a> עם חשבון בית הספר.</li>
+        <li>צרו תיקייה חדשה בשם <b>פרויקט לדוגמה - מכירות רכב</b>, ובתוכה חמש תיקיות: <b>1 מסמכים</b>, <b>2 נתוני מקור</b>, <b>3 נתונים לעבודה</b>, <b>4 דשבורד</b>, <b>5 תיעוד</b>. זו תיקיית הפרויקט, וכל העבודה נשמרת בה.</li>
+        <li>הורידו למחשב את <a href="data/cars/sources/Car Sales Data.xlsx" download>הקובץ הראשי המקורי</a>, והעלו אותו ידנית לתיקייה <b>2 נתוני מקור</b> שבתיקיית הפרויקט. את הקובץ הזה לא פותחים לעריכה: בשיעור 2 נעבוד על עותק.</li>
+        <li>בתיקייה <b>5 תיעוד</b> צרו גיליון Google Sheets בשם <b>טבלת מקורות</b>, עם הכותרות: קובץ, מקור (קישור), מי אסף את הנתונים, תאריך ההורדה, הערות. מלאו שורה לקובץ שהורדתם.</li>
+      </ol>
+    </div>
+    <div class="task">
+      <h3>משימה 1: הבנת הלקוח</h3>
+      <p>כתבו את התשובות במסמך Google Docs בשם <b>מסמך פתיחה</b> בתיקייה <b>1 מסמכים</b>. אפשר להיעזר ב־Gemini כדי לבדוק את הניסוח, אבל התשובות צריכות להיות שלכם.</p>
+      <ol>
+        <li>כתבו במשפט אחד, במילים שלכם, מה מייקל רוצה לדעת.</li>
+        <li>אילו שלוש החלטות מייקל יוכל לקבל בעזרת הפרויקט? לכל החלטה, איזה נתון יעזור לו?</li>
+        <li>הציעו שאלה אחת נוספת שהייתם שואלים את מייקל בפגישה הבאה, לפני שמתחילים לעבוד.</li>
+      </ol>
+    </div>
+    <div class="task">
+      <h3>משימה 2: בניית האזורים (בקבוצות)</h3>
+      <ol>
+        <li>בחרו אחת מארבע החלוקות, או הציעו חלוקה משלכם (למשל לפי אקלים: ערים עם שלג מול ערים חמות).</li>
+        <li>כתבו בטבלה: שם האזור, הסניפים שבו, והנימוק.</li>
+        <li>כתבו שתי שאלות שהחלוקה שלכם עוזרת לענות עליהן, ושאלה אחת שהיא לא עוזרת לענות עליה.</li>
+        <li>הציגו לכיתה. בסוף הדיון נבחר יחד חלוקה אחת לפרויקט (ואפשר להשאיר עוד אחת כחלופה).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="road">
+    <h2>מפת הדרכים: השלבים של הפרויקט</h2>
+    <p>אלה השלבים שנעבור בפרויקט לדוגמה. בסוף כל שלב יהיה לכם תוצר שנכנס לפרויקט. הקבוצה השנייה בכיתה עוברת את אותם שלבים, באותו קצב, על פרויקט אחר: <a href="crime-01-project-brief.html">פשיעה ביישובים בישראל</a>.</p>
+    <ol class="road">
+      <li class="now"><b>מסמך הפתיחה</b><span>הלקוח, הבעיה, ההחלטות והמטרה. דיון בבניית האזורים.</span><em>תוצר: מסמך פתיחה</em></li>
+      <li><b>היכרות עם הנתונים</b><span>מה יש בכל עמודה, סוגי הנתונים, ערכים, טווחים ורשומה לדוגמה.</span><em>תוצר: טבלת METADATA</em></li>
+      <li><b>טבלאות ממד וקודים</b><span>גיבוי, ואז עם Gemini: ערים (עם האזור שבחרנו), מותגים, דגמים ועוד, עם קוד לכל ערך. בגיליון המכירות נשארים רק הקודים.</span><em>תוצר: טבלאות ממד ו־ERD</em></li>
+      <li><b>טעינה ל־Power BI</b><span>גיליון המכירות וטבלאות הממד נטענים ל־Power BI, ובודקים שהגיע בדיוק מה שצריך.</span><em>תוצר: קובץ Power BI</em></li>
+      <li><b>טיוב הנתונים</b><span>כל בעיה הופכת לשלב ב־Power Query, עם החלטה ותיעוד ביומן הטיוב.</span><em>תוצר: יומן טיוב</em></li>
+      <li><b>הקובץ התומך והמודל</b><span>המדדים הכלכליים של הערים, מחוברים לטבלת הערים לפי הקוד, והקשרים בין הטבלאות.</span><em>תוצר: מודל נתונים</em></li>
+      <li><b>הצעת הפרויקט</b><span>5 שאלות חקר, גרפים מתוכננים לכל שאלה וצ'ק־ליסט.</span><em>תוצר: הצעת פרויקט</em></li>
+      <li><b>מדדים וגרפים</b><span>מדדים ב־Power BI, ומענה על כל שאלה ב־3 עד 4 גרפים.</span><em>תוצר: גרפים וממצאים</em></li>
+      <li><b>הדשבורד</b><span>8 דפים לפחות, עם מסנן לפי אזור ושנה.</span><em>תוצר: דשבורד</em></li>
+      <li><b>מסקנות ומסמך מלווה</b><span>חזרה למסמך הפתיחה: מה ממליצים למייקל, ומה לא ניתן לדעת מהנתונים.</span><em>תוצר: מסמך מלווה</em></li>
+    </ol>
+  </section>
+
+  <section id="files">
+    <h2>קבצים</h2>
+    <div class="downloads">
+      <a class="download" href="data/cars/sources/Car Sales Data.xlsx" download>⬇ הקובץ הראשי המקורי (Excel)</a>
+    </div>
+    <p class="source">את הקבצים מורידים ידנית ומעלים לתיקיית הפרויקט ב־Drive (משימה 0). בשיעור הזה מספיק הקובץ המקורי. את מדדי הערים נוריד בשיעור 6, מהמקור המקורי.</p>
+  </section>
+
+</div>
+</div>
+</body>
+</html>

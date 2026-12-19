@@ -1,0 +1,8 @@
+Dealer_Region,City,State_Code,State,Census_Region,ZIP5,Census_GeoID,Population,Median_Age,Median_Household_Income,Per_Capita_Income,Poverty_Rate_Pct,Unemployment_Rate_Pct,Bachelors_Or_Higher_Pct,Median_Home_Value,No_Vehicle_Households_Pct,Drove_Alone_To_Work_Pct,Public_Transit_To_Work_Pct,Work_From_Home_Pct
+Aurora,Aurora,IL,Illinois,Midwest,60504,16000US1703012,179898,35.2,93633,40937,9.5,5.8,38.5,274800,5.3,67.0,2.6,16.1
+Austin,Austin,TX,Texas,South,78758,16000US4805000,979539,34.7,93658,62862,12.0,4.7,59.6,555300,7.1,56.0,2.0,30.7
+Greenville,Greenville,MS,Mississippi,South,38701,16000US2829180,28166,37.8,40083,23829,28.0,6.7,22.0,103800,14.6,84.2,1.7,3.5
+Janesville,Janesville,WI,Wisconsin,Midwest,53546,16000US5537825,66030,40.7,73446,37762,9.0,4.1,27.3,223400,5.9,80.0,0.6,9.5
+Middletown,Middletown,CT,Connecticut,Northeast,06457,16000US0947290,47958,38.1,79438,45165,12.0,4.7,40.2,295300,10.7,68.7,1.4,14.1
+Pasco,Pasco,WA,Washington,West,99301,16000US5353545,79575,30.3,85586,33707,12.6,5.3,21.4,376300,4.5,77.1,0.5,7.7
+Scottsdale,Scottsdale,AZ,Arizona,West,85257,16000US0465000,243821,49.0,110886,86009,7.3,3.6,61.9,789800,3.7,61.0,0.4,31.1

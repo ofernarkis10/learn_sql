@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הגדרת התיקייה המשותפת ב־Google Drive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  /* fallback colours, overridden by brand.css when it is next to the page */
+  --brand-blue:#25AAE2; --brand-yellow:#FFCA08; --brand-navy:#0D4062; --brand-petrol:#0B617C;
+  --bg:#F3F7FA; --paper:#FFFFFF; --ink:#0D2A3D; --muted:#5C5A5B; --line:#D3E2EC;
+  --accent:#0B6FA4; --accent-soft:#E3F3FB; --accent-deco:#25AAE2; --mark:#8C6400;
+  --mark-bg:#FFCA08; --mark-fg:#0D2A3D; --warm-soft:#FFF4CC; --ok:#1F7A55; --ok-soft:#E2F3EA;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 44px); display: flex; flex-direction: column; gap: 32px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(28px, 4vw, 42px); }
+h2 { font-size: 26px; color: var(--accent); }
+h3 { font-size: 20px; font-weight: 500; }
+p { margin: 0; }
+a { color: var(--accent); }
+ul, ol { margin: 0; padding-inline-start: 22px; }
+code { font-family: var(--font-mono); font-size: .86em; background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--mark); }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 3px double var(--line); padding-bottom: 20px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 75ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; text-decoration: none; font-size: 15px; background: var(--paper); }
+.toc a:hover { background: var(--accent-soft); }
+
+.client { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: start; border: 2px solid var(--accent-deco); border-radius: 10px; padding: 18px 22px; background: var(--accent-soft); }
+.avatar { width: 120px; height: 120px; border-radius: 50%; background: var(--brand-navy); color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-size: 40px; font-weight: 700; }
+.client blockquote { margin: 8px 0 0; padding: 12px 16px; background: var(--paper); border-inline-start: 4px solid var(--brand-yellow); border-radius: 6px; font-size: 18px; }
+
+.form { display: grid; grid-template-columns: 230px 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.form > div { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.form > div:nth-last-child(-n+2) { border-bottom: 0; }
+.form .k { background: var(--accent-soft); font-weight: 700; }
+.form .sec { grid-column: 1 / -1; background: var(--brand-navy); color: #fff; font-family: var(--font-display); font-weight: 700; }
+
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: right; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 700; }
+td.n { direction: ltr; text-align: left; font-variant-numeric: tabular-nums; }
+.tbl-wrap { overflow-x: auto; }
+
+.map-box { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--bg); }
+.map-box svg { width: 100%; height: auto; display: block; direction: ltr; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-inline-end: 6px; vertical-align: -1px; }
+
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.opt { border: 1px solid var(--line); border-top: 5px solid var(--accent-deco); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.opt h3 { font-size: 19px; }
+.groups { display: flex; flex-wrap: wrap; gap: 6px; }
+.groups span { background: var(--accent-soft); border-radius: 6px; padding: 2px 10px; font-size: 15px; }
+.groups span b { color: var(--accent); }
+.pc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 15px; }
+.pc div { background: var(--bg); border-radius: 6px; padding: 8px 10px; }
+.pc .lbl { font-weight: 700; font-size: 13px; letter-spacing: .04em; }
+.pc .plus .lbl { color: var(--ok); } .pc .minus .lbl { color: var(--mark); }
+
+.task { border: 2px dashed var(--brand-yellow); border-radius: 10px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.task h3 { font-weight: 700; }
+.note { border-inline-start: 4px solid var(--brand-yellow); background: var(--warm-soft); padding: 10px 14px; border-radius: 6px; }
+
+.road { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
+.road li { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; position: relative; counter-increment: s; }
+.road li::before { content: counter(s); position: absolute; top: 10px; left: 12px; font-family: var(--font-display); font-weight: 700; background: var(--mark-bg); color: var(--mark-fg); border-radius: 99px; padding: 0 9px; font-size: 14px; }
+.road li.now { border: 2px solid var(--accent-deco); background: var(--accent-soft); }
+.road b { font-family: var(--font-display); display: block; font-size: 17px; margin-bottom: 4px; padding-left: 34px; }
+.road span { color: var(--muted); font-size: 15px; }
+.road em { display: block; font-style: normal; font-size: 13.5px; color: var(--mark); margin-top: 6px; font-weight: 600; }
+
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; }
+.download { display: inline-flex; align-items: center; gap: 8px; background: var(--brand-navy); color: #fff; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px; }
+.download.alt { background: var(--paper); color: var(--accent); border: 2px solid var(--accent-deco); }
+.download:hover { filter: brightness(1.15); }
+details.teacher { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; background: var(--bg); }
+details.teacher summary { font-weight: 700; cursor: pointer; color: var(--accent); }
+details.teacher[open] summary { margin-bottom: 10px; }
+.source { font-size: 14px; color: var(--muted); }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media (max-width: 760px) {
+  .client { grid-template-columns: 1fr; } .avatar { width: 72px; height: 72px; font-size: 26px; }
+  .form { grid-template-columns: 1fr; } .options, .pc { grid-template-columns: 1fr; }
+  .road { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: #fff; } .sheet { border: 0; padding: 0; }
+  .toc, .downloads, .site-back { display: none; }
+  details.teacher { display: none; }
+}
+
+.meta { font-size: 15px; color: var(--muted); background: var(--bg); border-radius: 6px; padding: 6px 12px; }
+.cardlist { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cardlist > div { border: 1px solid var(--line); border-top: 4px solid var(--accent-deco); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.cardlist h3 { font-size: 18px; font-weight: 700; }
+.cardlist p { font-size: 15.5px; }
+ol.flow { display: flex; flex-direction: column; gap: 6px; }
+section h3 { font-weight: 700; color: var(--ink); margin-top: 6px; }
+table.key { font-size: 13.5px; }
+td.n { white-space: nowrap; }
+@media (max-width: 760px) { .cardlist { grid-template-columns: 1fr; } }
+.tree { font-family: Consolas, "Courier New", monospace; font-size: 14px; background: var(--bg); border-radius: 6px; padding: 10px 12px; white-space: pre; overflow-x: auto; line-height: 1.7; }
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#teacher">→ חזרה לנושא: הנחיות למורה</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="eyebrow">מגמת מידע ונתונים · פרויקטים לדוגמה ופרויקט בגרות · למורה</div>
+    <h1>הגדרת התיקייה המשותפת ב־Google Drive</h1>
+    <p class="lead">כל התלמידים עובדים בתיקייה של המורה ב־Google Drive. המורה משתף אותה עם התלמידים, וכך יכול לראות בכל רגע איפה כל אחד עומד. דפי התלמידים לא מסבירים איפה נמצאת תיקיית הפרויקט ובאיזו תיקייה עובדים: את זה אומרים בכיתה. המבנה, ההרשאות ובדיקת ההתקדמות מוסברים כאן.</p>
+    <nav class="toc">
+      <a href="#tree">המבנה</a><a href="#share">שיתוף והרשאות</a><a href="#class">מה אומרים לתלמידים</a><a href="#pbi">Power BI והכונן</a><a href="#progress">בדיקת ההתקדמות</a><a href="#bagrut">פרויקט הבגרות</a>
+    </nav>
+  </header>
+
+  <section id="tree">
+    <h2>המבנה</h2>
+    <div class="tree">מידע ונתונים - פרוייקט תשפז          התיקייה של המורה
+├── הערות לתלמידים
+├── תרגילים אישיים                  תיקייה לכל תלמיד
+│   └── שם התלמיד
+│       └── פרויקט לדוגמה - מכירות רכב   (או: פרויקט לדוגמה - פשיעה ביישובים)
+│           ├── 1 מסמכים
+│           ├── 2 נתוני מקור
+│           ├── 3 נתונים לעבודה
+│           ├── 4 דשבורד
+│           └── 5 תיעוד
+└── פרוייקט בגרות                   תיקייה לכל זוג</div>
+    <ul>
+      <li>את התיקיות האישיות ואת תיקיות הזוגות יוצר המורה. התלמיד יוצר בתיקייה האישית שלו את תיקיית הפרויקט לדוגמה ואת חמש תיקיות המשנה (שיעור 1, משימה 0).</li>
+      <li>בתיקייה האישית יישמרו בהמשך גם תרגילים אחרים, ולכן הפרויקט לדוגמה נמצא בתיקייה משלו.</li>
+      <li>התיקייה <b>פרוייקטים לדוגמה</b> (עם <b>מכירות רכבים</b> ו<b>פשיעה ביישובים</b>), שנוצרה קודם, לא משמשת את התלמידים. אפשר להשתמש בה לחומרי מורה, או למחוק אותה.</li>
+    </ul>
+  </section>
+
+  <section id="share">
+    <h2>שיתוף והרשאות</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>מה</th><th>איך</th><th>למה</th></tr>
+      <tr><td>התיקייה הראשית</td><td>שיתוף עם התלמידים בהרשאת <b>צפייה</b></td><td>כולם רואים את המבנה ואת <b>הערות לתלמידים</b>, אבל לא יכולים לשנות שום דבר מחוץ לתיקייה שלהם.</td></tr>
+      <tr><td>תיקייה אישית בתוך <b>תרגילים אישיים</b></td><td>שיתוף עם התלמיד עצמו בהרשאת <b>עריכה</b></td><td>התלמיד יכול ליצור קבצים ותיקיות רק אצלו. תלמיד אחר לא יכול לשנות או למחוק לו קבצים בטעות.</td></tr>
+      <tr><td>תיקיית זוג בתוך <b>פרוייקט בגרות</b></td><td>שיתוף עם שני בני הזוג בהרשאת <b>עריכה</b></td><td>אותו עיקרון, לזוג.</td></tr>
+      <tr><td>הקישור</td><td>לשתף בתוך הכיתה בלבד (מייל, Classroom). לא לפרסם באתר המגמה</td><td>האתר ציבורי, ובתיקייה יש שמות של תלמידים. כדאי גם לבדוק שהגישה לתיקייה מוגבלת לחשבונות בית הספר ולא "כל מי שיש לו את הקישור".</td></tr>
+    </table></div>
+    <p class="note">אם כל התלמידים מקבלים הרשאת עריכה על התיקייה הראשית, כל אחד יכול טכנית לשנות קבצים של אחרים. במקרה כזה צריך לפחות לומר בכיתה במפורש: עובדים רק בתיקייה שלכם, ולא פותחים, משנים או מוחקים קבצים בתיקיות של אחרים.</p>
+  </section>
+
+  <section id="class">
+    <h2>מה אומרים לתלמידים בשיעור הראשון</h2>
+    <ol>
+      <li>איפה התיקייה האישית שלהם: <b>מידע ונתונים - פרוייקט תשפז</b> ← <b>תרגילים אישיים</b> ← השם שלהם. בדף התלמיד כתוב רק לפתוח את תיקיית הפרויקט, בלי מיקום.</li>
+      <li>באיזה מסלול כל תלמיד: מכירות רכב או פשיעה ביישובים. השם של תיקיית הפרויקט נקבע לפי המסלול.</li>
+      <li>שעובדים רק בתיקייה שלהם.</li>
+      <li>שקבצים מאתרים חיצוניים מורידים ידנית ומעלים לתיקייה <b>2 נתוני מקור</b>, ושאת הקבצים בתיקייה הזו לא משנים.</li>
+    </ol>
+  </section>
+
+  <section id="pbi">
+    <h2>Power BI והכונן במחשב</h2>
+    <ul>
+      <li>תיקייה ששותפה עם התלמיד לא מופיעה לבד בכונן <code>G:</code> של Google Drive for desktop. צריך פעם אחת להוסיף לה קיצור דרך: ב־Drive, קליק ימני על התיקייה ← <b>ארגון</b> ← <b>הוספת קיצור דרך</b> ← <b>האחסון שלי</b>. ההוראה הזו מופיעה בשיעור 4 בניסוח כללי.</li>
+      <li>כדאי לבקש מהתלמידים לסמן את תיקיית הפרויקט <b>זמינה במצב לא מקוון</b>, כדי ש־Power BI לא יחכה להורדה של כל קובץ.</li>
+      <li>כשקובץ ה־pbix נשמר בתיקייה <b>4 דשבורד</b>, המורה רואה אותו ויכול להוריד אותו ולפתוח אותו. הנתיבים לקובצי המקור בקובץ הם של המחשב של התלמיד, ולכן רענון אצל המורה עלול להיכשל. אפשר לבדוק את הגרפים ואת השלבים בלי לרענן.</li>
+    </ul>
+  </section>
+
+  <section id="progress">
+    <h2>בדיקת ההתקדמות</h2>
+    <p>מה צריך להופיע בתיקיית הפרויקט של כל תלמיד בסוף כל שיעור. ב־Drive אפשר לראות גם מתי כל קובץ שונה בפעם האחרונה (בחלונית <b>פרטים</b> ← <b>פעילות</b>).</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>שיעור</th><th>מכירות רכב</th><th>פשיעה ביישובים</th></tr>
+      <tr><td class="n">1</td><td>חמש תיקיות המשנה · <code>Car Sales Data.xlsx</code> ב־2 · <b>מסמך פתיחה</b> ב־1 · <b>טבלת מקורות</b> ב־5</td><td>חמש תיקיות המשנה · קובץ הפשיעה של 2025 ב־2 · <b>מסמך פתיחה</b> ב־1 · <b>ערים להשוואה</b> ב־3 · <b>טבלת מקורות</b> ב־5</td></tr>
+      <tr><td class="n">2</td><td><b>מכירות רכב - עבודה</b> ב־3, עם גיליון METADATA · פסקה "מה גילינו על הנתונים" במסמך הפתיחה · קישורים לשיחות Gemini ב־5</td><td><b>עבירות 2025 - עבודה</b> ב־3, עם גיליון METADATA שמור כערכים · פסקה "מה גילינו על הנתונים" במסמך הפתיחה · קישור לשיחת Gemini ב־5</td></tr>
+      <tr><td class="n">3</td><td><b>מכירות רכב - עבודה - גיבוי לפני קידוד</b> ב־3 · בקובץ העבודה: גיליון <b>מכירות</b> עם 14 עמודות ושבעה גיליונות של טבלאות ממד · ERD ב־1</td><td>קובצי 2023 ו־2024 ב־2 · ב־3: <b>עבירות 2023/2024/2025 - עבודה</b>, <b>טבלאות ממד - פשיעה</b>, ותיקייה <b>עבירות</b> עם שלושה קובצי CSV · ERD ב־1</td></tr>
+      <tr><td class="n">4</td><td><b>מכירות רכב.pbix</b> ב־4 · <b>יומן טיוב</b> ב־5 עם הבעיות שנמצאו</td><td><b>פשיעה ביישובים.pbix</b> ב־4 · <b>יומן טיוב</b> ב־5</td></tr>
+    </table></div>
+    <p class="source">מה בודקים בתוכן של כל תוצר: במדריכים למורה של כל שלב.</p>
+  </section>
+
+  <section id="bagrut">
+    <h2>פרויקט הבגרות</h2>
+    <ul>
+      <li>כל זוג עובד בתיקייה שלו בתוך <b>פרוייקט בגרות</b>, באותו מבנה של חמש תיקיות.</li>
+      <li>לפי ההנחיות הרשמיות (<a href="project-04-official-guidelines.html#defense">הנחיה 25</a>), לפחות שבועיים לפני ההגנה הבוחן מקבל קישור לתיקייה עם הרשאת צפייה. התיקייה הראשית נקראת בשם בית הספר והיישוב, ותיקיית כל פרויקט בשם המלא של התלמידים. לכן לפני ההגנה צריך לשנות את שמות תיקיות הזוגות לשמות מלאים, וייתכן שגם להעתיק אותן לתיקייה נפרדת לבוחן.</li>
+    </ul>
+  </section>
+
+</div>
+</div>
+</body>
+</html>

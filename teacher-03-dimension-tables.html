@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מדריך למורה: שלב 3, טבלאות ממד וקודים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --font-display: "Rubik", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  /* fallback colours, overridden by brand.css when it is next to the page */
+  --brand-blue:#25AAE2; --brand-yellow:#FFCA08; --brand-navy:#0D4062; --brand-petrol:#0B617C;
+  --bg:#F3F7FA; --paper:#FFFFFF; --ink:#0D2A3D; --muted:#5C5A5B; --line:#D3E2EC;
+  --accent:#0B6FA4; --accent-soft:#E3F3FB; --accent-deco:#25AAE2; --mark:#8C6400;
+  --mark-bg:#FFCA08; --mark-fg:#0D2A3D; --warm-soft:#FFF4CC; --ok:#1F7A55; --ok-soft:#E2F3EA;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 44px); display: flex; flex-direction: column; gap: 32px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(28px, 4vw, 42px); }
+h2 { font-size: 26px; color: var(--accent); }
+h3 { font-size: 20px; font-weight: 500; }
+p { margin: 0; }
+a { color: var(--accent); }
+ul, ol { margin: 0; padding-inline-start: 22px; }
+code { font-family: var(--font-mono); font-size: .86em; background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: var(--mark); }
+header.top { display: flex; flex-direction: column; gap: 12px; border-bottom: 3px double var(--line); padding-bottom: 20px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 75ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; text-decoration: none; font-size: 15px; background: var(--paper); }
+.toc a:hover { background: var(--accent-soft); }
+
+.client { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: start; border: 2px solid var(--accent-deco); border-radius: 10px; padding: 18px 22px; background: var(--accent-soft); }
+.avatar { width: 120px; height: 120px; border-radius: 50%; background: var(--brand-navy); color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-size: 40px; font-weight: 700; }
+.client blockquote { margin: 8px 0 0; padding: 12px 16px; background: var(--paper); border-inline-start: 4px solid var(--brand-yellow); border-radius: 6px; font-size: 18px; }
+
+.form { display: grid; grid-template-columns: 230px 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.form > div { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.form > div:nth-last-child(-n+2) { border-bottom: 0; }
+.form .k { background: var(--accent-soft); font-weight: 700; }
+.form .sec { grid-column: 1 / -1; background: var(--brand-navy); color: #fff; font-family: var(--font-display); font-weight: 700; }
+
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: right; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 700; }
+td.n { direction: ltr; text-align: left; font-variant-numeric: tabular-nums; }
+.tbl-wrap { overflow-x: auto; }
+
+.map-box { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--bg); }
+.map-box svg { width: 100%; height: auto; display: block; direction: ltr; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-inline-end: 6px; vertical-align: -1px; }
+
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.opt { border: 1px solid var(--line); border-top: 5px solid var(--accent-deco); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.opt h3 { font-size: 19px; }
+.groups { display: flex; flex-wrap: wrap; gap: 6px; }
+.groups span { background: var(--accent-soft); border-radius: 6px; padding: 2px 10px; font-size: 15px; }
+.groups span b { color: var(--accent); }
+.pc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 15px; }
+.pc div { background: var(--bg); border-radius: 6px; padding: 8px 10px; }
+.pc .lbl { font-weight: 700; font-size: 13px; letter-spacing: .04em; }
+.pc .plus .lbl { color: var(--ok); } .pc .minus .lbl { color: var(--mark); }
+
+.task { border: 2px dashed var(--brand-yellow); border-radius: 10px; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.task h3 { font-weight: 700; }
+.note { border-inline-start: 4px solid var(--brand-yellow); background: var(--warm-soft); padding: 10px 14px; border-radius: 6px; }
+
+.road { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
+.road li { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; position: relative; counter-increment: s; }
+.road li::before { content: counter(s); position: absolute; top: 10px; left: 12px; font-family: var(--font-display); font-weight: 700; background: var(--mark-bg); color: var(--mark-fg); border-radius: 99px; padding: 0 9px; font-size: 14px; }
+.road li.now { border: 2px solid var(--accent-deco); background: var(--accent-soft); }
+.road b { font-family: var(--font-display); display: block; font-size: 17px; margin-bottom: 4px; padding-left: 34px; }
+.road span { color: var(--muted); font-size: 15px; }
+.road em { display: block; font-style: normal; font-size: 13.5px; color: var(--mark); margin-top: 6px; font-weight: 600; }
+
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; }
+.download { display: inline-flex; align-items: center; gap: 8px; background: var(--brand-navy); color: #fff; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 8px; }
+.download.alt { background: var(--paper); color: var(--accent); border: 2px solid var(--accent-deco); }
+.download:hover { filter: brightness(1.15); }
+details.teacher { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; background: var(--bg); }
+details.teacher summary { font-weight: 700; cursor: pointer; color: var(--accent); }
+details.teacher[open] summary { margin-bottom: 10px; }
+.source { font-size: 14px; color: var(--muted); }
+
+.site-back{color:var(--accent);font-family:var(--font-body);font-weight:600;font-size:15px;text-decoration:none;width:fit-content;white-space:nowrap}
+.site-back:hover,.site-back:focus-visible{text-decoration:underline}
+.wrap > .site-back{display:block;margin-bottom:12px}
+@media (max-width: 760px) {
+  .client { grid-template-columns: 1fr; } .avatar { width: 72px; height: 72px; font-size: 26px; }
+  .form { grid-template-columns: 1fr; } .options, .pc { grid-template-columns: 1fr; }
+  .road { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: #fff; } .sheet { border: 0; padding: 0; }
+  .toc, .downloads, .site-back { display: none; }
+  details.teacher { display: none; }
+}
+
+.meta { font-size: 15px; color: var(--muted); background: var(--bg); border-radius: 6px; padding: 6px 12px; }
+.cardlist { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cardlist > div { border: 1px solid var(--line); border-top: 4px solid var(--accent-deco); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.cardlist h3 { font-size: 18px; font-weight: 700; }
+.cardlist p { font-size: 15.5px; }
+ol.flow { display: flex; flex-direction: column; gap: 6px; }
+section h3 { font-weight: 700; color: var(--ink); margin-top: 6px; }
+table.key { font-size: 13.5px; }
+td.n { white-space: nowrap; }
+@media (max-width: 760px) { .cardlist { grid-template-columns: 1fr; } }
+</style>
+<script src="font-size.js"></script>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<div class="wrap" dir="rtl">
+  <a class="site-back" href="index.html#teacher">→ חזרה לנושא: הנחיות למורה</a>
+<div class="sheet">
+
+  <header class="top">
+    <div class="eyebrow">מגמת מידע ונתונים · פרויקטים לדוגמה · למורה</div>
+    <h1>מדריך למורה: שלב 3, טבלאות ממד וקודים</h1>
+    <p class="lead">המדריך מלווה את שיעור 3 בשני המסלולים: <a href="cars-03-dimension-tables.html">מכירות רכב</a> ו<a href="crime-03-dimension-tables.html">פשיעה ביישובים</a>. בשניהם התלמידים שומרים גיבוי, בונים עם Gemini טבלאות ממד עם קוד לכל ערך, ומשאירים בטבלת העובדות רק קודים. הכלל לקודים: קוד רשמי אם יש, אחרת מספר רץ. ברכבים רוב הקודים הם מספר רץ, ומחליפים טקסט בקוד בעזרת XLOOKUP. בפשיעה כל הקודים רשמיים וכבר נמצאים בקובץ, ולכן "ההחלפה" היא מחיקה של עמודות השמות. העבודה בפשיעה נעשית שנה אחר שנה, כי שנה אחת כמעט ממלאת גיליון.</p>
+    <nav class="toc">
+      <a href="#before">לפני השיעור</a><a href="#goals">מטרות</a><a href="#flow">מהלך</a><a href="#cars">תשובות: רכבים</a><a href="#crime">תשובות: פשיעה</a><a href="#problems">תקלות נפוצות</a><a href="#check">מה בודקים</a>
+    </nav>
+  </header>
+
+  <section id="before">
+    <h2>לפני השיעור</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>מה</th><th>למה</th></tr>
+      <tr><td>במסלול הפשיעה: לייבא בעצמכם את קובץ 2023 (הגדול מבין השלושה) ל־Google Sheets, עם חשבון בית ספר, ולמדוד זמן</td><td>זה המקום שבו השיעור יכול להיתקע. 424,109 שורות כפול 19 עמודות הם כ־8.1 מיליון תאים, מתחת למגבלה של 10 מיליון, והקובץ שוקל כ־80MB. אם הייבוא נכשל או איטי מאוד, ראו "תקלות נפוצות".</td></tr>
+      <tr><td>לבדוק שהעברית נקראת אחרי הייבוא</td><td>ב־Google Sheets אי אפשר לבחור קידוד בייבוא. אם העברית משובשת, צריך להמיר את הקבצים ל־UTF-8 לפני השיעור (ראו "תקלות נפוצות").</td></tr>
+      <tr><td>במסלול הרכבים: לעבור בעצמכם על השלבים עם Gemini</td><td>בעיקר שלב 3: Gemini נוטה לטעות בקודי הערים של לשכת המפקד. כדאי לדעת מראש מה הוא עונה, כדי שהטעות תהפוך לדיון ולא להפתעה.</td></tr>
+      <tr><td>לתכנן שני שיעורים</td><td>בשני המסלולים יש הרבה שלבים. בפשיעה הייבוא של שלושה קבצים לוקח זמן. אפשר לייבא את 2024 ו־2023 בבית.</td></tr>
+    </table></div>
+  </section>
+
+  <section id="goals">
+    <h2>מטרות</h2>
+    <ul>
+      <li>להבין את ההבדל בין טבלת עובדות (אירועים) לטבלת ממד (ישויות), ולמה מפרידים ביניהן.</li>
+      <li>להבין למה מחברים טבלאות לפי <b>קוד</b> ולא לפי שם, ולמה עדיף קוד רשמי: הוא מאפשר לחבר קבצים ממקורות אחרים (קובץ מדדי הערים, קובץ התושבים) בשלב 6.</li>
+      <li>לעבוד בזהירות עם הנתונים: גיבוי לפני שינוי, בדיקה לפני מחיקה, קיבוע ערכים, מחיקה מימין לשמאל.</li>
+      <li>לעבוד עם Gemini בצורה ביקורתית: הוא מציע מבנה וממלא מידע, והתלמידים משווים להחלטה של הכיתה ובודקים במקור.</li>
+      <li>להכין ERD שייכנס לפרק 2 של העבודה הכתובה (<a href="project-04-official-guidelines.html#dashboard">ההנחיות</a>).</li>
+    </ul>
+  </section>
+
+  <section id="flow">
+    <h2>מהלך מומלץ</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>חלק</th><th>מכירות רכב</th><th>פשיעה</th></tr>
+      <tr><td>פתיחה (10 דק')</td><td colspan="2">"למה?": הכרטיסים בראש הדף. כדאי להראות על הלוח שורה אחת מגיליון הנתונים לפני ואחרי, ולשאול: איך נדע מה שם העיר אם בשורה יש רק קוד?</td></tr>
+      <tr><td>הכנה</td><td>גיבוי: יצירת עותק</td><td>הורדת 2024 ו־2023 (קובץ 2025 יובא כבר בשיעור 2)</td></tr>
+      <tr><td>תכנון (10 דק')</td><td colspan="2">Gemini מציע מבנה, והכיתה משווה לטבלת ההחלטות שבדף. שאלה טובה לדיון: למה Gemini הציע (או לא הציע) טבלה לעמודה מסוימת?</td></tr>
+      <tr><td>בנייה</td><td>שבע טבלאות לפי המתכון. ערים ומותגים עם Gemini ובדיקה במקור</td><td>ארבע רשימות מ־2025, הדבקה לקובץ טבלאות הממד, בדיקת קוד ייחודי</td></tr>
+      <tr><td>המשך</td><td>חמש עמודות קוד, בדיקה, קיבוע, מחיקה</td><td>הוספת 2024 ו־2023 עם הסרת כפילויות, קבוצת ההשוואה, מחיקת עמודות השמות, הורדת CSV</td></tr>
+      <tr><td>סיום (10 דק')</td><td colspan="2">ERD ותיעוד</td></tr>
+    </table></div>
+  </section>
+
+  <section id="cars">
+    <h2>תשובות צפויות: מכירות רכב</h2>
+    <p>קובץ פתרון מלא, עם גיליון המכירות המקודד ושבע טבלאות הממד: <a href="data/cars/car_sales_coded_solution.xlsx" download>car_sales_coded_solution.xlsx</a>. המספרים הרצים בו נקבעו לפי מיון אלפביתי, כמו בדף התלמיד. אצל תלמיד הם יכולים להיות שונים, וזה בסדר, כל עוד אותו קוד מופיע בטבלת הממד ובגיליון המכירות.</p>
+    <h3>טבלת הערים</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>City_Code</th><th>City</th><th>State_Code</th><th>State</th><th>Census_Region</th><th>מכירות</th></tr>
+      <tr><td class="n">1703012</td><td>Aurora</td><td>IL</td><td>Illinois</td><td>Midwest</td><td class="n">3,130</td></tr>
+      <tr><td class="n">4805000</td><td>Austin</td><td>TX</td><td>Texas</td><td>South</td><td class="n">4,135</td></tr>
+      <tr><td class="n">2829180</td><td>Greenville</td><td>MS</td><td>Mississippi</td><td>South</td><td class="n">3,128</td></tr>
+      <tr><td class="n">5537825</td><td>Janesville</td><td>WI</td><td>Wisconsin</td><td>Midwest</td><td class="n">3,821</td></tr>
+      <tr><td class="n">0947290</td><td>Middletown</td><td>CT</td><td>Connecticut</td><td>Northeast</td><td class="n">3,128</td></tr>
+      <tr><td class="n">5353545</td><td>Pasco</td><td>WA</td><td>Washington</td><td>West</td><td class="n">3,131</td></tr>
+      <tr><td class="n">0465000</td><td>Scottsdale</td><td>AZ</td><td>Arizona</td><td>West</td><td class="n">3,433</td></tr>
+    </table></div>
+    <p class="source">הקוד הוא חלק מהכתובת של דף העיר ב־Census Reporter (<code>16000US</code> + שבע הספרות), ובקובץ מדדי הערים של שלב 6 הוא מופיע בעמודה <code>Census_GeoID</code>, אחרי התחילית <code>16000US</code>. לכן בשלב 6 החיבור עובד בלי התאמת שמות.</p>
+    <h3>שאר הטבלאות</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>טבלה</th><th>שורות</th><th>מה צריך לשים לב</th></tr>
+      <tr><td>ארצות</td><td class="n">6</td><td>DE Germany · GB United Kingdom · JP Japan · KR South Korea · SE Sweden · US USA. המלכודת: הקוד של בריטניה הוא <b>GB</b>, לא UK. ועוד מלכודת: אם Gemini כתב פעם "USA" ופעם "United States", <code>UNIQUE</code> יחזיר שתי ארצות. צריך לאחד את השמות בטבלת המותגים לפני שבונים את טבלת הארצות.</td></tr>
+      <tr><td>מותגים</td><td class="n">30</td><td>השם הקטוע: <code>Mercedes-B</code>, השם המלא Mercedes-Benz. מותגים שנסגרו עד 2021: Mercury, Oldsmobile, Plymouth, Pontiac, Saab, Saturn. ההצעה ליוקרה: 12 מותגים, 28.9% מהמכירות (כמו בגרסה הקודמת של השיעור).</td></tr>
+      <tr><td>דגמים</td><td class="n">155</td><td>154 שמות דגם, אבל <b>Neon</b> מופיע גם אצל Dodge וגם אצל Plymouth. לכן המפתח הוא יצרן + דגם. שני דגמי Saab שמורים כתאריכים: 3 בספטמבר 2020 הוא <b>9-3</b> (171 מכירות), ו־5 בספטמבר 2020 הוא <b>9-5</b> (39 מכירות). בתצוגה עברית התאריך מוצג כ־03/09/2020, ותלמידים עלולים לקרוא "3-9". החיפוש של השמות פותר את זה.</td></tr>
+      <tr><td>סוכנויות</td><td class="n">28</td><td>לכל סוכנות מיקוד אחד, ובכל מיקוד ארבע סוכנויות. אבל כל סוכנות מכרה בכל שבע הערים. זו עוד עדות לכך שהנתונים סינתטיים, ולכן הסוכנויות לא מחוברות לטבלת הערים.</td></tr>
+      <tr><td>צבעים</td><td class="n">3</td><td>Black, Pale White, Red</td></tr>
+      <tr><td>מרכבים</td><td class="n">5</td><td>Hardtop, Hatchback, Passenger, Sedan, SUV</td></tr>
+      <tr><td>מכירות</td><td class="n">23,906</td><td>14 עמודות: <code>Car_id</code>, <code>Date</code>, <code>Customer Name</code>, <code>Gender</code>, <code>Annual Income</code>, <code>Engine</code>, <code>Transmission</code>, <code>Price ($)</code>, <code>Phone</code>, ו־5 עמודות קוד. 0 שורות "לא נמצא".</td></tr>
+    </table></div>
+    <h3>מה עבר לשלבים אחרים</h3>
+    <ul>
+      <li><b>Income_Level</b> (חלוקה ב מהדיון בשלב 1) כבר לא נבנה בשלב 3. הוא נוסף לטבלת הערים בשלב 6, יחד עם קובץ מדדי הערים, כי ההכנסה מגיעה מהקובץ הזה.</li>
+      <li>שני תיקונים שתוכננו לשלב 5 נעשים עכשיו בטבלאות הממד: שמות הדגמים של Saab (<code>Model_Name</code>) והשם המלא של Mercedes (<code>Brand_Name</code>). בשלב 5 הם כבר לא נחוצים, וזה טיעון טוב בעד טבלאות ממד.</li>
+      <li>טבלת הציר לפי אזור עברה לשלב 8: בגיליון המכירות אין יותר שם אזור, רק קוד עיר. התשובות לפי אזור (Midwest 6,951 · Northeast 3,128 · South 7,263 · West 6,564) נשארות נכונות.</li>
+    </ul>
+  </section>
+
+  <section id="crime">
+    <h2>תשובות צפויות: פשיעה</h2>
+    <h3>הקבצים</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>שנה</th><th>שורות</th><th>גודל</th></tr>
+      <tr><td>2023</td><td class="n">424,109</td><td class="n">כ־80MB</td></tr>
+      <tr><td>2024</td><td class="n">399,213</td><td class="n">כ־76MB</td></tr>
+      <tr><td>2025</td><td class="n">398,606</td><td class="n">כ־76MB</td></tr>
+    </table></div>
+    <h3>טבלאות הממד, שנה אחר שנה</h3>
+    <p>המספרים חושבו מנתוני data.gov.il בדצמבר 2026. ממשק הספירה של האתר לא תמיד עקבי, ולכן ייתכן הבדל של שורה או שתיים.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>טבלה</th><th>אחרי 2025</th><th>אחרי 2024</th><th>אחרי 2023</th><th>הערה</th></tr>
+      <tr><td>יישובים</td><td class="n">236</td><td class="n">238</td><td class="n">240</td><td>יישובים שאינם ב־2025: אזור תעסוקה מיתרים (1794), כפר אדומים (3638), פארק תעשיות רמת דלתון (1709), מפעלים אזוריים צמח (1711)</td></tr>
+      <tr><td>תחנות</td><td class="n">כ־90</td><td class="n">כ־90</td><td class="n">כ־90</td><td>לא נוספו תחנות. ההיררכיה תחנה ← מרחב ← מחוז יציבה בשלוש השנים</td></tr>
+      <tr><td>סוגי עבירות</td><td class="n">133</td><td class="n">144</td><td class="n">150</td><td>17 סוגים שהיו ב־2023 או ב־2024 ולא ב־2025, רובם עבירות תנועה (קודים 10001 עד 10020, למשל מהירות מופרזת) ועבירות כלכליות (משיכת שיק ללא כיסוי, קניין רוחני). שאלה טובה לדיון: האם ירידה במספר העבירות מסוג מסוים היא ירידה אמיתית, או שינוי בסיווג?</td></tr>
+      <tr><td>אזורים סטטיסטיים</td><td class="n">1,670</td><td class="n">1,709</td><td class="n">1,717</td><td>כל אזור שייך ליישוב אחד</td></tr>
+    </table></div>
+    <ul>
+      <li><b>קוד עם שני שמות:</b> בארבע הטבלאות אין. שלב 7 ייתן תמיד מספרים שווים, אלא אם תלמיד ייבא שנה אחת עם המרת מספרים ושנה אחרת בלי (אז <code>6500</code> כמספר ו־<code>6500</code> כטקסט נחשבים שני ערכים שונים).</li>
+      <li><b>עמודות המועצה האזורית:</b> נמחקות. אם תלמידים שואלים למה: הקוד 40 מופיע עם שני שמות (מועצה אזורית שדות דן ומועצה אזורית עמק לוד), ושלוש קטגוריות מופיעות עם שם ובלי קוד ("מקום אחר", "חסר מעמד מוניציפלי", "ישוב פלסטיני"). אפשר להראות את זה כדוגמה למה קוד חייב להיות ייחודי.</li>
+      <li><b>קבוצת ההשוואה:</b> בקובץ המשטרה הערים כתובות כך: חדרה (6500), הרצליה (6400), כפר סבא (6900), מודיעין-מכבים-רעות (1200), רעננה (8700), לוד (7000), נתניה (7400), פרדס חנה-כרכור (7800), אור עקיבא (1020), חריש (1247). תלמידים שמחפשים "מודיעין" או "פרדס חנה" במסנן ימצאו אותן. מי שמקליד את השם המלא בלי מקף לא ימצא.</li>
+      <li><b>בשלב 6:</b> בקובץ התושבים 22 מהיישובים כתובים אחרת מבקובץ המשטרה (למשל "קדימה צורן" ו"קדימה-צורן", "ג'יש" ו"ג'ש (גוש חלב)"), ו־26 קודים מקובץ המשטרה לא נמצאים בו (בעיקר אזורי תעשייה, בלי תושבים). זה הטיעון החזק ביותר לחיבור לפי קוד, וכדאי להזכיר אותו כבר עכשיו.</li>
+    </ul>
+    <h3>הקבצים בסוף השלב</h3>
+    <ul>
+      <li>ב־<b>2 נתוני מקור</b>: שלושת קובצי ה־CSV המקוריים, בלי שינוי.</li>
+      <li>ב־<b>3 נתונים לעבודה</b>: <b>עבירות 2023/2024/2025 - עבודה</b> (Google Sheets, 7 עמודות), <b>טבלאות ממד - פשיעה</b> (ארבעה גיליונות), ותיקייה <b>עבירות</b> עם שלושה קובצי CSV.</li>
+    </ul>
+  </section>
+
+  <section id="problems">
+    <h2>תקלות נפוצות</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>התקלה</th><th>מה עושים</th></tr>
+      <tr><td>הקודים נעלמו אחרי מחיקת עמודות (רכבים)</td><td>התלמיד לא הדביק את עמודות הקוד כערכים לפני המחיקה. <b>עריכה</b> ← <b>ביטול</b> (או היסטוריית הגרסאות של הקובץ), להדביק כערכים, ולמחוק שוב.</td></tr>
+      <tr><td>נמחקה העמודה הלא נכונה</td><td>מחקו משמאל לימין, והאותיות זזו. אותו פתרון: ביטול או היסטוריית גרסאות. אם אין ברירה: עותק חדש מהגיבוי.</td></tr>
+      <tr><td><code>0947290</code> הפך ל־<code>947290</code></td><td>העמודה לא סומנה כטקסט פשוט לפני ההקלדה. לסמן ולהקליד שוב. אותו דבר ב־<code>Model_Name</code>: "9-3" שהוקלד בלי עיצוב טקסט הופך שוב לתאריך.</td></tr>
+      <tr><td>"לא נמצא" בעמודת <code>Model_Code</code></td><td>בדרך כלל עמודת <code>Key</code> בטבלת הדגמים הודבקה כערכים כשעמודה C כבר שונתה, או שעמודה C עצמה שונתה. את עמודה C לא משנים.</td></tr>
+      <tr><td>Gemini נתן קוד עיר שגוי</td><td>זה צפוי. זו בדיוק הסיבה לשלב 4: בודקים כל קוד ב־Census Reporter.</td></tr>
+      <tr><td>הייבוא של קובץ פשיעה נכשל או נתקע</td><td>לנסות שוב מהדפדפן במחשב (לא מטלפון), עם <b>החלפת הגיליון האלקטרוני</b>. אם עדיין נכשל: לייבא את הקובץ ב־Excel במחשב (<b>נתונים</b> ← <b>מטקסט/CSV</b>), למחוק את 12 עמודות השמות כבר שם, ולשמור כ־CSV UTF-8. כך הקובץ קטן בהרבה. את הרשימות לטבלאות הממד מכינים במקרה כזה בקובץ הזה, לפני המחיקה.</td></tr>
+      <tr><td>העברית משובשת אחרי הייבוא</td><td>הקובץ לא ב־UTF-8. Google Sheets לא מאפשר לבחור קידוד. פתרון: לפתוח ב־Excel (<b>נתונים</b> ← <b>מטקסט/CSV</b> ← מקור הקובץ <code>1255: עברית (Windows)</code>), לשמור כ־<b>CSV UTF-8</b>, ולייבא את הקובץ החדש. כדאי שהמורה יכין את שלושת הקבצים כך מראש, וישים אותם בתיקייה של התלמידים, אם זה המצב.</td></tr>
+      <tr><td>"הסרת כפילויות" לא מחקה כלום</td><td>לא סומנו כל העמודות, או שלא סומן "לנתונים יש שורת כותרת". או שבשנה אחת הקודים יובאו כמספרים ובשנה אחרת כטקסט: לבדוק את סימון "המרת טקסט למספרים" בייבוא.</td></tr>
+      <tr><td>הקובץ שירד נקרא "עבירות 2025 - עבודה - נתונים.csv"</td><td>זה השם האוטומטי. לשנות ל־<b>עבירות 2025.csv</b> לפני ההעלאה. בתיקייה <b>עבירות</b> לא להשאיר קבצים נוספים.</td></tr>
+    </table></div>
+  </section>
+
+  <section id="check">
+    <h2>מה בודקים בתוצר</h2>
+    <ul>
+      <li>קובץ גיבוי (רכבים), או קובצי המקור בלי שינוי בתיקייה <b>2 נתוני מקור</b> (פשיעה).</li>
+      <li>טבלאות הממד בשמות ובמבנה שבדף התלמיד, בלי קוד שמופיע פעמיים, והקודים שמורים כערכים ולא כנוסחאות.</li>
+      <li>ברכבים: קודי הערים נבדקו במקור, עם עמודת <code>Source</code>. גיליון <b>מכירות</b> עם 14 עמודות ו־23,906 שורות.</li>
+      <li>בפשיעה: עמודת <code>Compare_Group</code> לפי ההחלטה משלב 1. שלושה קובצי עבודה עם 7 עמודות, ותיקייה <b>עבירות</b> עם שלושה קובצי CSV בדיוק.</li>
+      <li>ERD ב־<b>1 מסמכים</b>, עם סוג הטבלה, מפתח, שדות חשובים ומספר שורות.</li>
+      <li>במסמך הפתיחה: פסקת "טבלאות הממד והקודים", כולל ההשוואה בין ההצעה של Gemini להחלטה של הכיתה. בפשיעה גם טבלת המספרים משלב 9.</li>
+      <li>קישורים לשיחות עם Gemini בתיקייה <b>5 תיעוד</b>.</li>
+    </ul>
+  </section>
+
+</div>
+</div>
+</body>
+</html>
